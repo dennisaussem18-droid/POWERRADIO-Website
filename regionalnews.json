@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-11-28T16:00:31+01:00",
+  "updated_at": "2026-11-28T22:36:13+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Warnung vor leichtem Frost",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag um 8 Uhr vor leichtem Frost. Möglich sind Frostschäden; bei Bedarf werden Frostschutzmaßnahmen empfohlen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-11-28T12:36:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-29T08:00:00+01:00"
+      },
       {
         "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
         "summary": "Die Gemeinde Langerwehe hat eine Allgemeinverfügung zur Entwidmung des Friedhofs in der Gemarkung Wenau, Flur 15, Flurstück 176, veröffentlicht. Die Bekanntmachung ist auf der Gemeindeseite abrufbar.",
@@ -20,6 +29,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor leichtem Frost",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag um 8 Uhr vor leichtem Frost. Möglich sind Frostschäden; bei Bedarf werden Frostschutzmaßnahmen empfohlen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-11-28T12:36:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-29T08:00:00+01:00"
+      },
       {
         "title": "Polizei meldet Trunkenheitsfahrt und Unfallflucht",
         "summary": "Die Polizei kontrollierte am Freitagabend einen Autofahrer ohne erforderliche Fahrerlaubnis mit über zwei Promille. Später kam es in Birkesdorf zu einem Verkehrsunfall mit Personenschaden und anschließender Unfallflucht.",
@@ -171,17 +189,18 @@
         "source": "Radio Rur",
         "published_at": "2026-11-24T13:36:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach Überfall in der Innenstadt",
-        "summary": "Ein 19-Jähriger wurde am Montag in der Violengasse von Jugendlichen bedrängt und leicht verletzt. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6396749",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-24T10:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Warnung vor leichtem Frost",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag um 8 Uhr vor leichtem Frost. Möglich sind Frostschäden; bei Bedarf werden Frostschutzmaßnahmen empfohlen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-11-28T12:36:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-29T08:00:00+01:00"
+      },
       {
         "title": "Zwischenlager Ahaus soll länger betrieben werden",
         "summary": "Im Zusammenhang mit den Castor-Transporten aus Jülich bereitet der Betreiber eine Verlängerung der Betriebsgenehmigung des Zwischenlagers Ahaus über 2036 hinaus vor. Eine Umweltprüfung wurde beantragt; das Genehmigungsverfahren soll 2028 beginnen. Bislang sind 34 Behälter aus Jülich in Ahaus angekommen.",
@@ -271,6 +290,15 @@
         "source": "news.de / Polizei Aachen",
         "published_at": "2026-11-28T12:58:00+01:00",
         "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor leichtem Frost",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag um 8 Uhr vor leichtem Frost. Möglich sind Frostschäden; bei Bedarf werden Frostschutzmaßnahmen empfohlen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-11-28T12:36:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-29T08:00:00+01:00"
       },
       {
         "title": "Benefizkonzert für die Sanierung des Aachener Doms",
@@ -414,14 +442,6 @@
         "url": "https://www.antenneac.de/artikel/nrw-gruenderpreis-geht-an-aachener-unternehmen-2815461",
         "source": "Antenne AC",
         "published_at": "2026-11-24T15:33:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Generali schließt Aachener Standort Ende 2030",
-        "summary": "Vorstand und Konzernbetriebsrat haben sich auf die Schließung geeinigt. Wie viele Arbeitsplätze in Aachen betroffen sind, ist noch offen.",
-        "url": "https://www.antenneac.de/artikel/einigung-bei-generali-aachener-standort-schliesst-ende-2030-2815441",
-        "source": "Antenne AC",
-        "published_at": "2026-11-24T15:15:00+01:00",
         "priority": "normal"
       }
     ]
