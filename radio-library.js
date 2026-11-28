@@ -1,0 +1,227 @@
+import { STATIONS, STORAGE_KEY, normalizeSong, playKey, mergeHistory, restoreFavorites,
+  serializeFavorites, filterFavorites, mediaDetails } from './radio-library-data.js?v=20261128-music1';
+
+import { connectLiveMediaSession } from './radio-media-session.js?v=20261128-music1';
+
+const byId = id => document.getElementById(id);
+const audio = byId('audio');
+const current = window.powerRadioSongs || Object.create(null);
+const histories = new Map(Object.keys(STATIONS).map(station => [station, { songs: [], error: '', loading: false, fetched: 0 }]));
+const lastMusic = new Map(Object.keys(STATIONS).map(station => [station, normalizeSong(current[station], station)]));
+let favorites = new Map();
+let persistent = true;
+let historyStation = activeStation();
+let wasInLibrary = false;
+let noticeTimer;
+
+function activeStation() {
+  return document.querySelector('[data-station][aria-pressed="true"]')?.dataset.station || 'powerradio';
+}
+function savedMode() { return location.hash === '#musik/merkliste'; }
+function inLibrary() { return !byId('musik').hidden; }
+function node(tag, className, content) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (content != null) el.textContent = content;
+  return el;
+}
+
+try { favorites = new Map(restoreFavorites(localStorage.getItem(STORAGE_KEY)).map(song => [song.key, song])); }
+catch { persistent = false; }
+
+function notice(message) {
+  clearTimeout(noticeTimer);
+  for (const id of ['favoriteFeedback', 'libraryNotice']) byId(id).textContent = message;
+  noticeTimer = setTimeout(() => { for (const id of ['favoriteFeedback', 'libraryNotice']) byId(id).textContent = ''; }, 5500);
+}
+
+function updateFavoriteButtons() {
+  document.querySelectorAll('[data-favorite-key]').forEach(button => {
+    const saved = favorites.has(button.dataset.favoriteKey);
+    button.setAttribute('aria-pressed', String(saved));
+    button.classList.toggle('is-saved', saved);
+    const label = button.querySelector('[data-favorite-label]');
+    if (label) label.textContent = saved ? 'Gemerkt' : 'Merken';
+    button.setAttribute('aria-label', (saved ? 'Aus Merkliste entfernen: ' : 'Song merken: ') + button.dataset.songLabel);
+  });
+  document.querySelectorAll('[data-saved-count]').forEach(el => { el.textContent = String(favorites.size); });
+  byId('favoritesStorageHint').textContent = persistent
+    ? 'Deine Merkliste wird auf diesem Gerät gespeichert.'
+    : 'Dein Browser blockiert das Speichern. Die Merkliste bleibt nur für diese Sitzung erhalten.';
+}
+
+function toggleFavorite(song) {
+  if (!song) return;
+  const removing = favorites.has(song.key);
+  if (!removing && favorites.size >= 500) { notice('Deine Merkliste ist voll. Entferne zuerst einen Titel.'); return; }
+  const focusInSaved = byId('savedSongs').contains(document.activeElement);
+  const oldIndex = focusInSaved ? Array.from(byId('savedSongs').querySelectorAll('button')).indexOf(document.activeElement) : -1;
+  if (removing) favorites.delete(song.key);
+  else favorites.set(song.key, { ...song, savedAt: new Date().toISOString() });
+  try { localStorage.setItem(STORAGE_KEY, serializeFavorites(favorites.values())); persistent = true; }
+  catch { persistent = false; }
+  updateFavoriteButtons();
+  renderFavorites();
+  if (focusInSaved) {
+    const buttons = byId('savedSongs').querySelectorAll('button');
+    (buttons[Math.min(oldIndex, buttons.length - 1)] || byId('librarySavedTab')).focus();
+  }
+  notice(removing ? '„' + song.title + '“ aus der Merkliste entfernt.'
+    : '„' + song.title + '“ ' + (persistent ? 'gemerkt.' : 'für diese Sitzung gemerkt.'));
+}
+
+function favoriteButton(song) {
+  const button = node('button', 'song-heart');
+  button.type = 'button';
+  button.dataset.favoriteKey = song.key;
+  button.dataset.songLabel = [song.artist, song.title].filter(Boolean).join(' – ');
+  const icon = node('img', 'icon'); icon.src = './icons/heart.svg'; icon.alt = '';
+  button.append(icon);
+  button.addEventListener('click', () => toggleFavorite(song));
+  return button;
+}
+
+function whenPlayed(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin' });
+  const time = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(date);
+  return today.format(date) === today.format(new Date()) ? time + ' Uhr'
+    : new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit' }).format(date) + ' · ' + time + ' Uhr';
+}
+
+function songRow(song, saved = false) {
+  const row = node('li', 'music-row');
+  const copy = node('div', 'music-row-copy');
+  const live = !saved && normalizeSong(current[historyStation], historyStation);
+  const isCurrent = live && playKey(live) === playKey(song);
+  copy.append(node('span', 'music-row-meta', saved ? STATIONS[song.station] : isCurrent ? 'LÄUFT GERADE' : whenPlayed(song.startedAt)));
+  copy.append(node('strong', 'music-row-title', song.title));
+  copy.append(node('span', 'music-row-artist', song.artist || 'Interpret nicht angegeben'));
+  row.append(copy, favoriteButton(song));
+  return row;
+}
+
+function emptyState(title, description) {
+  const box = node('li', 'music-empty');
+  box.append(node('strong', '', title), node('p', '', description));
+  return box;
+}
+
+function renderFavorites() {
+  const all = Array.from(favorites.values()).sort((a, b) => (Date.parse(b.savedAt) || 0) - (Date.parse(a.savedAt) || 0));
+  const filtered = filterFavorites(all, byId('favoritesSearch').value);
+  byId('savedSongs').replaceChildren(...(filtered.length ? filtered.map(song => songRow(song, true))
+    : [emptyState(all.length ? 'Kein passender Titel gefunden.' : 'Deine Lieblingssongs warten noch.',
+      all.length ? 'Versuche einen anderen Titel oder Interpreten.' : 'Tippe beim laufenden Song oder im Verlauf auf das Herz.')]));
+  updateFavoriteButtons();
+}
+
+function renderHistory() {
+  const state = histories.get(historyStation);
+  const songs = mergeHistory(state.songs, current[historyStation], historyStation);
+  byId('historyStationName').textContent = STATIONS[historyStation];
+  byId('historyStatus').textContent = state.error || (state.loading ? 'Songverlauf wird geladen …' : 'Jetzt und zuletzt auf ' + STATIONS[historyStation]);
+  byId('historyReload').disabled = state.loading;
+  byId('recentSongs').setAttribute('aria-busy', String(state.loading));
+  byId('recentSongs').replaceChildren(...(songs.length ? songs.map(song => songRow(song))
+    : [emptyState(state.loading ? 'Einen Moment …' : state.error ? 'Verlauf gerade nicht erreichbar.' : 'Noch keine Musiktitel verfügbar.',
+      state.loading ? 'Wir laden die letzten Songs.' : state.error ? 'Versuche es gleich mit „Neu laden“ noch einmal.' : 'Nachrichten und Jingles erscheinen hier nicht.')]));
+  document.querySelectorAll('[data-history-station]').forEach(button => {
+    button.setAttribute('aria-pressed', String(button.dataset.historyStation === historyStation));
+  });
+  updateFavoriteButtons();
+}
+
+async function fetchHistory(station, force = false) {
+  const state = histories.get(station);
+  if (!state || state.loading || (!force && Date.now() - state.fetched < 30000)) return;
+  state.loading = true; state.error = '';
+  if (station === historyStation) renderHistory();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch('https://api.laut.fm/station/' + station + '/last_songs', { signal: controller.signal, cache: 'no-store' });
+    if (!response.ok) throw new Error('History unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Invalid history');
+    state.songs = mergeHistory([...data, ...state.songs], null, station);
+    state.fetched = Date.now();
+  } catch { state.error = 'Die vorherigen Titel können momentan nicht geladen werden.'; }
+  finally { clearTimeout(timeout); state.loading = false; if (station === historyStation) renderHistory(); }
+}
+
+function updateCurrentFavorite() {
+  const song = normalizeSong(current[activeStation()], activeStation());
+  const button = byId('currentFavorite');
+  button.disabled = !song;
+  if (song) {
+    button.dataset.favoriteKey = song.key;
+    button.dataset.songLabel = [song.artist, song.title].filter(Boolean).join(' – ');
+    button.title = 'Diesen Musiktitel in deiner Merkliste speichern';
+  } else {
+    delete button.dataset.favoriteKey;
+    button.classList.remove('is-saved'); button.setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-label', 'Aktuellen Song merken');
+    button.querySelector('[data-favorite-label]').textContent = 'Merken';
+    button.title = 'Sobald ein Musiktitel angezeigt wird, kannst du ihn merken.';
+  }
+  updateFavoriteButtons();
+}
+
+const mediaController = connectLiveMediaSession(audio, {
+  getDetails: () => {
+    const station = activeStation();
+    return mediaDetails(current[station], station, new URL('./logo.png', location.href).href);
+  },
+  onPlayError: () => { byId('playerStatus').textContent = 'Bitte Radio in der App starten'; }
+});
+function updateMediaSession() { mediaController.update(); }
+
+window.addEventListener('power-radio:song', event => {
+  const { station, song } = event.detail;
+  if (!STATIONS[station]) return;
+  const previous = lastMusic.get(station);
+  const next = normalizeSong(song, station);
+  if (previous && (!next || playKey(previous) !== playKey(next))) {
+    const state = histories.get(station);
+    state.songs = mergeHistory([previous, ...state.songs], null, station);
+  }
+  lastMusic.set(station, next);
+  current[station] = song;
+  updateCurrentFavorite(); updateMediaSession();
+  if (station === historyStation && inLibrary() && !savedMode()) renderHistory();
+});
+window.addEventListener('power-radio:stationchange', () => { updateCurrentFavorite(); updateMediaSession(); });
+byId('currentFavorite').addEventListener('click', () => toggleFavorite(normalizeSong(current[activeStation()], activeStation())));
+byId('favoritesSearch').addEventListener('input', renderFavorites);
+byId('historyReload').addEventListener('click', () => void fetchHistory(historyStation, true));
+document.querySelectorAll('[data-history-station]').forEach(button => button.addEventListener('click', () => {
+  historyStation = button.dataset.historyStation;
+  renderHistory(); void fetchHistory(historyStation);
+}));
+
+function showLibrary() {
+  const visible = inLibrary();
+  if (visible && !wasInLibrary) historyStation = activeStation();
+  wasInLibrary = visible;
+  const saved = savedMode();
+  byId('historyPanel').hidden = saved;
+  byId('favoritesPanel').hidden = !saved;
+  for (const [id, active] of [['libraryHistoryTab', !saved], ['librarySavedTab', saved]]) {
+    if (active) byId(id).setAttribute('aria-current', 'page'); else byId(id).removeAttribute('aria-current');
+  }
+  if (visible && !saved) { renderHistory(); void fetchHistory(historyStation); }
+  if (visible && saved) renderFavorites();
+}
+window.addEventListener('hashchange', showLibrary);
+window.addEventListener('storage', event => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  favorites = new Map(restoreFavorites(event.key === null ? null : event.newValue).map(song => [song.key, song]));
+  renderFavorites(); updateCurrentFavorite();
+});
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { updateMediaSession(); if (inLibrary() && !savedMode()) void fetchHistory(historyStation); }
+});
+setInterval(() => { if (!document.hidden && inLibrary() && !savedMode()) void fetchHistory(historyStation, true); }, 60000);
+renderFavorites(); updateCurrentFavorite(); showLibrary();

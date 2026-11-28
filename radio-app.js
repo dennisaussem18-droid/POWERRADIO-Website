@@ -1,7 +1,7 @@
 (() => {
   'use strict';
-  const pages = new Set(['live', 'powerRadioTV', 'programm', 'regionalnews', 'wunschbox']);
-  const names = {live:'Radio',powerRadioTV:'TV',programm:'Programm',regionalnews:'News',wunschbox:'Wunschbox'};
+  const pages = new Set(['live', 'powerRadioTV', 'programm', 'regionalnews', 'wunschbox', 'musik']);
+  const names = {live:'Radio',powerRadioTV:'TV',programm:'Programm',regionalnews:'News',wunschbox:'Wunschbox',musik:'Deine Musik'};
   let currentRoute = 'live';
   let tvStarted = false;
   const byId = id => document.getElementById(id);
@@ -73,20 +73,20 @@
   }
 
   function showRoute(isNavigation = false) {
-    const hash=decodeURIComponent(location.hash.slice(1));
+    let hash;try{hash=decodeURIComponent(location.hash.slice(1)).split('/')[0]}catch{hash='live'}
     if(hash==='main'){byId('main').focus();return;}
     const route=pages.has(hash)?hash:'live';
-    currentRoute=route;
+    const previousRoute=currentRoute;currentRoute=route;
     closeExpanded();
     document.querySelectorAll('[data-page]').forEach(page => {page.hidden=page.dataset.page!==route;});
     document.querySelectorAll('[data-nav]').forEach(link => {
-      if(link.dataset.nav===route)link.setAttribute('aria-current','page');
+      if(link.dataset.nav===(route==='musik'?'live':route))link.setAttribute('aria-current','page');
       else link.removeAttribute('aria-current');
     });
     document.body.dataset.route=route;
     byId('compactPlayer').hidden=route==='live';
     document.title=names[route]+' · POWER RADIO';
-    if(isNavigation){window.scrollTo({top:0,behavior:'instant'});byId(route).querySelector('h1')?.focus({preventScroll:true});}
+    if(isNavigation&&route!==previousRoute){window.scrollTo({top:0,behavior:'instant'});byId(route).querySelector('h1')?.focus({preventScroll:true});}
     if(route==='powerRadioTV')void startTV();
     syncPlayer();
   }
@@ -109,3 +109,4 @@
   byId('main').setAttribute('tabindex','-1');
   showRoute();
 })();
+
