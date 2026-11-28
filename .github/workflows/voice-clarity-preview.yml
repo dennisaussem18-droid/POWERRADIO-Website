@@ -34,6 +34,8 @@ jobs:
         run: |
           python -m py_compile .github/scripts/render_voice_clarity.py
           python -m pip install --disable-pip-version-check 'piper-tts==1.8.0'
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libseccomp2
           ffmpeg -version
       - name: Download public voice files
         run: |
