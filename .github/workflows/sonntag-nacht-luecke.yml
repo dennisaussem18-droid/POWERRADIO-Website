@@ -1,0 +1,56 @@
+name: Sonntag Nachtluecke schliessen
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/sonntag-nacht-luecke.yml']
+permissions:
+  contents: read
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert a[i] is None
+                      a[i]=e['playlist_id']
+              return a
+          old=api('/schedule');a=expand(old)
+          # Calendar starts Monday 00:00; Sunday column ends Monday 06:00.
+          # Confirm exact indexing against Saturday 20:00 = slot 140.
+          # That implies calendar starts Monday 00:00. Monday 05:00 = slot 5.
+          target=5
+          assert a[target-1] is not None and a[target+1] is not None
+          p=api('/playlists/'+str(a[target-1]))
+          assert p['title'].startswith('Gemischt in die Nacht'), p['title']
+          if a[target] is not None:
+              print('Already occupied; no change',a[target])
+              raise SystemExit(0)
+          candidates=[v for v in a if v is not None and v!=a[target-1]]
+          chosen=None
+          for v in dict.fromkeys(candidates):
+              if v not in {a[i] for i in range(0,5)}:
+                  q=api('/playlists/'+str(v))
+                  if q['title'].startswith('Gemischt in die Nacht') and q.get('duration',0)>=3600:
+                      chosen=v;break
+          assert chosen is not None
+          b=a.copy();b[target]=chosen
+          entries=[dict(playlist_id=e['playlist_id'],slot=e['slot'],duration=e['duration']) for e in old['entries']]
+          entries.append(dict(playlist_id=chosen,slot=target,duration=1))
+          entries.sort(key=lambda e:e['slot'])
+          assert expand(api('/schedule'))==a
+          api('/schedule','PATCH',dict(base_playlist_id=old['base_playlist_id'],entries=entries))
+          assert expand(api('/schedule'))==b
+          print('VERIFIED Monday 05-06, only slot 5 changed',chosen)
+          PY
