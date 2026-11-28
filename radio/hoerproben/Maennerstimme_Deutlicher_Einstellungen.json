@@ -1,0 +1,64 @@
+{
+  "purpose": "Hoerprobe zur Beurteilung der Maennerstimme; keine neue Vollfassung",
+  "voice": "de_DE-thorsten-high",
+  "engine": "piper-tts==1.8.0",
+  "synthesis": {
+    "length_scale": 1.3,
+    "noise_scale": 0.35,
+    "noise_w_scale": 0.4
+  },
+  "relative_speech_speed_vs_length_scale_1": 0.7692307692307692,
+  "duration_seconds": 40.22,
+  "word_count": 104,
+  "words_per_minute_including_pauses": 155.1,
+  "text": "Die eigentümlichen geistigen Eigenschaften, die man analytische zu nennen pflegt, sind ihrer Natur nach der Analyse schwer zugänglich. Wir würdigen sie nur nach ihren Wirkungen. Was wir unter anderen Dingen von ihnen wissen, das ist, dass sie demjenigen, der sie in ungewöhnlich hohem Grade besitzt, eine Quelle höchster Genüsse sind. Wie der starke Mann sich seiner körperlichen Kraft freut und besonderes Vergnügen an allen Übungen findet, die seine Muskeln in Tätigkeit setzen, so erfreut sich der Analytiker jener geistigen Fähigkeit, die das Verworrene zu lösen vermag; auch die trivialsten Beschäftigungen haben Reiz für ihn, sobald sie ihm nur Gelegenheit geben, sein Talent zu entfalten.",
+  "orthography_normalized": {
+    "daß": "dass"
+  },
+  "units": [
+    {
+      "text": "Die eigentümlichen geistigen Eigenschaften, die man analytische zu nennen pflegt, sind ihrer Natur nach der Analyse schwer zugänglich.",
+      "seconds": 7.012,
+      "pause_ms": 450
+    },
+    {
+      "text": "Wir würdigen sie nur nach ihren Wirkungen.",
+      "seconds": 1.892,
+      "pause_ms": 450
+    },
+    {
+      "text": "Was wir unter anderen Dingen von ihnen wissen, das ist,",
+      "seconds": 2.984,
+      "pause_ms": 180
+    },
+    {
+      "text": "dass sie demjenigen, der sie in ungewöhnlich hohem Grade besitzt, eine Quelle höchster Genüsse sind.",
+      "seconds": 5.375,
+      "pause_ms": 650
+    },
+    {
+      "text": "Wie der starke Mann sich seiner körperlichen Kraft freut und besonderes Vergnügen an allen Übungen findet, die seine Muskeln in Tätigkeit setzen,",
+      "seconds": 7.848,
+      "pause_ms": 180
+    },
+    {
+      "text": "so erfreut sich der Analytiker jener geistigen Fähigkeit, die das Verworrene zu lösen vermag;",
+      "seconds": 5.329,
+      "pause_ms": 300
+    },
+    {
+      "text": "auch die trivialsten Beschäftigungen haben Reiz für ihn, sobald sie ihm nur Gelegenheit geben, sein Talent zu entfalten.",
+      "seconds": 6.769,
+      "pause_ms": 600
+    }
+  ],
+  "sha256": "3dcf97a41ad3b57f4a030cb3c44a888ae2b0895ad267bbb134691024a161fc49",
+  "human_listening_review": "Offen",
+  "automatic_checks": [
+    "text coverage",
+    "duration",
+    "full MP3 decode"
+  ],
+  "source": "Edgar Allan Poe: Der Doppelmord in der Rue Morgue. Uebersetzung: Gisela Etzel.",
+  "voice_source": "https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/high"
+}
