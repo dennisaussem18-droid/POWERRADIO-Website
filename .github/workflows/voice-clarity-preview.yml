@@ -1,0 +1,55 @@
+name: POWER RADIO Maennerstimme deutlicher
+on:
+  push:
+    branches:
+      - 'codex/hoerspiel-deutlicher-20261128-4de3cc'
+    paths:
+      - '.github/workflows/voice-clarity-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event.repository.private == false && github.ref == 'refs/heads/codex/hoerspiel-deutlicher-20261128-4de3cc'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      DO_NOT_TRACK: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+        with:
+          ref: 'codex/hoerspiel-deutlicher-20261128-4de3cc'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install free local speech engine
+        run: |
+          python -m py_compile .github/scripts/render_voice_clarity.py
+          python -m pip install --disable-pip-version-check 'piper-tts==1.8.0'
+          ffmpeg -version
+      - name: Download public voice files
+        run: |
+          mkdir -p .tmp/voice-clarity
+          curl --fail --location --silent --show-error --retry 3 --output .tmp/voice-clarity/de_DE-thorsten-high.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx
+          curl --fail --location --silent --show-error --retry 3 --output .tmp/voice-clarity/de_DE-thorsten-high.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/de/de_DE/thorsten/high/de_DE-thorsten-high.onnx.json
+      - name: Regenerate slower speech and check MP3
+        run: python .github/scripts/render_voice_clarity.py
+      - name: Save listening sample on preview branch
+        run: |
+          test "$GITHUB_REF_NAME" = 'codex/hoerspiel-deutlicher-20261128-4de3cc'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add radio/hoerproben/POWER_RADIO_Maennerstimme_Deutlicher.mp3 radio/hoerproben/Maennerstimme_Deutlicher_Einstellungen.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'Add slower male voice listening sample [skip ci]'
+          git push origin "HEAD:$GITHUB_REF_NAME"
