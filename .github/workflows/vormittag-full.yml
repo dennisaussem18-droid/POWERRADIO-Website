@@ -64,7 +64,7 @@ jobs:
           all_lists=list(records(api(base+'/playlists')))
           previous=[p for p in all_lists if isinstance(p.get('id'),int) and str(p.get('title','')).startswith('POWER RADIO – Der Vormittag ') and re.search(r'\d{4}-\d{2}-\d{2}',p['title']) and re.search(r'\d{4}-\d{2}-\d{2}',p['title']).group()<day]
           previous.sort(key=lambda p:p['title'],reverse=True)
-          previous_id=previous[0]['id'] if previous else 556384
+          previous_id=edition.get('previous_playlist_id') or (previous[0]['id'] if previous else 556384)
           prior=api(base+'/playlists/'+str(previous_id))
           prior_ids=list(dict.fromkeys(e['track_id'] for e in prior['entries']))
           old=[]
@@ -90,17 +90,9 @@ jobs:
           assert len(edition['moderations'])==30 and len(set(edition['moderations']))==30
           scripts=[('de-DE-ConradNeural' if i%2==0 else 'de-DE-KatjaNeural',v) for i,v in enumerate(edition['moderations'])]
           mods=[]
-          reuse=edition.get('reuse_moderations',[])
-          if reuse:
-              assert len(reuse)==30 and edition.get('reuse_verified_run')==46115429367
-              for tid in reuse:
-                  x=track(tid)
-                  assert x.get('private') is True and x.get('type')=='moderation' and x.get('artist')=='POWER RADIO' and x['duration']>0
-                  mods.append(tid)
-              print('REUSED VERIFIED DAILY MODERATIONS',len(mods))
-          for i,(voice,script) in enumerate(scripts if not reuse else []):
+          for i,(voice,script) in enumerate(scripts):
               f=f'moderation-{day}-{uuid.uuid4().hex}-{i}.mp3'
-              subprocess.run(['edge-tts','--voice',voice,'--rate=+5%','--text',script,'--write-media',f],check=True)
+              subprocess.run(['edge-tts','--voice',voice,'--rate=+0%','--text',script,'--write-media',f],check=True)
               raw=subprocess.check_output(['curl','--silent','--show-error','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-H','Accept: application/json','-F',f'track=@{f};type=audio/mpeg','-F','private=true','https://api.radioadmin.laut.fm'+base+'/tracks'])
               pending=int(json.loads(raw)['id'])
               tid=None
