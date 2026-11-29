@@ -1,0 +1,248 @@
+name: POWER RADIO Kriminacht - Stimmenprobe V2
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/hoerspiel-stimmen-v2.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: power-radio-hoerspiel-stimmen-v2
+  cancel-in-progress: false
+
+jobs:
+  stimmenprobe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Python installieren
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Kostenlose Audio-Werkzeuge installieren
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+          python -m pip install -q chatterbox-tts requests pydub huggingface_hub
+
+      - name: Neue Stimmenprobe produzieren
+        run: |
+          mkdir -p output
+          cat > /tmp/hoerspiel_v2.py <<'PY'
+          import json, os, re, subprocess, tempfile
+          from pathlib import Path
+          import requests
+          import torch
+          import torchaudio
+          from huggingface_hub import HfApi, hf_hub_download
+          from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+          from pydub import AudioSegment
+
+          # Neue Hörprobe: kein Sendungs-Upload, keine Fremd-Musik und
+          # keine synthetischen Dauergeräusche. Zuerst muss die Sprache überzeugen.
+          torch.set_num_threads(4)
+          out = Path("output")
+          out.mkdir(exist_ok=True)
+          voice_dir = Path("voice_refs")
+          voice_dir.mkdir(exist_ok=True)
+
+          def ffmpeg(args):
+              subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
+
+          # Gleiche erprobte, frei nutzbare Quellen wie im funktionierenden Vorgänger.
+          r = requests.get("https://datasets-server.huggingface.co/rows", params={
+              "dataset": "Thorsten-Voice/TV-44kHz-Full",
+              "config": "TV-2022.10-Neutral",
+              "split": "train", "offset": 0, "length": 30
+          }, timeout=120)
+          r.raise_for_status()
+          rows = sorted([x["row"] for x in r.json()["rows"]],
+                        key=lambda x: x.get("durationSeconds", 0), reverse=True)
+          assert rows, "Thorsten-Referenzen fehlen"
+          narrator_src = rows[0]["audio"][0]["src"]
+          r = requests.get(narrator_src, timeout=120)
+          r.raise_for_status()
+          Path("voice_refs/narrator_source.wav").write_bytes(r.content)
+          ffmpeg(["-i", "voice_refs/narrator_source.wav", "-af",
+                  "highpass=f=90,lowpass=f=7800", "-ar", "24000", "-ac", "1",
+                  "voice_refs/narrator.wav"])
+
+          fraunhofer_repo = "Fraunhofer-IEM/designed-voices-de-en"
+          files = HfApi().list_repo_files(fraunhofer_repo, repo_type="dataset")
+          candidates = sorted(p for p in files
+                              if p.lower().endswith(".wav") and "reference" in p.lower())
+          male_refs = [p for p in candidates if re.search(r'de-m', p, re.I)]
+          female_refs = [p for p in candidates if re.search(r'de-f', p, re.I)]
+          assert len(male_refs) >= 2 and female_refs, "Zu wenige Stimmenreferenzen"
+          source_refs = {
+              "Erzaehler": "voice_refs/narrator.wav",
+              "Dupin": hf_hub_download(fraunhofer_repo, male_refs[0], repo_type="dataset"),
+              "Kommissar": hf_hub_download(fraunhofer_repo, male_refs[-1], repo_type="dataset"),
+              "Zeugin": hf_hub_download(fraunhofer_repo, female_refs[0], repo_type="dataset")
+          }
+          voices = {}
+          for role, src in source_refs.items():
+              target = voice_dir / (role.lower() + ".wav")
+              ffmpeg(["-i", str(src), "-af", "highpass=f=85,lowpass=f=7800",
+                      "-ar", "24000", "-ac", "1", str(target)])
+              voices[role] = str(target)
+          print("VERWENDETE ROLLENSTIMMEN:",
+                {r: str(s) for r, s in source_refs.items()}, flush=True)
+
+          # Originale deutschsprachige Poe-Bearbeitung, kurze einzelne Sinneinheiten.
+          # Eine Rolle pro Sprachstück; längere Absätze führen bei TTS oft zu
+          # Tempoproblemen, Wiederholungen und verschluckten Wortenden.
+          cues = [
+              ("Erzaehler", "POWER RADIO präsentiert die Kriminacht.",
+               650, "neutral"),
+              ("Erzaehler", "Diese Hörprobe verwendet künstlich erzeugte Stimmen.",
+               1100, "neutral"),
+              ("Erzaehler", "Der Doppelmord in der Rue Morgue. Nach Edgar Allan Poe.",
+               1350, "serious"),
+              ("Erzaehler", "Paris. Eine kalte Nacht. In einem alten Haus war etwas Entsetzliches geschehen.",
+               1100, "serious"),
+              ("Erzaehler", "Die Polizei stand vor einem verschlossenen Zimmer.",
+               600, "serious"),
+              ("Erzaehler", "Zwei Menschen waren tot. Niemand hatte einen Täter gesehen.",
+               1400, "serious"),
+              ("Kommissar", "Herr Dupin. Wir haben jede Tür geprüft. Keine Spur von einem Einbrecher.",
+               900, "concerned"),
+              ("Dupin", "Dann sehen wir uns zuerst das Fenster an. Ganz in Ruhe.",
+               900, "thoughtful"),
+              ("Kommissar", "Das Fenster? Es war doch von innen verriegelt.",
+               650, "concerned"),
+              ("Dupin", "Sie sagen, es war verriegelt. Aber haben Sie nachgesehen, wie?",
+               1300, "thoughtful"),
+              ("Zeugin", "Ich hörte einen Schrei. Danach eine zweite Stimme.",
+               600, "afraid"),
+              ("Zeugin", "Sie klang völlig fremd. Ich habe kein einziges Wort verstanden.",
+               1200, "afraid"),
+              ("Kommissar", "Können Sie sagen, in welcher Sprache gesprochen wurde?",
+               750, "concerned"),
+              ("Zeugin", "Nein. Gerade das ist es ja. Ich weiß es nicht!",
+               1400, "afraid"),
+              ("Erzaehler", "Dupin schwieg. Dann strich er mit dem Finger über den Fensterrahmen.",
+               1100, "serious"),
+              ("Dupin", "Hier. Sehen Sie diesen kleinen Mechanismus?",
+               600, "thoughtful"),
+              ("Dupin", "Vielleicht erklärt er mehr als alle Zeugenaussagen.",
+               1000, "thoughtful"),
+              ("Kommissar", "Sie glauben, der Täter ist durch das Fenster entkommen?",
+               850, "concerned"),
+              ("Dupin", "Ich glaube nur, dass wir bisher die falsche Frage gestellt haben.",
+               1350, "thoughtful"),
+              ("Erzaehler", "Noch ahnte niemand, welche Antwort auf sie wartete.",
+               2300, "serious")
+          ]
+
+          # Weniger extreme Emotionen, damit die deutsche Artikulation
+          # verständlich bleibt. Rollen unterscheiden sich durch Stimmen,
+          # Satzlänge, Charakter und Pausen, nicht durch künstliche Tonhöhen.
+          preset = {
+              "Erzaehler": {"exaggeration": 0.36, "cfg_weight": 0.56, "speed": 0.94},
+              "Dupin": {"exaggeration": 0.31, "cfg_weight": 0.60, "speed": 0.92},
+              "Kommissar": {"exaggeration": 0.46, "cfg_weight": 0.57, "speed": 0.90},
+              "Zeugin": {"exaggeration": 0.53, "cfg_weight": 0.52, "speed": 0.94},
+          }
+
+          model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+          scene = AudioSegment.silent(duration=1200, frame_rate=44100)
+          metrics = []
+          for i, (role, text, pause, mood) in enumerate(cues, 1):
+              params = preset[role]
+              nwords = len(text.split())
+              clean_path = voice_dir / ("line_%02d.wav" % i)
+              success = False
+              for attempt in range(2):
+                  print("TTS %02d/%02d  %-10s (%s) Versuch %d: %s" %
+                        (i, len(cues), role, mood, attempt + 1, text), flush=True)
+                  with torch.inference_mode():
+                      audio = model.generate(
+                          text,
+                          language_id="de",
+                          audio_prompt_path=voices[role],
+                          exaggeration=max(0.25, params["exaggeration"] - attempt * 0.05),
+                          cfg_weight=params["cfg_weight"]
+                      )
+                  torchaudio.save(str(clean_path), audio.cpu(), model.sr)
+                  speech = AudioSegment.from_wav(str(clean_path))
+                  duration_s = len(speech) / 1000.0
+                  # Basistest: leere/abgebrochene/ungewöhnlich lange Ausgaben
+                  # werden nicht stillschweigend zu einer fertigen Probe erklärt.
+                  minimum = max(1.0, 0.21 * nwords)
+                  maximum = max(10.0, 1.10 * nwords + 4)
+                  if minimum <= duration_s <= maximum and speech.dBFS > -38:
+                      success = True
+                      break
+                  print("Auffaellige Sprachlaenge oder Lautheit:", duration_s,
+                        speech.dBFS, "retry", flush=True)
+              if not success:
+                  raise RuntimeError("Sprachqualitaetspruefung fehlgeschlagen: " + role + " - " + text)
+
+              # atempo (ohne Pitchverschiebung) statt billiger
+              # Sample-Rate-Verlangsamung.
+              slow_path = voice_dir / ("slow_%02d.wav" % i)
+              ffmpeg(["-i", str(clean_path), "-af",
+                      "highpass=f=75,lowpass=f=8000,atempo=%.2f" % params["speed"],
+                      "-ar", "44100", "-ac", "1", str(slow_path)])
+              speech = AudioSegment.from_wav(str(slow_path))
+              # Leichte Ein-/Ausblendung verhindert harte Schnitte;
+              # moderater Zielpegel statt aggressiver Einzel-Normalisierung.
+              speech = speech.fade_in(20).fade_out(85)
+              if speech.dBFS > -60:
+                  gain = max(-9.0, min(9.0, -19.0 - speech.dBFS))
+                  speech = speech.apply_gain(gain)
+              scene += speech + AudioSegment.silent(duration=pause, frame_rate=44100)
+              metrics.append({
+                  "index": i, "role": role, "mood": mood,
+                  "text": text, "duration_seconds": round(len(speech) / 1000, 2),
+                  "pause_ms": pause
+              })
+          scene = scene.fade_in(300).fade_out(1300)
+          # Mono-Stimmen, im Endformat sauber und einheitlich normalisiert.
+          raw = out / "stimmenprobe_unmastered.wav"
+          scene.export(str(raw), format="wav")
+          final = out / "POWER_RADIO_Kriminacht_Stimmenprobe_V2.mp3"
+          ffmpeg(["-i", str(raw), "-af", "loudnorm=I=-16:TP=-1.5:LRA=9",
+                  "-ar", "44100", "-ac", "1", "-b:a", "192k", str(final)])
+          raw.unlink()
+          duration = len(scene) / 1000
+          assert duration > 45, f"Unplausibel kurze Hörprobe: {duration:.1f}s"
+          report = {
+              "status": "Hörprobe, keine Sendeversion",
+              "duration_seconds": round(duration, 2),
+              "engine": "ChatterboxMultilingualTTS",
+              "number_of_voice_cues": len(cues),
+              "voice_references": {k: str(v) for k, v in source_refs.items()},
+              "cues": metrics,
+              "qc_note": "Automatische Dauer-, Pegel- und Exportprüfung; Hörtest durch Menschen noch erforderlich"
+          }
+          (out / "PRODUKTIONSBERICHT.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+          (out / "LIZENZEN.txt").write_text(
+              "Text: eigene freie deutschsprachige Poe-Bearbeitung.\n"
+              "Poe-Original: gemeinfrei.\n"
+              "Thorsten Voice: CC0, https://huggingface.co/datasets/Thorsten-Voice/TV-44kHz-Full\n"
+              "Fraunhofer IEM designed-voices-de-en: CC BY 4.0; Namensnennung erforderlich.\n"
+              "https://huggingface.co/datasets/Fraunhofer-IEM/designed-voices-de-en\n"
+              "https://creativecommons.org/licenses/by/4.0/\n"
+              "In dieser Hörprobe keine Musik, keine Fremdeffekte.\n"
+              "Nicht automatisch auf laut.fm hochladen oder senden.\n",
+              encoding="utf-8")
+          print("ERFOLG: %s, Laufzeit %.1f Sekunden, %d Rollenbeiträge" %
+                (final, duration, len(cues)), flush=True)
+          PY
+          python /tmp/hoerspiel_v2.py
+
+      - name: Audio und Prüfbericht als Hörprobe speichern
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: POWER-RADIO-Kriminacht-Stimmenprobe-V2
+          path: output/
+          if-no-files-found: warn
+          retention-days: 30
