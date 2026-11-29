@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-11-28T22:36:13+01:00",
+  "updated_at": "2026-11-29T08:05:18+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Warnung vor leichtem Frost in der Region",
-        "summary": "Der Deutsche Wetterdienst warnt für Langerwehe, Düren, Jülich und Aachen bis Sonntag um 8 Uhr vor leichtem Frost. Möglich sind Frostschäden; bei Bedarf werden Frostschutzmaßnahmen empfohlen.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-11-28T12:36:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-29T08:00:00+01:00"
-      },
       {
         "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
         "summary": "Die Gemeinde Langerwehe hat eine Allgemeinverfügung zur Entwidmung des Friedhofs in der Gemarkung Wenau, Flur 15, Flurstück 176, veröffentlicht. Die Bekanntmachung ist auf der Gemeindeseite abrufbar.",
