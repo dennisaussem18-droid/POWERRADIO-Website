@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-11-29T08:05:18+01:00",
+  "updated_at": "2026-11-29T13:51:23+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Frostwarnung ab Sonntagabend",
+        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
+        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor markanter Glätte",
+        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
+        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T10:32:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
       {
         "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
         "summary": "Die Gemeinde Langerwehe hat eine Allgemeinverfügung zur Entwidmung des Friedhofs in der Gemarkung Wenau, Flur 15, Flurstück 176, veröffentlicht. Die Bekanntmachung ist auf der Gemeindeseite abrufbar.",
@@ -20,6 +38,24 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Frostwarnung ab Sonntagabend",
+        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
+        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor markanter Glätte",
+        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
+        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T10:32:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
       {
         "title": "Polizei meldet Trunkenheitsfahrt und Unfallflucht",
         "summary": "Die Polizei kontrollierte am Freitagabend einen Autofahrer ohne erforderliche Fahrerlaubnis mit über zwei Promille. Später kam es in Birkesdorf zu einem Verkehrsunfall mit Personenschaden und anschließender Unfallflucht.",
@@ -163,17 +199,27 @@
         "source": "Radio Rur",
         "published_at": "2026-11-24T14:19:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Wohnungen im ehemaligen Möbelhaus Boss geplant",
-        "summary": "Ein Investor prüft den Umbau des leerstehenden Gebäudes an der Veldener Straße zu rund 70 Wohnungen. Dafür ist eine Änderung des Bebauungsplans vorgesehen.",
-        "url": "https://www.radiorur.de/artikel/wie-geht-es-mit-dem-moebelhaus-boss-gebaeude-weiter-in-dueren-2815313",
-        "source": "Radio Rur",
-        "published_at": "2026-11-24T13:36:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Frostwarnung ab Sonntagabend",
+        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
+        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor markanter Glätte",
+        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
+        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T10:32:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
       {
         "title": "Zwischenlager Ahaus soll länger betrieben werden",
         "summary": "Im Zusammenhang mit den Castor-Transporten aus Jülich bereitet der Betreiber eine Verlängerung der Betriebsgenehmigung des Zwischenlagers Ahaus über 2036 hinaus vor. Eine Umweltprüfung wurde beantragt; das Genehmigungsverfahren soll 2028 beginnen. Bislang sind 34 Behälter aus Jülich in Ahaus angekommen.",
@@ -256,6 +302,24 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Frostwarnung ab Sonntagabend",
+        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
+        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor markanter Glätte",
+        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
+        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-11-29T10:32:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
       {
         "title": "Zwei Tote und zwei Schwerverletzte bei Verkehrsunfall",
         "summary": "Auf der Trierer Straße zwischen Königsberger Straße und Debyestraße ereignete sich am Samstagmorgen ein schwerer Verkehrsunfall. Nach Angaben der Polizei kamen zwei Menschen ums Leben, zwei weitere wurden schwer verletzt.",
@@ -398,14 +462,6 @@
         "url": "https://www.antenneac.de/artikel/ulla-klinger-halle-bleibt-bis-mai-geschlossen-2815483",
         "source": "Antenne AC",
         "published_at": "2026-11-24T15:44:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Unternehmen erhält NRW-Gründerpreis",
-        "summary": "FloodWaive Predictive Intelligence erhält 20.000 Euro für eine KI-gestützte Hochwasservorhersage.",
-        "url": "https://www.antenneac.de/artikel/nrw-gruenderpreis-geht-an-aachener-unternehmen-2815461",
-        "source": "Antenne AC",
-        "published_at": "2026-11-24T15:33:00+01:00",
         "priority": "normal"
       }
     ]
