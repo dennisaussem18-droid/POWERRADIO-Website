@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29T13:51:23+01:00",
+  "updated_at": "2026-11-30T00:36:00+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -38,6 +38,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Jahresrückblick im Lumen feiert zehnjähriges Jubiläum",
+        "summary": "Am Freitag fand im Dürener Lumen der zehnte Jahresrückblick von Radio Rur statt. Gäste aus der Region berichteten über Sport, Kultur und persönliche Erfolge. Auch der Neustart der Kulturfabrik EndArt war Thema.",
+        "url": "https://www.radiorur.de/artikel/10-jahre-geschichten-volles-haus-im-duerener-lumen-2819594",
+        "source": "Radio Rur",
+        "published_at": "2026-11-29T13:42:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Frostwarnung ab Sonntagabend",
         "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
@@ -190,14 +198,6 @@
         "url": "https://www.radiorur.de/artikel/dueren-setzt-zeichen-gegen-gewalt-an-frauen-2815802",
         "source": "Radio Rur",
         "published_at": "2026-11-25T06:31:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor neuer Telefonbetrugsmasche",
-        "summary": "Im Kreis Düren häufen sich betrügerische Anrufe mit vorgetäuschten medizinischen Notfällen und Geldforderungen. Die Polizei rät, solche Anrufe zu melden.",
-        "url": "https://www.radiorur.de/artikel/neue-telefon-betrugsmasche-im-kreis-2815373",
-        "source": "Radio Rur",
-        "published_at": "2026-11-24T14:19:00+01:00",
         "priority": "normal"
       }
     ],
