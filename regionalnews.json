@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T05:01:14+01:00",
+  "updated_at": "2026-11-30T06:40:08+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,21 +12,21 @@
         "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "DWD / Wetterdienst.de",
+        "published_at": "2026-11-30T00:30:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
         "title": "Amtliche Frostwarnung ab Sonntagabend",
         "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
         "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
         "source": "DWD / Tixio",
         "published_at": "2026-11-29T12:32:00+01:00",
         "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor markanter Glätte",
-        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
-        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T10:32:00+01:00",
-        "priority": "breaking",
         "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
@@ -57,6 +57,15 @@
         "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "DWD / Wetterdienst.de",
+        "published_at": "2026-11-30T00:30:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
         "title": "Jahresrückblick im Lumen feiert zehnjähriges Jubiläum",
         "summary": "Am Freitag fand im Dürener Lumen der zehnte Jahresrückblick von Radio Rur statt. Gäste aus der Region berichteten über Sport, Kultur und persönliche Erfolge. Auch der Neustart der Kulturfabrik EndArt war Thema.",
         "url": "https://www.radiorur.de/artikel/10-jahre-geschichten-volles-haus-im-duerener-lumen-2819594",
@@ -71,15 +80,6 @@
         "source": "DWD / Tixio",
         "published_at": "2026-11-29T12:32:00+01:00",
         "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor markanter Glätte",
-        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
-        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T10:32:00+01:00",
-        "priority": "breaking",
         "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
@@ -222,21 +222,21 @@
         "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "DWD / Wetterdienst.de",
+        "published_at": "2026-11-30T00:30:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
         "title": "Amtliche Frostwarnung ab Sonntagabend",
         "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
         "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
         "source": "DWD / Tixio",
         "published_at": "2026-11-29T12:32:00+01:00",
         "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor markanter Glätte",
-        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
-        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T10:32:00+01:00",
-        "priority": "breaking",
         "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
@@ -310,14 +310,6 @@
         "source": "Radio Rur",
         "published_at": "2026-11-23T06:41:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Villa Buth darf vorerst nicht abgerissen werden",
-        "summary": "Das NRW-Bauministerium hält laut Medienberichten die geplante Abrissgenehmigung für rechtswidrig. Initiativen setzen sich für einen Gedenkort ein.",
-        "url": "https://www.radiorur.de/artikel/nrw-ministerium-lehnt-abriss-der-villa-buth-ab-2813493",
-        "source": "Radio Rur",
-        "published_at": "2026-11-23T06:40:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -331,21 +323,21 @@
         "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
+        "url": "https://www.wetterleitstelle.de/unwetter/unwetterwarnung_Aachen_in_Nordrhein-Westfalen.html",
+        "source": "DWD / Wetterleitstelle",
+        "published_at": "2026-11-30T00:00:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T09:00:00+01:00"
+      },
+      {
         "title": "Amtliche Frostwarnung ab Sonntagabend",
         "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
         "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
         "source": "DWD / Tixio",
         "published_at": "2026-11-29T12:32:00+01:00",
         "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor markanter Glätte",
-        "summary": "Der DWD warnt vor gefrierendem Regen und erhöhter Glatteisgefahr bis Montag, 9 Uhr. Unnötige Fahrten und Aufenthalte im Freien sollten vermieden werden.",
-        "url": "https://www.tixio.de/1376783-warnung-vor-markante-glaette-fuer-bonn-staedteregion-aachen-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T10:32:00+01:00",
-        "priority": "breaking",
         "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
