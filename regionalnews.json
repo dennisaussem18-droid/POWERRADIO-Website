@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-11-30T08:26:09+01:00",
+  "updated_at": "2026-11-30T09:29:59+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Kreis Düren für Familienarbeit ausgezeichnet",
+        "summary": "Das Bundesfamilienministerium hat das lokale Familienbündnis des Kreises Düren ausgezeichnet. Seit 2008 vernetzt die Initiative Vereine, Verwaltung und weitere Partner und unterstützt Familien unter anderem mit Beratungsangeboten.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-fuer-engagement-fuer-familien-geehrt-2819866",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T07:14:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Nebelwarnung für den Kreis Düren",
         "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
@@ -10,24 +18,6 @@
         "published_at": "2026-11-30T00:40:00+01:00",
         "priority": "normal",
         "expires_at": "2026-11-30T11:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "DWD / Wetterdienst.de",
-        "published_at": "2026-11-30T00:30:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Frostwarnung ab Sonntagabend",
-        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
-        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
         "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
@@ -48,6 +38,14 @@
     ],
     "Düren": [
       {
+        "title": "Kreis Düren für Familienarbeit ausgezeichnet",
+        "summary": "Das Bundesfamilienministerium hat das lokale Familienbündnis des Kreises Düren ausgezeichnet. Seit 2008 vernetzt die Initiative Vereine, Verwaltung und weitere Partner und unterstützt Familien unter anderem mit Beratungsangeboten.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-fuer-engagement-fuer-familien-geehrt-2819866",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T07:14:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Amtliche Nebelwarnung für den Kreis Düren",
         "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
         "url": "https://wettwarn.de/txt/DNX.html",
@@ -57,30 +55,12 @@
         "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "DWD / Wetterdienst.de",
-        "published_at": "2026-11-30T00:30:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
         "title": "Jahresrückblick im Lumen feiert zehnjähriges Jubiläum",
         "summary": "Am Freitag fand im Dürener Lumen der zehnte Jahresrückblick von Radio Rur statt. Gäste aus der Region berichteten über Sport, Kultur und persönliche Erfolge. Auch der Neustart der Kulturfabrik EndArt war Thema.",
         "url": "https://www.radiorur.de/artikel/10-jahre-geschichten-volles-haus-im-duerener-lumen-2819594",
         "source": "Radio Rur",
         "published_at": "2026-11-29T13:42:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Frostwarnung ab Sonntagabend",
-        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
-        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
         "title": "Polizei meldet Trunkenheitsfahrt und Unfallflucht",
@@ -213,6 +193,14 @@
     ],
     "Jülich": [
       {
+        "title": "Kreis Düren für Familienarbeit ausgezeichnet",
+        "summary": "Das Bundesfamilienministerium hat das lokale Familienbündnis des Kreises Düren ausgezeichnet. Seit 2008 vernetzt die Initiative Vereine, Verwaltung und weitere Partner und unterstützt Familien unter anderem mit Beratungsangeboten.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-fuer-engagement-fuer-familien-geehrt-2819866",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T07:14:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Amtliche Nebelwarnung für den Kreis Düren",
         "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
         "url": "https://wettwarn.de/txt/DNX.html",
@@ -220,24 +208,6 @@
         "published_at": "2026-11-30T00:40:00+01:00",
         "priority": "normal",
         "expires_at": "2026-11-30T11:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "DWD / Wetterdienst.de",
-        "published_at": "2026-11-30T00:30:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Frostwarnung ab Sonntagabend",
-        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
-        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
         "title": "Zwischenlager Ahaus soll länger betrieben werden",
@@ -306,6 +276,14 @@
     ],
     "Aachen": [
       {
+        "title": "Aachener Handel meldet guten Start ins Weihnachtsgeschäft",
+        "summary": "Laut Handelsverband Aachen-Düren-Köln waren viele Aachener Händler mit dem Black-Friday-Wochenende zufrieden. Besonders der Modehandel profitierte; auch der Weihnachtsmarkt zog Besucher in die Innenstadt.",
+        "url": "https://www.antenneac.de/artikel/black-friday-wochenende-guter-start-ins-weihnachtsgeschaeft-2819831",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T06:40:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Alemannia gewinnt in Saarbrücken",
         "summary": "Alemannia Aachen gewann am Samstag mit 1:0 beim 1. FC Saarbrücken. Mika Schroers erzielte das entscheidende Tor. Aachen steht nun auf Tabellenplatz vier.",
         "url": "https://www.antenneac.de/artikel/alemannia-holt-wichtige-punkte-gegen-saarbruecken-2819828",
@@ -329,24 +307,6 @@
         "published_at": "2026-11-30T00:40:00+01:00",
         "priority": "normal",
         "expires_at": "2026-11-30T11:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt bis Montag um 9 Uhr vor Glätte. Die Fahrweise sollte den Straßenverhältnissen angepasst werden.",
-        "url": "https://www.wetterleitstelle.de/unwetter/unwetterwarnung_Aachen_in_Nordrhein-Westfalen.html",
-        "source": "DWD / Wetterleitstelle",
-        "published_at": "2026-11-30T00:00:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Frostwarnung ab Sonntagabend",
-        "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
-        "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD / Tixio",
-        "published_at": "2026-11-29T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T09:00:00+01:00"
       },
       {
         "title": "Benefizkonzert für die Sanierung des Aachener Doms",
