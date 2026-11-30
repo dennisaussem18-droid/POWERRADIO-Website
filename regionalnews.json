@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T09:29:59+01:00",
+  "updated_at": "2026-11-30T11:08:43+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -9,15 +9,6 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T07:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Nebelwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-11-30T00:40:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
         "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
@@ -44,15 +35,6 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T07:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Nebelwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-11-30T00:40:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
         "title": "Jahresrückblick im Lumen feiert zehnjähriges Jubiläum",
@@ -201,15 +183,6 @@
         "priority": "normal"
       },
       {
-        "title": "Amtliche Nebelwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Die Fahrweise sollte an Sichtbehinderungen angepasst werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-11-30T00:40:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T11:00:00+01:00"
-      },
-      {
         "title": "Zwischenlager Ahaus soll länger betrieben werden",
         "summary": "Im Zusammenhang mit den Castor-Transporten aus Jülich bereitet der Betreiber eine Verlängerung der Betriebsgenehmigung des Zwischenlagers Ahaus über 2036 hinaus vor. Eine Umweltprüfung wurde beantragt; das Genehmigungsverfahren soll 2028 beginnen. Bislang sind 34 Behälter aus Jülich in Ahaus angekommen.",
         "url": "https://www.radiorur.de/artikel/zwischenlager-ahaus-soll-laenger-laufen-2818650",
@@ -298,15 +271,6 @@
         "source": "Antenne AC",
         "published_at": "2026-11-30T06:34:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Nebelwarnung für die StädteRegion Aachen",
-        "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
-        "source": "DWD / Wetterdienst.de",
-        "published_at": "2026-11-30T00:40:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-11-30T11:00:00+01:00"
       },
       {
         "title": "Benefizkonzert für die Sanierung des Aachener Doms",
