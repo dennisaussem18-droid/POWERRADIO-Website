@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T15:12:55+01:00",
+  "updated_at": "2026-11-30T17:23:47+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -265,6 +265,30 @@
     ],
     "Aachen": [
       {
+        "title": "HBz und Sinfonieorchester bei Kurpark Classix",
+        "summary": "Am 12. Juli 2027 treten das DJ-Duo HBz und das Sinfonieorchester Aachen gemeinsam im Kurpark auf. Der Kartenvorverkauf hat begonnen.",
+        "url": "https://www.antenneac.de/artikel/hbz-und-sinfonieorchester-bei-kurpark-classix-2820550",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T14:37:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Grundwasserwerk Eicher Stollen soll wieder in Betrieb gehen",
+        "summary": "Die STAWAG plant die Wiederinbetriebnahme ab 2028 zur Absicherung der Trinkwasserversorgung. Rund 4,4 Millionen Euro sollen in neue Technik investiert werden.",
+        "url": "https://www.antenneac.de/artikel/altes-aachener-grundwasserwerk-wird-wieder-in-betrieb-gehen-2820533",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T14:26:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei stellt mutmaßlichen Autoaufbrecher",
+        "summary": "Die Polizei stellte in der Nacht zum Sonntag einen Verdächtigen. Er soll im Bereich der Alfonsstraße mindestens drei Fahrzeuge aufgebrochen haben.",
+        "url": "https://www.antenneac.de/artikel/polizei-nimmt-mutmasslichen-autoaufbrecher-auf-frischer-tat-2820457",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T13:22:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Aachener Handel meldet guten Start ins Weihnachtsgeschäft",
         "summary": "Laut Handelsverband Aachen-Düren-Köln waren viele Aachener Händler mit dem Black-Friday-Wochenende zufrieden. Besonders der Modehandel profitierte; auch der Weihnachtsmarkt zog Besucher in die Innenstadt.",
         "url": "https://www.antenneac.de/artikel/black-friday-wochenende-guter-start-ins-weihnachtsgeschaeft-2819831",
@@ -398,14 +422,6 @@
         "url": "https://www.antenneac.de/artikel/so-kann-der-wehmeyer-komplex-in-zukunft-aussehen-2815902",
         "source": "Antenne AC",
         "published_at": "2026-11-25T08:36:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Urteil gegen ehemaligen Krankenpfleger rechtskräftig",
-        "summary": "Der Bundesgerichtshof hat die lebenslange Freiheitsstrafe gegen einen ehemaligen Pfleger des Rhein-Maas-Klinikums bestätigt. Das Urteil des Aachener Landgerichts ist damit rechtskräftig.",
-        "url": "https://www.antenneac.de/artikel/urteil-gegen-ex-rmk-pfleger-rechtskraeftig-2815814",
-        "source": "Antenne AC",
-        "published_at": "2026-11-25T06:50:00+01:00",
         "priority": "normal"
       }
     ]
