@@ -1,10 +1,18 @@
 {
-  "updated_at": "2026-11-30T17:23:47+01:00",
+  "updated_at": "2026-11-30T19:15:07+01:00",
   "regions": {
     "Langerwehe": [
       {
+        "title": "RWE konkretisiert Zeitplan für Indesee",
+        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
+        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T13:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Tafeln bitten um Lebensmittelspenden für Menschen, die sich kein Festessen leisten können. Geeignet sind haltbare Produkte wie Nudeln, Konserven, Kaffee und Schokolade.",
+        "summary": "Die Langerweher Tafel nimmt am 10. Dezember von 11 bis 18 Uhr Weihnachtskisten mit haltbaren Lebensmitteln in der neuen Aula der Europaschule an.",
         "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:15:00+01:00",
@@ -37,11 +45,27 @@
     ],
     "Düren": [
       {
+        "title": "RWE konkretisiert Zeitplan für Indesee",
+        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
+        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T13:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Tafeln bitten um Lebensmittelspenden für Menschen, die sich kein Festessen leisten können. Geeignet sind haltbare Produkte wie Nudeln, Konserven, Kaffee und Schokolade.",
+        "summary": "Die Dürener Tafel sammelt bis 17. Dezember ausschließlich Gutscheine für Lebensmittelgeschäfte, Metzgereien und Bäckereien.",
         "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei sucht Kind und Zeugen nach Verkehrsunfall",
+        "summary": "Nach einem Zusammenstoß eines Autos mit einem Mädchen am Freitag auf der Kölner Landstraße sucht die Polizei das Kind und mögliche Zeugen.",
+        "url": "https://www.radiorur.de/artikel/zusammenstoss-zwischen-auto-und-kind-in-dueren-2820368",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T13:14:00+01:00",
         "priority": "normal"
       },
       {
@@ -179,20 +203,20 @@
         "source": "Radio Rur",
         "published_at": "2026-11-25T06:56:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Café Lichtblick bittet um Spenden",
-        "summary": "Der Verein In-Via sammelt Spenden, damit die Dürener Anlaufstelle mit Aufenthalts- und Duschmöglichkeiten ihr Angebot auch 2027 aufrechterhalten kann.",
-        "url": "https://www.radiorur.de/artikel/caf%C3%A9-lichtblick-in-dueren-ruft-zu-spenden-auf-2815820",
-        "source": "Radio Rur",
-        "published_at": "2026-11-25T06:46:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
       {
+        "title": "RWE konkretisiert Zeitplan für Indesee",
+        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
+        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T13:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Tafeln bitten um Lebensmittelspenden für Menschen, die sich kein Festessen leisten können. Geeignet sind haltbare Produkte wie Nudeln, Konserven, Kaffee und Schokolade.",
+        "summary": "Die Jülicher Tafel nimmt am 8. Dezember von 10 bis 18 Uhr Weihnachtskisten mit haltbaren Lebensmitteln im KuBa an.",
         "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:15:00+01:00",
