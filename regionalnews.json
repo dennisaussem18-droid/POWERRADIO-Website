@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T06:40:08+01:00",
+  "updated_at": "2026-11-30T08:26:09+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -302,17 +302,25 @@
         "source": "Radio Rur",
         "published_at": "2026-11-23T13:43:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Straßensperrungen in Jülich und Bourheim",
-        "summary": "Die Jan-von-Werth-Straße ist voraussichtlich bis 11. Dezember gesperrt. In Bourheim wird die Zufahrt von der Adenauerstraße zur B56 rund zwei Wochen gesperrt.",
-        "url": "https://www.radiorur.de/artikel/zwei-strassensperrungen-ab-heute-in-juelich-2813494",
-        "source": "Radio Rur",
-        "published_at": "2026-11-23T06:41:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Alemannia gewinnt in Saarbrücken",
+        "summary": "Alemannia Aachen gewann am Samstag mit 1:0 beim 1. FC Saarbrücken. Mika Schroers erzielte das entscheidende Tor. Aachen steht nun auf Tabellenplatz vier.",
+        "url": "https://www.antenneac.de/artikel/alemannia-holt-wichtige-punkte-gegen-saarbruecken-2819828",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T06:38:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Tödlicher Unfall auf Trierer Straße: Polizei sucht Zeugen",
+        "summary": "Nach dem schweren Unfall am Samstag mit zwei Toten und zwei Schwerverletzten bittet die Polizei nun Zeugen um Hinweise.",
+        "url": "https://www.antenneac.de/artikel/toedlicher-unfall-auf-trierer-strasse-polizei-sucht-zeugen-2819824",
+        "source": "Antenne AC",
+        "published_at": "2026-11-30T06:34:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Nebelwarnung für die StädteRegion Aachen",
         "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen.",
@@ -339,14 +347,6 @@
         "published_at": "2026-11-29T12:32:00+01:00",
         "priority": "normal",
         "expires_at": "2026-11-30T09:00:00+01:00"
-      },
-      {
-        "title": "Zwei Tote und zwei Schwerverletzte bei Verkehrsunfall",
-        "summary": "Auf der Trierer Straße zwischen Königsberger Straße und Debyestraße ereignete sich am Samstagmorgen ein schwerer Verkehrsunfall. Nach Angaben der Polizei kamen zwei Menschen ums Leben, zwei weitere wurden schwer verletzt.",
-        "url": "https://www.news.de/lokales/860226526/blaulicht-news-polizei-einsatz-aachen-28-11-26-autounfall-in-aachen-heute/1/",
-        "source": "news.de / Polizei Aachen",
-        "published_at": "2026-11-28T12:58:00+01:00",
-        "priority": "normal"
       },
       {
         "title": "Benefizkonzert für die Sanierung des Aachener Doms",
@@ -466,14 +466,6 @@
         "url": "https://www.antenneac.de/artikel/urteil-gegen-ex-rmk-pfleger-rechtskraeftig-2815814",
         "source": "Antenne AC",
         "published_at": "2026-11-25T06:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bücherbus Fabian stellt Betrieb ein",
-        "summary": "Wegen altersbedingter Schäden wird die mobile Bibliothek ausgemustert. Die Stadtbücherei sucht eine Übergangslösung; ein neuer Bücherbus soll nach den Sommerferien starten.",
-        "url": "https://www.antenneac.de/artikel/buecherbus-fabian-stellt-betrieb-ein-2815812",
-        "source": "Antenne AC",
-        "published_at": "2026-11-25T06:17:00+01:00",
         "priority": "normal"
       }
     ]
