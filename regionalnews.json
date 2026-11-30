@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T19:15:07+01:00",
+  "updated_at": "2026-11-30T20:06:59+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -66,6 +66,14 @@
         "url": "https://www.radiorur.de/artikel/zusammenstoss-zwischen-auto-und-kind-in-dueren-2820368",
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:14:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Alkoholisierter Lkw-Fahrer beschädigt zwei Autos",
+        "summary": "Beim Rangieren auf einem Parkplatz im Großen Tal beschädigte ein Lkw-Fahrer am Samstag zwei geparkte Autos. Die Polizei untersagte ihm nach einem Alkoholtest die Weiterfahrt und leitete ein Strafverfahren ein.",
+        "url": "https://www.radiorur.de/artikel/lkw-fahrer-beschaedigt-autos-auf-parkplatz-in-dueren-2820364",
+        "source": "Radio Rur",
+        "published_at": "2026-11-30T13:12:00+01:00",
         "priority": "normal"
       },
       {
@@ -194,14 +202,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/baumfaellarbeiten-in-der-rurstrae-in-dueren",
         "source": "Stadt Düren",
         "published_at": "2026-11-25T10:02:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Powervolleys erreichen Pokal-Halbfinale",
-        "summary": "Die Dürener gewannen beim SV Warnemünde mit 3:0 und stehen im DVV-Pokal-Halbfinale. Der Gegner wird am Mittwochabend ausgelost.",
-        "url": "https://www.radiorur.de/artikel/swd-powervolleys-dueren-stehen-im-pokal-halbfinale-2815825",
-        "source": "Radio Rur",
-        "published_at": "2026-11-25T06:56:00+01:00",
         "priority": "normal"
       }
     ],
