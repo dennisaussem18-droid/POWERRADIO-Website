@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T00:36:00+01:00",
+  "updated_at": "2026-11-30T03:50:24+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -303,6 +303,15 @@
     ],
     "Aachen": [
       {
+        "title": "Amtliche Nebelwarnung für die StädteRegion Aachen",
+        "summary": "Der DWD warnt bis Montag um 11 Uhr vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
+        "source": "DWD / Wetterdienst.de",
+        "published_at": "2026-11-30T00:40:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-11-30T11:00:00+01:00"
+      },
+      {
         "title": "Amtliche Frostwarnung ab Sonntagabend",
         "summary": "Von Sonntag, 16 Uhr, bis Montag, 9 Uhr, werden Temperaturen zwischen 0 und minus 3 Grad erwartet. Frostschutzmaßnahmen werden bei Bedarf empfohlen.",
         "url": "https://www.tixio.de/1376906-warnung-vor-leichtem-frost-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
@@ -454,14 +463,6 @@
         "url": "https://www.antenneac.de/artikel/buecherbus-fabian-stellt-betrieb-ein-2815812",
         "source": "Antenne AC",
         "published_at": "2026-11-25T06:17:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Ulla-Klinger-Halle bleibt länger geschlossen",
-        "summary": "Wegen langer Lieferzeiten für Deckenplatten soll das Schwimmbad voraussichtlich erst Ende Mai 2027 wieder öffnen.",
-        "url": "https://www.antenneac.de/artikel/ulla-klinger-halle-bleibt-bis-mai-geschlossen-2815483",
-        "source": "Antenne AC",
-        "published_at": "2026-11-24T15:44:00+01:00",
         "priority": "normal"
       }
     ]
