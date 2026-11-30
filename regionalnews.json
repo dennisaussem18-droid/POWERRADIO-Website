@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T11:08:43+01:00",
+  "updated_at": "2026-11-30T13:49:07+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -236,14 +236,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6396750",
         "source": "Polizei Düren",
         "published_at": "2026-11-24T10:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Nächtliche Brückenarbeiten an der Römerstraße",
-        "summary": "Bis Freitag schränken Arbeiten an der Eisenbahnbrücke nachts den Straßenverkehr ein.",
-        "url": "https://www.radiorur.de/artikel/deutsche-bahn-fuehrt-arbeiten-in-juelich-durch-2814216",
-        "source": "Radio Rur",
-        "published_at": "2026-11-23T13:43:00+01:00",
         "priority": "normal"
       }
     ],
