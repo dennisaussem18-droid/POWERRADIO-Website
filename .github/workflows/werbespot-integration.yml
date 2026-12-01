@@ -2,8 +2,6 @@ name: POWER RADIO – Werbespot Integration
 
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 * * * *'
   push:
     paths:
       - '.github/workflows/werbespot-integration.yml'
@@ -27,7 +25,8 @@ jobs:
           import os,json,urllib.request,urllib.parse
           import re,unicodedata
 
-          TARGET='PowerRadio Regiosnack Werbespot neu'
+          ARTIST='PowerRadio RegioSnack'
+          TITLE='Werbespot neu'
 
           def api(path,method='GET',body=None):
               req=urllib.request.Request(
@@ -64,26 +63,44 @@ jobs:
                   s.encode('ascii','ignore').decode()
               )
 
-          # WERBESPOT EINDEUTIG SUCHEN
+          # KORRIGIERTE WERBESPOT-SUCHE
 
           found={}
 
-          for search in (
-              TARGET,
-              'Regiosnack',
-              'Werbespot'
-          ):
-              query=urllib.parse.urlencode({
-                  'title':search
-              })
+          searches=[
+              {
+                  'artist':ARTIST,
+                  'title':TITLE
+              },
+              {
+                  'artist':ARTIST
+              },
+              {
+                  'title':TITLE
+              }
+          ]
+
+          for params in searches:
+              query=urllib.parse.urlencode(params)
+
+              print('Suche:',params)
 
               for x in records(api('/tracks?'+query)):
+
+                  if not isinstance(x.get('id'),int):
+                      continue
+
                   if (
-                      isinstance(x.get('id'),int)
-                      and x.get('own')
-                      and norm(x.get('title'))==norm(TARGET)
+                      norm(x.get('artist'))==norm(ARTIST)
+                      and norm(x.get('title'))==norm(TITLE)
                   ):
-                      found[x['id']]=x
+                      print(
+                          'TREFFER:',
+                          json.dumps(x,ensure_ascii=False)
+                      )
+
+                      if x.get('own'):
+                          found[x['id']]=x
 
           assert len(found)==1, \
               'Werbespot nicht eindeutig gefunden'
@@ -91,10 +108,13 @@ jobs:
           spot_id=next(iter(found))
           spot=found[spot_id]
 
+          print('')
           print('WERBESPOT GEFUNDEN')
+          print('Interpret:',spot.get('artist'))
           print('Titel:',spot.get('title'))
           print('Track-ID:',spot_id)
           print('Dauer:',spot.get('duration'))
+          print('Typ:',spot.get('type'))
 
           # AKTIVE PLAYLISTS ERMITTELN
 
@@ -110,6 +130,7 @@ jobs:
           active={
               e['playlist_id']
               for e in schedule['entries']
+              if isinstance(e.get('playlist_id'),int)
           }
 
           if schedule.get('base_playlist_id'):
@@ -157,7 +178,6 @@ jobs:
                   continue
 
               metadata={}
-
               unique=list(dict.fromkeys(tracks))
 
               for i in range(0,len(unique),30):
@@ -194,7 +214,8 @@ jobs:
                   'frequency':frequency,
                   'existing':tracks.count(spot_id),
                   'shuffled':playlist.get('shuffled'),
-                  'tracks':len(tracks)
+                  'tracks':len(tracks),
+                  'songs':songs
               })
 
           print('')
