@@ -19,18 +19,23 @@ jobs:
     timeout-minutes: 90
 
     steps:
-      - name: Der Tag aktualisieren
+      - name: Der Tag Musikredaktion
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
           EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,random,re
+          import os,json,urllib.request,urllib.parse
+          import random,re,unicodedata,time
           from datetime import date,datetime
           from zoneinfo import ZoneInfo
           from collections import defaultdict,deque
 
-          today=datetime.now(ZoneInfo('Europe/Berlin')).date()
+          today=datetime.now(
+              ZoneInfo('Europe/Berlin')
+          ).date()
+
           anchor=date(2026,12,1)
           days=(today-anchor).days
 
@@ -40,6 +45,7 @@ jobs:
 
           cycle=days//3
           rng=random.Random(cycle+20261201)
+          run_id=os.environ['RUN_ID']
 
           christmas=(
               today.month==12 and today.day<=26
@@ -57,6 +63,7 @@ jobs:
                       'Accept':'application/json',
                       'Content-Type':'application/json'
                   })
+
               with urllib.request.urlopen(req,timeout=60) as r:
                   raw=r.read()
                   return json.loads(raw) if raw else None
@@ -80,41 +87,63 @@ jobs:
 
           def expand(schedule):
               slots=[None]*168
+
               for e in schedule['entries']:
-                  for i in range(e['slot'],e['slot']+e['duration']):
+                  for i in range(
+                      e['slot'],
+                      e['slot']+e['duration']
+                  ):
                       assert slots[i] is None
                       slots[i]=e['playlist_id']
+
               return slots
 
           def norm(s):
-              return re.sub(r'\W+','',str(s).lower())
+              s=unicodedata.normalize(
+                  'NFKD',str(s).lower()
+              )
+              return re.sub(
+                  r'[^a-z0-9]','',
+                  s.encode('ascii','ignore').decode()
+              )
 
           def is_day(title):
               return (
                   title=='Der Tag'
-                  or title.startswith('Der Tag - Weihnachtsmix Stunde ')
-                  or title.startswith('Der Tag – Stunde ')
+                  or title.startswith(
+                      'Der Tag - Weihnachtsmix Stunde '
+                  )
+                  or title.startswith(
+                      'Der Tag – Stunde '
+                  )
               )
 
           def is_christmas(x):
-              title=str(x.get('title','')).lower()
+              title=norm(x.get('title',''))
+
               return any(w in title for w in (
                   'christmas','xmas','weihnacht',
-                  'feliz navidad','jingle bell',
-                  'mistletoe','santa claus',
-                  'santa tell me','underneath the tree',
-                  'one more sleep','snowman',
-                  'mary’s boy child',"mary's boy child",
-                  'fairytale of new york'
+                  'feliznavidad','jinglebell',
+                  'mistletoe','santaclaus',
+                  'santatellme','underneaththetree',
+                  'onemoresleep','snowman',
+                  'marysboychild',
+                  'fairytaleofnewyork',
+                  'santascomingforus',
+                  'timeforchange',
+                  'holidays'
               ))
 
           def is_song(x):
               genre=str(x.get('genre','')).lower()
+
               return (
                   x.get('type')=='song'
                   and 120<=x.get('duration',0)<=420
+                  and not x.get('private')
                   and not any(w in genre for w in (
-                      'schlager','volksmusik','ballermann'
+                      'schlager','volksmusik',
+                      'ballermann'
                   ))
               )
 
@@ -134,7 +163,7 @@ jobs:
               or (p is None and base in day_ids)
           ]
 
-          assert slots,'Keine Der Tag Sendeplaetze gefunden'
+          assert slots,'Keine Der Tag Sendeplaetze'
 
           active_ids={
               before[i] if before[i] is not None else base
@@ -147,6 +176,7 @@ jobs:
 
           for pid in active_ids:
               p=api('/playlists/'+str(pid))
+
               previous.update(
                   x['track_id'] for x in p['entries']
               )
@@ -161,6 +191,7 @@ jobs:
                   continue
 
               p=api('/playlists/'+str(pid))
+
               tracks={
                   x['track_id'] for x in p['entries']
               }
@@ -185,13 +216,17 @@ jobs:
               data=api('/tracks/'+','.join(
                   map(str,all_ids[i:i+30])
               ))
+
               for x in records(data):
                   if isinstance(x.get('id'),int):
                       meta[x['id']]=x
 
           assert all(t in meta for t in specials)
           assert meta[1]['type']=='news'
-          assert all(meta[t].get('own') for t in specials[1:])
+          assert all(
+              meta[t].get('own')
+              for t in specials[1:]
+          )
 
           holidays=[
               t for t in sorted(holiday_ids)
@@ -206,8 +241,163 @@ jobs:
               assert len(holidays)>=12, \
                   'Zu wenige Weihnachtshits'
 
+          # ERWEITERTE LAUT.FM BIBLIOTHEKSSUCHE
+
+          artists=[
+              "Queen","ABBA","Fleetwood Mac",
+              "Elton John","David Bowie","Bee Gees",
+              "Toto","Phil Collins","Genesis",
+              "Michael Jackson","Madonna","Prince",
+              "a-ha","Depeche Mode","Bon Jovi",
+              "Bryan Adams","Roxette","Tina Turner",
+              "Whitney Houston","George Michael",
+              "Pet Shop Boys","Eurythmics",
+              "U2","The Police","Simply Red",
+              "Backstreet Boys","Spice Girls",
+              "Robbie Williams","Take That",
+              "Oasis","Blur","The Cranberries",
+              "R.E.M.","Ace of Base","Snap!",
+              "Culture Beat","Haddaway",
+              "Gala","Faithless","ATB",
+              "Coldplay","Pink","Rihanna",
+              "Beyonce","Lady Gaga","Katy Perry",
+              "The Killers","Maroon 5","OneRepublic",
+              "Black Eyed Peas","Shakira",
+              "Nelly Furtado","Avril Lavigne",
+              "Kelly Clarkson","Adele",
+              "Bruno Mars","Ed Sheeran",
+              "Taylor Swift","Dua Lipa",
+              "The Weeknd","Harry Styles",
+              "Miley Cyrus","Ariana Grande",
+              "Imagine Dragons","Avicii",
+              "David Guetta","Calvin Harris",
+              "Kygo","Robin Schulz",
+              "Purple Disco Machine",
+              "Lost Frequencies","Tate McRae",
+              "Sabrina Carpenter","Billie Eilish",
+              "Chappell Roan","Benson Boone",
+              "Gracie Abrams","Lola Young",
+              "Teddy Swims","Hozier",
+              "ROSÉ","Sam Fender","Olivia Rodrigo",
+              "The Rolling Stones","Bruce Springsteen",
+              "Billy Joel","Supertramp",
+              "Electric Light Orchestra",
+              "Earth Wind & Fire","Chic",
+              "Donna Summer","Gloria Gaynor",
+              "Blondie","Duran Duran",
+              "Tears for Fears","INXS",
+              "Simple Minds","Alphaville",
+              "Kim Wilde","Cyndi Lauper",
+              "Belinda Carlisle","Sandra",
+              "The Bangles","Lionel Richie",
+              "Lenny Kravitz","Anastacia",
+              "Texas","Natalie Imbruglia",
+              "Alanis Morissette","Sheryl Crow",
+              "No Doubt","Gwen Stefani",
+              "Sugababes","Destiny's Child",
+              "Usher","Justin Timberlake",
+              "Jason Derulo","Pitbull",
+              "James Blunt","James Arthur",
+              "Lewis Capaldi","George Ezra",
+              "Tom Grennan","Dean Lewis",
+              "Ava Max","Anne-Marie",
+              "Clean Bandit","Rudimental",
+              "Years & Years","Disclosure",
+              "Felix Jaehn","Alle Farben",
+              "Topic","Alok","Meduza",
+              "Swedish House Mafia",
+              "Martin Garrix","Zedd",
+              "Armin van Buuren","Tiesto",
+              "Milky Chance","Ofenbach"
+          ]
+
+          artists=list(dict.fromkeys(artists))
+          rng.shuffle(artists)
+
+          library_new=[]
+          known_ids=set(pool)
+
+          known_keys={
+              (
+                  norm(x.get('artist')),
+                  norm(x.get('title'))
+              )
+              for x in meta.values()
+          }
+
+          for artist in artists:
+              if len(library_new)>=100:
+                  break
+
+              query=urllib.parse.urlencode({
+                  'artist':artist,
+                  'type':'song'
+              })
+
+              try:
+                  result=api('/tracks?'+query)
+              except Exception as e:
+                  print('Suchfehler:',artist,str(e))
+                  continue
+
+              matches=[
+                  x for x in records(result)
+                  if isinstance(x.get('id'),int)
+                  and norm(x.get('artist'))==norm(artist)
+                  and is_song(x)
+                  and not is_christmas(x)
+                  and x['id'] not in known_ids
+              ]
+
+              rng.shuffle(matches)
+              added=0
+
+              for x in matches:
+                  if added>=3 or len(library_new)>=100:
+                      break
+
+                  key=(
+                      norm(x.get('artist')),
+                      norm(x.get('title'))
+                  )
+
+                  if key in known_keys:
+                      continue
+
+                  t=x['id']
+
+                  if t in known_ids:
+                      continue
+
+                  meta[t]=x
+                  known_ids.add(t)
+                  known_keys.add(key)
+                  library_new.append(t)
+                  added+=1
+
+                  print(
+                      'NEUER BIBLIOTHEKSTITEL:',
+                      x.get('artist'),
+                      '-',
+                      x.get('title'),
+                      flush=True
+                  )
+
+              time.sleep(0.15)
+
+          print(
+              'Neue Bibliothekstitel:',
+              len(library_new)
+          )
+
+          assert len(library_new)>=50, \
+              'Weniger als 50 neue Bibliothekstitel'
+
+          # MUSIKAUSWAHL
+
           songs=[]
           seen=set()
+          library_set=set(library_new)
 
           candidates=[
               t for t in all_ids
@@ -216,11 +406,20 @@ jobs:
               and not is_christmas(meta[t])
           ]
 
+          candidates.extend(library_new)
+
           rng.shuffle(candidates)
-          candidates.sort(key=lambda t:t in previous)
+
+          candidates.sort(
+              key=lambda t:(
+                  t not in library_set,
+                  t in previous
+              )
+          )
 
           for t in candidates:
               x=meta[t]
+
               key=(
                   norm(x.get('artist')),
                   norm(x.get('title'))
@@ -232,11 +431,18 @@ jobs:
               seen.add(key)
               songs.append(t)
 
-          assert len(songs)>=450, \
-              'Musikbibliothek zu klein'
+          assert len(songs)>=450
 
-          fresh=[t for t in songs if t not in previous]
-          familiar=[t for t in songs if t in previous]
+          fresh=[
+              t for t in songs
+              if t not in previous
+              and t not in library_set
+          ]
+
+          familiar=[
+              t for t in songs
+              if t in previous
+          ]
 
           rng.shuffle(fresh)
           rng.shuffle(familiar)
@@ -246,19 +452,25 @@ jobs:
 
               for t in items:
                   x=meta[t]
+
                   raw=str(
                       x.get('release_year')
                       or x.get('year')
                       or ''
                   )
 
-                  match=re.search(r'(19\d{2}|20\d{2})',raw)
+                  match=re.search(
+                      r'(19\d{2}|20\d{2})',raw
+                  )
+
                   year=int(match.group()) if match else 0
                   decade=(year//10)*10
+
                   groups[decade].append(t)
 
               queues={
-                  k:deque(v) for k,v in groups.items()
+                  k:deque(v)
+                  for k,v in groups.items()
               }
 
               result=[]
@@ -268,7 +480,9 @@ jobs:
                   rng.shuffle(keys)
 
                   for k in keys:
-                      result.append(queues[k].popleft())
+                      result.append(
+                          queues[k].popleft()
+                      )
 
                       if not queues[k]:
                           del queues[k]
@@ -277,14 +491,22 @@ jobs:
 
           fresh=mix_decades(fresh)
           familiar=mix_decades(familiar)
+          new_library=mix_decades(library_new)
 
           used=set()
           selected=[]
           blocks=[]
 
+          # 30 STUNDEN PROGRAMM
+
           for n in range(30):
               seq=[1,19896219]
-              seconds=sum(meta[t]['duration'] for t in seq)
+
+              seconds=sum(
+                  meta[t]['duration']
+                  for t in seq
+              )
+
               count=0
               holiday_added=not christmas
 
@@ -294,11 +516,19 @@ jobs:
                       len(selected)%10<7
                   )
 
-                  queues=(
-                      [fresh,familiar]
-                      if prefer_fresh
-                      else [familiar,fresh]
-                  )
+                  if prefer_fresh:
+                      if count%3==0:
+                          queues=[
+                              new_library,fresh,familiar
+                          ]
+                      else:
+                          queues=[
+                              fresh,new_library,familiar
+                          ]
+                  else:
+                      queues=[
+                          familiar,fresh,new_library
+                      ]
 
                   t=None
 
@@ -311,6 +541,7 @@ jobs:
                       'Nicht genug unterschiedliche Songs'
 
                   assert t not in used
+
                   used.add(t)
                   selected.append(t)
 
@@ -344,7 +575,13 @@ jobs:
               blocks.append(seq)
 
           changed=sum(
-              t not in previous for t in selected
+              t not in previous
+              for t in selected
+          )
+
+          new_count=sum(
+              t in library_set
+              for t in selected
           )
 
           ratio=changed/len(selected)
@@ -352,16 +589,22 @@ jobs:
           print('Musiktitel:',len(selected))
           print('Ausgetauschte Titel:',changed)
           print('Austauschquote:',round(ratio*100,1),'%')
+          print('Neue Bibliothekstitel im Programm:',new_count)
 
           assert ratio>=0.70, \
               '70 Prozent Musikaustausch nicht erreicht'
+
+          assert new_count>=50, \
+              'Zu wenige neue Bibliothekstitel eingeplant'
+
+          # PLAYLISTS ERSTELLEN
 
           new_ids=[]
 
           for n,seq in enumerate(blocks):
               title=(
                   f'Der Tag – Stunde {n+1:02d}'
-                  f' – R{cycle:04d}'
+                  f' – R{cycle:04d}-{run_id}'
               )
 
               pid=playlists().get(title)
@@ -380,7 +623,8 @@ jobs:
               actual=api(path)
 
               existing=[
-                  x['track_id'] for x in actual['entries']
+                  x['track_id']
+                  for x in actual['entries']
               ]
 
               assert existing==seq[:len(existing)], \
@@ -393,8 +637,10 @@ jobs:
 
               assert actual['duration']>=3600
               assert actual['shuffled'] is False
+
               assert [
-                  x['track_id'] for x in actual['entries']
+                  x['track_id']
+                  for x in actual['entries']
               ]==seq
 
               new_ids.append(pid)
@@ -407,7 +653,10 @@ jobs:
 
           assert len(new_ids)==30
 
+          # SENDEPLAN SICHER AKTUALISIEREN
+
           latest=api('/schedule')
+
           assert expand(latest)==before
           assert latest['base_playlist_id']==base
 
@@ -425,7 +674,9 @@ jobs:
               if entries and i%24 and \
                   entries[-1]['playlist_id']==p and \
                   entries[-1]['slot']+entries[-1]['duration']==i:
+
                   entries[-1]['duration']+=1
+
               else:
                   entries.append({
                       'playlist_id':p,
@@ -447,6 +698,7 @@ jobs:
           print('Sendung: Der Tag')
           print('30 Stundenbloecke geprueft')
           print('Musikaustausch:',round(ratio*100,1),'%')
+          print('Neue Bibliothekstitel:',new_count)
           print('Weihnachtsmusik:',christmas)
           print('Andere Sendungen unveraendert')
           print('Alte Playlists erhalten')
