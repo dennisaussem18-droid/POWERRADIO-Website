@@ -1,0 +1,221 @@
+name: POWER RADIO – Werbespot Integration
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 * * * *'
+  push:
+    paths:
+      - '.github/workflows/werbespot-integration.yml'
+
+permissions:
+  contents: read
+
+concurrency: werbespot-integration
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Werbespot suchen und Playlists pruefen
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse
+          import re,unicodedata
+
+          TARGET='PowerRadio Regiosnack Werbespot neu'
+
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request(
+                  'https://api.radioadmin.laut.fm/stations/1687'+path,
+                  method=method,
+                  data=json.dumps(body).encode()
+                      if body is not None else None,
+                  headers={
+                      'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                      'Origin':'LautfmMCP',
+                      'Accept':'application/json',
+                      'Content-Type':'application/json'
+                  })
+
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values():
+                      yield from records(v)
+              elif isinstance(o,list):
+                  for v in o:
+                      yield from records(v)
+
+          def norm(s):
+              s=unicodedata.normalize(
+                  'NFKD',str(s).lower()
+              )
+              return re.sub(
+                  r'[^a-z0-9]','',
+                  s.encode('ascii','ignore').decode()
+              )
+
+          # WERBESPOT EINDEUTIG SUCHEN
+
+          found={}
+
+          for search in (
+              TARGET,
+              'Regiosnack',
+              'Werbespot'
+          ):
+              query=urllib.parse.urlencode({
+                  'title':search
+              })
+
+              for x in records(api('/tracks?'+query)):
+                  if (
+                      isinstance(x.get('id'),int)
+                      and x.get('own')
+                      and norm(x.get('title'))==norm(TARGET)
+                  ):
+                      found[x['id']]=x
+
+          assert len(found)==1, \
+              'Werbespot nicht eindeutig gefunden'
+
+          spot_id=next(iter(found))
+          spot=found[spot_id]
+
+          print('WERBESPOT GEFUNDEN')
+          print('Titel:',spot.get('title'))
+          print('Track-ID:',spot_id)
+          print('Dauer:',spot.get('duration'))
+
+          # AKTIVE PLAYLISTS ERMITTELN
+
+          catalog={
+              x['id']:x['title']
+              for x in records(api('/playlists'))
+              if isinstance(x.get('id'),int)
+              and x.get('title')
+          }
+
+          schedule=api('/schedule')
+
+          active={
+              e['playlist_id']
+              for e in schedule['entries']
+          }
+
+          if schedule.get('base_playlist_id'):
+              active.add(
+                  schedule['base_playlist_id']
+              )
+
+          excluded=(
+              'hörspiel',
+              'hoerspiel',
+              'kriminacht',
+              'krimi',
+              'livestream',
+              'live-stream',
+              'livesendung',
+              'live-sendung',
+              'test'
+          )
+
+          eligible=[]
+          skipped=[]
+
+          for pid in sorted(active):
+              title=catalog.get(pid,'')
+
+              if not title:
+                  continue
+
+              if any(
+                  w in title.lower()
+                  for w in excluded
+              ):
+                  skipped.append(title)
+                  continue
+
+              playlist=api('/playlists/'+str(pid))
+
+              tracks=[
+                  x['track_id']
+                  for x in playlist['entries']
+              ]
+
+              if not tracks:
+                  skipped.append(title)
+                  continue
+
+              metadata={}
+
+              unique=list(dict.fromkeys(tracks))
+
+              for i in range(0,len(unique),30):
+                  data=api('/tracks/'+','.join(
+                      map(str,unique[i:i+30])
+                  ))
+
+                  for x in records(data):
+                      if isinstance(x.get('id'),int):
+                          metadata[x['id']]=x
+
+              songs=sum(
+                  metadata.get(t,{}).get('type')=='song'
+                  for t in tracks
+              )
+
+              if songs<5 or songs/len(tracks)<0.5:
+                  skipped.append(title)
+                  continue
+
+              low=title.lower()
+
+              frequency=(
+                  2 if (
+                      'der tag' in low
+                      or 'vormittag' in low
+                  ) else 1
+              )
+
+              eligible.append({
+                  'id':pid,
+                  'title':title,
+                  'duration':playlist.get('duration',0),
+                  'frequency':frequency,
+                  'existing':tracks.count(spot_id),
+                  'shuffled':playlist.get('shuffled'),
+                  'tracks':len(tracks)
+              })
+
+          print('')
+          print('GEEIGNETE MUSIKPLAYLISTS')
+
+          for p in eligible:
+              print(json.dumps(
+                  p,ensure_ascii=False
+              ))
+
+          print('')
+          print('AUSGENOMMENE PLAYLISTS')
+
+          for title in skipped:
+              print(title)
+
+          print('')
+          print('ERGEBNIS')
+          print('Werbespot-ID:',spot_id)
+          print('Geeignete Playlists:',len(eligible))
+          print('Ausgenommene Playlists:',len(skipped))
+          print('PRUEFUNG ERFOLGREICH')
+          print('Noch keine Playlists veraendert')
+          PY
