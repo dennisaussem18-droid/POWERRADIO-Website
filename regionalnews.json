@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-01T07:50:29+01:00",
+  "updated_at": "2026-12-01T11:29:53+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Generationentag in der Kreisverwaltung",
+        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
+        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T07:44:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "RWE konkretisiert Zeitplan für Indesee",
         "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
@@ -36,6 +44,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Generationentag in der Kreisverwaltung",
+        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
+        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T07:44:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "RWE konkretisiert Zeitplan für Indesee",
         "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
@@ -187,17 +203,17 @@
         "source": "news.de (Polizeimeldung)",
         "published_at": "2026-11-25T10:20:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Baumfällarbeiten in der Rurstraße am Freitag",
-        "summary": "Am 27. November werden zwischen Aachener Straße und Tivolistraße Bäume für den geplanten Kanalbau entfernt. Nach Abschluss der Arbeiten ist eine Neubepflanzung vorgesehen.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/baumfaellarbeiten-in-der-rurstrae-in-dueren",
-        "source": "Stadt Düren",
-        "published_at": "2026-11-25T10:02:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Generationentag in der Kreisverwaltung",
+        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
+        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T07:44:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "RWE konkretisiert Zeitplan für Indesee",
         "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
@@ -268,14 +284,6 @@
         "url": "https://www.radiorur.de/artikel/euroschluessel-fuer-oeffentliche-toiletten-in-juelich-2815297",
         "source": "Radio Rur",
         "published_at": "2026-11-24T13:30:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Verletzte bei Unfall in Welldorf",
-        "summary": "Bei einer Kollision an der L264/L213 wurden zwei Autofahrerinnen leicht verletzt. Der Schaden beträgt laut Polizei rund 18.000 Euro.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6396750",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-24T10:00:00+01:00",
         "priority": "normal"
       }
     ],
