@@ -1,20 +1,26 @@
-name: POWER RADIO – Der Tag
+name: POWER RADIO – Der Tag 30 Stunden
+
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/der-tag-rotation.yml'
 
+permissions:
+  contents: read
+
+concurrency: der-tag-rotation
+
 jobs:
-  check:
+  rotation:
     runs-on: ubuntu-latest
     steps:
-      - name: Playlist pruefen
+      - name: Musikrotation vorbereiten
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request
+          import os,json,urllib.request,random
 
           def api(path):
               req=urllib.request.Request(
@@ -36,10 +42,114 @@ jobs:
                   for v in o:
                       yield from records(v)
 
+          current=api('/playlists/520041')
+          assert current['title']=='Der Tag'
+
+          existing=[x['track_id'] for x in current['entries']]
+          pool=set(existing)
+
           for p in records(api('/playlists')):
-              if p.get('title') and p.get('id'):
-                  print(p['id'],p['title'])
-                  if 'der tag' in p['title'].lower():
+              if p.get('id') and p.get('title'):
+                  name=p['title'].lower()
+                  if any(w in name for w in (
+                      'schlager','archiv','test','hörspiel'
+                  )):
+                      continue
+                  try:
                       data=api('/playlists/'+str(p['id']))
-                      print(json.dumps(data,ensure_ascii=False))
+                      pool.update(
+                          x['track_id']
+                          for x in data.get('entries',[])
+                      )
+                  except Exception:
+                      continue
+
+          eras={}
+          seen=set()
+          specials=[]
+
+          ids=list(pool)
+          for i in range(0,len(ids),30):
+              data=api('/tracks/'+','.join(
+                  map(str,ids[i:i+30])
+              ))
+              for x in records(data):
+                  if not isinstance(x.get('id'),int):
+                      continue
+                  if x['id'] in existing and x.get('type')!='song':
+                      specials.append(x)
+                      continue
+                  if x.get('type')!='song':
+                      continue
+                  if not 120<=x.get('duration',0)<=420:
+                      continue
+                  genre=str(x.get('genre','')).lower()
+                  if any(w in genre for w in (
+                      'schlager','volksmusik','ballermann'
+                  )):
+                      continue
+                  if not any(w in genre for w in (
+                      'pop','rock','dance','house',
+                      'disco','soul','funk','electronic',
+                      'hip hop','r&b','trance'
+                  )):
+                      continue
+                  year=str(x.get('release_year')
+                      or x.get('releaseyear') or '')
+                  if not year.isdigit():
+                      continue
+                  year=int(year)
+                  if not 1970<=year<=2026:
+                      continue
+                  key=(str(x.get('artist','')).lower(),
+                       str(x.get('title','')).lower())
+                  if key in seen:
+                      continue
+                  seen.add(key)
+                  era=year//10*10
+                  eras.setdefault(era,[]).append(x)
+
+          for tracks in eras.values():
+              random.shuffle(tracks)
+              tracks.sort(
+                  key=lambda x:x['id'] in existing
+              )
+
+          chosen=[]
+          seconds=0
+          last=''
+          while seconds<108000:
+              progress=False
+              order=list(eras)
+              random.shuffle(order)
+              for era in order:
+                  tracks=eras[era]
+                  for i,x in enumerate(tracks):
+                      artist=x.get('artist','')
+                      if artist==last:
+                          continue
+                      tracks.pop(i)
+                      chosen.append(x)
+                      seconds+=x['duration']
+                      last=artist
+                      progress=True
+                      break
+                  if seconds>=108000:
+                      break
+              if not progress:
+                  break
+
+          print('Musiktitel:',len(chosen))
+          print('Neue Titel:',sum(
+              x['id'] not in existing for x in chosen
+          ))
+          print('Laufzeit Stunden:',round(seconds/3600,2))
+          print('Sonderelemente:',len(specials))
+
+          for x in chosen:
+              print(x.get('artist'),'-',x.get('title'))
+
+          assert seconds>=108000, 'Musikpool zu klein'
+          print('PLAN ERFOLGREICH')
+          print('Bestehende Playlist unveraendert')
           PY
