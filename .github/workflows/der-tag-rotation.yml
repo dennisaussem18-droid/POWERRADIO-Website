@@ -1,7 +1,9 @@
-name: POWER RADIO – Der Tag Weihnachtsrotation
+name: POWER RADIO – Der Tag
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '0 3 * * *'
   push:
     paths:
       - '.github/workflows/der-tag-rotation.yml'
@@ -14,21 +16,41 @@ concurrency: der-tag-rotation
 jobs:
   rotation:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+
     steps:
-      - name: Stundenrotation mit Weihnachtshits
+      - name: Der Tag aktualisieren
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+          EVENT: ${{ github.event_name }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,urllib.parse
-          import random,re,unicodedata
+          import os,json,urllib.request,random,re
+          from datetime import date,datetime
+          from zoneinfo import ZoneInfo
+          from collections import defaultdict,deque
+
+          today=datetime.now(ZoneInfo('Europe/Berlin')).date()
+          anchor=date(2026,12,1)
+          days=(today-anchor).days
+
+          if os.environ['EVENT']=='schedule' and days%3:
+              print('Heute kein Rotationswechsel')
+              raise SystemExit(0)
+
+          cycle=days//3
+          rng=random.Random(cycle+20261201)
+
+          christmas=(
+              today.month==12 and today.day<=26
+          )
 
           def api(path,method='GET',body=None):
               req=urllib.request.Request(
                   'https://api.radioadmin.laut.fm/stations/1687'+path,
                   method=method,
-                  data=json.dumps(body).encode() if body is not None else None,
+                  data=json.dumps(body).encode()
+                      if body is not None else None,
                   headers={
                       'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
                       'Origin':'LautfmMCP',
@@ -48,16 +70,12 @@ jobs:
                   for v in o:
                       yield from records(v)
 
-          def norm(s):
-              s=unicodedata.normalize('NFKD',str(s).lower())
-              return re.sub(r'[^a-z0-9]','',
-                  s.encode('ascii','ignore').decode())
-
           def playlists():
               return {
                   x['title']:x['id']
                   for x in records(api('/playlists'))
-                  if x.get('title') and x.get('id')
+                  if isinstance(x.get('id'),int)
+                  and x.get('title')
               }
 
           def expand(schedule):
@@ -68,34 +86,100 @@ jobs:
                       slots[i]=e['playlist_id']
               return slots
 
-          old_id=520041
-          source_id=556995
+          def norm(s):
+              return re.sub(r'\W+','',str(s).lower())
 
-          source=api('/playlists/'+str(source_id))
-          assert source['title'].startswith('Der Tag')
+          def is_day(title):
+              return (
+                  title=='Der Tag'
+                  or title.startswith('Der Tag - Weihnachtsmix Stunde ')
+                  or title.startswith('Der Tag – Stunde ')
+              )
 
+          def is_christmas(x):
+              title=str(x.get('title','')).lower()
+              return any(w in title for w in (
+                  'christmas','xmas','weihnacht',
+                  'feliz navidad','jingle bell',
+                  'mistletoe','santa claus',
+                  'santa tell me','underneath the tree',
+                  'one more sleep','snowman',
+                  'mary’s boy child',"mary's boy child",
+                  'fairytale of new york'
+              ))
+
+          def is_song(x):
+              genre=str(x.get('genre','')).lower()
+              return (
+                  x.get('type')=='song'
+                  and 120<=x.get('duration',0)<=420
+                  and not any(w in genre for w in (
+                      'schlager','volksmusik','ballermann'
+                  ))
+              )
+
+          catalog=playlists()
           schedule=api('/schedule')
           before=expand(schedule)
           base=schedule['base_playlist_id']
 
+          day_ids={
+              pid for title,pid in catalog.items()
+              if is_day(title)
+          }
+
           slots=[
               i for i,p in enumerate(before)
-              if p==old_id or (p is None and base==old_id)
+              if p in day_ids
+              or (p is None and base in day_ids)
           ]
 
-          assert slots,'Keine passenden Sendeplaetze'
+          assert slots,'Keine Der Tag Sendeplaetze gefunden'
 
-          ids=list(dict.fromkeys(
-              x['track_id'] for x in source['entries']
-          ))
+          active_ids={
+              before[i] if before[i] is not None else base
+              for i in slots
+          }
+
+          previous=set()
+          pool=set()
+          holiday_ids=set()
+
+          for pid in active_ids:
+              p=api('/playlists/'+str(pid))
+              previous.update(
+                  x['track_id'] for x in p['entries']
+              )
+
+          for title,pid in sorted(catalog.items()):
+              low=title.lower()
+
+              if any(w in low for w in (
+                  'schlager','hörspiel','test',
+                  'volksmusik','ballermann'
+              )):
+                  continue
+
+              p=api('/playlists/'+str(pid))
+              tracks={
+                  x['track_id'] for x in p['entries']
+              }
+
+              pool.update(tracks)
+
+              if title.startswith(
+                  'Der Tag - Weihnachtsmix Stunde '
+              ):
+                  holiday_ids.update(tracks)
 
           specials=[
               1,19896219,19893862,
               19849290,20662554,20551604
           ]
 
-          all_ids=list(dict.fromkeys(ids+specials))
+          pool.update(specials)
           meta={}
+          all_ids=sorted(pool)
 
           for i in range(0,len(all_ids),30):
               data=api('/tracks/'+','.join(
@@ -105,128 +189,130 @@ jobs:
                   if isinstance(x.get('id'),int):
                       meta[x['id']]=x
 
-          assert all(t in meta for t in all_ids)
+          assert all(t in meta for t in specials)
           assert meta[1]['type']=='news'
           assert all(meta[t].get('own') for t in specials[1:])
 
-          catalog=[
-              ("Wham!","Last Christmas"),
-              ("Mariah Carey","All I Want for Christmas Is You"),
-              ("Chris Rea","Driving Home for Christmas"),
-              ("Shakin' Stevens","Merry Christmas Everyone"),
-              ("Band Aid","Do They Know It's Christmas?"),
-              ("Kelly Clarkson","Underneath the Tree"),
-              ("Ariana Grande","Santa Tell Me"),
-              ("Michael Bublé","It's Beginning to Look a Lot Like Christmas"),
-              ("Elton John","Step Into Christmas"),
-              ("Sia","Santa's Coming for Us"),
-              ("Ed Sheeran & Elton John","Merry Christmas"),
-              ("Queen","Thank God It's Christmas"),
-              ("Bryan Adams","Christmas Time"),
-              ("John Lennon","Happy Xmas (War Is Over)"),
-              ("Paul McCartney","Wonderful Christmastime"),
-              ("Bruce Springsteen","Santa Claus Is Comin' to Town"),
-              ("Leona Lewis","One More Sleep"),
-              ("Katy Perry","Cozy Little Christmas"),
-              ("Britney Spears","My Only Wish (This Year)"),
-              ("José Feliciano","Feliz Navidad"),
-              ("Boney M.","Mary's Boy Child"),
-              ("The Pogues","Fairytale of New York"),
-              ("Darlene Love","Christmas (Baby Please Come Home)"),
-              ("Brenda Lee","Rockin' Around the Christmas Tree"),
-              ("Bobby Helms","Jingle Bell Rock"),
-              ("Andy Williams","It's the Most Wonderful Time of the Year"),
-              ("Train","Shake Up Christmas"),
-              ("Coldplay","Christmas Lights"),
-              ("Robbie Williams","Time for Change"),
-              ("Meghan Trainor","Holidays"),
-              ("Sia","Snowman"),
-              ("Jonas Brothers","Like It's Christmas"),
-              ("Justin Bieber","Mistletoe"),
-              ("Backstreet Boys","Christmas Time"),
-              ("Stevie Wonder","Someday at Christmas"),
-              ("Jackson 5","Santa Claus Is Coming to Town")
+          holidays=[
+              t for t in sorted(holiday_ids)
+              if t in meta
+              and is_song(meta[t])
+              and is_christmas(meta[t])
           ]
 
-          christmas=[]
+          rng.shuffle(holidays)
+
+          if christmas:
+              assert len(holidays)>=12, \
+                  'Zu wenige Weihnachtshits'
+
+          songs=[]
           seen=set()
 
-          for artist,title in catalog:
-              q=urllib.parse.urlencode({
-                  'artist':artist,
-                  'title':title,
-                  'type':'song'
-              })
-
-              matches=[
-                  x for x in records(api('/tracks?'+q))
-                  if x.get('type')=='song'
-                  and not x.get('private')
-                  and isinstance(x.get('id'),int)
-                  and 90<=x.get('duration',0)<=420
-                  and norm(x.get('artist'))==norm(artist)
-                  and norm(x.get('title'))==norm(title)
-                  and x['id'] not in seen
-              ]
-
-              if matches:
-                  x=matches[0]
-                  christmas.append(x['id'])
-                  seen.add(x['id'])
-                  meta[x['id']]=x
-                  print('WEIHNACHTSHIT:',artist,title,flush=True)
-
-          assert len(christmas)>=12, \
-              'Zu wenige Weihnachtstitel gefunden'
-
-          rng=random.Random(20261201)
-          rng.shuffle(christmas)
-
-          christmas_keys={
-              (norm(a),norm(t)) for a,t in catalog
-          }
-
-          songs=[
-              t for t in ids
-              if meta[t].get('type')=='song'
-              and t not in christmas
-              and (
-                  norm(meta[t].get('artist')),
-                  norm(meta[t].get('title'))
-              ) not in christmas_keys
-              and not any(w in norm(meta[t].get('title')) for w in (
-                  'christmas','xmas','weihnacht',
-                  'feliznavidad','jinglebell',
-                  'mistletoe','santaclaus'
-              ))
+          candidates=[
+              t for t in all_ids
+              if t in meta
+              and is_song(meta[t])
+              and not is_christmas(meta[t])
           ]
 
-          assert len(songs)>=400
+          rng.shuffle(candidates)
+          candidates.sort(key=lambda t:t in previous)
 
-          for t in songs:
-              genre=str(meta[t].get('genre','')).lower()
-              assert not any(w in genre for w in (
-                  'schlager','volksmusik','ballermann'
-              ))
+          for t in candidates:
+              x=meta[t]
+              key=(
+                  norm(x.get('artist')),
+                  norm(x.get('title'))
+              )
 
+              if key in seen:
+                  continue
+
+              seen.add(key)
+              songs.append(t)
+
+          assert len(songs)>=450, \
+              'Musikbibliothek zu klein'
+
+          fresh=[t for t in songs if t not in previous]
+          familiar=[t for t in songs if t in previous]
+
+          rng.shuffle(fresh)
+          rng.shuffle(familiar)
+
+          def mix_decades(items):
+              groups=defaultdict(list)
+
+              for t in items:
+                  x=meta[t]
+                  raw=str(
+                      x.get('release_year')
+                      or x.get('year')
+                      or ''
+                  )
+
+                  match=re.search(r'(19\d{2}|20\d{2})',raw)
+                  year=int(match.group()) if match else 0
+                  decade=(year//10)*10
+                  groups[decade].append(t)
+
+              queues={
+                  k:deque(v) for k,v in groups.items()
+              }
+
+              result=[]
+
+              while queues:
+                  keys=list(queues)
+                  rng.shuffle(keys)
+
+                  for k in keys:
+                      result.append(queues[k].popleft())
+
+                      if not queues[k]:
+                          del queues[k]
+
+              return deque(result)
+
+          fresh=mix_decades(fresh)
+          familiar=mix_decades(familiar)
+
+          used=set()
+          selected=[]
           blocks=[]
-          cursor=0
 
           for n in range(30):
               seq=[1,19896219]
               seconds=sum(meta[t]['duration'] for t in seq)
               count=0
-              christmas_added=False
+              holiday_added=not christmas
 
-              christmas_position=4+(n%5)
-              holiday=christmas[n%len(christmas)]
+              while seconds<3600 or not holiday_added:
 
-              while seconds<3600 or not christmas_added:
-                  t=songs[cursor%len(songs)]
-                  cursor+=1
+                  prefer_fresh=(
+                      len(selected)%10<7
+                  )
 
-                  if t in seq:
-                      continue
+                  queues=(
+                      [fresh,familiar]
+                      if prefer_fresh
+                      else [familiar,fresh]
+                  )
+
+                  t=None
+
+                  for q in queues:
+                      if q:
+                          t=q.popleft()
+                          break
+
+                  assert t is not None, \
+                      'Nicht genug unterschiedliche Songs'
+
+                  assert t not in used
+                  used.add(t)
+                  selected.append(t)
 
                   seq.append(t)
                   seconds+=meta[t]['duration']
@@ -234,49 +320,67 @@ jobs:
 
                   jingles={
                       3:19893862,
-                      6:20662554,
                       9:19849290,
                       12:20551604
                   }
+
+                  if christmas:
+                      jingles[6]=20662554
 
                   if count in jingles:
                       j=jingles[count]
                       seq.append(j)
                       seconds+=meta[j]['duration']
 
-                  if count==christmas_position:
+                  if christmas and count==4+n%5:
+                      holiday=holidays[n%len(holidays)]
                       seq.append(holiday)
                       seconds+=meta[holiday]['duration']
-                      christmas_added=True
+                      holiday_added=True
 
               assert len(seq)==len(set(seq))
-              assert 20662554 in seq
-              assert sum(t in christmas for t in seq)==1
+              assert seconds>=3600
 
               blocks.append(seq)
+
+          changed=sum(
+              t not in previous for t in selected
+          )
+
+          ratio=changed/len(selected)
+
+          print('Musiktitel:',len(selected))
+          print('Ausgetauschte Titel:',changed)
+          print('Austauschquote:',round(ratio*100,1),'%')
+
+          assert ratio>=0.70, \
+              '70 Prozent Musikaustausch nicht erreicht'
 
           new_ids=[]
 
           for n,seq in enumerate(blocks):
-              title=f'Der Tag - Weihnachtsmix Stunde {n+1:02d} - V1'
+              title=(
+                  f'Der Tag – Stunde {n+1:02d}'
+                  f' – R{cycle:04d}'
+              )
 
               pid=playlists().get(title)
 
               if not pid:
                   api('/playlists','POST',{
                       'title':title,
-                      'color':'#C62828',
-                      'description':'POWER RADIO Musikmix mit internationalen Weihnachtshits, Nachrichten und Jingles',
+                      'color':'#E53935',
+                      'description':'POWER RADIO – Der Tag',
                       'shuffled':False
                   })
+
                   pid=playlists()[title]
 
               path='/playlists/'+str(pid)
               actual=api(path)
 
               existing=[
-                  x['track_id']
-                  for x in actual['entries']
+                  x['track_id'] for x in actual['entries']
               ]
 
               assert existing==seq[:len(existing)], \
@@ -340,8 +444,10 @@ jobs:
           assert verified['base_playlist_id']==base
 
           print('AKTIVIERUNG ERFOLGREICH')
+          print('Sendung: Der Tag')
           print('30 Stundenbloecke geprueft')
-          print('Verfuegbare Weihnachtshits:',len(christmas))
+          print('Musikaustausch:',round(ratio*100,1),'%')
+          print('Weihnachtsmusik:',christmas)
           print('Andere Sendungen unveraendert')
-          print('Alte Playlist erhalten')
+          print('Alte Playlists erhalten')
           PY
