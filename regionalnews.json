@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T14:07:54+01:00",
+  "updated_at": "2026-12-01T19:04:51+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -297,6 +297,14 @@
         "priority": "normal"
       },
       {
+        "title": "Alemannia Aachen trifft im Mittelrheinpokal auf Elsdorf",
+        "summary": "Im Viertelfinale muss Alemannia Aachen beim Landesligisten SC 08 Elsdorf antreten. Die Viertelfinalspiele sind für den 16. bis 18. Februar 2027 vorgesehen.",
+        "url": "https://www.antenneac.de/artikel/alemannia-muss-nach-elsdorf-vichttal-empfaengt-fortuna-koeln-2821040",
+        "source": "Antenne AC",
+        "published_at": "2026-12-01T08:35:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "HBz und Sinfonieorchester bei Kurpark Classix",
         "summary": "Am 12. Juli 2027 treten das DJ-Duo HBz und das Sinfonieorchester Aachen gemeinsam im Kurpark auf. Der Kartenvorverkauf hat begonnen.",
         "url": "https://www.antenneac.de/artikel/hbz-und-sinfonieorchester-bei-kurpark-classix-2820550",
@@ -438,14 +446,6 @@
         "url": "https://www.antenneac.de/artikel/viele-baustellen-im-kommenden-jahr-das-steht-an-2816533",
         "source": "Antenne AC",
         "published_at": "2026-11-25T15:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei ermittelt nach mutmaßlichem Pfeffersprayeinsatz an Schule",
-        "summary": "Nach dem Einsatz am Dienstag ermittelt die Polizei wegen des Verdachts der gefährlichen Körperverletzung. 28 Schüler wurden betreut; nach bisherigem Kenntnisstand war kein Krankenhausaufenthalt erforderlich.",
-        "url": "https://www.antenneac.de/artikel/mutmasslicher-pfeffersprayeinsatz-an-aachener-schule-2816039",
-        "source": "Polizei Aachen / Antenne AC",
-        "published_at": "2026-11-25T09:42:00+01:00",
         "priority": "normal"
       }
     ]
