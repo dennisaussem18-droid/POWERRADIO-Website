@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T11:29:53+01:00",
+  "updated_at": "2026-12-01T12:23:28+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -50,6 +50,14 @@
         "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
         "source": "Radio Rur",
         "published_at": "2026-12-01T07:44:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Brand in Dürener Hochhaus ohne Verletzte",
+        "summary": "Am Miesheimer Weg brannte am Montag ein Lager- und Technikbereich im obersten Geschoss eines Hochhauses. Die Feuerwehr verhinderte eine Ausbreitung; Wohnungen waren nicht betroffen. Niemand wurde verletzt.",
+        "url": "https://www.radiorur.de/artikel/brand-an-duerener-hochhausdach-2820960",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T06:58:00+01:00",
         "priority": "normal"
       },
       {
@@ -195,14 +203,6 @@
         "source": "Stadt Düren",
         "published_at": "2026-11-25T13:03:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kleinkraftradfahrer bei Unfall leicht verletzt",
-        "summary": "An der Einmündung Zeppelinstraße/Südstraße kollidierten ein Auto und ein Kleinkraftrad. Der 71-jährige Zweiradfahrer wurde leicht verletzt und ins Krankenhaus gebracht.",
-        "url": "https://www.news.de/lokales/860217775/blaulicht-news-polizei-einsatz-dueren-25-11-26-verkehrskontrolle-heute/1/",
-        "source": "news.de (Polizeimeldung)",
-        "published_at": "2026-11-25T10:20:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -288,6 +288,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Polizei warnt vor Taschendieben auf Weihnachtsmärkten",
+        "summary": "Die Polizei Aachen weist darauf hin, dass Taschendiebe das Gedränge auf Weihnachtsmärkten ausnutzen. Besucher sollten ihre Wertsachen besonders im Blick behalten.",
+        "url": "https://www.antenneac.de/artikel/volle-gassen-leichte-beute-polizei-aachen-warnt-vor-2821199",
+        "source": "Polizei Aachen / Antenne AC",
+        "published_at": "2026-12-01T10:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "HBz und Sinfonieorchester bei Kurpark Classix",
         "summary": "Am 12. Juli 2027 treten das DJ-Duo HBz und das Sinfonieorchester Aachen gemeinsam im Kurpark auf. Der Kartenvorverkauf hat begonnen.",
@@ -438,14 +446,6 @@
         "url": "https://www.antenneac.de/artikel/mutmasslicher-pfeffersprayeinsatz-an-aachener-schule-2816039",
         "source": "Polizei Aachen / Antenne AC",
         "published_at": "2026-11-25T09:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Wehmeyer-Komplex wird neu gestaltet",
-        "summary": "Eine Jury hat einstimmig den Entwurf des Architekturbüros Kresings für den Komplex an der Adalbertstraße ausgewählt.",
-        "url": "https://www.antenneac.de/artikel/so-kann-der-wehmeyer-komplex-in-zukunft-aussehen-2815902",
-        "source": "Antenne AC",
-        "published_at": "2026-11-25T08:36:00+01:00",
         "priority": "normal"
       }
     ]
