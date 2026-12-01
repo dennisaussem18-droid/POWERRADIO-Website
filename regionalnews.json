@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T19:04:51+01:00",
+  "updated_at": "2026-12-02T00:37:09+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -41,17 +41,33 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T07:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Gemeinde veröffentlicht Entwidmung eines Friedhofs in Wenau",
-        "summary": "Die Gemeinde Langerwehe hat eine Allgemeinverfügung zur Entwidmung des Friedhofs in der Gemarkung Wenau, Flur 15, Flurstück 176, veröffentlicht. Die Bekanntmachung ist auf der Gemeindeseite abrufbar.",
-        "url": "https://www.langerwehe.de/aktuelles/bekanntmachungen-aktuell.php",
-        "source": "Gemeinde Langerwehe",
-        "published_at": "2026-11-25T00:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Französische Austauschschüler besuchen Dürener Rathaus",
+        "summary": "57 Jugendliche nehmen am Austausch zwischen dem Stiftischen Gymnasium und seiner Partnerschule in Lillebonne teil. Die Stadt empfing die Gruppe im Rathaus.",
+        "url": "https://dn-news.de/dueren/2026/12/01/austauschschuelerinnen-und-schueler-aus-lillebonne-zu-gast-im-rathaus-2/",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-01T16:20:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Annakirmes 2027: Neue Fahrgeschäfte geplant",
+        "summary": "Für die Annakirmes vom 31. Juli bis 8. August sind unter anderem eine Wilde Maus und eine Großschaukel vorgesehen. Die Planungen werden am 10. Dezember im Ausschuss vorgestellt.",
+        "url": "https://dn-news.de/dueren/2026/12/01/annakirmes-2027-wilde-maus-und-grossschaukel-angekuendigt/",
+        "source": "DN-News",
+        "published_at": "2026-12-01T12:20:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Blutspende im Dürener Rathaus am 10. Dezember",
+        "summary": "Die Stadt lädt von 9 bis 13 Uhr zur Blutspende im Multifunktionsraum des Rathauses ein. Eine vorherige Terminreservierung wird empfohlen.",
+        "url": "https://dn-news.de/dueren/2026/12/01/naechster-blutspendetermin-im-duerener-rathaus-am-10-dezember/",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-01T11:45:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Generationentag in der Kreisverwaltung",
         "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
@@ -186,30 +202,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vhs-rur-eifel-wieder-online-mit-modernem-auftritt-und-vertrauter-orientierung",
         "source": "Stadt Düren",
         "published_at": "2026-11-25T15:47:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kinofamilie Stürtz übernimmt Lumen",
-        "summary": "Zum Jahreswechsel übernimmt die Kinofamilie Stürtz das Lumen. Alle Mitarbeitenden sollen übernommen werden; Gutscheine bleiben gültig.",
-        "url": "https://www.antenneac.de/artikel/kinofamilie-stuertz-uebernimmt-lumen-in-dueren-2816495",
-        "source": "Antenne AC",
-        "published_at": "2026-11-25T15:09:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "RegioEntsorgung gibt Tipps gegen festgefrorenen Müll",
-        "summary": "Bei Frost können feuchte Abfälle in Mülltonnen festfrieren. Die RegioEntsorgung empfiehlt Zeitungspapier für feuchte Abfälle und Pappe auf dem Tonnenboden. Nachträgliche Leerungen sind nicht möglich.",
-        "url": "https://www.radiorur.de/artikel/tipps-gegen-frost-in-muelltonnen-2816330",
-        "source": "Radio Rur / RegioEntsorgung",
-        "published_at": "2026-11-25T13:32:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Quartiersbüro in Nord-Düren eröffnet",
-        "summary": "In der Neuen Jülicher Straße 13 gibt es eine neue Anlaufstelle für Stadtteilentwicklung und Fördermöglichkeiten.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/quartiersbuero-in-nord-dueren-feierlich-eroeffnet",
-        "source": "Stadt Düren",
-        "published_at": "2026-11-25T13:03:00+01:00",
         "priority": "normal"
       }
     ],
