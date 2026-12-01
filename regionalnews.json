@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30T20:06:59+01:00",
+  "updated_at": "2026-12-01T07:50:29+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -32,14 +32,6 @@
         "url": "https://www.langerwehe.de/aktuelles/bekanntmachungen-aktuell.php",
         "source": "Gemeinde Langerwehe",
         "published_at": "2026-11-25T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "A4 nach Lkw-Panne wieder frei",
-        "summary": "Der liegengebliebene Lastwagen zwischen Elsdorf und Langerwehe wurde abgeschleppt. Die Auffahrt Düren Richtung Aachen wurde ebenfalls wieder freigegeben.",
-        "url": "https://www.radiorur.de/artikel/lkw-panne-sorgt-fuer-langen-stau-auf-der-a4-2814846",
-        "source": "Radio Rur",
-        "published_at": "2026-11-24T07:49:00+01:00",
         "priority": "normal"
       }
     ],
