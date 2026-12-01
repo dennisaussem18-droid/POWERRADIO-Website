@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-01T12:23:28+01:00",
+  "updated_at": "2026-12-01T14:07:54+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Verkehrsunfall auf der Jüngersdorfer Straße",
+        "summary": "Beim Verlassen eines Supermarktparkplatzes kollidierten am Montag zwei Autos. Eine 37-jährige Frau wurde leicht verletzt. Die Polizei schätzt den Sachschaden auf rund 5.500 Euro.",
+        "url": "https://www.news.de/lokales/860233234/blaulicht-news-polizei-einsatz-langerwehe-01-12-26-verkehrsunfall-in-langerwehe-heute/1/",
+        "source": "news.de / Polizei Düren",
+        "published_at": "2026-12-01T10:43:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Generationentag in der Kreisverwaltung",
         "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
@@ -276,14 +284,6 @@
         "url": "https://www.radiorur.de/artikel/neue-dhl-packstationen-in-juelich-und-niederzier-2815804",
         "source": "Radio Rur",
         "published_at": "2026-11-25T06:40:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Euroschlüssel für barrierefreie öffentliche Toiletten",
-        "summary": "Berechtigte können den Euroschlüssel gegen Gebühr im neuen Rathaus erhalten. Ein entsprechender Nachweis ist erforderlich.",
-        "url": "https://www.radiorur.de/artikel/euroschluessel-fuer-oeffentliche-toiletten-in-juelich-2815297",
-        "source": "Radio Rur",
-        "published_at": "2026-11-24T13:30:00+01:00",
         "priority": "normal"
       }
     ],
