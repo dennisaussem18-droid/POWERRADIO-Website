@@ -24,6 +24,7 @@ jobs:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
           EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           python - <<'PY'
           import os,json,urllib.request,urllib.parse
@@ -46,6 +47,7 @@ jobs:
           cycle=days//3
           rng=random.Random(cycle+20261201)
           run_id=os.environ['RUN_ID']
+          attempt=os.environ['RUN_ATTEMPT']
 
           christmas=(
               today.month==12 and today.day<=26
@@ -134,6 +136,54 @@ jobs:
                   'holidays'
               ))
 
+          # LIVE-MUSIK ERKENNEN UND AUSSCHLIESSEN
+
+          def is_live(x):
+              title=str(x.get('title','')).lower()
+
+              info=' '.join(
+                  str(x.get(k,''))
+                  for k in (
+                      'album','version',
+                      'subtitle','mix'
+                  )
+              ).lower()
+
+              pattern=(
+                  r'\b(live|concert|konzert|unplugged|'
+                  r'liveaufnahme|konzertmitschnitt|'
+                  r'liveversion|live-version|'
+                  r'live recording|live performance)\b'
+              )
+
+              if re.search(pattern,info):
+                  return True
+
+              if re.search(
+                  r'[\(\[\-–—]\s*'
+                  r'(live\b|concert\b|unplugged\b)',
+                  title
+              ):
+                  return True
+
+              if re.search(
+                  r'\b(live at|live from|live in|'
+                  r'live on|live version|'
+                  r'live recording|in concert|'
+                  r'konzertmitschnitt|liveaufnahme)\b',
+                  title
+              ):
+                  return True
+
+              if re.search(
+                  r'\b(live|unplugged)\s*'
+                  r'(\d{4})?\s*[\)\]]?$',
+                  title
+              ):
+                  return True
+
+              return False
+
           def is_song(x):
               genre=str(x.get('genre','')).lower()
 
@@ -141,6 +191,7 @@ jobs:
                   x.get('type')=='song'
                   and 120<=x.get('duration',0)<=420
                   and not x.get('private')
+                  and not is_live(x)
                   and not any(w in genre for w in (
                       'schlager','volksmusik',
                       'ballermann'
@@ -186,7 +237,10 @@ jobs:
 
               if any(w in low for w in (
                   'schlager','hörspiel','test',
-                  'volksmusik','ballermann'
+                  'volksmusik','ballermann',
+                  'live mitschnitte',
+                  'live-mitschnitte',
+                  'konzertmitschnitte'
               )):
                   continue
 
@@ -228,6 +282,26 @@ jobs:
               for t in specials[1:]
           )
 
+          live_removed=[
+              t for t in all_ids
+              if t in meta
+              and meta[t].get('type')=='song'
+              and is_live(meta[t])
+          ]
+
+          print(
+              'Erkannte Live-Versionen ausgeschlossen:',
+              len(live_removed)
+          )
+
+          for t in live_removed:
+              print(
+                  'LIVE AUSGESCHLOSSEN:',
+                  meta[t].get('artist'),
+                  '-',
+                  meta[t].get('title')
+              )
+
           holidays=[
               t for t in sorted(holiday_ids)
               if t in meta
@@ -241,7 +315,7 @@ jobs:
               assert len(holidays)>=12, \
                   'Zu wenige Weihnachtshits'
 
-          # ERWEITERTE LAUT.FM BIBLIOTHEKSSUCHE
+          # LAUT.FM BIBLIOTHEKSSUCHE
 
           artists=[
               "Queen","ABBA","Fleetwood Mac",
@@ -469,8 +543,7 @@ jobs:
                   groups[decade].append(t)
 
               queues={
-                  k:deque(v)
-                  for k,v in groups.items()
+                  k:deque(v) for k,v in groups.items()
               }
 
               result=[]
@@ -541,6 +614,8 @@ jobs:
                       'Nicht genug unterschiedliche Songs'
 
                   assert t not in used
+                  assert not is_live(meta[t]), \
+                      'Live-Version entdeckt'
 
                   used.add(t)
                   selected.append(t)
@@ -565,6 +640,9 @@ jobs:
 
                   if christmas and count==4+n%5:
                       holiday=holidays[n%len(holidays)]
+
+                      assert not is_live(meta[holiday])
+
                       seq.append(holiday)
                       seconds+=meta[holiday]['duration']
                       holiday_added=True
@@ -597,6 +675,16 @@ jobs:
           assert new_count>=50, \
               'Zu wenige neue Bibliothekstitel eingeplant'
 
+          # ABSCHLIESSENDE LIVE-PRUEFUNG
+
+          for seq in blocks:
+              for t in seq:
+                  if meta[t].get('type')=='song':
+                      assert not is_live(meta[t]), \
+                          'Live-Musik im Stundenblock'
+
+          print('LIVE-FILTER ERFOLGREICH GEPRUEFT')
+
           # PLAYLISTS ERSTELLEN
 
           new_ids=[]
@@ -604,7 +692,7 @@ jobs:
           for n,seq in enumerate(blocks):
               title=(
                   f'Der Tag – Stunde {n+1:02d}'
-                  f' – R{cycle:04d}-{run_id}'
+                  f' – R{cycle:04d}-{run_id}-{attempt}'
               )
 
               pid=playlists().get(title)
@@ -700,6 +788,7 @@ jobs:
           print('Musikaustausch:',round(ratio*100,1),'%')
           print('Neue Bibliothekstitel:',new_count)
           print('Weihnachtsmusik:',christmas)
+          print('Erkannte Live-Musik ausgeschlossen')
           print('Andere Sendungen unveraendert')
           print('Alte Playlists erhalten')
           PY
