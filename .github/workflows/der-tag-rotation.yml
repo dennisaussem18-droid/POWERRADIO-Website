@@ -1,4 +1,4 @@
-name: POWER RADIO – Der Tag 30 Stunden
+name: POWER RADIO – Der Tag 30 Stunden LIVE
 
 on:
   workflow_dispatch:
@@ -12,26 +12,31 @@ permissions:
 concurrency: der-tag-rotation
 
 jobs:
-  rotation:
+  activate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - name: Musikrotation vorbereiten
+      - name: Neue Musikrotation aktivieren
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,random
+          import os,json,urllib.request,random,datetime,re
 
-          def api(path):
+          def api(path,method='GET',body=None):
               req=urllib.request.Request(
                   'https://api.radioadmin.laut.fm/stations/1687'+path,
+                  method=method,
+                  data=json.dumps(body).encode() if body is not None else None,
                   headers={
                       'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
                       'Origin':'LautfmMCP',
-                      'Accept':'application/json'
+                      'Accept':'application/json',
+                      'Content-Type':'application/json'
                   })
               with urllib.request.urlopen(req,timeout=60) as r:
-                  return json.load(r)
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
 
           def records(o):
               if isinstance(o,dict):
@@ -42,69 +47,104 @@ jobs:
                   for v in o:
                       yield from records(v)
 
-          current=api('/playlists/520041')
+          def playlists():
+              return {
+                  x['title']:x['id']
+                  for x in records(api('/playlists'))
+                  if x.get('title') and x.get('id')
+              }
+
+          def norm(s):
+              return re.sub(r'\W+','',str(s).casefold())
+
+          def expand(schedule):
+              slots=[None]*168
+              for e in schedule['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert slots[i] is None
+                      slots[i]=e['playlist_id']
+              return slots
+
+          old_id=520041
+          current=api('/playlists/'+str(old_id))
           assert current['title']=='Der Tag'
 
-          existing=[x['track_id'] for x in current['entries']]
+          schedule=api('/schedule')
+          before=expand(schedule)
+
+          assert old_id in before or schedule['base_playlist_id']==old_id, \
+              'Originalplaylist nicht mehr im Sendeplan'
+
+          existing={x['track_id'] for x in current['entries']}
           pool=set(existing)
 
-          for p in records(api('/playlists')):
-              if p.get('id') and p.get('title'):
-                  name=p['title'].lower()
-                  if any(w in name for w in (
-                      'schlager','archiv','test','hörspiel'
-                  )):
-                      continue
-                  try:
-                      data=api('/playlists/'+str(p['id']))
-                      pool.update(
-                          x['track_id']
-                          for x in data.get('entries',[])
-                      )
-                  except Exception:
-                      continue
+          for name,pid in playlists().items():
+              if any(w in name.lower() for w in (
+                  'schlager','archiv','test','hörspiel'
+              )):
+                  continue
+              try:
+                  data=api('/playlists/'+str(pid))
+                  pool.update(
+                      x['track_id']
+                      for x in data.get('entries',[])
+                  )
+              except Exception:
+                  continue
 
           eras={}
           seen=set()
-          specials=[]
-
+          specials={}
           ids=list(pool)
+
           for i in range(0,len(ids),30):
               data=api('/tracks/'+','.join(
                   map(str,ids[i:i+30])
               ))
               for x in records(data):
-                  if not isinstance(x.get('id'),int):
+                  tid=x.get('id')
+                  if not isinstance(tid,int):
                       continue
-                  if x['id'] in existing and x.get('type')!='song':
-                      specials.append(x)
+                  if tid in existing and x.get('type')!='song':
+                      specials[tid]=x
                       continue
                   if x.get('type')!='song':
                       continue
+                  if x.get('private') and tid not in existing:
+                      continue
                   if not 120<=x.get('duration',0)<=420:
                       continue
+
                   genre=str(x.get('genre','')).lower()
+
                   if any(w in genre for w in (
                       'schlager','volksmusik','ballermann'
                   )):
                       continue
+
                   if not any(w in genre for w in (
                       'pop','rock','dance','house',
                       'disco','soul','funk','electronic',
                       'hip hop','r&b','trance'
                   )):
                       continue
+
                   year=str(x.get('release_year')
                       or x.get('releaseyear') or '')
+
                   if not year.isdigit():
                       continue
+
                   year=int(year)
                   if not 1970<=year<=2026:
                       continue
-                  key=(str(x.get('artist','')).lower(),
-                       str(x.get('title','')).lower())
+
+                  key=(norm(x.get('artist')),
+                       norm(x.get('title')))
+
                   if key in seen:
                       continue
+
                   seen.add(key)
                   era=year//10*10
                   eras.setdefault(era,[]).append(x)
@@ -117,39 +157,155 @@ jobs:
 
           chosen=[]
           seconds=0
-          last=''
+          recent=[]
+
           while seconds<108000:
               progress=False
               order=list(eras)
               random.shuffle(order)
+
               for era in order:
                   tracks=eras[era]
+
                   for i,x in enumerate(tracks):
-                      artist=x.get('artist','')
-                      if artist==last:
+                      artist=norm(x.get('artist'))
+
+                      if artist in recent[-4:]:
                           continue
+
                       tracks.pop(i)
                       chosen.append(x)
                       seconds+=x['duration']
-                      last=artist
+                      recent.append(artist)
                       progress=True
                       break
+
                   if seconds>=108000:
                       break
+
               if not progress:
                   break
 
-          print('Musiktitel:',len(chosen))
-          print('Neue Titel:',sum(
+          assert seconds>=108000, 'Musikpool zu klein'
+
+          new_count=sum(
               x['id'] not in existing for x in chosen
-          ))
-          print('Laufzeit Stunden:',round(seconds/3600,2))
-          print('Sonderelemente:',len(specials))
+          )
+
+          assert new_count>=len(chosen)*0.5, \
+              'Zu wenige neue Musiktitel'
+
+          print('Musiktitel:',len(chosen),flush=True)
+          print('Neue Titel:',new_count,flush=True)
+          print('Musikstunden:',seconds/3600,flush=True)
+
+          assert 1 in specials
+          assert specials[1].get('type')=='news'
+
+          jingles=[
+              t for t in (
+                  19896219,19893862,19849290,
+                  20662554,20551604
+              )
+              if t in specials
+              and specials[t].get('own')
+              and specials[t].get('duration',0)>0
+          ]
+
+          assert jingles, 'Keine Senderjingles gefunden'
+
+          sequence=[1]
+          elapsed=specials[1]['duration']
+          next_news=3600
+          count=0
 
           for x in chosen:
-              print(x.get('artist'),'-',x.get('title'))
+              if elapsed>=next_news:
+                  sequence.append(1)
+                  elapsed+=specials[1]['duration']
+                  next_news+=3600
 
-          assert seconds>=108000, 'Musikpool zu klein'
-          print('PLAN ERFOLGREICH')
-          print('Bestehende Playlist unveraendert')
+              sequence.append(x['id'])
+              elapsed+=x['duration']
+              count+=1
+
+              if count%4==0:
+                  j=jingles[(count//4-1)%len(jingles)]
+                  sequence.append(j)
+                  elapsed+=specials[j]['duration']
+
+          title='Der Tag – 30 Stunden – '+datetime.datetime.now(
+              datetime.timezone.utc
+          ).strftime('%Y%m%d-%H%M%S')
+
+          api('/playlists','POST',{
+              'title':title,
+              'color':'#E53935',
+              'description':'POWER RADIO Musikmix 1970–2026 mit Nachrichten und Jingles',
+              'shuffled':False
+          })
+
+          new_id=playlists()[title]
+          path='/playlists/'+str(new_id)
+
+          for i,t in enumerate(sequence,1):
+              api(path,'POST',{'track_id':t})
+
+              if i%25==0:
+                  print('Eingefuegt:',i,'von',len(sequence),flush=True)
+
+          actual=api(path)
+
+          assert actual['duration']>=108000
+          assert actual['shuffled'] is False
+          assert [x['track_id'] for x in actual['entries']]==sequence
+
+          print('Neue Playlist vollstaendig geprueft',flush=True)
+
+          latest=api('/schedule')
+          assert expand(latest)==before
+          assert latest['base_playlist_id']==schedule['base_playlist_id']
+
+          after=[
+              new_id if p==old_id else p
+              for p in before
+          ]
+
+          entries=[]
+
+          for i,p in enumerate(after):
+              if p is None:
+                  continue
+
+              if entries and i%24 and \
+                  entries[-1]['playlist_id']==p and \
+                  entries[-1]['slot']+entries[-1]['duration']==i:
+                  entries[-1]['duration']+=1
+              else:
+                  entries.append({
+                      'playlist_id':p,
+                      'slot':i,
+                      'duration':1
+                  })
+
+          base=schedule['base_playlist_id']
+
+          if base==old_id:
+              base=new_id
+
+          api('/schedule','PATCH',{
+              'base_playlist_id':base,
+              'entries':entries
+          })
+
+          verified=api('/schedule')
+
+          assert expand(verified)==after
+          assert verified['base_playlist_id']==base
+
+          print('AKTIVIERUNG ERFOLGREICH',flush=True)
+          print('Neue Playlist:',new_id)
+          print('Gesamtlaufzeit:',actual['duration']/3600)
+          print('Alte Playlist als Sicherung:',old_id)
+          print('Andere Sendeplaetze unveraendert')
           PY
