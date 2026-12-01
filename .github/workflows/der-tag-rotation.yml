@@ -1,0 +1,45 @@
+name: POWER RADIO – Der Tag
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/der-tag-rotation.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Playlist pruefen
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+
+          def api(path):
+              req=urllib.request.Request(
+                  'https://api.radioadmin.laut.fm/stations/1687'+path,
+                  headers={
+                      'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                      'Origin':'LautfmMCP',
+                      'Accept':'application/json'
+                  })
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  return json.load(r)
+
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values():
+                      yield from records(v)
+              elif isinstance(o,list):
+                  for v in o:
+                      yield from records(v)
+
+          for p in records(api('/playlists')):
+              if p.get('title') and p.get('id'):
+                  print(p['id'],p['title'])
+                  if 'der tag' in p['title'].lower():
+                      data=api('/playlists/'+str(p['id']))
+                      print(json.dumps(data,ensure_ascii=False))
+          PY
