@@ -19,7 +19,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,re,random,unicodedata
+          import os,json,urllib.request,urllib.parse,re,random,unicodedata
           from datetime import date,datetime
           from zoneinfo import ZoneInfo
           today=datetime.now(ZoneInfo('Europe/Berlin')).date()
@@ -56,7 +56,7 @@ jobs:
           active={before[i] for i in slots}
           assert all(p==518280 or names.get(p,'').startswith('Der Morgen bei PowerRadio – ') for p in active), 'Morgen-Sendeplan unerwartet'
           prefix=f'Der Morgen bei PowerRadio – Rotation {cycle} – '
-          if all(names.get(p,'').startswith(prefix) for p in active): raise SystemExit(0)
+          if os.environ['EVENT']=='schedule' and all(names.get(p,'').startswith(prefix) for p in active): raise SystemExit(0)
           previous=list(dict.fromkeys(t for p in sorted(active) for t in tracks(p)))
           pool=set(previous)
           for pid,title in names.items():
@@ -81,8 +81,36 @@ jobs:
           def key(t): return (norm(meta[t].get('artist')),norm(meta[t].get('title')))
           old=[t for t in previous if allowed(t)]
           fresh=[t for t in ids if t not in previous and allowed(t) and re.search(r'pop|rock|dance|disco|soul|funk|rnb|80|90|70',str(meta[t].get('genre','')),re.I)]
+          artists="Queen|ABBA|Toto|Phil Collins|Michael Jackson|Madonna|a-ha|Roxette|Tina Turner|George Michael|The Police|Robbie Williams|Oasis|Ace of Base|Coldplay|P!nk|Rihanna|Lady Gaga|Katy Perry|Maroon 5|OneRepublic|Shakira|Bruno Mars|Ed Sheeran|Taylor Swift|Dua Lipa|The Weeknd|Harry Styles|Miley Cyrus|Avicii|David Guetta|Calvin Harris|Robin Schulz|Purple Disco Machine|Sabrina Carpenter|Teddy Swims|Benson Boone|Lola Young|Fleetwood Mac|Bee Gees|Elton John|Duran Duran|Anastacia|George Ezra|Ava Max|Alle Farben|Tate McRae".split('|')
+          rng.shuffle(artists)
+          known={key(t) for t in meta}
+          library=[]
+          for artist in artists:
+              if len(library)>=35: break
+              try:
+                  result=api('/tracks?'+urllib.parse.urlencode({'artist':artist,'type':'song'}))
+              except Exception as e:
+                  print('Suchfehler',artist,str(e))
+                  continue
+              matches=[x for x in records(result) if isinstance(x.get('id'),int) and norm(x.get('artist'))==norm(artist)]
+              rng.shuffle(matches)
+              added=0
+              for x in matches:
+                  t=x['id']
+                  if t in meta: continue
+                  meta[t]=x
+                  if not allowed(t) or key(t) in known: continue
+                  known.add(key(t))
+                  library.append(t)
+                  added+=1
+                  if added>=3 or len(library)>=35: break
+          assert len(library)>=20, 'Zu wenige neue Bibliothekstitel'
           rng.shuffle(old)
           rng.shuffle(fresh)
+          rng.shuffle(library)
+          fresh.extend(library)
+          library_set=set(library)
+          library_count=0
           used=set()
           blocks=[]
           changed=0
@@ -107,6 +135,7 @@ jobs:
                   seconds+=meta[t]['duration']
                   total+=1
                   changed+=t not in previous
+                  library_count+=t in library_set
                   n+=1
                   j={3:19893862,6:20714962,9:19849290,12:20551604}.get(n)
                   if j:
@@ -114,6 +143,8 @@ jobs:
                       seconds+=meta[j]['duration']
               blocks.append(seq)
           assert changed/total>=0.25
+          assert library_count>=min(12,len(library_set))
+          print('Neue Bibliothekstitel im Programm:',library_count)
           print('Austauschquote',round(100*changed/total,1),'Prozent')
           new=[]
           for h,seq in enumerate(blocks):
