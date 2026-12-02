@@ -101,15 +101,17 @@ jobs:
           scripts=[('de-DE-ConradNeural' if i%2==0 else 'de-DE-KatjaNeural',v) for i,v in enumerate(edition['moderations'])]
           mods=[]
           for i,(voice,script) in enumerate(scripts):
+              alternatives=[voice,'de-DE-AmalaNeural' if voice=='de-DE-KatjaNeural' else 'de-DE-KillianNeural']
               for attempt in range(6):
+                  selected_voice=alternatives[attempt%2]
                   f=f'moderation-{day}-{uuid.uuid4().hex}-{i}.mp3'
                   try:
-                      speech=subprocess.run(['edge-tts','--voice',voice,'--rate=+0%','--text',script,'--write-media',f],capture_output=True,timeout=180)
+                      speech=subprocess.run(['edge-tts','--voice',selected_voice,'--rate=+0%','--text',script,'--write-media',f],capture_output=True,timeout=180)
                       if speech.returncode==0 and os.path.getsize(f)>0: break
                   except (subprocess.TimeoutExpired,OSError):
                       pass
                   if attempt==5: raise SystemExit('Speech generation failed after retries; previous programme retained')
-                  print('VOICE RETRY',i+1,voice,'attempt',attempt+1,flush=True)
+                  print('VOICE RETRY',i+1,selected_voice,'attempt',attempt+1,flush=True)
                   time.sleep(min(10*2**attempt,60))
               raw=subprocess.check_output(['curl','--silent','--show-error','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-H','Accept: application/json','-F',f'track=@{f};type=audio/mpeg','-F','private=true','https://api.radioadmin.laut.fm'+base+'/tracks'])
               pending=int(json.loads(raw)['id'])
