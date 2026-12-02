@@ -1,0 +1,56 @@
+name: POWER RADIO – Schlager und Karneval Bestandsprüfung
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/genre-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,re
+          def api(path):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  return json.load(r)
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          catalog={x['id']:x['title'] for x in records(api('/playlists')) if isinstance(x.get('id'),int) and x.get('title')}
+          assert catalog
+          playlists={}
+          for pid,title in catalog.items():
+              p=api('/playlists/'+str(pid))
+              playlists[pid]=[e['track_id'] for e in p['entries']]
+          ids=sorted({t for ts in playlists.values() for t in ts})
+          meta={}
+          for i in range(0,len(ids),30):
+              wanted=set(ids[i:i+30])
+              for x in records(api('/tracks/'+','.join(map(str,ids[i:i+30])))):
+                  if x.get('id') in wanted: meta[x['id']]=x
+          pattern=re.compile(r'schlager|karneval|fasching|ballermann|apr[eèé]s.?ski|carnival',re.I)
+          count=0
+          for pid,ts in playlists.items():
+              print('PLAYLIST',pid,catalog[pid],len(ts),flush=True)
+              for t in ts:
+                  x=meta.get(t,{})
+                  if not x:
+                      print('METADATEN FEHLEN',t)
+                      continue
+                  if x.get('type')!='song': continue
+                  fields=' '.join(str(x.get(k,'')) for k in ('genre','artist','title','tags'))
+                  if pattern.search(fields):
+                      count+=1
+                      print('KANDIDAT',pid,t,x.get('artist'),x.get('title'),x.get('genre'),flush=True)
+          print('PLAYLISTS',len(playlists),'TRACKS',len(ids),'KANDIDATEN',count,'METADATEN FEHLEN',len(set(ids)-meta.keys()))
+          PY
