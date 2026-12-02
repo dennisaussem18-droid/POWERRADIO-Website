@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T07:27:16+01:00",
+  "updated_at": "2026-12-02T10:24:11+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -289,6 +289,22 @@
     ],
     "Aachen": [
       {
+        "title": "Pfandringe für öffentliche Mülleimer geplant",
+        "summary": "Die Aachener Ratskoalition möchte Vorschläge des Bürgerrats für mehr Sauberkeit umsetzen. An stark frequentierten Orten sollen Pfandflaschen künftig neben öffentlichen Abfallbehältern abgestellt werden können.",
+        "url": "https://www.antenneac.de/artikel/aachen-soll-sauberer-werden-2822026",
+        "source": "Antenne AC",
+        "published_at": "2026-12-02T07:54:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Grenzregionen fordern mehr Mitsprache in der EU",
+        "summary": "Die Arbeitsgemeinschaft Charlemagne hat beim Euregio Summit in Eupen eine gemeinsame Erklärung verabschiedet. Sie fordert leichteren Zugang zu Fördermitteln und weniger grenzüberschreitende Hindernisse.",
+        "url": "https://www.antenneac.de/artikel/euregio-summit-grenzregionen-fordern-mehr-einfluss-auf-eu-politik-2822018",
+        "source": "Antenne AC",
+        "published_at": "2026-12-02T07:45:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Aachener Zoll warnt vor unsicherem Silvesterfeuerwerk",
         "summary": "Der Zoll warnt vor Feuerwerkskörpern aus dem Ausland und Online-Shops, die nicht den geltenden Sicherheitsstandards entsprechen. Verbraucher sollten auf eine gültige CE-Kennzeichnung achten. Nicht zugelassene Pyrotechnik kann beschlagnahmt werden und schwere Verletzungen verursachen.",
         "url": "https://www.news.de/lokales/860235229/blaulicht-news-polizei-einsatz-aachen-01-12-26-zollbetrug-heute/1/",
@@ -430,22 +446,6 @@
         "url": "https://www.antenneac.de/artikel/quellenhof-zaehlt-zu-deutschlands-besten-stadthotels-2817677",
         "source": "Antenne AC",
         "published_at": "2026-11-26T15:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bauarbeiten auf der Eupener Straße abgeschlossen",
-        "summary": "Nach zehn Monaten ist der Umbau zwischen Köpfchen und der Stadtgrenze abgeschlossen. Es gibt eine neue Radvorrangroute, einen Fußgängerüberweg und sechs barrierefreie Bushaltestellen. Eine Engstelle bleibt vorerst bestehen.",
-        "url": "https://www.antenneac.de/artikel/10-monate-baustelle-eupenerstrasse-ist-fertig-2817448",
-        "source": "Antenne AC / Straßen.NRW",
-        "published_at": "2026-11-26T13:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach Fahrzeugbrand",
-        "summary": "In der Katharinenstraße wurde am Mittwoch offenbar versucht, ein geparktes Auto anzuzünden. Die Feuerwehr löschte den Schwelbrand. Niemand wurde verletzt; die Polizei sucht Zeugen.",
-        "url": "https://www.antenneac.de/artikel/nach-brand-eines-fahrzeugs-polizei-sucht-zeugen-2817294",
-        "source": "Polizei Aachen / Antenne AC",
-        "published_at": "2026-11-26T11:24:00+01:00",
         "priority": "normal"
       }
     ]
