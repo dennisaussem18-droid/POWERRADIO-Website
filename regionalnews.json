@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T10:24:11+01:00",
+  "updated_at": "2026-12-02T16:05:12+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -214,6 +214,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "10,6 Millionen Euro für den Hambach Loop",
+        "summary": "Bund und Land fördern die ersten Abschnitte des Rad- und Wanderwegenetzes rund um den Tagebau Hambach. Jülich gehört zu den sechs beteiligten Kommunen. Bis 2029 sollen rund 23 Kilometer entstehen; der Baustart ist ab 2028 vorgesehen.",
+        "url": "https://www.antenneac.de/artikel/millionenfoerderung-fuer-radwege-am-tagebau-hambach-2822024",
+        "source": "Antenne AC",
+        "published_at": "2026-12-02T07:52:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
         "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
