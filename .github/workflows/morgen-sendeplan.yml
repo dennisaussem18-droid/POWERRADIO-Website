@@ -1,0 +1,52 @@
+name: POWER RADIO – Morgen Sendeplan
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/morgen-sendeplan.yml']
+permissions:
+  contents: read
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert a[i] is None
+                      a[i]=e['playlist_id']
+              return a
+          pid=518280
+          p=api('/playlists/'+str(pid))
+          assert p['title'].strip().lower()=='der morgen bei powerradio'
+          assert p['entries']
+          s=api('/schedule')
+          before=expand(s)
+          after=before[:]
+          for day in range(5):
+              for hour in range(6,10):
+                  after[day*24+hour]=pid
+          entries=[]
+          for i,v in enumerate(after):
+              if v is None: continue
+              if entries and i%24 and entries[-1]['playlist_id']==v and entries[-1]['slot']+entries[-1]['duration']==i:
+                  entries[-1]['duration']+=1
+              else:
+                  entries.append({'playlist_id':v,'slot':i,'duration':1})
+          latest=api('/schedule')
+          assert expand(latest)==before and latest['base_playlist_id']==s['base_playlist_id']
+          api('/schedule','PATCH',{'base_playlist_id':s['base_playlist_id'],'entries':entries})
+          verified=api('/schedule')
+          assert expand(verified)==after and verified['base_playlist_id']==s['base_playlist_id']
+          print('VERIFIZIERT: Der Morgen bei PowerRadio, Montag bis Freitag 06-10 Uhr; andere Slots unveraendert')
+          PY
