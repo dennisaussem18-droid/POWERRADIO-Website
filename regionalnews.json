@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-02T00:37:09+01:00",
+  "updated_at": "2026-12-02T02:29:35+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
+        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
+        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T13:23:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Verkehrsunfall auf der Jüngersdorfer Straße",
         "summary": "Beim Verlassen eines Supermarktparkplatzes kollidierten am Montag zwei Autos. Eine 37-jährige Frau wurde leicht verletzt. Die Polizei schätzt den Sachschaden auf rund 5.500 Euro.",
@@ -50,6 +58,22 @@
         "url": "https://dn-news.de/dueren/2026/12/01/austauschschuelerinnen-und-schueler-aus-lillebonne-zu-gast-im-rathaus-2/",
         "source": "Stadt Düren / DN-News",
         "published_at": "2026-12-01T16:20:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Dürener Tierschutzjugend gewinnt NRW-Preis",
+        "summary": "Die Jugendgruppe Waschbären-Bande erhält 3.000 Euro für ihr seit 2021 gepflegtes Biotop auf dem Gelände des Dürener Tierheims.",
+        "url": "https://www.radiorur.de/artikel/tierschutzverein-im-kreis-dueren-ausgezeichnet-2821484",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T13:29:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
+        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
+        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T13:23:00+01:00",
         "priority": "normal"
       },
       {
@@ -187,25 +211,17 @@
         "source": "Polizei Düren",
         "published_at": "2026-11-26T12:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor Fake-Shops zum Black Friday",
-        "summary": "Die Polizei im Kreis Düren empfiehlt, Online-Händler vor dem Kauf zu prüfen und bei unbekannten Anbietern Zahlungsmethoden mit Käuferschutz zu nutzen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6398547",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-26T12:15:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "VHS Rur-Eifel wieder online",
-        "summary": "Die erneuerte Website ist wieder erreichbar. Das Programm für das kommende Semester kann bereits online eingesehen werden.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vhs-rur-eifel-wieder-online-mit-modernem-auftritt-und-vertrauter-orientierung",
-        "source": "Stadt Düren",
-        "published_at": "2026-11-25T15:47:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
+        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
+        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T13:23:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Generationentag in der Kreisverwaltung",
         "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
@@ -280,6 +296,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Prozess um 31 mutmaßliche Straftaten in Aachen",
+        "summary": "Am Landgericht Aachen begann am 1. Dezember ein Verfahren gegen einen 45-Jährigen. Das Gericht prüft unter anderem Vorwürfe der Körperverletzung und eine mögliche Unterbringung in einer psychiatrischen Einrichtung.",
+        "url": "https://www.radiorur.de/artikel/prozessauftakt-in-aachen-um-31-straftaten-2821494",
+        "source": "Radio Rur",
+        "published_at": "2026-12-01T13:31:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei warnt vor Taschendieben auf Weihnachtsmärkten",
         "summary": "Die Polizei Aachen weist darauf hin, dass Taschendiebe das Gedränge auf Weihnachtsmärkten ausnutzen. Besucher sollten ihre Wertsachen besonders im Blick behalten.",
@@ -430,14 +454,6 @@
         "url": "https://www.antenneac.de/artikel/unfall-auf-kohlscheider-strasse-2817213",
         "source": "Antenne AC",
         "published_at": "2026-11-26T11:19:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zahlreiche Baustellen in Aachen für 2027 geplant",
-        "summary": "Die Stadt hat einen Überblick über geplante Straßenarbeiten veröffentlicht. Betroffen sind unter anderem die A4, die A44 und mehrere Hauptverkehrsstraßen im Stadtgebiet. Genaue Termine stehen noch nicht fest.",
-        "url": "https://www.antenneac.de/artikel/viele-baustellen-im-kommenden-jahr-das-steht-an-2816533",
-        "source": "Antenne AC",
-        "published_at": "2026-11-25T15:53:00+01:00",
         "priority": "normal"
       }
     ]
