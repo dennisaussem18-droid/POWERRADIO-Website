@@ -1,0 +1,158 @@
+name: POWER RADIO Friday Dance Classics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 5'
+  push:
+    paths: ['.github/workflows/friday-dance.yml']
+permissions:
+  contents: read
+concurrency: friday-dance
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - run: pip install edge-tts
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,random,re,time,subprocess,datetime,unicodedata
+          from zoneinfo import ZoneInfo
+          now=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+          friday=now.date()+datetime.timedelta(days=(4-now.weekday())%7)
+          assert now.weekday()!=4 or now.hour<14
+          rng=random.Random(str(friday))
+          token=os.environ['LAUTFM_TOKEN']
+          root='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request(root+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def norm(s): return ''.join(c for c in unicodedata.normalize('NFKD',str(s)).casefold() if c.isalnum())
+          def lookup(t):
+              return next(x for x in records(api('/tracks/'+str(t))) if x.get('id')==t and x.get('duration',0)>0)
+          def catalog(): return {x['title']:x['id'] for x in records(api('/playlists')) if isinstance(x.get('id'),int) and x.get('title')}
+          # MusicBrainz public release metadata, no audio downloads.
+          def mb(path):
+              req=urllib.request.Request('https://musicbrainz.org/ws/2/'+path,headers={'User-Agent':'PowerRadioEditorial/1.0 (https://laut.fm/powerradio)'})
+              time.sleep(1.2)
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          releases=mb('release?'+urllib.parse.urlencode({'query':'release:"Fantasy Dance Hits"','fmt':'json','limit':100}))['releases']
+          volumes={}
+          for r in releases:
+              m=re.fullmatch(r'Fantasy Dance Hits[, :–-]*\s*(?:Vol(?:ume)?\.?\s*)?(\d+)',r['title'],re.I)
+              if m and 1<=int(m[1])<=20: volumes.setdefault(int(m[1]),r)
+          print('CD-Ausgaben gefunden',sorted(volumes),flush=True)
+          assert len(volumes)>=3,'Nicht genug belegte CD-Ausgaben'
+          candidates=[]
+          for vol,r in sorted(volumes.items()):
+              data=mb('release/'+r['id']+'?inc=recordings+artist-credits&fmt=json')
+              year=str(data.get('date',''))[:4]
+              for medium in data.get('media',[]):
+                  for t in medium.get('tracks',[]):
+                      rec=t.get('recording',{})
+                      artist=''.join(a.get('name',a.get('artist',{}).get('name',''))+a.get('joinphrase','') for a in t.get('artist-credit',rec.get('artist-credit',[])))
+                      title=t.get('title',rec.get('title',''))
+                      if artist and title and not re.search(r'\b(intro|outro)\b',title,re.I): candidates.append((artist,title,vol,year))
+          rng.shuffle(candidates)
+          songs=[]
+          used=set()
+          def base_title(t): return re.sub(r'\s*\([^)]*\)\s*$','',t).strip()
+          for artist,title,vol,year in candidates:
+              if sum(x[0]['duration'] for x in songs)>=38000: break
+              q=urllib.parse.urlencode({'artist':artist,'title':base_title(title),'type':'song'})
+              try: result=api('/tracks?'+q)
+              except Exception: continue
+              matches=[x for x in records(result) if isinstance(x.get('id'),int) and x.get('type')=='song' and norm(x.get('artist'))==norm(artist) and norm(base_title(x.get('title','')))==norm(base_title(title)) and 100<=x.get('duration',0)<=600 and not x.get('private') and not re.search(r'schlager|karneval|karaoke|tribute',str(x.get('genre',''))+' '+str(x.get('title','')),re.I)]
+              matches.sort(key=lambda x:(norm(x['title'])!=norm(title),x['id']))
+              if not matches: continue
+              x=lookup(matches[0]['id'])
+              k=(norm(artist),norm(base_title(title)))
+              if k in used: continue
+              used.add(k)
+              songs.append((x,vol,year))
+          print('Verifizierte CD-Titel',len(songs),flush=True)
+          assert sum(x[0]['duration'] for x in songs)>=32400,'Zu wenig Originalmusik; Sendeplan bleibt unveraendert'
+          def speech(script,n):
+              f=f'mod-{n}.mp3'
+              for attempt in range(5):
+                  p=subprocess.run(['edge-tts','--voice','de-DE-ConradNeural','--rate=+5%','--text',script,'--write-media',f],capture_output=True,timeout=180)
+                  if p.returncode==0 and os.path.exists(f) and os.path.getsize(f)>0: break
+                  time.sleep(15)
+              else: raise RuntimeError('Sprachproduktion fehlgeschlagen')
+              raw=subprocess.check_output(['curl','-sS','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-F',f'track=@{f};type=audio/mpeg','-F','private=true',root+'/tracks'])
+              tid=int(json.loads(raw)['id'])
+              for _ in range(90):
+                  try:
+                      x=lookup(tid)
+                      if x.get('private') is True: break
+                  except Exception: pass
+                  time.sleep(10)
+              else: raise RuntimeError('Upload fehlt')
+              api('/tracks/'+str(tid),'PATCH',{'title':f'Friday Dance Classics {friday} Moderation {n}','artist':'POWER RADIO','type':'moderation'})
+              x=lookup(tid)
+              assert x.get('type')=='moderation' and x.get('private')
+              return x
+          specials=[lookup(t) for t in [1,19896219,19893862,19849290,20714962]]
+          assert specials[0]['type']=='news' and all(x.get('own') for x in specials[1:])
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']): a[i]=e['playlist_id']
+              return a
+          before=api('/schedule')
+          a=expand(before)
+          names=catalog()
+          ids=[]
+          n=0
+          for h in range(9):
+              seq=specials[:2]
+              secs=sum(x['duration'] for x in seq)
+              count=0
+              while secs<3600:
+                  x,vol,year=songs.pop(0)
+                  if count%3==0:
+                      n+=1
+                      context=f' aus dem Jahr {year}' if year.isdigit() else ''
+                      lines=[f'Hier ist POWER RADIO mit euren Friday Dance Classics. Wir holen die Fantasy Dance Hits Volume {vol}{context} zurück. Jetzt {x["artist"]} mit {x["title"]}.',f'Zeit für eine musikalische Erinnerung: Auf Fantasy Dance Hits Ausgabe {vol}{context} war dieser Titel vertreten. Viel Spaß mit {x["artist"]} und {x["title"]}.',f'Weiter geht unsere Dance Zeitreise. Aus Ausgabe {vol} der Fantasy Dance Hits kommt jetzt {x["title"]} von {x["artist"]}.']
+                      m=speech(lines[n%len(lines)],n)
+                      seq.append(m);secs+=m['duration']
+                  seq.append(x);secs+=x['duration'];count+=1
+                  if count in (4,8,12):
+                      j=specials[{4:2,8:4,12:3}[count]]
+                      seq.append(j);secs+=j['duration']
+              title=f'POWER RADIO – Friday Dance Classics {friday} Stunde {h+1} – '+os.environ['GITHUB_RUN_ID']
+              pid=catalog().get(title)
+              if not pid:
+                  api('/playlists','POST',{'title':title,'shuffled':False,'color':'#5E35B1','description':'Fantasy Dance Hits Original-CD-Musik und Moderation'})
+                  pid=catalog()[title]
+              path='/playlists/'+str(pid)
+              expected=[x['id'] for x in seq]
+              existing=[x['track_id'] for x in api(path)['entries']]
+              assert existing==expected[:len(existing)]
+              for t in expected[len(existing):]: api(path,'POST',{'track_id':t})
+              p=api(path)
+              assert not p['shuffled'] and p['duration']>=3600 and [x['track_id'] for x in p['entries']]==expected
+              ids.append(pid)
+          latest=api('/schedule')
+          assert expand(latest)==a and latest['base_playlist_id']==before['base_playlist_id']
+          b=a[:]
+          b[110:119]=ids
+          entries=[]
+          for i,p in enumerate(b):
+              if p is None: continue
+              if entries and i%24 and entries[-1]['playlist_id']==p and entries[-1]['slot']+entries[-1]['duration']==i: entries[-1]['duration']+=1
+              else: entries.append({'slot':i,'duration':1,'playlist_id':p})
+          api('/schedule','PATCH',{'base_playlist_id':before['base_playlist_id'],'entries':entries})
+          assert expand(api('/schedule'))==b
+          print('FRIDAY DANCE CLASSICS AKTIV',friday,'14-23 Uhr',n,'Moderationen')
+          PY
