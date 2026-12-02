@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T16:05:12+01:00",
+  "updated_at": "2026-12-02T19:40:12+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -52,6 +52,30 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Wohnhausbrand in Birkesdorf",
+        "summary": "Ein Brand in der Kopernikusstraße am 1. Dezember beschädigte ein Wohnhaus so stark, dass es derzeit nicht bewohnbar ist. Niemand wurde verletzt. Die Polizei untersucht die Ursache.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402193",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-02T12:05:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei sucht Lkw-Fahrer nach Unfall mit E-Scooter",
+        "summary": "Am Friedrich-Ebert-Platz wurde ein 42-jähriger E-Scooter-Fahrer bei einer Kollision mit einem Lkw leicht verletzt. Der Lkw-Fahrer fuhr weiter. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402192",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-02T12:05:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Senior am Dürener Hauptbahnhof bestohlen und verletzt",
+        "summary": "Ein Unbekannter entriss einem 74-Jährigen am Dienstag die Handtasche. Der Senior erlitt leichte Verletzungen. Die Kriminalpolizei sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402191",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-02T12:05:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Französische Austauschschüler besuchen Dürener Rathaus",
         "summary": "57 Jugendliche nehmen am Austausch zwischen dem Stiftischen Gymnasium und seiner Partnerschule in Lillebonne teil. Die Stadt empfing die Gruppe im Rathaus.",
@@ -186,30 +210,6 @@
         "url": "https://www.radiorur.de/artikel/cdu-und-spd-in-dueren-sparen-bauen-und-sicherheit-2817994",
         "source": "Radio Rur",
         "published_at": "2026-11-27T06:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Veterinäramt stellt Gerüchte über Tierkadaver richtig",
-        "summary": "Bei den an einem Feldweg in Arnoldsweiler gefundenen Kadavern handelt es sich laut Kreisveterinäramt um Füchse, nicht um Hunde. Die Umstände werden untersucht; die Stadt bittet darum, keine Gerüchte weiterzuverbreiten.",
-        "url": "https://www.radiorur.de/artikel/keine-hundeleichen-in-arnoldsweiler-am-feldweg-2817801",
-        "source": "Radio Rur",
-        "published_at": "2026-11-26T16:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Stadt Düren versteigert Fundsachen online",
-        "summary": "Seit Donnerstagabend läuft die Online-Versteigerung des städtischen Fundbüros mit Fahrrädern und weiteren Fundsachen. Die Preise sinken über zehn Tage; sperrige Gegenstände müssen vor Ort abgeholt werden.",
-        "url": "https://www.radiorur.de/artikel/fundsachen-online-auktion-der-stadt-dueren-2817488",
-        "source": "Radio Rur",
-        "published_at": "2026-11-26T14:22:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Fußgänger bei Unfall leicht verletzt",
-        "summary": "Ein 31-Jähriger wurde am Mittwoch auf der Fritz-Erler-Straße von einem Auto am Fuß verletzt. Nach ambulanter Behandlung konnte er das Krankenhaus verlassen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6398545",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-26T12:15:00+01:00",
         "priority": "normal"
       }
     ],
