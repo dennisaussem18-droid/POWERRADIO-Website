@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T02:29:35+01:00",
+  "updated_at": "2026-12-02T05:26:14+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -297,6 +297,14 @@
     ],
     "Aachen": [
       {
+        "title": "Aachener Zoll warnt vor unsicherem Silvesterfeuerwerk",
+        "summary": "Der Zoll warnt vor Feuerwerkskörpern aus dem Ausland und Online-Shops, die nicht den geltenden Sicherheitsstandards entsprechen. Verbraucher sollten auf eine gültige CE-Kennzeichnung achten. Nicht zugelassene Pyrotechnik kann beschlagnahmt werden und schwere Verletzungen verursachen.",
+        "url": "https://www.news.de/lokales/860235229/blaulicht-news-polizei-einsatz-aachen-01-12-26-zollbetrug-heute/1/",
+        "source": "news.de / Zoll",
+        "published_at": "2026-12-01T16:57:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Prozess um 31 mutmaßliche Straftaten in Aachen",
         "summary": "Am Landgericht Aachen begann am 1. Dezember ein Verfahren gegen einen 45-Jährigen. Das Gericht prüft unter anderem Vorwürfe der Körperverletzung und eine mögliche Unterbringung in einer psychiatrischen Einrichtung.",
         "url": "https://www.radiorur.de/artikel/prozessauftakt-in-aachen-um-31-straftaten-2821494",
@@ -446,14 +454,6 @@
         "url": "https://www.antenneac.de/artikel/nach-brand-eines-fahrzeugs-polizei-sucht-zeugen-2817294",
         "source": "Polizei Aachen / Antenne AC",
         "published_at": "2026-11-26T11:24:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Verletzte bei Unfall auf Kohlscheider Straße",
-        "summary": "Bei einem Unfall mit mehreren Autos wurden zwei Menschen verletzt und ins Krankenhaus gebracht. Zeitweise war die Fahrbahn stadteinwärts nur einspurig befahrbar.",
-        "url": "https://www.antenneac.de/artikel/unfall-auf-kohlscheider-strasse-2817213",
-        "source": "Antenne AC",
-        "published_at": "2026-11-26T11:19:00+01:00",
         "priority": "normal"
       }
     ]
