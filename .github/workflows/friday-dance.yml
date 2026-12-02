@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - run: pip install edge-tts
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
@@ -74,7 +73,6 @@ jobs:
           used=set()
           def base_title(t): return re.sub(r'\s*\([^)]*\)\s*$','',t).strip()
           for artist,title,vol,year in candidates:
-              if sum(x[0]['duration'] for x in songs)>=38000: break
               q=urllib.parse.urlencode({'artist':artist,'title':base_title(title),'type':'song'})
               try: result=api('/tracks?'+q)
               except Exception: continue
@@ -88,26 +86,6 @@ jobs:
               songs.append((x,vol,year))
           print('Verifizierte CD-Titel',len(songs),flush=True)
           assert sum(x[0]['duration'] for x in songs)>=32400,'Zu wenig Originalmusik; Sendeplan bleibt unveraendert'
-          def speech(script,n):
-              f=f'mod-{n}.mp3'
-              for attempt in range(5):
-                  p=subprocess.run(['edge-tts','--voice','de-DE-ConradNeural','--rate=+5%','--text',script,'--write-media',f],capture_output=True,timeout=180)
-                  if p.returncode==0 and os.path.exists(f) and os.path.getsize(f)>0: break
-                  time.sleep(15)
-              else: raise RuntimeError('Sprachproduktion fehlgeschlagen')
-              raw=subprocess.check_output(['curl','-sS','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-F',f'track=@{f};type=audio/mpeg','-F','private=true',root+'/tracks'])
-              tid=int(json.loads(raw)['id'])
-              for _ in range(90):
-                  try:
-                      x=lookup(tid)
-                      if x.get('private') is True: break
-                  except Exception: pass
-                  time.sleep(10)
-              else: raise RuntimeError('Upload fehlt')
-              api('/tracks/'+str(tid),'PATCH',{'title':f'Friday Dance Classics {friday} Moderation {n}','artist':'POWER RADIO','type':'moderation'})
-              x=lookup(tid)
-              assert x.get('type')=='moderation' and x.get('private')
-              return x
           specials=[lookup(t) for t in [1,19896219,19893862,19849290,20714962]]
           assert specials[0]['type']=='news' and all(x.get('own') for x in specials[1:])
           def expand(s):
@@ -118,20 +96,31 @@ jobs:
           before=api('/schedule')
           a=expand(before)
           names=catalog()
+          previous=set()
+          dance_ids={pid for title,pid in names.items() if title.startswith('POWER RADIO – Friday Dance Classics')}
+          for pid in set(a[110:119]) & dance_ids:
+              previous.update(e['track_id'] for e in api('/playlists/'+str(pid))['entries'])
+          familiar=[x for x in songs if x[0]['id'] in previous]
+          fresh=[x for x in songs if x[0]['id'] not in previous]
+          total=0
+          changed=0
+          def next_song():
+              global total,changed
+              queues=(fresh,familiar) if not previous or total%10 in (0,3,6) else (familiar,fresh)
+              for q in queues:
+                  if q:
+                      item=q.pop(0)
+                      total+=1
+                      changed+=int(item[0]['id'] not in previous)
+                      return item
+              raise RuntimeError('Zu wenig Musik')
           ids=[]
-          n=0
           for h in range(9):
               seq=specials[:2]
               secs=sum(x['duration'] for x in seq)
               count=0
               while secs<3600:
-                  x,vol,year=songs.pop(0)
-                  if count%3==0:
-                      n+=1
-                      context=f' aus dem Jahr {year}' if year.isdigit() else ''
-                      lines=[f'Hier ist POWER RADIO mit euren Friday Dance Classics. Wir holen die Fantasy Dance Hits Volume {vol}{context} zurück. Jetzt {x["artist"]} mit {x["title"]}.',f'Zeit für eine musikalische Erinnerung: Auf Fantasy Dance Hits Ausgabe {vol}{context} war dieser Titel vertreten. Viel Spaß mit {x["artist"]} und {x["title"]}.',f'Weiter geht unsere Dance Zeitreise. Aus Ausgabe {vol} der Fantasy Dance Hits kommt jetzt {x["title"]} von {x["artist"]}.']
-                      m=speech(lines[n%len(lines)],n)
-                      seq.append(m);secs+=m['duration']
+                  x,vol,year=next_song()
                   seq.append(x);secs+=x['duration'];count+=1
                   if count in (4,8,12):
                       j=specials[{4:2,8:4,12:3}[count]]
@@ -139,7 +128,7 @@ jobs:
               title=f'POWER RADIO – Friday Dance Classics {friday} Stunde {h+1} – '+os.environ['GITHUB_RUN_ID']
               pid=catalog().get(title)
               if not pid:
-                  api('/playlists','POST',{'title':title,'shuffled':False,'color':'#5E35B1','description':'Fantasy Dance Hits Original-CD-Musik und Moderation'})
+                  api('/playlists','POST',{'title':title,'shuffled':False,'color':'#5E35B1','description':'Fantasy Dance Hits Original-CD-Musik'})
                   pid=catalog()[title]
               path='/playlists/'+str(pid)
               expected=[x['id'] for x in seq]
@@ -149,6 +138,10 @@ jobs:
               p=api(path)
               assert not p['shuffled'] and p['duration']>=3600 and [x['track_id'] for x in p['entries']]==expected
               ids.append(pid)
+          print('Musiktitel',total,'Neue Titel',changed,'Austauschquote',round(100*changed/total,1),flush=True)
+          if previous: assert 0.25<=changed/total<=0.35,'Rotation ausserhalb Toleranz'
+          current=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+          assert current.date()<friday or (current.date()==friday and current.hour<14)
           latest=api('/schedule')
           assert expand(latest)==a and latest['base_playlist_id']==before['base_playlist_id']
           b=a[:]
@@ -160,5 +153,5 @@ jobs:
               else: entries.append({'slot':i,'duration':1,'playlist_id':p})
           api('/schedule','PATCH',{'base_playlist_id':before['base_playlist_id'],'entries':entries})
           assert expand(api('/schedule'))==b
-          print('FRIDAY DANCE CLASSICS AKTIV',friday,'14-23 Uhr',n,'Moderationen')
+          print('FRIDAY DANCE CLASSICS AKTIV',friday,'14-23 Uhr','ohne Moderation')
           PY
