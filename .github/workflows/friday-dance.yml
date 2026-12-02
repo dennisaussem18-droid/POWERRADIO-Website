@@ -2,7 +2,7 @@ name: POWER RADIO Friday Dance Classics
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 4 * * 5'
+    - cron: '17 4 * * 5'
   push:
     paths: ['.github/workflows/friday-dance.yml']
 permissions:
@@ -18,7 +18,7 @@ jobs:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,urllib.parse,random,re,time,subprocess,datetime,unicodedata
+          import os,json,urllib.request,urllib.parse,urllib.error,random,re,time,subprocess,datetime,unicodedata
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
           friday=now.date()+datetime.timedelta(days=(4-now.weekday())%7)
@@ -44,8 +44,14 @@ jobs:
           # MusicBrainz public release metadata, no audio downloads.
           def mb(path):
               req=urllib.request.Request('https://musicbrainz.org/ws/2/'+path,headers={'User-Agent':'PowerRadioEditorial/1.0 (https://laut.fm/powerradio)'})
-              time.sleep(1.2)
-              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+              for attempt in range(8):
+                  time.sleep(2 if attempt==0 else min(120,10*2**attempt))
+                  try:
+                      with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+                  except (urllib.error.URLError,TimeoutError) as e:
+                      if isinstance(e,urllib.error.HTTPError) and e.code not in (429,500,502,503,504): raise
+                      print('MusicBrainz Wiederholung',attempt+1,str(e),flush=True)
+              raise RuntimeError('MusicBrainz nach Wiederholungen nicht erreichbar')
           releases=mb('release?'+urllib.parse.urlencode({'query':'release:"Fantasy Dance Hits"','fmt':'json','limit':100}))['releases']
           volumes={}
           for r in releases:
