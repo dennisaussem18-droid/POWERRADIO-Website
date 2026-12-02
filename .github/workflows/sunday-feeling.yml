@@ -1,0 +1,176 @@
+name: POWER RADIO – Sunday Feeling
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 1,2 * * 0'
+permissions:
+  contents: read
+concurrency: sunday-feeling
+jobs:
+  rotation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,urllib.parse,re,random,unicodedata
+          from datetime import date,datetime,timedelta
+          from zoneinfo import ZoneInfo
+          now=datetime.now(ZoneInfo('Europe/Berlin'))
+          if os.environ['EVENT']=='schedule' and (now.weekday()!=6 or now.hour!=3): raise SystemExit(0)
+          target=now.date()+timedelta(days=(6-now.weekday())%7)
+          cycle=target.isoformat()
+          rng=random.Random('sunday-'+cycle)
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def catalog():
+              return {x['id']:x['title'] for x in records(api('/playlists')) if isinstance(x.get('id'),int) and x.get('title')}
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert a[i] is None
+                      a[i]=e['playlist_id']
+              return a
+          def tracks(pid): return [e['track_id'] for e in api('/playlists/'+str(pid))['entries']]
+          def norm(s): return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode())
+          names=catalog()
+          s=api('/schedule')
+          before=expand(s)
+          slots=list(range(150,154))
+          active={before[i] for i in slots}
+          prefix=f'POWER RADIO – Sunday Feeling {cycle} – '
+          if os.environ['EVENT']=='schedule' and all(names.get(p,'').startswith(prefix) for p in active): raise SystemExit(0)
+          previous=list(dict.fromkeys(t for p in sorted(p for p in active if names.get(p,'').startswith('POWER RADIO – Sunday Feeling')) for t in tracks(p)))
+          pool=set(previous)
+          for pid,title in names.items():
+              if re.search(r'karneval|schlager|hörspiel|test|live|krimi|ballermann',title,re.I): continue
+              pool.update(tracks(pid))
+          specials=[1,19896219,19893862,19849290,20551604,20714962]
+          pool.update(specials)
+          meta={}
+          ids=sorted(pool)
+          for i in range(0,len(ids),30):
+              wanted=set(ids[i:i+30])
+              for x in records(api('/tracks/'+','.join(map(str,ids[i:i+30])))):
+                  if x.get('id') in wanted: meta[x['id']]=x
+          assert all(t in meta for t in specials)
+          assert meta[1]['type']=='news' and all(meta[t].get('own') for t in specials[1:])
+          def allowed(t):
+              x=meta.get(t,{})
+              g=str(x.get('genre',''))
+              a=str(x.get('artist',''))
+              title=str(x.get('title',''))
+              return x.get('type')=='song' and 120<=x.get('duration',0)<=420 and not x.get('private') and (t==3635754 or not re.search(r'schlager|karneval|volksmusik|ballermann|fasching|apres|après|party|hardstyle|hardcore|techno|metal|trance|hard rock|dance',g,re.I)) and not re.search(r'brings|höhner|cat ballou|kasalla|klüngelköpp|paveier|bläck fööss|helene fischer|mickie krause|jürgen drews|querbeat|domstürmer|buddy|loona|scooter',a,re.I) and not re.search(r'\(live|\bunplugged\b|\blive at\b|ballermann|partymix|party mix',title,re.I)
+          def key(t): return (norm(meta[t].get('artist')),norm(meta[t].get('title')))
+          old=[t for t in previous if allowed(t)]
+          fresh=[t for t in ids if t not in previous and allowed(t) and re.search(r'pop|rock|soul|funk|rnb|80|90|70',str(meta[t].get('genre','')),re.I)]
+          artists="Fleetwood Mac|Elton John|Phil Collins|Simply Red|Sade|George Michael|Sting|Toto|Billy Joel|Lionel Richie|Norah Jones|Adele|Ed Sheeran|Coldplay|James Blunt|Dido|Tracy Chapman|Roxette|Tina Turner|Annie Lennox|Seal|Michael Buble|John Mayer|Jack Johnson|Katie Melua|Jason Mraz|Alicia Keys|Bruno Mars|Teddy Swims|Benson Boone|Lewis Capaldi|James Morrison|Keane|Snow Patrol|The Corrs|Sheryl Crow|Crowded House|Bryan Adams|Rod Stewart|Carpenters|Bee Gees|George Ezra|OneRepublic|Harry Styles|Taylor Swift".split('|')
+          rng.shuffle(artists)
+          known={key(t) for t in meta}
+          library=[]
+          for artist in artists:
+              if len(library)>=35: break
+              try:
+                  result=api('/tracks?'+urllib.parse.urlencode({'artist':artist,'type':'song'}))
+              except Exception as e:
+                  print('Suchfehler',artist,str(e))
+                  continue
+              matches=[x for x in records(result) if isinstance(x.get('id'),int) and norm(x.get('artist'))==norm(artist)]
+              rng.shuffle(matches)
+              added=0
+              for x in matches:
+                  t=x['id']
+                  if t in meta: continue
+                  meta[t]=x
+                  if not allowed(t) or key(t) in known: continue
+                  known.add(key(t))
+                  library.append(t)
+                  added+=1
+                  if added>=3 or len(library)>=35: break
+          assert len(library)>=20, 'Zu wenige neue Bibliothekstitel'
+          rng.shuffle(old)
+          rng.shuffle(fresh)
+          rng.shuffle(library)
+          fresh.extend(library)
+          library_set=set(library)
+          library_count=0
+          used=set()
+          blocks=[]
+          changed=0
+          total=0
+          for h in range(4):
+              seq=[1,19896219]
+              seconds=sum(meta[t]['duration'] for t in seq)
+              n=0
+              while seconds<3600:
+                  queues=[fresh,old] if total%10 in (0,3,6) else [old,fresh]
+                  t=None
+                  for q in queues:
+                      while q:
+                          v=q.pop()
+                          if key(v) not in used:
+                              t=v
+                              break
+                      if t is not None: break
+                  assert t is not None
+                  used.add(key(t))
+                  seq.append(t)
+                  seconds+=meta[t]['duration']
+                  total+=1
+                  changed+=t not in previous
+                  library_count+=t in library_set
+                  n+=1
+                  j={3:19893862,6:20714962,9:19849290,12:20551604}.get(n)
+                  if j:
+                      seq.append(j)
+                      seconds+=meta[j]['duration']
+              blocks.append(seq)
+          if previous: assert 0.25<=changed/total<=0.35
+
+          print('Neue Bibliothekstitel im Programm:',library_count)
+          print('Austauschquote',round(100*changed/total,1),'Prozent')
+          new=[]
+          for h,seq in enumerate(blocks):
+              title=prefix+f'Stunde {h+1} – '+os.environ['RUN_ID']
+              existing={v:k for k,v in catalog().items()}
+              pid=existing.get(title)
+              if not pid:
+                  api('/playlists','POST',{'title':title,'color':'#E6A23C','description':'POWER RADIO Sunday Feeling','shuffled':False})
+                  pid={v:k for k,v in catalog().items()}[title]
+              path='/playlists/'+str(pid)
+              actual=tracks(pid)
+              assert actual==seq[:len(actual)]
+              for t in seq[len(actual):]: api(path,'POST',{'track_id':t})
+              p=api(path)
+              assert tracks(pid)==seq and p['duration']>=3600 and p['shuffled'] is False
+              new.append(pid)
+          current=datetime.now(ZoneInfo('Europe/Berlin'))
+          assert current.date()<target or (current.date()==target and current.hour<6)
+          latest=api('/schedule')
+          assert expand(latest)==before and latest['base_playlist_id']==s['base_playlist_id']
+          after=before[:]
+          for i in slots: after[i]=new[i%24-6]
+          entries=[]
+          for i,p in enumerate(after):
+              if p is None: continue
+              if entries and i%24 and entries[-1]['playlist_id']==p and entries[-1]['slot']+entries[-1]['duration']==i: entries[-1]['duration']+=1
+              else: entries.append({'playlist_id':p,'slot':i,'duration':1})
+          api('/schedule','PATCH',{'base_playlist_id':s['base_playlist_id'],'entries':entries})
+          v=api('/schedule')
+          assert expand(v)==after and v['base_playlist_id']==s['base_playlist_id']
+          print('SUNDAY FEELING AKTIV – Sonntag 06-10 Uhr; Original erhalten')
+          PY
