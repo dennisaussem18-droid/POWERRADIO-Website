@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T19:40:12+01:00",
+  "updated_at": "2026-12-02T23:52:54+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -74,6 +74,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6402191",
         "source": "Polizei Düren",
         "published_at": "2026-12-02T12:05:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Powervolleys verlieren in Halle",
+        "summary": "Die SWD Powervolleys Düren unterlagen den Volley Goats Mitteldeutschland am Dienstag mit 2:3 nach Sätzen. Es war ihre zweite Saisonniederlage.",
+        "url": "https://www.radiorur.de/artikel/powervolleys-kassieren-zweite-niederlage-der-saison-2822118",
+        "source": "Radio Rur",
+        "published_at": "2026-12-02T08:17:00+01:00",
         "priority": "normal"
       },
       {
@@ -202,14 +210,6 @@
         "url": "https://www.news.de/lokales/860223559/blaulicht-news-polizei-einsatz-dueren-27-11-26-verkehrsunfall-in-dueren-heute/1/",
         "source": "news.de / Polizei Düren",
         "published_at": "2026-11-27T10:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "CDU und SPD beraten Sparmaßnahmen für Düren",
-        "summary": "Die Ratskoalition diskutiert höhere kommunale Gebühren und mögliche Immobilienverkäufe angesichts der angespannten Haushaltslage. Zugleich plant sie rund 600 neue Wohnungen und wünscht mehr Polizeipräsenz am Bahnhof.",
-        "url": "https://www.radiorur.de/artikel/cdu-und-spd-in-dueren-sparen-bauen-und-sicherheit-2817994",
-        "source": "Radio Rur",
-        "published_at": "2026-11-27T06:58:00+01:00",
         "priority": "normal"
       }
     ],
