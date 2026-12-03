@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: power-vormittag-full
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   pilot:
     runs-on: ubuntu-latest
@@ -46,7 +46,9 @@ jobs:
           if playlists(): raise SystemExit('Dated edition already exists; inspect it before retrying')
           import re,unicodedata,urllib.parse
           edition=json.load(open('radio/vormittag-edition.json',encoding='utf-8'))
-          assert edition['date']==day, 'Missing fresh daily editorial input; existing schedule preserved'
+          if edition['date']!=day:
+              print('FRESH EDITORIAL INPUT PENDING',day,'existing schedule preserved; no production performed')
+              raise SystemExit(0)
           def track(tid):
               matches=[x for x in records(api(base+'/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x]
               assert len(matches)==1,'Track metadata ambiguous'
@@ -151,20 +153,31 @@ jobs:
               if total<=target-1 and (best is None or total>best[0]): best=(total,chosen,keep,new)
           assert best is not None and target-120<=best[0]<target,'Cannot fill four-hour window safely'
           seconds,chosen,kept,new=best
-          # Spread decades and avoid back-to-back appearances by the same artist.
-          rng.shuffle(chosen)
-          ordered=[]
-          while chosen:
-              last=norm(ordered[-1]['artist']) if ordered else None
-              year=str(ordered[-1].get('release_year') or ordered[-1].get('releaseyear') or '') if ordered else ''
-              era=int(year)//10 if year.isdigit() else None
-              options=[x for x in chosen if norm(x['artist'])!=last]
-              assert options,'Cannot separate repeated artists'
+          # Treat featured credits as the same artist and keep the sequence feasible.
+          def order_music(chosen,rng):
+              chosen=chosen.copy()
+              rng.shuffle(chosen)
+              ordered=[]
               def decade(x):
                   y=str(x.get('release_year') or x.get('releaseyear') or '')
                   return int(y)//10 if y.isdigit() else None
-              alternate=[x for x in options if decade(x)!=era]
-              x=rng.choice(alternate or options);ordered.append(x);chosen.remove(x)
+              while chosen:
+                  last=identity(ordered[-1])[0] if ordered else None
+                  era=decade(ordered[-1]) if ordered else None
+                  options=[x for x in chosen if identity(x)[0]!=last]
+                  assert options,'Cannot separate repeated artists'
+                  counts={}
+                  for x in chosen:
+                      artist=identity(x)[0]
+                      counts[artist]=counts.get(artist,0)+1
+                  highest=max(counts[identity(x)[0]] for x in options)
+                  balanced=[x for x in options if counts[identity(x)[0]]==highest]
+                  alternate=[x for x in balanced if decade(x)!=era]
+                  x=rng.choice(alternate or balanced)
+                  ordered.append(x)
+                  chosen.remove(x)
+              return ordered
+          ordered=order_music(chosen,rng)
           selected=[x['id'] for x in ordered]
           print('MUSIC VERIFIED retained',kept,'new',new,'ratio',round(kept/len(selected),3),'music seconds',seconds)
           for i,m in enumerate(mods):
