@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T19:57:43+01:00",
+  "updated_at": "2026-12-03T22:12:46+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -52,6 +52,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Mofafahrer bei Unfall verletzt – Polizei sucht Zeugen",
+        "summary": "Ein 17-jähriger Mofafahrer stürzte am Dienstag auf der Josef-Schregel-Straße in Düren und verletzte sich. Die Polizei sucht Zeugen, darunter eine Frau, die dem Jugendlichen nach dem Unfall half.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403218",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-03T13:10:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Raub am Hauptbahnhof: Polizei sucht Zeugen",
         "summary": "Ein 36-jähriger Mann aus Jülich wurde am Mittwoch am Dürener Hauptbahnhof schwer verletzt und um 1.200 Euro beraubt. Die Kriminalpolizei bittet um Hinweise.",
@@ -202,14 +210,6 @@
         "url": "https://www.radiorur.de/artikel/lkw-fahrer-beschaedigt-autos-auf-parkplatz-in-dueren-2820364",
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:12:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren für Familienarbeit ausgezeichnet",
-        "summary": "Das Bundesfamilienministerium hat das lokale Familienbündnis des Kreises Düren ausgezeichnet. Seit 2008 vernetzt die Initiative Vereine, Verwaltung und weitere Partner und unterstützt Familien unter anderem mit Beratungsangeboten.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-fuer-engagement-fuer-familien-geehrt-2819866",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T07:14:00+01:00",
         "priority": "normal"
       }
     ],
