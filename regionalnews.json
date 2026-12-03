@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02T23:52:54+01:00",
+  "updated_at": "2026-12-03T05:33:48+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -52,6 +52,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Neuer Mietspiegel für Düren ab Januar 2027",
+        "summary": "Die Fortschreibung des Mietspiegels ergibt einen durchschnittlichen Anstieg der erfassten Mieten um 3,9 Prozent. Der Median steigt um 4,9 Prozent. Die neuen Unterlagen und ein aktualisierter Mietspiegelrechner sollen im Januar 2027 vorliegen.",
+        "url": "https://dn-news.de/dueren/2026/12/02/neuer-mietspiegel-fuer-dueren-so-stark-steigen-die-mieten/",
+        "source": "DN-News",
+        "published_at": "2026-12-02T19:20:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Wohnhausbrand in Birkesdorf",
         "summary": "Ein Brand in der Kopernikusstraße am 1. Dezember beschädigte ein Wohnhaus so stark, dass es derzeit nicht bewohnbar ist. Niemand wurde verletzt. Die Polizei untersucht die Ursache.",
@@ -202,14 +210,6 @@
         "url": "https://www.radiorur.de/artikel/task-force-dueren-kontrolliert-schrottimmobilien-2818624",
         "source": "Radio Rur",
         "published_at": "2026-11-27T14:41:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei beschlagnahmt Führerschein nach gefährlichen Fahrmanövern",
-        "summary": "Die Polizei Düren berichtet von erheblichen Geschwindigkeitsüberschreitungen und gefährlichen Fahrmanövern auf der B56 und im Stadtgebiet. Der Führerschein des Fahrers wurde beschlagnahmt.",
-        "url": "https://www.news.de/lokales/860223559/blaulicht-news-polizei-einsatz-dueren-27-11-26-verkehrsunfall-in-dueren-heute/1/",
-        "source": "news.de / Polizei Düren",
-        "published_at": "2026-11-27T10:38:00+01:00",
         "priority": "normal"
       }
     ],
