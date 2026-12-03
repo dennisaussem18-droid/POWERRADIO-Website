@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T05:33:48+01:00",
+  "updated_at": "2026-12-03T12:52:59+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -52,6 +52,22 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Raub am Hauptbahnhof: Polizei sucht Zeugen",
+        "summary": "Ein 36-jähriger Mann aus Jülich wurde am Mittwoch am Dürener Hauptbahnhof schwer verletzt und um 1.200 Euro beraubt. Die Kriminalpolizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402972",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-03T11:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Einbruch in Gewerbegebäude an der Glashüttenstraße",
+        "summary": "Unbekannte stahlen in der Nacht zum Mittwoch Computer aus einem Gewerbegebäude. Die Polizei sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402971",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-03T11:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Neuer Mietspiegel für Düren ab Januar 2027",
         "summary": "Die Fortschreibung des Mietspiegels ergibt einen durchschnittlichen Anstieg der erfassten Mieten um 3,9 Prozent. Der Median steigt um 4,9 Prozent. Die neuen Unterlagen und ein aktualisierter Mietspiegelrechner sollen im Januar 2027 vorliegen.",
@@ -195,25 +211,25 @@
         "source": "Radio Rur",
         "published_at": "2026-11-29T13:42:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei meldet Trunkenheitsfahrt und Unfallflucht",
-        "summary": "Die Polizei kontrollierte am Freitagabend einen Autofahrer ohne erforderliche Fahrerlaubnis mit über zwei Promille. Später kam es in Birkesdorf zu einem Verkehrsunfall mit Personenschaden und anschließender Unfallflucht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6399668",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-28T09:48:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Stadt untersagt Nutzung einer Problemimmobilie",
-        "summary": "Bei einer Kontrolle stellte die Dürener Task Force erhebliche Brandschutzmängel, Schimmel und Müllablagerungen fest. Für große Teile des Hauses wurde die Nutzung untersagt. 28 Bewohner, darunter 14 Kinder, sind bereits in städtischen Unterkünften untergebracht. Der Vermieter soll die Mängel beseitigen.",
-        "url": "https://www.radiorur.de/artikel/task-force-dueren-kontrolliert-schrottimmobilien-2818624",
-        "source": "Radio Rur",
-        "published_at": "2026-11-27T14:41:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Zwei Leichtverletzte bei Unfall nahe Welldorf",
+        "summary": "Am Mittwoch kollidierten zwei Autos an der Einmündung B55/L213. Beide Fahrer wurden laut Polizei leicht verletzt und ins Krankenhaus gebracht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402973",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-03T11:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Verdächtige nach Ladendiebstahl festgenommen",
+        "summary": "Nach einem Parfumdiebstahl im Wert von rund 1.200 Euro erkannte ein Filialleiter zwei Verdächtige wieder. Die Polizei nahm sie vorläufig fest.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6402975",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-03T11:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "10,6 Millionen Euro für den Hambach Loop",
         "summary": "Bund und Land fördern die ersten Abschnitte des Rad- und Wanderwegenetzes rund um den Tagebau Hambach. Jülich gehört zu den sechs beteiligten Kommunen. Bis 2029 sollen rund 23 Kilometer entstehen; der Baustart ist ab 2028 vorgesehen.",
@@ -285,17 +301,17 @@
         "source": "Polizei Düren",
         "published_at": "2026-11-27T09:58:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei stellt alkoholisierten Autofahrer",
-        "summary": "Nach einem Zeugenhinweis kontrollierte die Polizei einen 63-Jährigen. Der Atemalkoholtest ergab 2,04 Promille. Sein Führerschein wurde sichergestellt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6398546",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-26T12:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Bundespolizei vollstreckt Untersuchungshaftbefehl",
+        "summary": "Bei einer Kontrolle auf der A4 nach der Einreise aus den Niederlanden nahm die Bundespolizei einen 34-Jährigen aufgrund eines Untersuchungshaftbefehls wegen Wohnungseinbruchdiebstahls fest.",
+        "url": "https://www.presseportal.de/blaulicht/pm/70116/6402727",
+        "source": "Bundespolizei",
+        "published_at": "2026-12-03T08:52:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Pfandringe für öffentliche Mülleimer geplant",
         "summary": "Die Aachener Ratskoalition möchte Vorschläge des Bürgerrats für mehr Sauberkeit umsetzen. An stark frequentierten Orten sollen Pfandflaschen künftig neben öffentlichen Abfallbehältern abgestellt werden können.",
@@ -446,14 +462,6 @@
         "url": "https://www.antenneac.de/artikel/demo-gegen-die-plaene-der-bundeswehr-in-der-beverau-2818004",
         "source": "Antenne AC",
         "published_at": "2026-11-27T07:07:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Quellenhof unter Deutschlands besten Stadthotels",
-        "summary": "Das Aachener Parkhotel zählt im Ranking der 101 besten Hotels Deutschlands zu neun ausgezeichneten Häusern in der Kategorie Luxury City Hotels.",
-        "url": "https://www.antenneac.de/artikel/quellenhof-zaehlt-zu-deutschlands-besten-stadthotels-2817677",
-        "source": "Antenne AC",
-        "published_at": "2026-11-26T15:42:00+01:00",
         "priority": "normal"
       }
     ]
