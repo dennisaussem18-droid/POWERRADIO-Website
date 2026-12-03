@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T16:12:55+01:00",
+  "updated_at": "2026-12-03T19:57:43+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -313,6 +313,14 @@
     ],
     "Aachen": [
       {
+        "title": "Fußgänger bei Busunfall in Aachen schwer verletzt",
+        "summary": "Auf der Jülicher Straße wurde am Donnerstag ein 34-jähriger Fußgänger von einem Linienbus erfasst und schwer verletzt. Laut Polizei besteht keine Lebensgefahr mehr. Die zeitweiligen Straßensperrungen wurden gegen 18:40 Uhr aufgehoben.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6403472",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-03T19:07:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Bundespolizei vollstreckt Untersuchungshaftbefehl",
         "summary": "Bei einer Kontrolle auf der A4 nach der Einreise aus den Niederlanden nahm die Bundespolizei einen 34-Jährigen aufgrund eines Untersuchungshaftbefehls wegen Wohnungseinbruchdiebstahls fest.",
         "url": "https://www.presseportal.de/blaulicht/pm/70116/6402727",
@@ -462,14 +470,6 @@
         "url": "https://www.antenneac.de/artikel/alemannia-auswaerts-gegen-saarbruecken-2818056",
         "source": "Antenne AC",
         "published_at": "2026-11-27T08:47:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Demonstration gegen Bundeswehr-Ausbau in der Beverau",
-        "summary": "Die Bürgerinitiative Eselsweg retten ruft für Samstag um 14 Uhr zu einer Demonstration auf. Sie beginnt am Neumarkt und führt über die Erzbergerallee zur Beverau.",
-        "url": "https://www.antenneac.de/artikel/demo-gegen-die-plaene-der-bundeswehr-in-der-beverau-2818004",
-        "source": "Antenne AC",
-        "published_at": "2026-11-27T07:07:00+01:00",
         "priority": "normal"
       }
     ]
