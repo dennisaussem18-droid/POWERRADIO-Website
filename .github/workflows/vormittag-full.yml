@@ -26,6 +26,11 @@ jobs:
           from zoneinfo import ZoneInfo
           now=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
           day=now.date().isoformat()
+          def window_policy(weekday):
+              return 10,(2 if weekday==4 else 4)
+          slot_start_hour,slot_hours=window_policy(now.weekday())
+          slot_end_hour=slot_start_hour+slot_hours
+          window_seconds=slot_hours*3600
           if now.hour>=10: raise SystemExit('Production window closed; existing schedule preserved')
           base='/stations/1687'
           token=os.environ['LAUTFM_TOKEN']
@@ -40,6 +45,13 @@ jobs:
                   for v in o.values(): yield from records(v)
               elif isinstance(o,list):
                   for v in o: yield from records(v)
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert a[i] is None
+                      a[i]=e['playlist_id']
+              return a
           title='POWER RADIO – Der Vormittag '+day+' (Redaktion 2)'
           def playlists():
               return [x for x in records(api(base+'/playlists')) if x.get('title')==title and x.get('id')]
@@ -67,6 +79,14 @@ jobs:
           def valid(x):
               return not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
           all_lists=list(records(api(base+'/playlists')))
+          names={x['id']:x['title'] for x in all_lists if isinstance(x.get('id'),int) and x.get('title')}
+          owned={556384}|{pid for pid,name in names.items() if name.startswith('POWER RADIO – Der Vormittag ')}
+          preview=expand(api(base+'/schedule'))
+          preview_start=now.weekday()*24+slot_start_hour
+          print('MORNING WINDOW PREFLIGHT',day,f'{slot_start_hour}-{slot_end_hour}',[(preview[i],names.get(preview[i],'')) for i in range(preview_start,preview_start+slot_hours)],flush=True)
+          if now.weekday()==4:
+              print('FRIDAY PROTECTED BEFORE',[(preview[i],names.get(preview[i],'')) for i in range(now.weekday()*24+12,now.weekday()*24+14)],flush=True)
+          assert all(preview[i] in owned for i in range(preview_start,preview_start+slot_hours)), 'Unexpected morning schedule; no production or overwrite'
           previous=[p for p in all_lists if isinstance(p.get('id'),int) and str(p.get('title','')).startswith('POWER RADIO – Der Vormittag ') and re.search(r'\d{4}-\d{2}-\d{2}',p['title']) and re.search(r'\d{4}-\d{2}-\d{2}',p['title']).group()<day]
           previous.sort(key=lambda p:p['title'],reverse=True)
           previous_id=edition.get('previous_playlist_id') or (previous[0]['id'] if previous else 556384)
@@ -127,7 +147,7 @@ jobs:
               mods.append(tid)
               print('MODERATION VOICE VERIFIED',i+1,voice,tid,flush=True)
           if len(set(mods))!=len(scripts) or set(mods)&set(prior_ids): raise SystemExit('Moderationen nicht neu oder nicht eindeutig')
-          api(base+'/playlists','POST',{'title':title,'description':'Vier Stunden mit Alex und Lisa, feste Reihenfolge','shuffled':False,'color':'#F59E0B'})
+          api(base+'/playlists','POST',{'title':title,'description':f'{slot_hours} Stunden mit Alex und Lisa, {slot_start_hour}-{slot_end_hour} Uhr, feste Reihenfolge','shuffled':False,'color':'#F59E0B'})
           p=playlists()
           if len(p)!=1: raise SystemExit('Playlist nicht eindeutig')
           path=base+'/playlists/'+str(p[0]['id'])
@@ -136,22 +156,23 @@ jobs:
           assert all(x.get('private') is True and x.get('type')=='moderation' and x.get('duration',0)>0 for x in mod_tracks), 'Private moderation verification failed'
           mod_seconds=sum(x['duration'] for x in mod_tracks)
           ad_seconds=sum(x['duration'] for x in advertising)
-          target=14400-mod_seconds-ad_seconds
+          target=window_seconds-mod_seconds-ad_seconds
           print('PRIVATE MODERATIONS VERIFIED',len(mod_tracks),'duration',mod_seconds)
 
           # Choose a set with ~60% retained songs and ~40% genuinely new songs.
           rng=random.Random(day)
           best=None
           for _ in range(24000):
-              count=rng.randint(54,68)
-              keep=round(count*.60);new=count-keep
+              count=rng.randint(30,34) if slot_hours==2 else rng.randint(54,68)
+              keep=min(round(count*.60),len(old));new=count-keep
+              if keep/count<.55: continue
               if keep>len(old) or new>len(fresh): continue
               chosen=rng.sample(old,keep)+rng.sample(fresh,new)
               if not any(key(x) in chartkeys for x in chosen): continue
               if not any(key(x) in modern_chartkeys for x in chosen): continue
               total=sum(x['duration'] for x in chosen)
               if total<=target-1 and (best is None or total>best[0]): best=(total,chosen,keep,new)
-          assert best is not None and target-120<=best[0]<target,'Cannot fill four-hour window safely'
+          assert best is not None and target-120<=best[0]<target,'Cannot fill broadcast window safely'
           seconds,chosen,kept,new=best
           # Treat featured credits as the same artist and keep the sequence feasible.
           def order_music(chosen,rng):
@@ -179,23 +200,28 @@ jobs:
               return ordered
           ordered=order_music(chosen,rng)
           selected=[x['id'] for x in ordered]
+          assert len(selected)>=len(mods), 'Each moderation needs a music block'
           print('MUSIC VERIFIED retained',kept,'new',new,'ratio',round(kept/len(selected),3),'music seconds',seconds)
           for i,m in enumerate(mods):
               a=i*len(selected)//len(mods)
               b=(i+1)*len(selected)//len(mods)
               if i==len(mods)-1: expected.extend([*selected[a:b],m])
               else: expected.extend([m,*selected[a:b]])
-          # Preserve the verified RegioSnack advertising without exceeding four hours.
-          metadata={x['id']:x for x in ordered+mod_tracks+advertising}
-          for spot in advertising:
+          # Keep the spot near minute twenty, including the shorter Friday edition.
+          def advertising_position(order,metadata):
               elapsed=0
               positions=[]
-              for i,tid in enumerate(expected[:-1]):
+              for i,tid in enumerate(order[:-1]):
                   elapsed+=metadata[tid]['duration']
-                  if metadata[tid].get('type')=='song' and metadata[expected[i+1]].get('type')=='song' and 300<=elapsed<=1800:
-                      positions.append((abs(elapsed-1200),i+1,elapsed))
+                  if metadata[tid].get('type')=='song' and 300<=elapsed<=1800:
+                      priority=0 if metadata[order[i+1]].get('type')=='song' else 1
+                      positions.append((priority,abs(elapsed-1200),i+1,elapsed))
               assert positions, 'No safe advertising position; previous programme retained'
-              _,position,elapsed=min(positions)
+              _,_,position,elapsed=min(positions)
+              return position,elapsed
+          metadata={x['id']:x for x in ordered+mod_tracks+advertising}
+          for spot in advertising:
+              position,elapsed=advertising_position(expected,metadata)
               expected.insert(position,spot['id'])
               print('ADVERTISING ORDER VERIFIED',spot['id'],'offset',elapsed,'duration',spot['duration'])
           assert len(expected)==len(set(expected)), 'Duplicate track IDs'
@@ -204,24 +230,17 @@ jobs:
           print('PILOT',actual['id'],'Dauer',actual.get('duration'),'Shuffle',actual.get('shuffled'))
           print('SOLL',expected,'IST',[x['track_id'] for x in actual['entries']])
           if actual.get('shuffled') is not False or [x['track_id'] for x in actual['entries']]!=expected: raise SystemExit('Reihenfolge nicht bestaetigt')
-          if not 14280<=actual.get('duration',0)<14400: raise SystemExit('Spielzeit ausserhalb Toleranz')
+          if not window_seconds-120<=actual.get('duration',0)<window_seconds: raise SystemExit('Spielzeit ausserhalb Toleranz')
           assert abs(actual['duration']-(seconds+mod_seconds+ad_seconds))<=2, 'Duration disagrees with resolved metadata'
-          print('Reihenfolge und Spielzeit unter vier Stunden bestaetigt')
+          print('Reihenfolge und Spielzeit fuer Sendefenster bestaetigt')
           print('VERIFIED TRACKS',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],duration=x['duration']) for x in ordered],ensure_ascii=False))
-          def expand(s):
-              a=[None]*168
-              for e in s['entries']:
-                  for i in range(e['slot'],e['slot']+e['duration']):
-                      assert a[i] is None
-                      a[i]=e['playlist_id']
-              return a
           current=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
           assert current.date()==now.date() and current.hour<10, 'Too late; previous schedule retained'
           old=api(base+'/schedule');a=expand(old);b=a.copy()
-          start=current.weekday()*24+10
+          start=current.weekday()*24+slot_start_hour
           known={556384}|{x['id'] for x in records(api(base+'/playlists')) if isinstance(x.get('id'),int) and str(x.get('title','')).startswith('POWER RADIO – Der Vormittag ')}
-          assert all(a[i] in known for i in range(start,start+4)), 'Unexpected schedule; no overwrite'
-          for i in range(start,start+4): b[i]=actual['id']
+          assert all(a[i] in known for i in range(start,start+slot_hours)), 'Unexpected schedule; no overwrite'
+          for i in range(start,start+slot_hours): b[i]=actual['id']
           entries=[]
           for i,v in enumerate(b):
               if v is None: continue
@@ -233,6 +252,10 @@ jobs:
           confirmed=api(base+'/schedule')
           if expand(confirmed)!=b or confirmed.get('base_playlist_id')!=old['base_playlist_id']:
               raise SystemExit('Schedule verification failed; manual inspection required; no further changes')
-          assert all(expand(confirmed)[i]==a[i] for i in range(168) if i not in range(start,start+4))
-          print('VERIFIED DAILY SHOW',day,actual['id'],'10-14; other slots unchanged')
+          assert all(expand(confirmed)[i]==a[i] for i in range(168) if i not in range(start,start+slot_hours))
+          if current.weekday()==4:
+              protected_start=current.weekday()*24+12
+              assert expand(confirmed)[protected_start:protected_start+2]==a[protected_start:protected_start+2], 'Friday countdown changed'
+              print('FRIDAY COUNTDOWN PRESERVED',a[protected_start:protected_start+2],'12-14')
+          print('VERIFIED DAILY SHOW',day,actual['id'],f'{slot_start_hour}-{slot_end_hour}; other slots unchanged')
           PY
