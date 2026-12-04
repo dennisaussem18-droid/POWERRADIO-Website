@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-03T22:12:46+01:00",
+  "updated_at": "2026-12-04T01:29:57+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -329,6 +329,14 @@
         "priority": "normal"
       },
       {
+        "title": "Fußgängerfurt an der Mozartstraße gesperrt",
+        "summary": "Die Stadt Aachen sperrt die Fußgängerfurt an der Kreuzung Mozartstraße, Reumontstraße und Südstraße wegen einer defekten Ampel. Die Anlage soll voraussichtlich bis Ende der kommenden Woche erneuert werden. Der Busverkehr ist nicht betroffen.",
+        "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/031226-mozartstrasse-fussgaengerampel-defekt/",
+        "source": "Stadt Aachen",
+        "published_at": "2026-12-03T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Pfandringe für öffentliche Mülleimer geplant",
         "summary": "Die Aachener Ratskoalition möchte Vorschläge des Bürgerrats für mehr Sauberkeit umsetzen. An stark frequentierten Orten sollen Pfandflaschen künftig neben öffentlichen Abfallbehältern abgestellt werden können.",
         "url": "https://www.antenneac.de/artikel/aachen-soll-sauberer-werden-2822026",
@@ -462,14 +470,6 @@
         "url": "https://www.antenneac.de/artikel/staedteregion-und-dg-zur-maut-in-belgien-2818073",
         "source": "Antenne AC",
         "published_at": "2026-11-27T09:08:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alemannia tritt in Saarbrücken an",
-        "summary": "Am Samstag spielt Alemannia Aachen beim punktgleichen 1. FC Saarbrücken. Anstoß ist um 14 Uhr. Rund 1.700 Aachener Fans reisen mit.",
-        "url": "https://www.antenneac.de/artikel/alemannia-auswaerts-gegen-saarbruecken-2818056",
-        "source": "Antenne AC",
-        "published_at": "2026-11-27T08:47:00+01:00",
         "priority": "normal"
       }
     ]
