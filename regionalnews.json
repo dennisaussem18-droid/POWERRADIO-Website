@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T01:29:57+01:00",
+  "updated_at": "2026-12-04T04:39:10+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -82,6 +82,14 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/46-einrichtungen-und-vereine-erhalten-insgesamt-46000-euro",
         "source": "Stadt Düren",
         "published_at": "2026-12-03T07:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Neue Liniennummern bei der Rurtalbahn ab 13. Dezember",
+        "summary": "Zum Fahrplanwechsel wird die bisherige RB 21 Süd zwischen Düren und Heimbach zur RB 23. Die Verbindung über Jülich nach Linnich behält die Nummer RB 21. Der neue Verkehrsvertrag sichert den Betrieb zunächst bis 2037.",
+        "url": "https://www.dueren-magazin.de/22432-dueren-neue-liniennummern-fuer-die-rurtalbahn-aus-rb-21-nord-und-rb-21-sued-werden-rb-21-und-rb-23",
+        "source": "Düren-Magazin / Rurtalbahn GmbH",
+        "published_at": "2026-12-03T00:00:00+01:00",
         "priority": "normal"
       },
       {
@@ -203,14 +211,6 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Alkoholisierter Lkw-Fahrer beschädigt zwei Autos",
-        "summary": "Beim Rangieren auf einem Parkplatz im Großen Tal beschädigte ein Lkw-Fahrer am Samstag zwei geparkte Autos. Die Polizei untersagte ihm nach einem Alkoholtest die Weiterfahrt und leitete ein Strafverfahren ein.",
-        "url": "https://www.radiorur.de/artikel/lkw-fahrer-beschaedigt-autos-auf-parkplatz-in-dueren-2820364",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:12:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -228,6 +228,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6402975",
         "source": "Polizei Düren",
         "published_at": "2026-12-03T11:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Neue Liniennummern bei der Rurtalbahn ab 13. Dezember",
+        "summary": "Zum Fahrplanwechsel wird die bisherige RB 21 Süd zwischen Düren und Heimbach zur RB 23. Die Verbindung über Jülich nach Linnich behält die Nummer RB 21. Der neue Verkehrsvertrag sichert den Betrieb zunächst bis 2037.",
+        "url": "https://www.dueren-magazin.de/22432-dueren-neue-liniennummern-fuer-die-rurtalbahn-aus-rb-21-nord-und-rb-21-sued-werden-rb-21-und-rb-23",
+        "source": "Düren-Magazin / Rurtalbahn GmbH",
+        "published_at": "2026-12-03T00:00:00+01:00",
         "priority": "normal"
       },
       {
