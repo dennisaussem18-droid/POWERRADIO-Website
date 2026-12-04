@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T10:15:36+01:00",
+  "updated_at": "2026-12-04T11:27:43+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -52,6 +52,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei lädt zum Kaffee ins Satellitenviertel ein",
+        "summary": "Am 10. Dezember können Interessierte von 10 bis 16 Uhr an der Berliner Straße, Ecke Gneisenaustraße, mit der Polizei ins Gespräch kommen. Getränke sind kostenlos, eine Anmeldung ist nicht nötig.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403794",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-04T10:50:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Mofafahrer bei Unfall verletzt – Polizei sucht Zeugen",
         "summary": "Ein 17-jähriger Mofafahrer stürzte am Dienstag auf der Josef-Schregel-Straße in Düren und verletzte sich. Die Polizei sucht Zeugen, darunter eine Frau, die dem Jugendlichen nach dem Unfall half.",
@@ -306,7 +314,7 @@
       },
       {
         "title": "Unfall auf der A44 bei Aachen-Brand",
-        "summary": "Nach einem Auffahrunfall mit mehreren Autos meldete Antenne AC am Freitagmorgen eine Vollsperrung zwischen Aachen-Brand und dem Aachener Kreuz in Richtung Mönchengladbach. Ob die Sperrung noch besteht, ist nicht bestätigt.",
+        "summary": "Bei einem Auffahrunfall mit drei Autos auf der A44 zwischen Aachen-Brand und dem Aachener Kreuz wurde am Freitagmorgen eine Person leicht verletzt. Die Autobahn in Richtung Mönchengladbach war vorübergehend voll gesperrt.",
         "url": "https://www.antenneac.de/artikel/unfall-auf-der-a44-stau-zwischen-aachen-brand-und-dem-kreuz-2824072",
         "source": "Antenne AC",
         "published_at": "2026-12-04T06:50:00+01:00",
