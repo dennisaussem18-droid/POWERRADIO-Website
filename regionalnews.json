@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T14:03:43+01:00",
+  "updated_at": "2026-12-04T15:12:15+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -53,9 +53,33 @@
     ],
     "Düren": [
       {
+        "title": "Polizei sucht Besitzer sichergestellter Schmuckstücke",
+        "summary": "Bei einem Einsatz am Dürener Bahnhof fand die Polizei am Donnerstag Schmuck, Drogen und ein gestohlenes Fahrrad. Die Kriminalpolizei sucht die Eigentümer des Schmucks und bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403933",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-04T12:16:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Polizei lädt zum Kaffee ins Satellitenviertel ein",
         "summary": "Am 10. Dezember können Interessierte von 10 bis 16 Uhr an der Berliner Straße, Ecke Gneisenaustraße, mit der Polizei ins Gespräch kommen. Getränke sind kostenlos, eine Anmeldung ist nicht nötig.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403794",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-04T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei stoppt verkehrsunsicheren Lkw",
+        "summary": "Bei einer Kontrolle im Bereich Talbenden stellte die Polizei eine Überladung von mehr als 15 Prozent, ungesicherte Ladung und erhebliche technische Mängel fest. Die Weiterfahrt wurde untersagt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403795",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-04T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Autofahrerin bei Unfall auf der L13 leicht verletzt",
+        "summary": "Am Donnerstag kollidierten nahe der Monschauer Landstraße ein Auto und eine Sattelzugmaschine. Eine Autofahrerin wurde leicht verletzt. Der Sachschaden beträgt rund 5.500 Euro.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403796",
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
         "priority": "normal"
@@ -187,30 +211,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T07:44:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Brand in Dürener Hochhaus ohne Verletzte",
-        "summary": "Am Miesheimer Weg brannte am Montag ein Lager- und Technikbereich im obersten Geschoss eines Hochhauses. Die Feuerwehr verhinderte eine Ausbreitung; Wohnungen waren nicht betroffen. Niemand wurde verletzt.",
-        "url": "https://www.radiorur.de/artikel/brand-an-duerener-hochhausdach-2820960",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T06:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "RWE konkretisiert Zeitplan für Indesee",
-        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
-        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Dürener Tafel sammelt bis 17. Dezember ausschließlich Gutscheine für Lebensmittelgeschäfte, Metzgereien und Bäckereien.",
-        "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -301,17 +301,17 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T07:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Zwischenlager Ahaus soll länger betrieben werden",
-        "summary": "Im Zusammenhang mit den Castor-Transporten aus Jülich bereitet der Betreiber eine Verlängerung der Betriebsgenehmigung des Zwischenlagers Ahaus über 2036 hinaus vor. Eine Umweltprüfung wurde beantragt; das Genehmigungsverfahren soll 2028 beginnen. Bislang sind 34 Behälter aus Jülich in Ahaus angekommen.",
-        "url": "https://www.radiorur.de/artikel/zwischenlager-ahaus-soll-laenger-laufen-2818650",
-        "source": "Radio Rur",
-        "published_at": "2026-11-27T14:53:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Steigende Sicherheitskosten für den Weihnachtsmarkt",
+        "summary": "Die Finanzierung der Sicherheitsmaßnahmen bleibt eine Herausforderung. Der Veranstalter führt jährlich Gespräche mit der Stadt; die langfristige Finanzierung ist noch offen.",
+        "url": "https://www.antenneac.de/artikel/aachener-weihnachtsmarkt-steigende-sicherheitskosten-2824174",
+        "source": "Antenne AC",
+        "published_at": "2026-12-04T08:47:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zigarettenautomat in Aachen gesprengt – Polizei sucht Zeugen",
         "summary": "Unbekannte sprengten in der Nacht zum Freitag einen Zigarettenautomaten an der Lintertstraße. Die Kriminalpolizei ermittelt und bittet um Hinweise. Die Höhe der Beute ist noch unbekannt.",
@@ -454,14 +454,6 @@
         "url": "https://radio700.eu/news",
         "source": "Radio 700",
         "published_at": "2026-11-28T00:16:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bistum Aachen kommentiert Kölner Schmerzensgeldurteil nicht",
-        "summary": "Nach dem Urteil des Oberlandesgerichts Köln über 550.000 Euro Schmerzensgeld für eine Missbrauchsbetroffene äußert sich das Bistum Aachen nicht zu möglichen regionalen Folgen. Nach eigenen Angaben hat es bisher 5,2 Millionen Euro an Betroffene gezahlt.",
-        "url": "https://www.antenneac.de/artikel/bistum-aachen-schweigt-zu-koelner-schmerzensgeld-urteil-2818706",
-        "source": "Antenne AC",
-        "published_at": "2026-11-27T14:57:00+01:00",
         "priority": "normal"
       }
     ]
