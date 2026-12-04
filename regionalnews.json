@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-04T04:39:10+01:00",
+  "updated_at": "2026-12-04T06:39:44+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Nebelwarnung bis 8 Uhr",
+        "summary": "Der Deutsche Wetterdienst warnt vor zeitweise stark eingeschränkter Sicht unter 150 Metern. Autofahrer sollten ihre Geschwindigkeit den Sichtverhältnissen anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-03T22:21:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-04T08:00:00+01:00"
+      },
       {
         "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
         "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
@@ -52,6 +61,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Nebelwarnung bis 8 Uhr",
+        "summary": "Der Deutsche Wetterdienst warnt vor zeitweise stark eingeschränkter Sicht unter 150 Metern. Autofahrer sollten ihre Geschwindigkeit den Sichtverhältnissen anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-03T22:21:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-04T08:00:00+01:00"
+      },
       {
         "title": "Mofafahrer bei Unfall verletzt – Polizei sucht Zeugen",
         "summary": "Ein 17-jähriger Mofafahrer stürzte am Dienstag auf der Josef-Schregel-Straße in Düren und verletzte sich. Die Polizei sucht Zeugen, darunter eine Frau, die dem Jugendlichen nach dem Unfall half.",
@@ -203,17 +221,18 @@
         "source": "Radio Rur",
         "published_at": "2026-11-30T13:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Kind und Zeugen nach Verkehrsunfall",
-        "summary": "Nach einem Zusammenstoß eines Autos mit einem Mädchen am Freitag auf der Kölner Landstraße sucht die Polizei das Kind und mögliche Zeugen.",
-        "url": "https://www.radiorur.de/artikel/zusammenstoss-zwischen-auto-und-kind-in-dueren-2820368",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:14:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Nebelwarnung bis 8 Uhr",
+        "summary": "Der Deutsche Wetterdienst warnt vor zeitweise stark eingeschränkter Sicht unter 150 Metern. Autofahrer sollten ihre Geschwindigkeit den Sichtverhältnissen anpassen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de (Kreis Düren)",
+        "published_at": "2026-12-03T22:21:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-04T08:00:00+01:00"
+      },
       {
         "title": "Zwei Leichtverletzte bei Unfall nahe Welldorf",
         "summary": "Am Mittwoch kollidierten zwei Autos an der Einmündung B55/L213. Beide Fahrer wurden laut Polizei leicht verletzt und ins Krankenhaus gebracht.",
@@ -320,6 +339,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Nebelwarnung bis 8 Uhr",
+        "summary": "Der Deutsche Wetterdienst warnt vor zeitweise stark eingeschränkter Sicht unter 150 Metern. Autofahrer sollten ihre Geschwindigkeit den Sichtverhältnissen anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-03T22:21:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-04T08:00:00+01:00"
+      },
       {
         "title": "Fußgänger bei Busunfall in Aachen schwer verletzt",
         "summary": "Auf der Jülicher Straße wurde am Donnerstag ein 34-jähriger Fußgänger von einem Linienbus erfasst und schwer verletzt. Laut Polizei besteht keine Lebensgefahr mehr. Die zeitweiligen Straßensperrungen wurden gegen 18:40 Uhr aufgehoben.",
@@ -470,14 +498,6 @@
         "url": "https://www.antenneac.de/artikel/fahrradunfall-durch-freilaufenden-hund-polizei-sucht-2818255",
         "source": "Polizei Aachen / Antenne AC",
         "published_at": "2026-11-27T10:26:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "StädteRegion kritisiert geplante Maut in Belgien",
-        "summary": "Städteregionsrat Tim Grüttemeier und der Ministerpräsident der Deutschsprachigen Gemeinschaft, Oliver Paasch, setzen sich gemeinsam dafür ein, dass die geplante belgische Maut die Bedürfnisse der Menschen im Grenzgebiet berücksichtigt.",
-        "url": "https://www.antenneac.de/artikel/staedteregion-und-dg-zur-maut-in-belgien-2818073",
-        "source": "Antenne AC",
-        "published_at": "2026-11-27T09:08:00+01:00",
         "priority": "normal"
       }
     ]
