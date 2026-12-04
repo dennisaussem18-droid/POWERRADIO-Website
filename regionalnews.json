@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T09:03:24+01:00",
+  "updated_at": "2026-12-04T10:15:36+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -293,25 +293,17 @@
         "source": "Radio Rur",
         "published_at": "2026-11-27T14:53:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Radfahrer bei Zusammenstoß mit Auto leicht verletzt",
-        "summary": "Ein 27-jähriger Radfahrer wurde am Donnerstag an der Einmündung Hasenfelder Straße/Am Rurdamm bei einer Kollision mit einem Auto leicht verletzt und zur Behandlung ins Krankenhaus gebracht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6399062",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-27T10:04:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach zwei Wohnungseinbrüchen",
-        "summary": "In der Nordstraße und der Mariengartenstraße in Jülich wurde in zwei Einfamilienhäuser eingebrochen. Die Kriminalpolizei ermittelt und bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6399034",
-        "source": "Polizei Düren",
-        "published_at": "2026-11-27T09:58:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Zigarettenautomat in Aachen gesprengt – Polizei sucht Zeugen",
+        "summary": "Unbekannte sprengten in der Nacht zum Freitag einen Zigarettenautomaten an der Lintertstraße. Die Kriminalpolizei ermittelt und bittet um Hinweise. Die Höhe der Beute ist noch unbekannt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6403576",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-04T08:24:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Unfall auf der A44 bei Aachen-Brand",
         "summary": "Nach einem Auffahrunfall mit mehreren Autos meldete Antenne AC am Freitagmorgen eine Vollsperrung zwischen Aachen-Brand und dem Aachener Kreuz in Richtung Mönchengladbach. Ob die Sperrung noch besteht, ist nicht bestätigt.",
@@ -462,14 +454,6 @@
         "url": "https://www.antenneac.de/artikel/arbeitslosenzahlen-gehen-leicht-runter-2818522",
         "source": "Antenne AC",
         "published_at": "2026-11-27T13:39:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Hundehalter nach Fahrradunfall",
-        "summary": "Eine 15-jährige Radfahrerin stürzte am 18. November am Pommerotter Weg nach einer Kollision mit einem Hund und wurde leicht verletzt. Die Polizei sucht den Hundehalter und Zeugen.",
-        "url": "https://www.antenneac.de/artikel/fahrradunfall-durch-freilaufenden-hund-polizei-sucht-2818255",
-        "source": "Polizei Aachen / Antenne AC",
-        "published_at": "2026-11-27T10:26:00+01:00",
         "priority": "normal"
       }
     ]
