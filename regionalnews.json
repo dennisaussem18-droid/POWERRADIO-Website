@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T11:27:43+01:00",
+  "updated_at": "2026-12-04T14:03:43+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -214,6 +214,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
+        "summary": "Am Donnerstag wurde in ein Haus an der Mariengartenstraße eingebrochen. Die Täter entwendeten unter anderem ein Portemonnaie. Die Kriminalpolizei ermittelt und bittet um Hinweise unter 02421 949 0.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6403797",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-04T10:50:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zwei Leichtverletzte bei Unfall nahe Welldorf",
         "summary": "Am Mittwoch kollidierten zwei Autos an der Einmündung B55/L213. Beide Fahrer wurden laut Polizei leicht verletzt und ins Krankenhaus gebracht.",
@@ -454,14 +462,6 @@
         "url": "https://www.antenneac.de/artikel/bistum-aachen-schweigt-zu-koelner-schmerzensgeld-urteil-2818706",
         "source": "Antenne AC",
         "published_at": "2026-11-27T14:57:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Arbeitslosigkeit in der StädteRegion leicht gesunken",
-        "summary": "Im November waren rund 23.800 Menschen arbeitslos, etwa 200 weniger als im Oktober. Die Quote sank auf 7,5 Prozent. Unternehmen meldeten mehr offene Stellen, besonders in Lager und Logistik.",
-        "url": "https://www.antenneac.de/artikel/arbeitslosenzahlen-gehen-leicht-runter-2818522",
-        "source": "Antenne AC",
-        "published_at": "2026-11-27T13:39:00+01:00",
         "priority": "normal"
       }
     ]
