@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T00:22:59+01:00",
+  "updated_at": "2026-12-06T00:48:45+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -351,6 +351,15 @@
     ],
     "Aachen": [
       {
+        "title": "Amtliche Warnung vor Nebel",
+        "summary": "Der Deutsche Wetterdienst warnt in der StädteRegion Aachen vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen. Die Warnung gilt bis Sonntag, 10 Uhr.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-05T20:37:00+01:00",
+        "expires_at": "2026-12-06T10:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Amtliche Warnung vor Glätte",
         "summary": "Der Deutsche Wetterdienst warnt im Gebiet der Städteregion Aachen bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "expires_at": "2026-12-06T10:00:00+01:00",
@@ -502,14 +511,6 @@
         "url": "https://www.antenneac.de/artikel/alemannia-holt-wichtige-punkte-gegen-saarbruecken-2819828",
         "source": "Antenne AC",
         "published_at": "2026-11-30T06:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Tödlicher Unfall auf Trierer Straße: Polizei sucht Zeugen",
-        "summary": "Nach dem schweren Unfall am Samstag mit zwei Toten und zwei Schwerverletzten bittet die Polizei nun Zeugen um Hinweise.",
-        "url": "https://www.antenneac.de/artikel/toedlicher-unfall-auf-trierer-strasse-polizei-sucht-zeugen-2819824",
-        "source": "Antenne AC",
-        "published_at": "2026-11-30T06:34:00+01:00",
         "priority": "normal"
       }
     ]
