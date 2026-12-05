@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T18:13:14+01:00",
+  "updated_at": "2026-12-05T23:36:22+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -70,6 +70,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Zimmerbrand in Gürzenich – Feuerwehr rettet Katze",
+        "summary": "In einem Wohnhaus an der Valencienner Straße in Gürzenich kam es am Samstag zu einem Zimmerbrand. Alle Bewohner hatten das Gebäude bereits verlassen. Die Feuerwehr brachte das Feuer rasch unter Kontrolle und rettete eine Katze. Rund 50 Einsatzkräfte waren beteiligt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/134173/6404381",
+        "source": "Feuerwehr Düren",
+        "published_at": "2026-12-05T15:15:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Glätte",
         "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
@@ -222,14 +230,6 @@
         "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
         "source": "Radio Rur",
         "published_at": "2026-12-01T13:23:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Annakirmes 2027: Neue Fahrgeschäfte geplant",
-        "summary": "Für die Annakirmes vom 31. Juli bis 8. August sind unter anderem eine Wilde Maus und eine Großschaukel vorgesehen. Die Planungen werden am 10. Dezember im Ausschuss vorgestellt.",
-        "url": "https://dn-news.de/dueren/2026/12/01/annakirmes-2027-wilde-maus-und-grossschaukel-angekuendigt/",
-        "source": "DN-News",
-        "published_at": "2026-12-01T12:20:00+01:00",
         "priority": "normal"
       }
     ],
