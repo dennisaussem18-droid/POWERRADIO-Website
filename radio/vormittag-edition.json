@@ -1,38 +1,366 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "moderations": [
-    "Guten Vormittag bei POWER RADIO. Alex begrüßt euch am Freitag, dem vierten Dezember. Unsere Moderationen sind KI-generiert. Lisa und ich begleiten euch heute bis zwölf Uhr mit Musik für unsere Region.",
-    "Hier ist Lisa. Der Freitag darf freundlich anfangen, auch wenn euer Wochenende noch auf sich warten lässt. Für alle, die heute weiterarbeiten, läuft die Musik natürlich genauso mit.",
-    "Alex hier. Ein Lieblingslied muss keinen besonderen Anlass haben. Manchmal passt es einfach genau in diesen Moment. Vielleicht ist in unserer heutigen Mischung auch so ein Treffer für euch dabei.",
-    "Lisa mit einem Abendtipp: Danny and the Chicks spielen heute laut Stadt ab neunzehn Uhr auf dem Dürener Weihnachtsmarkt. Vielleicht passt Musik auf dem Marktplatz zu euren Feierabendplänen.",
-    "Alex am Mikrofon. Von einem vertrauten Gitarrenriff zu einem tanzbaren Rhythmus ist es bei uns nicht weit. Macht es euch mit der nächsten Musikrunde angenehm, wo immer ihr gerade zuhört.",
-    "Hier ist Lisa. Zwischen dem letzten Termin und dem Wochenende liegt manchmal noch ein ziemlich voller Freitag. Hoffentlich bleibt euch trotzdem ein Moment, der einfach nur euch gehört.",
-    "Ein Kulturtipp von Alex: Ab heute ist im Töpfereimuseum Langerwehe die Ausstellung zum Begriff Heimat angekündigt. Die Arbeiten stammen von Schülerinnen und Schülern der Europaschule. Beachtet für einen Besuch die Öffnungszeiten.",
-    "Lisa hier. Das vierte Adventskalendertürchen ist heute dran. Falls ihr schon neugierig auf morgen seid: Ein bisschen Vorfreude darf bleiben. Erst einmal gibt es Musik für diesen Freitag.",
-    "Alex bei POWER RADIO. Wir grüßen alle, die in Langerwehe, Düren, Jülich und Aachen eingeschaltet haben. Schön, dass unser Vormittag zwischen euren Wegen, Aufgaben und kleinen Pausen Platz findet.",
-    "Hier ist Lisa. Manche Lieder bringen sofort ein bestimmtes Gesicht in Erinnerung. Vielleicht ist das heute ein guter Anlass, sich wieder einmal bei jemandem zu melden. Ein kurzer Gruß reicht oft.",
-    "Alex mit einem Termin für morgen: Auf dem Dürener Weihnachtsmarkt ist am Samstag der Spendentag der Suppenküche angekündigt. Im offiziellen Programm steht dafür dreizehn bis einundzwanzig Uhr.",
-    "Lisa am Mikrofon. Falls ihr gerade etwas vorbereitet, sortiert oder verpackt: Hoffentlich klappt heute alles ohne große Suchaktion. Für die musikalische Begleitung müsst ihr jedenfalls keine weitere Liste schreiben.",
-    "Alex hier. Neue Songs und vertraute Stimmen dürfen sich bei uns begegnen. Manchmal bleibt ein neuer Refrain hängen, manchmal freut man sich einfach über ein Wiederhören. Beides gehört zu diesem Vormittag.",
-    "Hier ist Lisa. Das Wochenende muss nicht schon bis zur letzten Minute verplant sein. Vielleicht reserviert ihr auch etwas Zeit für eine Idee, die erst später auftaucht.",
-    "Alex am Mikrofon. Die Mittagszeit kommt näher. Wer seine Pause heute mit anderen verbringen kann, hat vielleicht Gelegenheit für ein Gespräch, das sich einmal nicht um die Arbeit dreht.",
-    "Lisa mit einem Familientipp: Morgen lädt die Stadtbücherei Jülich von zehn bis dreizehn Uhr zum Kreativsamstag mit Basteln und Geschichten ein. Laut Bücherei ist die Teilnahme kostenlos und ohne Voranmeldung möglich.",
-    "Alex bei POWER RADIO. Ein guter Musikmoment braucht keine perfekte Umgebung. Manchmal reicht ein kleiner Lautsprecher und ein Song, der gerade richtig kommt. Wir wünschen euch heute ein paar davon.",
-    "Hier ist Lisa. Wenn beim Einkaufen wieder etwas Wichtiges auf der Liste fehlt, hilft hoffentlich ein guter Einfall zur richtigen Zeit. Vielleicht steht für heute auch einfach etwas Unkompliziertes auf dem Plan.",
-    "Alex hier. Mit wem würdet ihr gern einmal ein Konzert besuchen? Vielleicht habt ihr denselben Lieblingssong, vielleicht würdet ihr euch gegenseitig überraschen. Die nächste Runde zum Weiterdenken kommt jetzt.",
-    "Lisa mit einem Blick auf Sonntag: Auf dem Dürener Weihnachtsmarkt ist um siebzehn Uhr die Xmas-Kindershow angekündigt. Davor steht ab fünfzehn Uhr die Vorleseaktion des Rotary Clubs im Programm.",
-    "Alex am Mikrofon. Ein Gruß an alle, die andere gerade vertreten, eine Schicht übernehmen oder spontan helfen. Solche kleinen Einsätze machen im Alltag oft einen großen Unterschied.",
-    "Hier ist Lisa. Heimat kann für jeden Menschen etwas anderes bedeuten. Die Schülerausstellung im Langerweher Töpfereimuseum greift das ab heute auf. Vielleicht kommt euch dazu schon ein ganz eigenes Bild in den Kopf.",
-    "Alex bei POWER RADIO. Manche Refrains klingen selbst beim leisen Mitsingen nach großer Bühne. Wenn heute so ein Lied dabei ist, darf die gute Laune gern ein bisschen länger bleiben.",
-    "Lisa hier. Für ein schönes Geschenk braucht es manchmal keine große Verpackung. Eine gemeinsame Unternehmung oder Zeit füreinander kann genauso gut passen. Vielleicht fällt euch schon jemand dafür ein.",
-    "Alex mit einer Erinnerung für heute Abend: Danny and the Chicks sind auf dem Dürener Weihnachtsmarkt ab neunzehn Uhr angekündigt. Die aktuellen Veranstaltungsangaben findet ihr bei der Stadt Düren.",
-    "Hier ist Lisa. Vielleicht beginnt für euch gleich ein freies Wochenende, vielleicht erst in ein paar Tagen. Wir wünschen euch auf jeden Fall eine gute nächste Pause und nette Menschen um euch herum.",
-    "Alex am Mikrofon. An alle im Verkauf, in der Werkstatt, in der Praxis oder unterwegs: Hoffentlich läuft der Rest des Freitags gut. Ein bisschen musikalischen Rückenwind geben wir euch noch mit.",
-    "Lisa hier. Unsere Freitagsausgabe begleitet euch bis zwölf Uhr. Vorher bleibt noch Zeit für Musik und einen kleinen Moment zum Abschalten. Schön, dass ihr heute einen Teil des Vormittags mit uns verbringt.",
-    "Alex bei POWER RADIO. Wir gehen in die letzte Musikrunde dieses vierten Dezembers. Danke fürs Zuhören, Mitwippen und Mitsingen. Nehmt gern einen guten Refrain mit in den weiteren Tag.",
-    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Wir wünschen euch einen angenehmen Freitag und schöne Momente am Wochenende. Das Programm auf POWER RADIO geht weiter. Mehr Musik, mehr Power."
+    "Guten Vormittag bei POWER RADIO. Alex begrüßt euch am Samstag, dem fünften Dezember. Unsere Moderationen sind KI-generiert. Lisa und ich sind heute bis vierzehn Uhr mit Musik und Tipps aus der Region für euch da. Schön, dass ihr eingeschaltet habt.",
+    "Hier ist Lisa. Der Samstag hat für manche erst mit einem gemütlichen Frühstück begonnen, für andere längst mit Arbeit. Wir begleiten beide Varianten und wünschen euch zwischendurch einen Moment, in dem ihr den Tag auch ein bisschen genießen könnt.",
+    "Alex am Mikrofon. Beim Wiederhören entdeckt man manchmal eine Melodie, die man früher gar nicht bemerkt hat. Vielleicht ist es die Gitarre im Hintergrund oder ein kleiner Einsatz am Schluss. Lasst euch heute ruhig von solchen Details überraschen.",
+    "Lisa mit einem frühen Familientipp für Jülich: In der Stadtbücherei läuft heute der Kreativsamstag mit Basteln und weihnachtlichen Geschichten. Laut Bücherei könnt ihr bis dreizehn Uhr kostenlos und ohne Voranmeldung teilnehmen. Vielleicht passt das noch in euren Vormittag.",
+    "Alex hier. Ein Wochenende braucht nicht immer ein großes Vorhaben. Ein gutes Gespräch, etwas Leckeres und Musik, die gerade passt, können schon ziemlich viel ausmachen. Für den musikalischen Teil bleiben wir heute bei euch.",
+    "Hier ist Lisa. Morgen ist Nikolaustag. Wer heute noch an einen Stiefel denkt, darf natürlich auch die etwas größeren Schuhe bereitstellen. Hauptsache, die Vorfreude ist da. Bis dahin öffnen wir erst einmal die nächste musikalische Runde.",
+    "Alex mit einem Hinweis nach Düren. Auf dem Weihnachtsmarkt ist heute der Spendentag der Suppenküche angekündigt. Von dreizehn bis einundzwanzig Uhr steht die Aktion im offiziellen Programm. Vielleicht lässt sich euer Weihnachtsmarktbesuch damit verbinden.",
+    "Lisa bei POWER RADIO. Manche Songs hören sich im Auto ganz anders an als am Küchenradio. Die Erinnerung dazu bleibt trotzdem dieselbe. Vielleicht begleitet euch heute ein Lied, das ihr schon an vielen verschiedenen Orten gehört habt.",
+    "Alex hier. Ein Gruß geht an alle, die gerade etwas fertigstellen, bevor sie selbst Pause machen können. Hoffentlich klappt der letzte Handgriff ohne Umweg. Danach darf auch einmal etwas warten, während ihr einfach nur zuhört.",
+    "Hier ist Lisa mit einem Kunsttipp aus Jülich: Der Kunstverein zeigt an diesem Wochenende seine Jahresgabenausstellung im Hexenturm. Laut Stadt könnt ihr heute und morgen jeweils von zwölf bis achtzehn Uhr vorbeischauen und Arbeiten verschiedener Kunstschaffender entdecken.",
+    "Alex am Mikrofon. Eine lange Musikrunde darf auch Platz für Songs haben, die sich etwas Zeit nehmen. Nicht jeder schöne Moment sitzt schon in den ersten Sekunden. Manchmal lohnt sich gerade der Weg zum letzten Refrain.",
+    "Lisa hier. Wenn heute mehrere Menschen gemeinsam etwas vorbereiten, hat bestimmt jeder eine andere Vorstellung von der richtigen Reihenfolge. Vielleicht hilft ein gemeinsamer Lieblingssong dabei, sich wenigstens bei einer Sache sofort einig zu sein.",
+    "Alex bei POWER RADIO. Musik kann Erinnerungen zurückbringen, ohne dass man danach gesucht hat. Eine alte Fahrt, eine Feier oder ein ganz gewöhnlicher Nachmittag sind plötzlich wieder da. Vielleicht begegnet euch heute so ein kleiner Ausschnitt aus einer anderen Zeit.",
+    "Hier ist Lisa. Für morgen gibt es auf dem Dürener Weihnachtsmarkt Familienprogramm zum Vormerken: Die Vorleseaktion des Rotary Clubs ist ab fünfzehn Uhr angekündigt, die Xmas-Kindershow ab siebzehn Uhr. Aktuelle Angaben stehen im offiziellen Veranstaltungsprogramm.",
+    "Alex hier. Rund um die Mittagszeit meldet sich meistens irgendwann die Frage, was es heute zu essen gibt. Falls ihr noch überlegt: Vielleicht wird es etwas Bekanntes, vielleicht ein neuer Versuch. Die Musik dazu steht bei uns schon bereit.",
+    "Lisa am Mikrofon. Wer beim Suchen nach Weihnachtsdeko auf etwas völlig anderes stößt, kennt diesen besonderen Umweg. Plötzlich hält man ein altes Foto oder eine vergessene Karte in der Hand. Manchmal ist genau das der schönste Fund.",
+    "Alex bei POWER RADIO. Wir schicken einen musikalischen Gruß nach Langerwehe, Düren, Jülich und Aachen. Ob ihr uns eine ganze Weile oder nur zwischen zwei Wegen hört: Schön, dass unser Samstag ein Stück mit eurem Tag zusammenläuft.",
+    "Hier ist Lisa. Für gute Laune braucht es nicht unbedingt einen perfekten Plan. Manchmal genügt es, einen freien Platz am Tisch anzubieten oder jemanden spontan dazuzuholen. Vielleicht wird aus einem normalen Samstag dadurch etwas, woran man sich später gern erinnert.",
+    "Alex mit einer Idee für den Abend in Jülich. Am Alten Rathaus auf dem Marktplatz wächst der beleuchtete Fensterkalender täglich ab siebzehn Uhr um ein weiteres Fenster. Die Bilder wurden von Kindertagesstätten gestaltet. Laut Stadt bleibt die Beleuchtung längstens bis zweiundzwanzig Uhr an.",
+    "Lisa hier. Ein guter Refrain kann selbst dann hängen bleiben, wenn man nebenbei noch etwas anderes erledigt. Falls ihr euch später fragt, woher die Melodie im Kopf kommt: Vielleicht war sie heute schon bei uns im Programm.",
+    "Alex am Mikrofon. Wenn eure Pause gerade nur für eine Tasse reicht, darf sie trotzdem eine richtige Pause sein. Einmal hinsetzen, einen Song hören und dann weiter. Wir wünschen euch, dass der Rest des Samstags ein bisschen leichter läuft.",
+    "Hier ist Lisa. Morgen wird die zweite Adventskerze angezündet. Vielleicht habt ihr schon ein Treffen geplant, vielleicht entsteht die Verabredung erst noch. Für heute darf es aber erst einmal bei einem angenehmen Samstag und der nächsten Musikrunde bleiben.",
+    "Alex erinnert noch einmal an den heutigen Spendentag der Suppenküche auf dem Dürener Weihnachtsmarkt. Die angekündigte Zeit reicht von dreizehn bis einundzwanzig Uhr. Informationen zur Aktion und zum übrigen Programm findet ihr auf der offiziellen Tourismusseite.",
+    "Lisa am Mikrofon. Es muss nicht jeder im Raum denselben Musikgeschmack haben. Manchmal ist gerade der Song spannend, den jemand anderes aussucht. Vielleicht bekommt ihr heute eine Empfehlung, die ihr selbst gar nicht auf dem Zettel gehabt hättet.",
+    "Alex hier. Ein kleiner Ausflug muss nicht weit führen. Für Kunstinteressierte ist an diesem Wochenende beispielsweise die Ausstellung im Jülicher Hexenturm angekündigt. Heute und morgen ist sie laut Stadt jeweils von zwölf bis achtzehn Uhr zu besichtigen.",
+    "Hier ist Lisa. An alle, die heute Kundschaft beraten, etwas liefern oder den Betrieb am Laufen halten: Danke für euren Einsatz. Hoffentlich bleibt euch nach der Arbeit auch ein Stück Wochenende, das sich nicht nach einer weiteren Aufgabe anfühlt.",
+    "Alex bei POWER RADIO. Unser Samstagvormittag geht langsam Richtung Nachmittag. Noch bleiben ein paar gute Songs und Zeit, kurz abzuschalten. Vielleicht nehmt ihr von heute eine neue musikalische Entdeckung oder einen wiedergefundenen Lieblingsrefrain mit.",
+    "Lisa hier. Wer morgen in Düren etwas mit Kindern unternehmen möchte, kann sich das Weihnachtsmarktprogramm ansehen. Ab fünfzehn Uhr ist Vorlesen angekündigt, ab siebzehn Uhr die Xmas-Kindershow. Vor dem Besuch lohnt sich der Blick auf mögliche Änderungen.",
+    "Alex am Mikrofon. Wir gehen in die letzte Musikrunde dieses fünften Dezembers. Danke, dass ihr uns heute begleitet habt. Wir wünschen euch einen angenehmen weiteren Samstag und genug Zeit für die Menschen und Dinge, die euch guttun.",
+    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Habt einen schönen Samstagnachmittag und morgen einen angenehmen Nikolaustag. Ihr hört POWER RADIO für unsere Region. Mehr Musik, mehr Power."
   ],
   "candidates": [
+    [
+      "Dire Straits",
+      "Brothers In Arms"
+    ],
+    [
+      "Dire Straits",
+      "Romeo And Juliet"
+    ],
+    [
+      "Dire Straits",
+      "Sultans Of Swing"
+    ],
+    [
+      "Dire Straits",
+      "So Far Away"
+    ],
+    [
+      "Dire Straits",
+      "Your Latest Trick"
+    ],
+    [
+      "Pink Floyd",
+      "Time"
+    ],
+    [
+      "Pink Floyd",
+      "Money"
+    ],
+    [
+      "Pink Floyd",
+      "Wish You Were Here"
+    ],
+    [
+      "Pink Floyd",
+      "Comfortably Numb"
+    ],
+    [
+      "David Bowie",
+      "Heroes"
+    ],
+    [
+      "U2",
+      "With Or Without You"
+    ],
+    [
+      "U2",
+      "Where The Streets Have No Name"
+    ],
+    [
+      "U2",
+      "New Year's Day"
+    ],
+    [
+      "U2",
+      "One"
+    ],
+    [
+      "Tears For Fears",
+      "Shout"
+    ],
+    [
+      "Tears For Fears",
+      "Woman In Chains"
+    ],
+    [
+      "Tears For Fears",
+      "Head Over Heels"
+    ],
+    [
+      "Toto",
+      "Africa"
+    ],
+    [
+      "Toto",
+      "I Will Remember"
+    ],
+    [
+      "Toto",
+      "Stop Loving You"
+    ],
+    [
+      "Peter Gabriel",
+      "In Your Eyes"
+    ],
+    [
+      "Peter Gabriel",
+      "Don't Give Up"
+    ],
+    [
+      "Phil Collins",
+      "In The Air Tonight"
+    ],
+    [
+      "Phil Collins",
+      "Another Day In Paradise"
+    ],
+    [
+      "Phil Collins",
+      "I Wish It Would Rain Down"
+    ],
+    [
+      "Genesis",
+      "Mama"
+    ],
+    [
+      "Genesis",
+      "No Son Of Mine"
+    ],
+    [
+      "George Michael",
+      "Father Figure"
+    ],
+    [
+      "George Michael",
+      "Freedom! '90"
+    ],
+    [
+      "Michael Jackson",
+      "Billie Jean"
+    ],
+    [
+      "Michael Jackson",
+      "Thriller"
+    ],
+    [
+      "Michael Jackson",
+      "Who Is It"
+    ],
+    [
+      "Madonna",
+      "Like A Prayer"
+    ],
+    [
+      "Madonna",
+      "Frozen"
+    ],
+    [
+      "Madonna",
+      "Ray Of Light"
+    ],
+    [
+      "Madonna",
+      "Vogue"
+    ],
+    [
+      "Madonna",
+      "Live To Tell"
+    ],
+    [
+      "Prince",
+      "When Doves Cry"
+    ],
+    [
+      "Roxette",
+      "Listen To Your Heart"
+    ],
+    [
+      "Bon Jovi",
+      "Always"
+    ],
+    [
+      "Bon Jovi",
+      "Keep The Faith"
+    ],
+    [
+      "Bon Jovi",
+      "Bed Of Roses"
+    ],
+    [
+      "Guns N' Roses",
+      "Don't Cry"
+    ],
+    [
+      "Guns N' Roses",
+      "Paradise City"
+    ],
+    [
+      "Guns N' Roses",
+      "Sweet Child O' Mine"
+    ],
+    [
+      "Aerosmith",
+      "Amazing"
+    ],
+    [
+      "Aerosmith",
+      "Cryin'"
+    ],
+    [
+      "Scorpions",
+      "Wind Of Change"
+    ],
+    [
+      "Oasis",
+      "Champagne Supernova"
+    ],
+    [
+      "The Verve",
+      "Bitter Sweet Symphony"
+    ],
+    [
+      "The Verve",
+      "Lucky Man"
+    ],
+    [
+      "R.E.M.",
+      "Everybody Hurts"
+    ],
+    [
+      "R.E.M.",
+      "Losing My Religion"
+    ],
+    [
+      "Red Hot Chili Peppers",
+      "Under The Bridge"
+    ],
+    [
+      "Red Hot Chili Peppers",
+      "Californication"
+    ],
+    [
+      "Jamiroquai",
+      "Deeper Underground"
+    ],
+    [
+      "Jamiroquai",
+      "Canned Heat"
+    ],
+    [
+      "Jamiroquai",
+      "Space Cowboy"
+    ],
+    [
+      "Daft Punk",
+      "One More Time"
+    ],
+    [
+      "Daft Punk",
+      "Around The World"
+    ],
+    [
+      "Daft Punk",
+      "Digital Love"
+    ],
+    [
+      "Daft Punk",
+      "Get Lucky"
+    ],
+    [
+      "Stardust",
+      "Music Sounds Better With You"
+    ],
+    [
+      "Massive Attack",
+      "Unfinished Sympathy"
+    ],
+    [
+      "Massive Attack",
+      "Teardrop"
+    ],
+    [
+      "Massive Attack",
+      "Safe From Harm"
+    ],
+    [
+      "Portishead",
+      "Glory Box"
+    ],
+    [
+      "Seal",
+      "Kiss From A Rose"
+    ],
+    [
+      "Lighthouse Family",
+      "High"
+    ],
+    [
+      "Coldplay",
+      "Clocks"
+    ],
+    [
+      "Coldplay",
+      "Talk"
+    ],
+    [
+      "Coldplay",
+      "Fix You"
+    ],
+    [
+      "Keane",
+      "Bedshaped"
+    ],
+    [
+      "The Killers",
+      "All These Things That I've Done"
+    ],
+    [
+      "Muse",
+      "Madness"
+    ],
+    [
+      "Muse",
+      "Uprising"
+    ],
+    [
+      "Snow Patrol",
+      "Run"
+    ],
+    [
+      "Kings Of Leon",
+      "Cold Desert"
+    ],
+    [
+      "Florence + The Machine",
+      "Shake It Out"
+    ],
+    [
+      "Florence + The Machine",
+      "Spectrum"
+    ],
+    [
+      "The Weeknd",
+      "Take My Breath"
+    ],
+    [
+      "Sam Fender",
+      "Seventeen Going Under"
+    ],
     [
       "Robert Palmer",
       "Simply Irresistible"
@@ -194,320 +522,24 @@
       "Shine"
     ],
     [
-      "Nelly Furtado",
-      "I'm Like A Bird"
-    ],
-    [
-      "Gwen Stefani",
-      "Cool"
-    ],
-    [
-      "Anastacia",
-      "Paid My Dues"
-    ],
-    [
-      "Avril Lavigne",
-      "Sk8er Boi"
-    ],
-    [
-      "Kelly Clarkson",
-      "Behind These Hazel Eyes"
-    ],
-    [
-      "P!nk",
-      "Who Knew"
-    ],
-    [
-      "La Roux",
-      "In For The Kill"
-    ],
-    [
-      "James Morrison",
-      "You Give Me Something"
-    ],
-    [
-      "Dua Lipa",
-      "Physical"
-    ],
-    [
-      "Dua Lipa",
-      "New Rules"
-    ],
-    [
-      "The Weeknd",
-      "In Your Eyes"
-    ],
-    [
-      "The Weeknd",
-      "Take My Breath"
-    ],
-    [
-      "Jess Glynne",
-      "Hold My Hand"
-    ],
-    [
-      "Years & Years",
-      "King"
-    ],
-    [
-      "Kiesza",
-      "Hideaway"
-    ],
-    [
-      "Ellie Goulding",
-      "Love Me Like You Do"
-    ],
-    [
-      "Rita Ora",
-      "Anywhere"
-    ],
-    [
-      "Zara Larsson",
-      "Never Forget You"
-    ],
-    [
-      "Lizzo",
-      "Juice"
-    ],
-    [
-      "Doja Cat",
-      "Say So"
-    ],
-    [
-      "Olivia Rodrigo",
-      "Vampire"
-    ],
-    [
-      "Sabrina Carpenter",
-      "Please Please Please"
-    ],
-    [
-      "Chappell Roan",
-      "Good Luck, Babe!"
+      "Tame Impala",
+      "Dracula"
     ],
     [
       "Tate McRae",
-      "Greedy"
+      "Housewife"
     ],
     [
-      "a-ha",
-      "Hunting High And Low"
+      "Alex Warren",
+      "Ordinary"
     ],
     [
-      "Pet Shop Boys",
-      "Suburbia"
+      "Ashe",
+      "Stop The Wedding!"
     ],
     [
-      "Pet Shop Boys",
-      "It's A Sin"
-    ],
-    [
-      "Erasure",
-      "Ship Of Fools"
-    ],
-    [
-      "Erasure",
-      "Blue Savannah"
-    ],
-    [
-      "New Order",
-      "True Faith"
-    ],
-    [
-      "Orchestral Manoeuvres In The Dark",
-      "Electricity"
-    ],
-    [
-      "Depeche Mode",
-      "Everything Counts"
-    ],
-    [
-      "Duran Duran",
-      "Save A Prayer"
-    ],
-    [
-      "Simple Minds",
-      "Promised You A Miracle"
-    ],
-    [
-      "Tears For Fears",
-      "Sowing The Seeds Of Love"
-    ],
-    [
-      "Spandau Ballet",
-      "Gold"
-    ],
-    [
-      "ABC",
-      "When Smokey Sings"
-    ],
-    [
-      "Thompson Twins",
-      "Hold Me Now"
-    ],
-    [
-      "Fiction Factory",
-      "(Feels Like) Heaven"
-    ],
-    [
-      "Haircut 100",
-      "Love Plus One"
-    ],
-    [
-      "The Blow Monkeys",
-      "Digging Your Scene"
-    ],
-    [
-      "Johnny Hates Jazz",
-      "Shattered Dreams"
-    ],
-    [
-      "Billy Ocean",
-      "Caribbean Queen"
-    ],
-    [
-      "Sade",
-      "Smooth Operator"
-    ],
-    [
-      "Robert Palmer",
-      "Addicted To Love"
-    ],
-    [
-      "Steve Winwood",
-      "Valerie"
-    ],
-    [
-      "Don Henley",
-      "The Boys Of Summer"
-    ],
-    [
-      "Mr. Mister",
-      "Broken Wings"
-    ],
-    [
-      "Alison Moyet",
-      "Love Resurrection"
-    ],
-    [
-      "Tasmin Archer",
-      "Sleeping Satellite"
-    ],
-    [
-      "Des'ree",
-      "You Gotta Be"
-    ],
-    [
-      "Gabrielle",
-      "Dreams"
-    ],
-    [
-      "Jennifer Paige",
-      "Crush"
-    ],
-    [
-      "Donna Lewis",
-      "I Love You Always Forever"
-    ],
-    [
-      "Shanice",
-      "I Love Your Smile"
-    ],
-    [
-      "Wilson Phillips",
-      "Hold On"
-    ],
-    [
-      "Lisa Stansfield",
-      "All Around The World"
-    ],
-    [
-      "Jamiroquai",
-      "Canned Heat"
-    ],
-    [
-      "Deee-Lite",
-      "Groove Is In The Heart"
-    ],
-    [
-      "Ultra Naté",
-      "Free"
-    ],
-    [
-      "Robin S.",
-      "Show Me Love"
-    ],
-    [
-      "Livin' Joy",
-      "Dreamer"
-    ],
-    [
-      "Nightcrawlers",
-      "Push The Feeling On"
-    ],
-    [
-      "Haddaway",
-      "Life"
-    ],
-    [
-      "Snap!",
-      "Rhythm Is A Dancer"
-    ],
-    [
-      "Culture Beat",
-      "Mr. Vain"
-    ],
-    [
-      "Dr. Alban",
-      "Sing Hallelujah!"
-    ],
-    [
-      "Faithless",
-      "Insomnia"
-    ],
-    [
-      "Paul Van Dyk",
-      "For An Angel"
-    ],
-    [
-      "Alice Deejay",
-      "Back In My Life"
-    ],
-    [
-      "Sash!",
-      "Ecuador"
-    ],
-    [
-      "Gala",
-      "Freed From Desire"
-    ],
-    [
-      "Rui Da Silva",
-      "Touch Me"
-    ],
-    [
-      "Agnes",
-      "Release Me"
-    ],
-    [
-      "Lasgo",
-      "Something"
-    ],
-    [
-      "Ian Van Dahl",
-      "Castles In The Sky"
-    ],
-    [
-      "Goldfrapp",
-      "Ooh La La"
-    ],
-    [
-      "The Ting Tings",
-      "That's Not My Name"
-    ],
-    [
-      "La Roux",
-      "Bulletproof"
+      "Katy Perry",
+      "The One That Got Away"
     ],
     [
       "Wham!",
@@ -520,58 +552,30 @@
     [
       "Sia",
       "Snowman"
-    ],
-    [
-      "Dua Lipa",
-      "Go Easy"
-    ],
-    [
-      "Tate McRae",
-      "Housewife"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
-    ],
-    [
-      "Alex Warren",
-      "Ordinary"
-    ],
-    [
-      "RAYE",
-      "Where Is My Husband!"
-    ],
-    [
-      "Olivia Dean",
-      "Man I Need"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
-    ],
-    [
-      "Taylor Swift",
-      "The Fate Of Ophelia"
-    ],
-    [
-      "Sombr",
-      "Back To Friends"
-    ],
-    [
-      "Tame Impala",
-      "Dracula"
     ]
   ],
   "current_chart_candidates": [
     [
+      "Tame Impala",
+      "Dracula"
+    ],
+    [
+      "Tate McRae",
+      "Housewife"
+    ],
+    [
+      "Alex Warren",
+      "Ordinary"
+    ],
+    [
+      "Ashe",
+      "Stop The Wedding!"
+    ],
+    [
+      "Katy Perry",
+      "The One That Got Away"
+    ],
+    [
       "Wham!",
       "Last Christmas"
     ],
@@ -582,95 +586,48 @@
     [
       "Sia",
       "Snowman"
-    ],
-    [
-      "Dua Lipa",
-      "Go Easy"
-    ],
-    [
-      "Tate McRae",
-      "Housewife"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
-    ],
-    [
-      "Alex Warren",
-      "Ordinary"
-    ],
-    [
-      "RAYE",
-      "Where Is My Husband!"
-    ],
-    [
-      "Olivia Dean",
-      "Man I Need"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
-    ],
-    [
-      "Taylor Swift",
-      "The Fate Of Ophelia"
-    ],
-    [
-      "Sombr",
-      "Back To Friends"
-    ],
-    [
-      "Tame Impala",
-      "Dracula"
     ]
   ],
   "sources": [
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/duerener-weihnachtsmarkt",
-      "checked": "2026-12-04",
+      "url": "https://buecherei.juelich.de/Veranstaltungen.aspx",
+      "checked": "2026-12-05",
       "moderations": [
-        4,
-        11,
-        20,
-        25
+        4
       ],
-      "facts": "December4 Danny and the Chicks19:00; December5 Suppenküche donation day13-21; December6 Rotary reading15:00 and Xmas children's show17:00, Marktplatz Düren"
+      "facts": "December5 Kreativsamstag10-13, free and without preregistration. Mention scheduled early in show, before13:00."
     },
     {
-      "url": "https://www.toepfereimuseum.de/ausstellungen/heimat",
-      "checked": "2026-12-04",
+      "url": "https://www.tourismus.kreis-dueren.de/events/weihnachtsmarkt-dueren",
+      "checked": "2026-12-05",
       "moderations": [
         7,
-        22
+        14,
+        23,
+        28
       ],
-      "facts": "HEIMAT student exhibition, Europaschule Langerwehe, December4-January17; no opening time or availability claimed"
+      "facts": "December5 Suppenküche donation day13-21; December6 Rotary reading15:00, Xmas children's show17:00, Düren Christmas market"
     },
     {
-      "url": "https://buecherei.juelich.de/Veranstaltungen.aspx",
-      "checked": "2026-12-04",
+      "url": "https://www.juelich.de/advent",
+      "checked": "2026-12-05",
       "moderations": [
-        16
+        10,
+        19,
+        25
       ],
-      "facts": "December5 Kreativsamstag10-13, free, without registration"
+      "facts": "Hexenturm annual gift exhibition Dec5/6 and12/13,12-18; Altes Rathaus window calendar daily from17:00 until22:00 at latest, pictures by Kitas"
     },
     {
       "url": "https://www.offiziellecharts.de/charts/single",
-      "checked": "2026-12-04",
-      "chart_week_displayed": "2026-11-27/2026-12-03",
-      "purpose": "Latest chart list publicly displayed at research time on Friday morning; no December4 new chart positions claimed"
+      "checked": "2026-12-05",
+      "chart_week": "2026-12-04/2026-12-10",
+      "purpose": "Current chart candidates verified: Tame Impala Dracula65, Tate McRae Housewife18, Alex Warren Ordinary64, Ashe StopTheWedding33, KatyPerry TheOneThatGotAway66, Wham1, Mariah2, Sia6"
     },
     {
-      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47048177369",
-      "checked": "2026-12-04",
-      "purpose": "Yesterday baseline557422:57 songs,30 private Conrad/Katja moderations and RegioSnack advertising;14399 seconds"
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019",
+      "checked": "2026-12-05",
+      "purpose": "Verified short Friday baseline557572:30 songs,30 private Conrad/Katja moderations and RegioSnack advertising;7198 seconds. Saturday returns to four hours."
     }
   ],
   "original_artist_pairs": [
@@ -2681,58 +2638,302 @@
     [
       "Tate McRae",
       "Greedy"
+    ],
+    [
+      "Dire Straits",
+      "Brothers In Arms"
+    ],
+    [
+      "Dire Straits",
+      "Romeo And Juliet"
+    ],
+    [
+      "Dire Straits",
+      "Sultans Of Swing"
+    ],
+    [
+      "Dire Straits",
+      "So Far Away"
+    ],
+    [
+      "Dire Straits",
+      "Your Latest Trick"
+    ],
+    [
+      "Pink Floyd",
+      "Time"
+    ],
+    [
+      "Pink Floyd",
+      "Money"
+    ],
+    [
+      "Pink Floyd",
+      "Wish You Were Here"
+    ],
+    [
+      "Pink Floyd",
+      "Comfortably Numb"
+    ],
+    [
+      "David Bowie",
+      "Heroes"
+    ],
+    [
+      "U2",
+      "With Or Without You"
+    ],
+    [
+      "U2",
+      "Where The Streets Have No Name"
+    ],
+    [
+      "U2",
+      "New Year's Day"
+    ],
+    [
+      "U2",
+      "One"
+    ],
+    [
+      "Tears For Fears",
+      "Woman In Chains"
+    ],
+    [
+      "Tears For Fears",
+      "Head Over Heels"
+    ],
+    [
+      "Toto",
+      "I Will Remember"
+    ],
+    [
+      "Toto",
+      "Stop Loving You"
+    ],
+    [
+      "Peter Gabriel",
+      "In Your Eyes"
+    ],
+    [
+      "Peter Gabriel",
+      "Don't Give Up"
+    ],
+    [
+      "Phil Collins",
+      "In The Air Tonight"
+    ],
+    [
+      "Phil Collins",
+      "Another Day In Paradise"
+    ],
+    [
+      "Phil Collins",
+      "I Wish It Would Rain Down"
+    ],
+    [
+      "Genesis",
+      "Mama"
+    ],
+    [
+      "Genesis",
+      "No Son Of Mine"
+    ],
+    [
+      "George Michael",
+      "Father Figure"
+    ],
+    [
+      "Michael Jackson",
+      "Billie Jean"
+    ],
+    [
+      "Michael Jackson",
+      "Thriller"
+    ],
+    [
+      "Michael Jackson",
+      "Who Is It"
+    ],
+    [
+      "Madonna",
+      "Frozen"
+    ],
+    [
+      "Madonna",
+      "Ray Of Light"
+    ],
+    [
+      "Madonna",
+      "Vogue"
+    ],
+    [
+      "Madonna",
+      "Live To Tell"
+    ],
+    [
+      "Prince",
+      "When Doves Cry"
+    ],
+    [
+      "Roxette",
+      "Listen To Your Heart"
+    ],
+    [
+      "Bon Jovi",
+      "Always"
+    ],
+    [
+      "Bon Jovi",
+      "Keep The Faith"
+    ],
+    [
+      "Bon Jovi",
+      "Bed Of Roses"
+    ],
+    [
+      "Guns N' Roses",
+      "Don't Cry"
+    ],
+    [
+      "Guns N' Roses",
+      "Paradise City"
+    ],
+    [
+      "Guns N' Roses",
+      "Sweet Child O' Mine"
+    ],
+    [
+      "Aerosmith",
+      "Amazing"
+    ],
+    [
+      "Aerosmith",
+      "Cryin'"
+    ],
+    [
+      "Scorpions",
+      "Wind Of Change"
+    ],
+    [
+      "Oasis",
+      "Champagne Supernova"
+    ],
+    [
+      "The Verve",
+      "Lucky Man"
+    ],
+    [
+      "R.E.M.",
+      "Everybody Hurts"
+    ],
+    [
+      "Jamiroquai",
+      "Deeper Underground"
+    ],
+    [
+      "Jamiroquai",
+      "Space Cowboy"
+    ],
+    [
+      "Daft Punk",
+      "Digital Love"
+    ],
+    [
+      "Daft Punk",
+      "Get Lucky"
+    ],
+    [
+      "Massive Attack",
+      "Unfinished Sympathy"
+    ],
+    [
+      "Massive Attack",
+      "Teardrop"
+    ],
+    [
+      "Massive Attack",
+      "Safe From Harm"
+    ],
+    [
+      "Portishead",
+      "Glory Box"
+    ],
+    [
+      "Seal",
+      "Kiss From A Rose"
+    ],
+    [
+      "Coldplay",
+      "Talk"
+    ],
+    [
+      "Coldplay",
+      "Fix You"
+    ],
+    [
+      "Keane",
+      "Bedshaped"
+    ],
+    [
+      "The Killers",
+      "All These Things That I've Done"
+    ],
+    [
+      "Muse",
+      "Madness"
+    ],
+    [
+      "Muse",
+      "Uprising"
+    ],
+    [
+      "Snow Patrol",
+      "Run"
+    ],
+    [
+      "Kings Of Leon",
+      "Cold Desert"
+    ],
+    [
+      "Florence + The Machine",
+      "Shake It Out"
+    ],
+    [
+      "Florence + The Machine",
+      "Spectrum"
+    ],
+    [
+      "Ashe",
+      "Stop The Wedding!"
+    ],
+    [
+      "Katy Perry",
+      "The One That Got Away"
     ]
   ],
-  "previous_playlist_id": 557422,
+  "previous_playlist_id": 557572,
   "advertising_track_id": 20714962,
   "current_nonseasonal_chart_candidates": [
     [
+      "Tame Impala",
+      "Dracula"
+    ],
+    [
       "Tate McRae",
       "Housewife"
-    ],
-    [
-      "Dua Lipa",
-      "Go Easy"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
     ],
     [
       "Alex Warren",
       "Ordinary"
     ],
     [
-      "RAYE",
-      "Where Is My Husband!"
+      "Ashe",
+      "Stop The Wedding!"
     ],
     [
-      "Olivia Dean",
-      "Man I Need"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
-    ],
-    [
-      "Taylor Swift",
-      "The Fate Of Ophelia"
-    ],
-    [
-      "Sombr",
-      "Back To Friends"
-    ],
-    [
-      "Tame Impala",
-      "Dracula"
+      "Katy Perry",
+      "The One That Got Away"
     ]
   ],
   "broadcast_policy": {

@@ -112,7 +112,8 @@ jobs:
               q=urllib.parse.urlencode(dict(artist=artist,title=song,type='song'))
               matches=[x for x in records(api(base+'/tracks?'+q)) if valid(x) and key(x)==(norm(artist),norm(song))]
               if not matches: continue
-              x=sorted(matches,key=lambda t:t['id'])[0]
+              preferred_seconds=220 if slot_hours==2 else 300
+              x=sorted(matches,key=lambda t:(abs(t['duration']-preferred_seconds),t['id']))[0]
               # Resolve the ID again: search results alone are not playability evidence.
               x=track(x['id'])
               if valid(x) and key(x)==(norm(artist),norm(song)) and identity(x) not in oldkeys|{identity(t) for t in fresh}:
@@ -147,10 +148,6 @@ jobs:
               mods.append(tid)
               print('MODERATION VOICE VERIFIED',i+1,voice,tid,flush=True)
           if len(set(mods))!=len(scripts) or set(mods)&set(prior_ids): raise SystemExit('Moderationen nicht neu oder nicht eindeutig')
-          api(base+'/playlists','POST',{'title':title,'description':f'{slot_hours} Stunden mit Alex und Lisa, {slot_start_hour}-{slot_end_hour} Uhr, feste Reihenfolge','shuffled':False,'color':'#F59E0B'})
-          p=playlists()
-          if len(p)!=1: raise SystemExit('Playlist nicht eindeutig')
-          path=base+'/playlists/'+str(p[0]['id'])
           expected=[]
           mod_tracks=[track(m) for m in mods]
           assert all(x.get('private') is True and x.get('type')=='moderation' and x.get('duration',0)>0 for x in mod_tracks), 'Private moderation verification failed'
@@ -159,11 +156,43 @@ jobs:
           target=window_seconds-mod_seconds-ad_seconds
           print('PRIVATE MODERATIONS VERIFIED',len(mod_tracks),'duration',mod_seconds)
 
-          # Choose a set with ~60% retained songs and ~40% genuinely new songs.
+          # Exact-cardinality duration fitting also handles a short previous edition.
+          def best_count_subset(items,count,limit):
+              if count<0 or count>len(items) or limit<0: return None
+              limit=int(limit)
+              mask=(1<<(limit+1))-1
+              bits=[1]+[0]*count
+              history=[]
+              for x in items:
+                  duration=int(x['duration'])
+                  assert duration==x['duration'], 'Non-integer track duration'
+                  history.append(bits.copy())
+                  for k in range(count,0,-1):
+                      bits[k]|=(bits[k-1]<<duration)&mask
+              if not bits[count]: return None
+              total=bits[count].bit_length()-1
+              remaining=count
+              seconds_left=total
+              selected=[]
+              for i in range(len(items)-1,-1,-1):
+                  if (history[i][remaining]>>seconds_left)&1: continue
+                  selected.append(items[i])
+                  seconds_left-=int(items[i]['duration'])
+                  remaining-=1
+                  if remaining==0: break
+              assert remaining==0 and seconds_left==0
+              return total,selected
+          def better_music(candidate,best):
+              if best is None: return True
+              def score(x): return x[0],-abs(x[2]/len(x[1])-.60)
+              return score(candidate)>score(best)
+          assert modern_chartkeys<=chartkeys, 'Chart target definitions disagree'
           rng=random.Random(day)
+          minimum_count=30 if slot_hours==2 else min(54,max(len(mods),round(len(old)/.60)))
+          maximum_count=34 if slot_hours==2 else 68
           best=None
           for _ in range(24000):
-              count=rng.randint(30,34) if slot_hours==2 else rng.randint(54,68)
+              count=rng.randint(minimum_count,maximum_count)
               keep=min(round(count*.60),len(old));new=count-keep
               if keep/count<.55: continue
               if keep>len(old) or new>len(fresh): continue
@@ -171,7 +200,29 @@ jobs:
               if not any(key(x) in chartkeys for x in chosen): continue
               if not any(key(x) in modern_chartkeys for x in chosen): continue
               total=sum(x['duration'] for x in chosen)
-              if total<=target-1 and (best is None or total>best[0]): best=(total,chosen,keep,new)
+              candidate=(total,chosen,keep,new)
+              if total<=target-1 and better_music(candidate,best): best=candidate
+          # With only thirty Friday songs available, test the full feasible count range.
+          # The old set stays intact; the required new set is fitted exactly by duration.
+          fresh_for_fit=fresh.copy()
+          rng.shuffle(fresh_for_fit)
+          for count in range(minimum_count,maximum_count+1):
+              keep=min(round(count*.60),len(old));new=count-keep
+              if keep!=len(old) or keep/count<.55 or new>len(fresh): continue
+              held=old.copy()
+              held_seconds=sum(x['duration'] for x in held)
+              required=[None] if any(key(x) in modern_chartkeys for x in held) else [x for x in fresh_for_fit if key(x) in modern_chartkeys]
+              for required_track in required:
+                  reserved=[] if required_track is None else [required_track]
+                  reserved_seconds=sum(x['duration'] for x in reserved)
+                  pool=[x for x in fresh_for_fit if not reserved or x['id']!=required_track['id']]
+                  result=best_count_subset(pool,new-len(reserved),target-1-held_seconds-reserved_seconds)
+                  if result is None: continue
+                  seconds,new_tracks=result
+                  chosen=held+reserved+new_tracks
+                  if not any(key(x) in chartkeys for x in chosen) or not any(key(x) in modern_chartkeys for x in chosen): continue
+                  candidate=(held_seconds+reserved_seconds+seconds,chosen,keep,new)
+                  if better_music(candidate,best): best=candidate
           assert best is not None and target-120<=best[0]<target,'Cannot fill broadcast window safely'
           seconds,chosen,kept,new=best
           # Treat featured credits as the same artist and keep the sequence feasible.
@@ -225,6 +276,10 @@ jobs:
               expected.insert(position,spot['id'])
               print('ADVERTISING ORDER VERIFIED',spot['id'],'offset',elapsed,'duration',spot['duration'])
           assert len(expected)==len(set(expected)), 'Duplicate track IDs'
+          api(base+'/playlists','POST',{'title':title,'description':f'{slot_hours} Stunden mit Alex und Lisa, {slot_start_hour}-{slot_end_hour} Uhr, feste Reihenfolge','shuffled':False,'color':'#F59E0B'})
+          p=playlists()
+          if len(p)!=1: raise SystemExit('Playlist nicht eindeutig')
+          path=base+'/playlists/'+str(p[0]['id'])
           for tid in expected: api(path,'POST',{'track_id':tid})
           actual=api(path)
           print('PILOT',actual['id'],'Dauer',actual.get('duration'),'Shuffle',actual.get('shuffled'))
