@@ -1,0 +1,45 @@
+name: POWER RADIO Vormittag Recording Audit
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/vormittag-recording-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check new recording metadata without modifying radio data
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,re
+          expected=json.loads("[{\"id\":3411514,\"artist\":\"Dire Straits\",\"title\":\"Romeo and Juliet\",\"duration\":319},{\"id\":9593354,\"artist\":\"Guns N' Roses\",\"title\":\"Paradise City\",\"duration\":387},{\"id\":10533985,\"artist\":\"U2\",\"title\":\"New Year's Day\",\"duration\":311},{\"id\":9303492,\"artist\":\"George Michael\",\"title\":\"Father Figure\",\"duration\":318},{\"id\":17208299,\"artist\":\"Madonna\",\"title\":\"Live To Tell\",\"duration\":306},{\"id\":14405655,\"artist\":\"Dire Straits\",\"title\":\"Your Latest trick\",\"duration\":305},{\"id\":8440195,\"artist\":\"Red Hot Chili Peppers\",\"title\":\"Californication\",\"duration\":317},{\"id\":3169906,\"artist\":\"Dire Straits\",\"title\":\"Sultans Of Swing\",\"duration\":334},{\"id\":12427466,\"artist\":\"The Weeknd\",\"title\":\"Take My Breath\",\"duration\":339},{\"id\":8032950,\"artist\":\"Madonna\",\"title\":\"Like A Prayer\",\"duration\":304},{\"id\":894086,\"artist\":\"Bon Jovi\",\"title\":\"Always\",\"duration\":313},{\"id\":12361019,\"artist\":\"Florence + The Machine\",\"title\":\"Spectrum\",\"duration\":307},{\"id\":9211965,\"artist\":\"U2\",\"title\":\"Where The Streets Have No Name\",\"duration\":306},{\"id\":12612884,\"artist\":\"Roachford\",\"title\":\"Cuddly Toy\",\"duration\":348},{\"id\":1127394,\"artist\":\"Sheryl Crow\",\"title\":\"Everyday Is a Winding Road\",\"duration\":329},{\"id\":4421152,\"artist\":\"Michael Jackson\",\"title\":\"Thriller\",\"duration\":306},{\"id\":13023902,\"artist\":\"Mariah Carey\",\"title\":\"All I Want for Christmas Is You\",\"duration\":351},{\"id\":2393540,\"artist\":\"Peter Gabriel\",\"title\":\"Don't Give Up\",\"duration\":324},{\"id\":15002496,\"artist\":\"George Michael\",\"title\":\"Freedom 90\",\"duration\":310},{\"id\":96124,\"artist\":\"Pink Floyd\",\"title\":\"Time\",\"duration\":316},{\"id\":4963395,\"artist\":\"Guns N' Roses\",\"title\":\"Don't Cry\",\"duration\":313},{\"id\":8391012,\"artist\":\"Genesis\",\"title\":\"No Son Of Mine\",\"duration\":341}]")
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def fetch(tid):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687/tracks/'+str(tid),headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=30) as r: data=json.load(r)
+              found=[x for x in records(data) if x.get('id')==tid and 'duration' in x]
+              assert len(found)==1
+              return found[0]
+          def scalar(x):
+              if isinstance(x,dict): return x.get('title') or x.get('name')
+              return x if isinstance(x,(str,int,float,bool)) else None
+          rows=[]
+          for requested in expected:
+              x=fetch(requested['id'])
+              assert all(x.get(k)==requested[k] for k in ('artist','title','duration')), 'Recording metadata changed'
+              row={k:scalar(x.get(k)) for k in ('id','artist','title','duration','album','album_title','version','genre','release_year','releaseyear','live','is_live','is_cover','recording_type')}
+              rows.append(row)
+          print('RECORDING METADATA',json.dumps(rows,ensure_ascii=False))
+          print('METADATA FIELD NAMES',sorted(x.keys()))
+          assert not any(row.get('live') is True or row.get('is_live') is True or row.get('is_cover') is True for row in rows), 'Explicit live or cover flag found'
+          print('RECORDING AUDIT COMPLETE',len(rows),'read-only; no audio or schedule modified')
+          PY
