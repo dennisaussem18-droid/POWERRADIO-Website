@@ -74,8 +74,18 @@ jobs:
           def key(x): return (norm(x.get('artist','')),norm(x.get('title','')))
           originalkeys={identity(dict(artist=a,title=t)) for a,t in edition['original_artist_pairs']}
           def live_recording(x):
-              pattern=r'(?:^|[\s(\[\-–—])live(?:\s+(?:at|from|in|version|recording|19\d{2}|20\d{2})\b|\s*[\])]|$)|\bunplugged\b|\bin concert\b|\bliveaufnahme\b|\bkonzertmitschnitt\b'
-              return any(re.search(pattern,str(x.get(k,'') or '').strip(),re.I) for k in ('title','album','album_title','version'))
+              if any(x.get(k) is True for k in ('live','is_live','is_cover')):
+                  return True
+              pattern=r'(?:^|[\s(\[\-–—])live(?:\s+(?:at|from|in|version|recording|usa|europe|19\d{2}|20\d{2})\b|\s*[\])]|$)|\bunplugged\b|\bin concert\b|\bliveaufnahme\b|\bkonzertmitschnitt\b'
+              if any(re.search(pattern,str(x.get(k,'') or '').strip(),re.I) for k in ('title','version')):
+                  return True
+              # Album-level "Live USA/Live Era" was previously missed by the title rule.
+              albums=[str(x.get(k,'') or '').strip() for k in ('album','album_title','version')]
+              if any(re.search(r'\blive\b|\bunplugged\b|\bin concert\b|\bliveaufnahme\b|\bkonzertmitschnitt\b',v,re.I) for v in albums):
+                  return True
+              # The artist identifies this release as a live album; its name omits "live".
+              known_live_albums={('pinkfloyd','delicatesoundofthunder')}
+              return any((norm(x.get('artist','')),norm(v)) in known_live_albums for v in albums)
           def valid(x):
               return not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
           all_lists=list(records(api(base+'/playlists')))
@@ -155,7 +165,7 @@ jobs:
           ad_seconds=sum(x['duration'] for x in advertising)
           target=window_seconds-mod_seconds-ad_seconds
           print('PRIVATE MODERATIONS VERIFIED',len(mod_tracks),'duration',mod_seconds)
-
+          
           # Exact-cardinality duration fitting also handles a short previous edition.
           def best_count_subset(items,count,limit):
               if count<0 or count>len(items) or limit<0: return None
