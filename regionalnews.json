@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05T23:36:22+01:00",
+  "updated_at": "2026-12-06T00:22:59+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -258,6 +258,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403797",
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Sperrung an Adenauerstraße und Westring verlängert",
+        "summary": "Die Einmündung an der B56 bleibt wegen länger dauernder Umbauarbeiten bis Freitag, 11. Dezember, gesperrt. Die Markierung des neuen Radwegs soll erst im Frühjahr erfolgen.",
+        "url": "https://www.radiorur.de/artikel/sperrung-in-juelich-wird-verlaengert-2824176",
+        "source": "Radio Rur",
+        "published_at": "2026-12-04T08:42:00+01:00",
         "priority": "normal"
       },
       {
