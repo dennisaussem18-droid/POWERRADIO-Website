@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T15:12:15+01:00",
+  "updated_at": "2026-12-05T04:25:45+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -446,14 +446,6 @@
         "url": "https://www.antenneac.de/artikel/toedlicher-unfall-auf-trierer-strasse-polizei-sucht-zeugen-2819824",
         "source": "Antenne AC",
         "published_at": "2026-11-30T06:34:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Benefizkonzert für die Sanierung des Aachener Doms",
-        "summary": "Am Samstagabend findet im Dom ein Benefizkonzert statt. Neu festgestellte Schäden an Figuren und Fenstern der Anna- und Matthäuskapelle machen Sanierungen erforderlich. Die Kosten könnten bis zu 500.000 Euro betragen.",
-        "url": "https://radio700.eu/news",
-        "source": "Radio 700",
-        "published_at": "2026-11-28T00:16:00+01:00",
         "priority": "normal"
       }
     ]
