@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-05T04:25:45+01:00",
+  "updated_at": "2026-12-05T18:13:14+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "expires_at": "2026-12-06T10:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
+        "expires_at": "2026-12-06T12:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
         "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
@@ -52,6 +70,24 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "expires_at": "2026-12-06T10:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
+        "expires_at": "2026-12-06T12:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei sucht Besitzer sichergestellter Schmuckstücke",
         "summary": "Bei einem Einsatz am Dürener Bahnhof fand die Polizei am Donnerstag Schmuck, Drogen und ein gestohlenes Fahrrad. Die Kriminalpolizei sucht die Eigentümer des Schmucks und bittet um Hinweise.",
@@ -195,25 +231,27 @@
         "source": "DN-News",
         "published_at": "2026-12-01T12:20:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Blutspende im Dürener Rathaus am 10. Dezember",
-        "summary": "Die Stadt lädt von 9 bis 13 Uhr zur Blutspende im Multifunktionsraum des Rathauses ein. Eine vorherige Terminreservierung wird empfohlen.",
-        "url": "https://dn-news.de/dueren/2026/12/01/naechster-blutspendetermin-im-duerener-rathaus-am-10-dezember/",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-01T11:45:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Generationentag in der Kreisverwaltung",
-        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
-        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T07:44:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "expires_at": "2026-12-06T10:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
+        "expires_at": "2026-12-06T12:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
         "summary": "Am Donnerstag wurde in ein Haus an der Mariengartenstraße eingebrochen. Die Täter entwendeten unter anderem ein Portemonnaie. Die Kriminalpolizei ermittelt und bittet um Hinweise unter 02421 949 0.",
@@ -304,6 +342,24 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der Deutsche Wetterdienst warnt im Gebiet der Städteregion Aachen bis Sonntag, 10 Uhr, vor vereinzelter Glätte. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "expires_at": "2026-12-06T10:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der Deutsche Wetterdienst warnt im Gebiet der Städteregion Aachen bis Sonntag, 12 Uhr, vor Frost.",
+        "expires_at": "2026-12-06T12:00:00+01:00",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
+        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
+        "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Steigende Sicherheitskosten für den Weihnachtsmarkt",
         "summary": "Die Finanzierung der Sicherheitsmaßnahmen bleibt eine Herausforderung. Der Veranstalter führt jährlich Gespräche mit der Stadt; die langfristige Finanzierung ist noch offen.",
