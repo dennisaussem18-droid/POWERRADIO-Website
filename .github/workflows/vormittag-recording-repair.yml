@@ -1,0 +1,307 @@
+name: POWER RADIO Vormittag Recording Repair
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/vormittag-recording-repair.yml']
+permissions:
+  contents: read
+concurrency:
+  group: power-vormittag-full
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replace live recordings and verify before activation
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,subprocess,time,datetime,random,uuid
+          from zoneinfo import ZoneInfo
+          now=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+          day=now.date().isoformat()
+          assert day=='2026-12-05', 'Dated recording repair is only valid on 2026-12-05'
+          def window_policy(weekday):
+              return 10,(2 if weekday==4 else 4)
+          slot_start_hour,slot_hours=window_policy(now.weekday())
+          slot_end_hour=slot_start_hour+slot_hours
+          window_seconds=slot_hours*3600
+          if now.hour>=10: raise SystemExit('Production window closed; existing schedule preserved')
+          base='/stations/1687'
+          token=os.environ['LAUTFM_TOKEN']
+          def api(path,method='GET',body=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert a[i] is None
+                      a[i]=e['playlist_id']
+              return a
+          title='POWER RADIO – Der Vormittag '+day+' (Redaktion 3 – Aufnahmen geprüft)'
+          def playlists():
+              return [x for x in records(api(base+'/playlists')) if x.get('title')==title and x.get('id')]
+          if playlists(): raise SystemExit('Dated edition already exists; inspect it before retrying')
+          import re,unicodedata,urllib.parse
+          edition=json.load(open('radio/vormittag-edition.json',encoding='utf-8'))
+          if edition['date']!=day:
+              print('FRESH EDITORIAL INPUT PENDING',day,'existing schedule preserved; no production performed')
+              raise SystemExit(0)
+          def track(tid):
+              matches=[x for x in records(api(base+'/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x]
+              assert len(matches)==1,'Track metadata ambiguous'
+              return matches[0]
+          def norm(v):
+              return ''.join(c for c in unicodedata.normalize('NFKD',str(v)).casefold() if c.isalnum())
+          def identity(x):
+              artist=re.split(r'\s+(?:feat\.?|ft\.?)\s+',str(x.get('artist','')),flags=re.I)[0]
+              title=re.sub(r'\s*\((?:radio edit|single edit|original mix)\)\s*','',str(x.get('title','')),flags=re.I)
+              return norm(artist),norm(title)
+          def key(x): return (norm(x.get('artist','')),norm(x.get('title','')))
+          originalkeys={identity(dict(artist=a,title=t)) for a,t in edition['original_artist_pairs']}
+          def live_recording(x):
+              if any(x.get(k) is True for k in ('live','is_live','is_cover')):
+                  return True
+              pattern=r'(?:^|[\s(\[\-–—])live(?:\s+(?:at|from|in|version|recording|usa|europe|19\d{2}|20\d{2})\b|\s*[\])]|$)|\bunplugged\b|\bin concert\b|\bliveaufnahme\b|\bkonzertmitschnitt\b'
+              if any(re.search(pattern,str(x.get(k,'') or '').strip(),re.I) for k in ('title','version')):
+                  return True
+              # Album-level "Live USA/Live Era" was previously missed by the title rule.
+              albums=[str(x.get(k,'') or '').strip() for k in ('album','album_title','version')]
+              if any(re.search(r'\blive\b|\bunplugged\b|\bin concert\b|\bliveaufnahme\b|\bkonzertmitschnitt\b',v,re.I) for v in albums):
+                  return True
+              # The artist identifies this release as a live album; its name omits "live".
+              known_live_albums={('pinkfloyd','delicatesoundofthunder')}
+              return any((norm(x.get('artist','')),norm(v)) in known_live_albums for v in albums)
+          def valid(x):
+              return not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
+          all_lists=list(records(api(base+'/playlists')))
+          names={x['id']:x['title'] for x in all_lists if isinstance(x.get('id'),int) and x.get('title')}
+          owned={556384}|{pid for pid,name in names.items() if name.startswith('POWER RADIO – Der Vormittag ')}
+          preview=expand(api(base+'/schedule'))
+          preview_start=now.weekday()*24+slot_start_hour
+          print('MORNING WINDOW PREFLIGHT',day,f'{slot_start_hour}-{slot_end_hour}',[(preview[i],names.get(preview[i],'')) for i in range(preview_start,preview_start+slot_hours)],flush=True)
+          if now.weekday()==4:
+              print('FRIDAY PROTECTED BEFORE',[(preview[i],names.get(preview[i],'')) for i in range(now.weekday()*24+12,now.weekday()*24+14)],flush=True)
+          assert all(preview[i]==557733 for i in range(preview_start,preview_start+slot_hours)), 'Source edition changed; no overwrite'
+          previous=[p for p in all_lists if isinstance(p.get('id'),int) and str(p.get('title','')).startswith('POWER RADIO – Der Vormittag ') and re.search(r'\d{4}-\d{2}-\d{2}',p['title']) and re.search(r'\d{4}-\d{2}-\d{2}',p['title']).group()<day]
+          previous.sort(key=lambda p:p['title'],reverse=True)
+          previous_id=edition.get('previous_playlist_id') or (previous[0]['id'] if previous else 556384)
+          prior=api(base+'/playlists/'+str(previous_id))
+          prior_ids=list(dict.fromkeys(e['track_id'] for e in prior['entries']))
+          old=[]
+          for tid in prior_ids:
+              x=track(tid)
+              if valid(x) and identity(x) in originalkeys and identity(x) not in {identity(y) for y in old}: old.append(x)
+          assert len(old)>=30,'Yesterday music baseline unavailable'
+          oldkeys={identity(x) for x in old}
+          chartkeys={tuple(norm(v) for v in pair) for pair in edition['current_chart_candidates']}
+          modern_chartkeys={tuple(norm(v) for v in pair) for pair in edition.get('current_nonseasonal_chart_candidates',edition['current_chart_candidates'])}
+          advertising=[]
+          if edition.get('advertising_track_id'):
+              spot=track(edition['advertising_track_id'])
+              assert spot.get('own') and key(spot)==(norm('PowerRadio RegioSnack'),norm('Werbespot neu')) and 0<spot.get('duration',0)<=120, 'Advertising track not verified; previous programme retained'
+              advertising=[spot]
+              print('ADVERTISING TRACK VERIFIED',spot['id'],spot['duration'])
+          fresh=[]
+          # Search the entire station library by exact artist/title, every daily run.
+          for artist,song in edition['candidates']:
+              q=urllib.parse.urlencode(dict(artist=artist,title=song,type='song'))
+              matches=[x for x in records(api(base+'/tracks?'+q)) if valid(x) and key(x)==(norm(artist),norm(song))]
+              if not matches: continue
+              preferred_seconds=220 if slot_hours==2 else 300
+              x=sorted(matches,key=lambda t:(abs(t['duration']-preferred_seconds),t['id']))[0]
+              # Resolve the ID again: search results alone are not playability evidence.
+              x=track(x['id'])
+              if valid(x) and key(x)==(norm(artist),norm(song)) and identity(x) not in oldkeys|{identity(t) for t in fresh}:
+                  fresh.append(x)
+          print('LIBRARY SEARCH VERIFIED',len(edition['candidates']),'queries;',len(fresh),'new exact playable matches; baseline',previous_id,len(old))
+          assert len(fresh)>=20,'Not enough verified new library titles; existing programme retained'
+          # Reuse only the thirty freshly generated, verified private MP3s from today.
+          source=api(base+'/playlists/557733')
+          assert source.get('shuffled') is False and source.get('duration')==14399
+          source_ids=[x['track_id'] for x in source['entries']]
+          assert source_ids==[20727065,3411514,20727066,277453,9593354,20727067,10533985,20714962,9303492,20727068,17208299,20727069,14405655,195137,20727070,34761,8440195,20727071,87836,3169906,20727072,106209,20727073,306283,1222677,20727074,403799,12427466,20727075,3253,8032950,20727077,1515744,20727078,1100761,894086,20727079,209817,6135367,20727080,101826,195219,20727081,88700,20727083,141718,12361019,20727084,9211965,12612884,20727085,1127394,20727086,509026,16501351,20727088,4421152,94547,20727092,766691,13023902,20727094,100050,20727095,2393540,3477531,20727097,19506336,34349,20727100,18921024,1096397,20727101,15002496,20727103,34725,96124,20727104,34677,100188,4963395,8391012,20727105], 'Source edition contents changed'
+          mods=[20727065,20727066,20727067,20727068,20727069,20727070,20727071,20727072,20727073,20727074,20727075,20727077,20727078,20727079,20727080,20727081,20727083,20727084,20727085,20727086,20727088,20727092,20727094,20727095,20727097,20727100,20727101,20727103,20727104,20727105]
+          assert len(mods)==30 and len(set(mods))==30 and set(mods)<=set(source_ids) and not set(mods)&set(prior_ids)
+          print('TODAYS MODERATIONS REUSED',len(mods),'verified source playlist 557733; no audio generated or deleted')
+          expected=[]
+          mod_tracks=[track(m) for m in mods]
+          assert all(x.get('private') is True and x.get('type')=='moderation' and x.get('duration',0)>0 for x in mod_tracks), 'Private moderation verification failed'
+          assert all(x.get('own') is True and x.get('artist')=='POWER RADIO' and x.get('title')==f'Vormittag Moderation {i+1}' for i,x in enumerate(mod_tracks)), 'Same-day moderation metadata changed'
+          mod_seconds=sum(x['duration'] for x in mod_tracks)
+          ad_seconds=sum(x['duration'] for x in advertising)
+          target=window_seconds-mod_seconds-ad_seconds
+          print('PRIVATE MODERATIONS VERIFIED',len(mod_tracks),'duration',mod_seconds)
+          
+          # Exact-cardinality duration fitting also handles a short previous edition.
+          def best_count_subset(items,count,limit):
+              if count<0 or count>len(items) or limit<0: return None
+              limit=int(limit)
+              mask=(1<<(limit+1))-1
+              bits=[1]+[0]*count
+              history=[]
+              for x in items:
+                  duration=int(x['duration'])
+                  assert duration==x['duration'], 'Non-integer track duration'
+                  history.append(bits.copy())
+                  for k in range(count,0,-1):
+                      bits[k]|=(bits[k-1]<<duration)&mask
+              if not bits[count]: return None
+              total=bits[count].bit_length()-1
+              remaining=count
+              seconds_left=total
+              selected=[]
+              for i in range(len(items)-1,-1,-1):
+                  if (history[i][remaining]>>seconds_left)&1: continue
+                  selected.append(items[i])
+                  seconds_left-=int(items[i]['duration'])
+                  remaining-=1
+                  if remaining==0: break
+              assert remaining==0 and seconds_left==0
+              return total,selected
+          def better_music(candidate,best):
+              if best is None: return True
+              def score(x): return x[0],-abs(x[2]/len(x[1])-.60)
+              return score(candidate)>score(best)
+          assert modern_chartkeys<=chartkeys, 'Chart target definitions disagree'
+          rng=random.Random(day)
+          minimum_count=30 if slot_hours==2 else min(54,max(len(mods),round(len(old)/.60)))
+          maximum_count=34 if slot_hours==2 else 68
+          best=None
+          for _ in range(24000):
+              count=rng.randint(minimum_count,maximum_count)
+              keep=min(round(count*.60),len(old));new=count-keep
+              if keep/count<.55: continue
+              if keep>len(old) or new>len(fresh): continue
+              chosen=rng.sample(old,keep)+rng.sample(fresh,new)
+              if not any(key(x) in chartkeys for x in chosen): continue
+              if not any(key(x) in modern_chartkeys for x in chosen): continue
+              total=sum(x['duration'] for x in chosen)
+              candidate=(total,chosen,keep,new)
+              if total<=target-1 and better_music(candidate,best): best=candidate
+          # With only thirty Friday songs available, test the full feasible count range.
+          # The old set stays intact; the required new set is fitted exactly by duration.
+          fresh_for_fit=fresh.copy()
+          rng.shuffle(fresh_for_fit)
+          for count in range(minimum_count,maximum_count+1):
+              keep=min(round(count*.60),len(old));new=count-keep
+              if keep!=len(old) or keep/count<.55 or new>len(fresh): continue
+              held=old.copy()
+              held_seconds=sum(x['duration'] for x in held)
+              required=[None] if any(key(x) in modern_chartkeys for x in held) else [x for x in fresh_for_fit if key(x) in modern_chartkeys]
+              for required_track in required:
+                  reserved=[] if required_track is None else [required_track]
+                  reserved_seconds=sum(x['duration'] for x in reserved)
+                  pool=[x for x in fresh_for_fit if not reserved or x['id']!=required_track['id']]
+                  result=best_count_subset(pool,new-len(reserved),target-1-held_seconds-reserved_seconds)
+                  if result is None: continue
+                  seconds,new_tracks=result
+                  chosen=held+reserved+new_tracks
+                  if not any(key(x) in chartkeys for x in chosen) or not any(key(x) in modern_chartkeys for x in chosen): continue
+                  candidate=(held_seconds+reserved_seconds+seconds,chosen,keep,new)
+                  if better_music(candidate,best): best=candidate
+          assert best is not None and target-120<=best[0]<target,'Cannot fill broadcast window safely'
+          seconds,chosen,kept,new=best
+          # Treat featured credits as the same artist and keep the sequence feasible.
+          def order_music(chosen,rng):
+              chosen=chosen.copy()
+              rng.shuffle(chosen)
+              ordered=[]
+              def decade(x):
+                  y=str(x.get('release_year') or x.get('releaseyear') or '')
+                  return int(y)//10 if y.isdigit() else None
+              while chosen:
+                  last=identity(ordered[-1])[0] if ordered else None
+                  era=decade(ordered[-1]) if ordered else None
+                  options=[x for x in chosen if identity(x)[0]!=last]
+                  assert options,'Cannot separate repeated artists'
+                  counts={}
+                  for x in chosen:
+                      artist=identity(x)[0]
+                      counts[artist]=counts.get(artist,0)+1
+                  highest=max(counts[identity(x)[0]] for x in options)
+                  balanced=[x for x in options if counts[identity(x)[0]]==highest]
+                  alternate=[x for x in balanced if decade(x)!=era]
+                  x=rng.choice(alternate or balanced)
+                  ordered.append(x)
+                  chosen.remove(x)
+              return ordered
+          assert all(valid(x) and identity(x) in originalkeys for x in chosen), 'Live, cover or invalid recording remained'
+          print('RECORDING FILTER VERIFIED',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in chosen],ensure_ascii=False))
+          ordered=order_music(chosen,rng)
+          selected=[x['id'] for x in ordered]
+          assert len(selected)>=len(mods), 'Each moderation needs a music block'
+          print('MUSIC VERIFIED retained',kept,'new',new,'ratio',round(kept/len(selected),3),'music seconds',seconds)
+          for i,m in enumerate(mods):
+              a=i*len(selected)//len(mods)
+              b=(i+1)*len(selected)//len(mods)
+              if i==len(mods)-1: expected.extend([*selected[a:b],m])
+              else: expected.extend([m,*selected[a:b]])
+          # Keep the spot near minute twenty, including the shorter Friday edition.
+          def advertising_position(order,metadata):
+              elapsed=0
+              positions=[]
+              for i,tid in enumerate(order[:-1]):
+                  elapsed+=metadata[tid]['duration']
+                  if metadata[tid].get('type')=='song' and 300<=elapsed<=1800:
+                      priority=0 if metadata[order[i+1]].get('type')=='song' else 1
+                      positions.append((priority,abs(elapsed-1200),i+1,elapsed))
+              assert positions, 'No safe advertising position; previous programme retained'
+              _,_,position,elapsed=min(positions)
+              return position,elapsed
+          metadata={x['id']:x for x in ordered+mod_tracks+advertising}
+          for spot in advertising:
+              position,elapsed=advertising_position(expected,metadata)
+              expected.insert(position,spot['id'])
+              print('ADVERTISING ORDER VERIFIED',spot['id'],'offset',elapsed,'duration',spot['duration'])
+          assert len(expected)==len(set(expected)), 'Duplicate track IDs'
+          api(base+'/playlists','POST',{'title':title,'description':f'{slot_hours} Stunden mit Alex und Lisa, {slot_start_hour}-{slot_end_hour} Uhr, feste Reihenfolge','shuffled':False,'color':'#F59E0B'})
+          p=playlists()
+          if len(p)!=1: raise SystemExit('Playlist nicht eindeutig')
+          path=base+'/playlists/'+str(p[0]['id'])
+          for tid in expected: api(path,'POST',{'track_id':tid})
+          actual=api(path)
+          print('PILOT',actual['id'],'Dauer',actual.get('duration'),'Shuffle',actual.get('shuffled'))
+          print('SOLL',expected,'IST',[x['track_id'] for x in actual['entries']])
+          if actual.get('shuffled') is not False or [x['track_id'] for x in actual['entries']]!=expected: raise SystemExit('Reihenfolge nicht bestaetigt')
+          if not window_seconds-120<=actual.get('duration',0)<window_seconds: raise SystemExit('Spielzeit ausserhalb Toleranz')
+          assert abs(actual['duration']-(seconds+mod_seconds+ad_seconds))<=2, 'Duration disagrees with resolved metadata'
+          print('Reihenfolge und Spielzeit fuer Sendefenster bestaetigt')
+          print('VERIFIED TRACKS',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],duration=x['duration']) for x in ordered],ensure_ascii=False))
+          current=datetime.datetime.now(ZoneInfo('Europe/Berlin'))
+          assert current.date()==now.date() and current.hour<10, 'Too late; previous schedule retained'
+          old=api(base+'/schedule');a=expand(old);b=a.copy()
+          start=current.weekday()*24+slot_start_hour
+          known={556384}|{x['id'] for x in records(api(base+'/playlists')) if isinstance(x.get('id'),int) and str(x.get('title','')).startswith('POWER RADIO – Der Vormittag ')}
+          assert all(a[i]==557733 for i in range(start,start+slot_hours)), 'Source edition changed; no overwrite'
+          for i in range(start,start+slot_hours): b[i]=actual['id']
+          entries=[]
+          for i,v in enumerate(b):
+              if v is None: continue
+              if entries and i%24 and entries[-1]['playlist_id']==v and entries[-1]['slot']+entries[-1]['duration']==i: entries[-1]['duration']+=1
+              else: entries.append(dict(playlist_id=v,slot=i,duration=1))
+          latest=api(base+'/schedule')
+          assert expand(latest)==a and latest.get('base_playlist_id')==old['base_playlist_id'], 'Schedule changed during production; previous programme retained'
+          api(base+'/schedule','PATCH',dict(base_playlist_id=old['base_playlist_id'],entries=entries))
+          confirmed=api(base+'/schedule')
+          if expand(confirmed)!=b or confirmed.get('base_playlist_id')!=old['base_playlist_id']:
+              raise SystemExit('Schedule verification failed; manual inspection required; no further changes')
+          assert all(expand(confirmed)[i]==a[i] for i in range(168) if i not in range(start,start+slot_hours))
+          if current.weekday()==4:
+              protected_start=current.weekday()*24+12
+              assert expand(confirmed)[protected_start:protected_start+2]==a[protected_start:protected_start+2], 'Friday countdown changed'
+              print('FRIDAY COUNTDOWN PRESERVED',a[protected_start:protected_start+2],'12-14')
+          print('VERIFIED REPAIRED DAILY SHOW',day,actual['id'],f'{slot_start_hour}-{slot_end_hour}; other slots unchanged; same-day private moderations preserved')
+          PY
