@@ -1,0 +1,822 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "timezone": "Europe/Berlin",
+  "station_id": 1687,
+  "broadcast": {
+    "weekday": 5,
+    "start": "10:00",
+    "end": "14:00",
+    "target_seconds": 14400
+  },
+  "previous_playlist_id": 557572,
+  "original_production_run_id": 47487917231,
+  "original_production_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47487917231",
+  "moderation_tracks": [
+    {
+      "index": 1,
+      "id": 20727065,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 2,
+      "id": 20727066,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 3,
+      "id": 20727067,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 4,
+      "id": 20727068,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 5,
+      "id": 20727069,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 6,
+      "id": 20727070,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 7,
+      "id": 20727071,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 8,
+      "id": 20727072,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 9,
+      "id": 20727073,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 10,
+      "id": 20727074,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 11,
+      "id": 20727075,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 12,
+      "id": 20727077,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 13,
+      "id": 20727078,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 14,
+      "id": 20727079,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 15,
+      "id": 20727080,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 16,
+      "id": 20727081,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 17,
+      "id": 20727083,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 18,
+      "id": 20727084,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 19,
+      "id": 20727085,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 20,
+      "id": 20727086,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 21,
+      "id": 20727088,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 22,
+      "id": 20727092,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 23,
+      "id": 20727094,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 24,
+      "id": 20727095,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 25,
+      "id": 20727097,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 26,
+      "id": 20727100,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 27,
+      "id": 20727101,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 28,
+      "id": 20727103,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 29,
+      "id": 20727104,
+      "voice": "de-DE-ConradNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    },
+    {
+      "index": 30,
+      "id": 20727105,
+      "voice": "de-DE-KatjaNeural",
+      "private": true,
+      "created_for_date": "2026-12-05"
+    }
+  ],
+  "advertising_track": {
+    "id": 20714962,
+    "duration": 55
+  },
+  "editorial_file": "radio/vormittag-edition.json",
+  "research_sources": [
+    {
+      "url": "https://buecherei.juelich.de/Veranstaltungen.aspx",
+      "checked": "2026-12-05",
+      "moderations": [
+        4
+      ],
+      "facts": "December5 Kreativsamstag10-13, free and without preregistration. Mention scheduled early in show, before13:00."
+    },
+    {
+      "url": "https://www.tourismus.kreis-dueren.de/events/weihnachtsmarkt-dueren",
+      "checked": "2026-12-05",
+      "moderations": [
+        7,
+        14,
+        23,
+        28
+      ],
+      "facts": "December5 Suppenküche donation day13-21; December6 Rotary reading15:00, Xmas children's show17:00, Düren Christmas market"
+    },
+    {
+      "url": "https://www.juelich.de/advent",
+      "checked": "2026-12-05",
+      "moderations": [
+        10,
+        19,
+        25
+      ],
+      "facts": "Hexenturm annual gift exhibition Dec5/6 and12/13,12-18; Altes Rathaus window calendar daily from17:00 until22:00 at latest, pictures by Kitas"
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single",
+      "checked": "2026-12-05",
+      "chart_week": "2026-12-04/2026-12-10",
+      "purpose": "Current chart candidates verified: Tame Impala Dracula65, Tate McRae Housewife18, Alex Warren Ordinary64, Ashe StopTheWedding33, KatyPerry TheOneThatGotAway66, Wham1, Mariah2, Sia6"
+    },
+    {
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019",
+      "checked": "2026-12-05",
+      "purpose": "Verified short Friday baseline557572:30 songs,30 private Conrad/Katja moderations and RegioSnack advertising;7198 seconds. Saturday returns to four hours."
+    }
+  ],
+  "excluded_recordings": [
+    {
+      "id": 9593354,
+      "artist": "Guns N' Roses",
+      "title": "Paradise City",
+      "reason": "Album metadata identifies Live USA"
+    },
+    {
+      "id": 96124,
+      "artist": "Pink Floyd",
+      "title": "Time",
+      "reason": "Album metadata identifies Delicate Sound of Thunder, a concert release"
+    },
+    {
+      "id": 1616526,
+      "artist": "Pink Floyd",
+      "title": "Time",
+      "reason": "Missing album metadata leaves the alternative recording unverified"
+    }
+  ],
+  "verification_run_id": 47490602085,
+  "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47490602085",
+  "audio_deleted": false,
+  "playlist_id": 557736,
+  "playlist_title": "POWER RADIO – Der Vormittag 2026-12-05 (Redaktion 4 – geprüfte Aufnahmeauswahl)",
+  "duration_seconds": 14399,
+  "shuffled": false,
+  "song_count": 51,
+  "retained_song_count": 30,
+  "new_song_count": 21,
+  "retained_ratio_of_current_songs": 0.5882352941176471,
+  "rotation_note": "The previous Friday edition lasted two hours and contained 30 songs. They form 58.8% of today's four-hour music selection; 21 titles are new versus Friday.",
+  "songs": [
+    {
+      "id": 7618903,
+      "artist": "Guns N' Roses",
+      "title": "Paradise City",
+      "duration": 391,
+      "retained_from_previous_playlist": false,
+      "album": "Appetite For Destruction"
+    },
+    {
+      "id": 277453,
+      "artist": "Florence + the Machine",
+      "title": "Dog Days Are Over",
+      "duration": 253,
+      "retained_from_previous_playlist": true,
+      "album": "Lungs"
+    },
+    {
+      "id": 3169906,
+      "artist": "Dire Straits",
+      "title": "Sultans Of Swing",
+      "duration": 334,
+      "retained_from_previous_playlist": false,
+      "album": "Dire Straits"
+    },
+    {
+      "id": 9303492,
+      "artist": "George Michael",
+      "title": "Father Figure",
+      "duration": 318,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    },
+    {
+      "id": 12427466,
+      "artist": "The Weeknd",
+      "title": "Take My Breath",
+      "duration": 339,
+      "retained_from_previous_playlist": false,
+      "album": "Dawn FM"
+    },
+    {
+      "id": 7950076,
+      "artist": "Prince",
+      "title": "When Doves Cry",
+      "duration": 336,
+      "retained_from_previous_playlist": false,
+      "album": "Purple Rain"
+    },
+    {
+      "id": 34349,
+      "artist": "Nick Kamen",
+      "title": "I promised myself",
+      "duration": 235,
+      "retained_from_previous_playlist": true,
+      "album": null
+    },
+    {
+      "id": 18921024,
+      "artist": "Sombr",
+      "title": "Back to friends",
+      "duration": 199,
+      "retained_from_previous_playlist": true,
+      "album": "back to friends"
+    },
+    {
+      "id": 94547,
+      "artist": "Sade",
+      "title": "Smooth Operator",
+      "duration": 258,
+      "retained_from_previous_playlist": true,
+      "album": "The Best Of Sade"
+    },
+    {
+      "id": 209817,
+      "artist": "Cutting Crew",
+      "title": "I just died in your arms",
+      "duration": 285,
+      "retained_from_previous_playlist": true,
+      "album": "Die Maxi"
+    },
+    {
+      "id": 403799,
+      "artist": "Of Monsters And Men",
+      "title": "Little Talks",
+      "duration": 266,
+      "retained_from_previous_playlist": true,
+      "album": "German Top 100 SC vom 17.09.2012"
+    },
+    {
+      "id": 8391012,
+      "artist": "Genesis",
+      "title": "No Son Of Mine",
+      "duration": 341,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    },
+    {
+      "id": 6135367,
+      "artist": "Gnarls Barkley",
+      "title": "Crazy",
+      "duration": 182,
+      "retained_from_previous_playlist": true,
+      "album": "St. Elsewhere"
+    },
+    {
+      "id": 2794476,
+      "artist": "Jamiroquai",
+      "title": "Canned Heat",
+      "duration": 329,
+      "retained_from_previous_playlist": false,
+      "album": "Synkronized"
+    },
+    {
+      "id": 6584227,
+      "artist": "Daft Punk",
+      "title": "One More Time",
+      "duration": 317,
+      "retained_from_previous_playlist": false,
+      "album": "Süddeutsche Zeitung Diskothek 2001"
+    },
+    {
+      "id": 100050,
+      "artist": "Jennifer Paige",
+      "title": "Crush",
+      "duration": 198,
+      "retained_from_previous_playlist": true,
+      "album": "Bravo Hits 23 CD2"
+    },
+    {
+      "id": 1222677,
+      "artist": "Wet Wet Wet",
+      "title": "Sweet Little Mystery",
+      "duration": 220,
+      "retained_from_previous_playlist": true,
+      "album": "The Greatest Hits"
+    },
+    {
+      "id": 16501351,
+      "artist": "Tate McRae",
+      "title": "greedy",
+      "duration": 131,
+      "retained_from_previous_playlist": true,
+      "album": ""
+    },
+    {
+      "id": 18599946,
+      "artist": "Oasis",
+      "title": "Champagne Supernova",
+      "duration": 443,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    },
+    {
+      "id": 306283,
+      "artist": "Glasperlenspiel",
+      "title": "Nie vergessen",
+      "duration": 221,
+      "retained_from_previous_playlist": true,
+      "album": "Grenzenlos"
+    },
+    {
+      "id": 2393540,
+      "artist": "Peter Gabriel",
+      "title": "Don't Give Up",
+      "duration": 324,
+      "retained_from_previous_playlist": false,
+      "album": "KuschelRock 1"
+    },
+    {
+      "id": 766691,
+      "artist": "Gin Blossoms",
+      "title": "Hey Jealousy",
+      "duration": 237,
+      "retained_from_previous_playlist": true,
+      "album": null
+    },
+    {
+      "id": 894086,
+      "artist": "Bon Jovi",
+      "title": "Always",
+      "duration": 313,
+      "retained_from_previous_playlist": false,
+      "album": null
+    },
+    {
+      "id": 1096397,
+      "artist": "P!nk",
+      "title": "Who knew",
+      "duration": 206,
+      "retained_from_previous_playlist": true,
+      "album": "Who knew"
+    },
+    {
+      "id": 12612884,
+      "artist": "Roachford",
+      "title": "Cuddly Toy",
+      "duration": 348,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    },
+    {
+      "id": 195137,
+      "artist": "Shanice",
+      "title": "I Love Your Smile",
+      "duration": 235,
+      "retained_from_previous_playlist": true,
+      "album": "Hairbrush Divas, Vol. 2 Disc 1"
+    },
+    {
+      "id": 106209,
+      "artist": "Duran Duran",
+      "title": "Notorious",
+      "duration": 241,
+      "retained_from_previous_playlist": true,
+      "album": "Greatest"
+    },
+    {
+      "id": 1100761,
+      "artist": "Avicii feat. Aloe Blacc",
+      "title": "Wake Me Up",
+      "duration": 207,
+      "retained_from_previous_playlist": true,
+      "album": null
+    },
+    {
+      "id": 141718,
+      "artist": "Depeche Mode",
+      "title": "Strangelove",
+      "duration": 294,
+      "retained_from_previous_playlist": true,
+      "album": "Music for the Masses [Rhino US CD/DVD] Disc 1"
+    },
+    {
+      "id": 1127394,
+      "artist": "Sheryl Crow",
+      "title": "Everyday Is a Winding Road",
+      "duration": 329,
+      "retained_from_previous_playlist": false,
+      "album": "Friday-1"
+    },
+    {
+      "id": 3411514,
+      "artist": "Dire Straits",
+      "title": "Romeo and Juliet",
+      "duration": 319,
+      "retained_from_previous_playlist": false,
+      "album": "The best of 50-60-70-80-90"
+    },
+    {
+      "id": 3253,
+      "artist": "The Fratellis",
+      "title": "Chelsea Dagger",
+      "duration": 215,
+      "retained_from_previous_playlist": true,
+      "album": "Costello Music"
+    },
+    {
+      "id": 1515744,
+      "artist": "The Human League",
+      "title": "Don't You Want Me",
+      "duration": 240,
+      "retained_from_previous_playlist": true,
+      "album": "-"
+    },
+    {
+      "id": 34725,
+      "artist": "Kenny Loggins",
+      "title": "Danger Zone",
+      "duration": 215,
+      "retained_from_previous_playlist": true,
+      "album": "Top Gun Soundtrack"
+    },
+    {
+      "id": 4963395,
+      "artist": "Guns N' Roses",
+      "title": "Don't Cry",
+      "duration": 313,
+      "retained_from_previous_playlist": false,
+      "album": null
+    },
+    {
+      "id": 2503335,
+      "artist": "Phil Collins",
+      "title": "I Wish It Would Rain Down",
+      "duration": 320,
+      "retained_from_previous_playlist": false,
+      "album": "I Wish It Would Rain Down"
+    },
+    {
+      "id": 101826,
+      "artist": "Donna Lewis",
+      "title": "I Love You Always Forever",
+      "duration": 236,
+      "retained_from_previous_playlist": true,
+      "album": "The Absolute Hits"
+    },
+    {
+      "id": 34761,
+      "artist": "Billy Joel",
+      "title": "Tell Her About It",
+      "duration": 232,
+      "retained_from_previous_playlist": true,
+      "album": "An Innocent Man"
+    },
+    {
+      "id": 19506336,
+      "artist": "Tame Impala",
+      "title": "Dracula",
+      "duration": 205,
+      "retained_from_previous_playlist": true,
+      "album": ""
+    },
+    {
+      "id": 195219,
+      "artist": "Johnny Hates Jazz",
+      "title": "Shattered Dreams",
+      "duration": 207,
+      "retained_from_previous_playlist": true,
+      "album": "Kneipenhits 80s Party Vol.2 Disc 2"
+    },
+    {
+      "id": 87836,
+      "artist": "Travis",
+      "title": "Sing",
+      "duration": 231,
+      "retained_from_previous_playlist": true,
+      "album": "Mr. Deeds"
+    },
+    {
+      "id": 7950041,
+      "artist": "Pink Floyd",
+      "title": "Time",
+      "duration": 405,
+      "retained_from_previous_playlist": false,
+      "album": "The Dark Side of the Moon"
+    },
+    {
+      "id": 3477531,
+      "artist": "Sia",
+      "title": "Snowman",
+      "duration": 163,
+      "retained_from_previous_playlist": true,
+      "album": "Everyday Is Christmas"
+    },
+    {
+      "id": 13023902,
+      "artist": "Mariah Carey",
+      "title": "All I Want for Christmas Is You",
+      "duration": 351,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    },
+    {
+      "id": 8440195,
+      "artist": "Red Hot Chili Peppers",
+      "title": "Californication",
+      "duration": 317,
+      "retained_from_previous_playlist": false,
+      "album": "Californication"
+    },
+    {
+      "id": 12361019,
+      "artist": "Florence + The Machine",
+      "title": "Spectrum",
+      "duration": 307,
+      "retained_from_previous_playlist": false,
+      "album": "Silvesterparty-Hits"
+    },
+    {
+      "id": 88700,
+      "artist": "Eiffel 65",
+      "title": "Blue Da Ba Dee",
+      "duration": 210,
+      "retained_from_previous_playlist": true,
+      "album": "Europop RETAIL"
+    },
+    {
+      "id": 100188,
+      "artist": "Mr. Big",
+      "title": "To be with you",
+      "duration": 204,
+      "retained_from_previous_playlist": true,
+      "album": "Hit Generation International Vol.2 CD1"
+    },
+    {
+      "id": 509026,
+      "artist": "Lighthouse Family",
+      "title": "Lifted",
+      "duration": 257,
+      "retained_from_previous_playlist": true,
+      "album": "100 Essential Hits - 90s"
+    },
+    {
+      "id": 34677,
+      "artist": "Wang Chung",
+      "title": "Dance Hall Days",
+      "duration": 238,
+      "retained_from_previous_playlist": true,
+      "album": "80's"
+    },
+    {
+      "id": 15002496,
+      "artist": "George Michael",
+      "title": "Freedom 90",
+      "duration": 310,
+      "retained_from_previous_playlist": false,
+      "album": ""
+    }
+  ],
+  "verified_order": [
+    20727065,
+    7618903,
+    20727066,
+    277453,
+    3169906,
+    20727067,
+    9303492,
+    20714962,
+    12427466,
+    20727068,
+    7950076,
+    20727069,
+    34349,
+    18921024,
+    20727070,
+    94547,
+    209817,
+    20727071,
+    403799,
+    20727072,
+    8391012,
+    6135367,
+    20727073,
+    2794476,
+    6584227,
+    20727074,
+    100050,
+    1222677,
+    20727075,
+    16501351,
+    20727077,
+    18599946,
+    306283,
+    20727078,
+    2393540,
+    766691,
+    20727079,
+    894086,
+    20727080,
+    1096397,
+    12612884,
+    20727081,
+    195137,
+    106209,
+    20727083,
+    1100761,
+    20727084,
+    141718,
+    1127394,
+    20727085,
+    3411514,
+    3253,
+    20727086,
+    1515744,
+    34725,
+    20727088,
+    4963395,
+    20727092,
+    2503335,
+    101826,
+    20727094,
+    34761,
+    19506336,
+    20727095,
+    195219,
+    20727097,
+    87836,
+    7950041,
+    20727100,
+    3477531,
+    13023902,
+    20727101,
+    8440195,
+    20727103,
+    12361019,
+    88700,
+    20727104,
+    100188,
+    509026,
+    34677,
+    15002496,
+    20727105
+  ],
+  "moderation_duration_seconds": 519,
+  "advertising_offset_seconds": 1347,
+  "verification_status": "confirmed",
+  "verified_at": "2026-12-05T07:50:30+01:00",
+  "verification_commit_sha": "1c026b1d7fe3b58961e3aadae431f635611cbb44",
+  "verification": {
+    "actual_order_matches": true,
+    "unique_track_ids": true,
+    "duration_matches_resolved_tracks": true,
+    "private_moderations_confirmed": true,
+    "other_164_hour_slots_unchanged": true,
+    "base_playlist_unchanged": true,
+    "audio_deleted": false
+  },
+  "version_policy_sources": [
+    "https://www.pinkfloyd.com/albums/delicate-sound-of-thunder/",
+    "https://www.pinkfloyd.com/albums/the-dark-side-of-the-moon/"
+  ],
+  "preserved_prior_same_day_playlists": [
+    557733,
+    557735
+  ]
+}
