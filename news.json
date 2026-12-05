@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T19:44:35.004148+00:00",
+  "updated_at": "2026-12-05T02:28:40.517031+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -9,16 +9,16 @@
         "published_at": "2026-12-01T12:27:00+00:00"
       },
       {
+        "title": "Polizei-News Langerwehe, 01.12.26: Verkehrsunfall beim Ausfahren aus Supermarktparkplatz - AOL.ca",
+        "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1mcUJDamp2LWdNcm5qTTNsaF83OHljWkZaSmlkYTVSWjFEdG1sVF9UV21NeFRVeTktVGJCR3BFWVFnTG5kc3BpZ3RDekZFem1ocGc4c3JvUkZwWVVQaGY5T0tiTnlJNHRob2tBMU80d1BOM0M1bkdNSDVXaUQ?oc=5",
+        "source": "AOL.ca",
+        "published_at": "2026-12-01T10:21:18+00:00"
+      },
+      {
         "title": "Romantische Weihnachtsmärkte auf Schlössern & Burgen in NRW Diese 6 lohnen sich besonders - Ruhr Nachrichten",
         "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNQXlzOXZKZmVOWm1HOWZ1cTBRZmtmdnViZDVkZjg3OG9TV3MydV9ydVJJX244QldsbzRrU2VMaGotZTJFV1hSRFV4d0dvQ1p6UzVqc0hKeDgxb1FwZ0tqYWJiX1dTNG9wWHBqc3NzcUZzQ2pfUkIxMzdqNnFJeXJKR0RYNWV6NzloSFdScjROZFZaTWR4UlREZUdoZEFoUnFDcnFsdndSaGtYN2k5d1JlbGZ0d3Z1dDhqaW5oZHd2MVQ0Nmh6dTBwZ3dsM3M5WkNtYmVRYXBjS0FIdmI1aW1FNW1UbDlsd1dha3pTaF9nQ3RSdw?oc=5",
         "source": "Ruhr Nachrichten",
         "published_at": "2026-11-28T09:10:00+00:00"
-      },
-      {
-        "title": "Polizei-News Langerwehe, 01.12.26: Verkehrsunfall beim Ausfahren aus Supermarktparkplatz - News.de",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOdmZtTXpSWlFYR1E2bWhiQjV6dmZpTUFuZ0I2bjEzVVNwWmFfenZkRmt4OGRkN2RvYW1Gcy1Va0QwYzVLeHg3YTU2TUdyUEE5UHRodzUzVEVZSUtDa3Rnd3RSa0dTcEJ4ejNOaHRKTF9oUzZIakVPSGFiVmQwby1FVl8zcFdwT3BNdHo1d09QeFlqV0JOZVFMMkE1RFk5Q2k2RGpyaHdjeHlsN0dSRGpDbFFYOFJ6SFJYOHpfeUJWMFNtN0M5?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-01T09:43:02+00:00"
       },
       {
         "title": "Polizei-News Düren, 03.12.26: Zeugensuche nach Einbruch - News.de",
@@ -71,10 +71,10 @@
         "published_at": "2026-12-01T18:12:52+00:00"
       },
       {
-        "title": "Familienfreundlicher Kreis - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1lb014UWJWQjBneS1LaFZiSXh4UDBMVHlxMU1lZFFLaXZlR1E0ZmprUFROSFVQYTMtUTNnUnQ4cmkyT2lJTFJidGRpQlA1eXpEbVRNWm83X3g0ZHVNS2paNzFLWjJYVC0tNS1mcDhhMWhCQnhuY2xQX2J3?oc=5",
-        "source": "HERZOG Kultur",
-        "published_at": "2026-12-03T07:00:56+00:00"
+        "title": "Nur jeder vierte Baum im Kreis Düren ist gesund - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSTRka3FvQXZ3RXFHUzNBcHdwZF9BWEx4QVF5Wm1TSW1vVVpaN1FKSFBNR2FZTDNTZy1BX0hQN1VHQW5XRGk5Z1RlYVV1alF4VkNRMlliN3puZXA4N05IbjhQVHJUX2d2MFEzNmNVZ1hNcVdMY25qSlVQSXAyb09SLWVwclkxTnVMaHBtYjZ2eHhvdw?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-04T11:53:00+00:00"
       }
     ],
     "Jülich": [
@@ -85,16 +85,16 @@
         "published_at": "2026-12-02T07:00:29+00:00"
       },
       {
-        "title": "Musikalischer Brückenschlag vom Bosporus bis zum Rhein - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOakJXZXRHMlBwMWFLQ09VZEJVWEVRRGpOQ2JDZ2NuOG40amhRRm5OU1RJSVVoYWx4OGt3MDdZTGcwU05fTjBoSlBwWFFoWHJDUTRoM1A2eHlna1VWLTU1TU83Wk9leXpMcXZiMUFOcTZGT1JUM2lnRk5qcGh1eTNpbWpSSjAyUURHc2hFZ0R5NlJyVWJ5eERubUF5c2JMV29ZSnoyc2NxVFpJLTdNeGUyYkxJOWVjazRFemVjcDNaSTI0VnM3ZmhLMlBxNU8?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-02T16:56:00+00:00"
-      },
-      {
         "title": "Reifenschaden bremst Castortransport aus: 36. Castor kommt noch nicht nach Ahaus - Münsterland Zeitung",
         "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUTJVRTVUdWVUVGdLMVhZUGVsUWpwX015aU9LY3RvSjdlMlR4cF9iZW9xQkJpQWRjWHIxZmMzV1pQakJtUnA5c2t3QnZyb3JRT0FpMURzVTVWTFJNUERrYlRGQ1dOWW9ybDJsa1VwQXpvY19ZcU8wbUExOVJsLVBfazRMcmNRblM3MHFhNzBvbFVldTc0SUxCdXJpWm9rYmtHVVhlYklRUkk4QTJWUnd0UWlSc2k4Mk1HeVZ6cEZGVkNNaHc2UlE?oc=5",
         "source": "Münsterland Zeitung",
         "published_at": "2026-12-04T15:40:00+00:00"
+      },
+      {
+        "title": "Musikalischer Brückenschlag vom Bosporus bis zum Rhein - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOakJXZXRHMlBwMWFLQ09VZEJVWEVRRGpOQ2JDZ2NuOG40amhRRm5OU1RJSVVoYWx4OGt3MDdZTGcwU05fTjBoSlBwWFFoWHJDUTRoM1A2eHlna1VWLTU1TU83Wk9leXpMcXZiMUFOcTZGT1JUM2lnRk5qcGh1eTNpbWpSSjAyUURHc2hFZ0R5NlJyVWJ5eERubUF5c2JMV29ZSnoyc2NxVFpJLTdNeGUyYkxJOWVjazRFemVjcDNaSTI0VnM3ZmhLMlBxNU8?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-02T16:56:00+00:00"
       },
       {
         "title": "Aktualisiert und mit Vorlesefunktion - HERZOG Kultur",
@@ -117,6 +117,12 @@
     ],
     "Aachen": [
       {
+        "title": "Neunjährige sollen Tod von Mitschülerin geplant haben - Staatsanwaltschaft ermittelt aber nicht - WDR",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMVlFMExoZHIxT2R2ejhEM3BkVk5neG55andnWFI1U0U5TlhfZElJT2hLOHRBekpiMzN1aTFrWW1SNk04emxpY3FsLThVWmhuUGhzNGF0UVNkNE9MWkcwZTFydGtSNTNWYlhhNGh3Uk1IVVI5XzFJcTVHdGhDUnQ5NWtzOGFKX2tROThUYVl3NWwxdURPdGdCSkRlN09WTVFVX2k5RTRwUWJ0UQ?oc=5",
+        "source": "WDR",
+        "published_at": "2026-11-30T20:02:34+00:00"
+      },
+      {
         "title": "Alemannia Aachen trifft auf den SC 08 Elsdorf | Profis | Nachrichten | Aktuell - Alemannia Aachen",
         "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQy1YbHp2Q1ZlRjZFOF9wczhQM2RSbGg4Y0lEQnNlWUg5ckVBMGJKM2tNUW82V2QwTGI0bWhPSTlRQ3BVUTFiZ0gxS093N2kzbm9JNUJDSFhNN004NURseFB5TzdJTWhna3dfaExSTTZ3V3JsR2ZJdlVwZUZkYVZzVl8wRUpmRlg5VmtaSlpESWo4S3RkNVlBek1DalVNR3Y5Z1lhWS1VTDllb3NxZTR4N21DbmJwZw?oc=5",
         "source": "Alemannia Aachen",
@@ -129,28 +135,22 @@
         "published_at": "2026-12-04T12:03:37+00:00"
       },
       {
-        "title": "Fettdonnerstag 2026: So feiern die jecken Weiber in Aachen - WDR",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdFVvVUYxSm10T3lVNl9SaVJYNzlyOFMwX0lDVV9Pam0xMHk5TmZwbVVxNTlWSkFwbVdsNGRFdXdDS2JZLU1MNDd5WERLWVEyZEp0ZEFYcmg4dF9VdmFzbmY0VWhCamhCbjFUSThwbm9wemc1blNSblZrVDVqM2ZoOA?oc=5",
-        "source": "WDR",
-        "published_at": "2026-12-02T08:00:00+00:00"
-      },
-      {
         "title": "Unfall auf der A44: Stau zwischen Aachen-Brand und dem Kreuz - Antenne AC",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNR2g5Qy02aEVvWG1Nb0RkTjU3SjhWb3RydF9oLURFWmZxUk5sWElIOUFYRTIzOU5xbHFiQVNJZS1KQjN2dXdxSXp5VHNzd2I4NllWMmUzQUhiYTFCLWYyNzVienp1TFZBRzYzcXcwT2gyakdWelhFQ25rZ01xZ2tCYkYwNGM3b0JSZEhJb1ptcnBOMTlKZnUzQ21XUTl0eXlLZGc?oc=5",
         "source": "Antenne AC",
         "published_at": "2026-12-04T05:50:00+00:00"
       },
       {
-        "title": "Bistum Aachen beruft sich bei Missbrauchsklage erneut auf Verjährung - domradio.de",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWE1RV3QyeG1ydC1rWGxQc1NQSmdLTW1pZkg1Q3NBQ0I4WVhUYTZ0N1d1ekR0NFFaRXBQcnNJNDByeHY5WlFDUzU0VVNCc3A4OERPQ3RxVzNTQVVONW5rMjlBUzEwNUs1clA5QXpVQWJYTTBGYnF5ajdYOUgtZlB6cjdOd0FFOGhRbE02RmRWekxyUXE2Q3BmRi1laWdUcWJXNjlR?oc=5",
-        "source": "domradio.de",
-        "published_at": "2026-12-02T09:24:46+00:00"
+        "title": "Schmerzensgeld nach Missbrauch? Bistum beruft sich auf Verjährung - katholisch.de",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQcW93WXowaDVDQ3V0QXNHN3lDSEpoNUZiTXdMOWVZYUVjU2NhdC12SXl2djZpY01HZTlWekxabXpmTy1GZ2hFa3pSTC01dTh5WUFIUzU5Z2w4Qy1QX1d1ZTg0cE1SYVUybFRKUVljdlNLamEzVlRsNVFnN3BoSE94TG81aTJocnhnQ2pmQzdzXzRORlh3bVhGLXFNSU5fSjA5WFQ3eVRCSTMyQTFENzh6dU4wMA?oc=5",
+        "source": "katholisch.de",
+        "published_at": "2026-12-01T16:45:51+00:00"
       },
       {
-        "title": "Aachen: Zoll warnt vor illegalen Böllern und Raketen - BRF Nachrichten",
-        "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBNeUswTHFhQTk1OVpMRGhwV25odVJlMWdMV2VGUFNkcDBvQkRtUUhqZVBNa0sxZG9NZWR3S3VZRnNyLTRheFpR?oc=5",
-        "source": "BRF Nachrichten",
-        "published_at": "2026-12-02T09:49:00+00:00"
+        "title": "Schwerer Unfall in Aachen: Zwei junge Männer sterben - Ruhr Nachrichten",
+        "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOb2taMk42T1ZpOWJjU0FtWWVjZkN3cFprV2Rua2pkU0xNSE1DOE5OdkVMTHQ1OUdRVEJiTmxNSWQ2SFBXR3pnUWNzSzJHYkFoSWRCZThTcGc3VG8zTVpMVi0wTjBnUGxLZ3JYekpIX0xOVzBnaVgwc1czRnA4SGt1MjRYLWlWN3FFQV9nWE1PTXpNZy1CQmhWWFdpRkJ0V1ZCeWlldUNUY1VkaUtFQ1dhQTNoSXo1bnYzbndiOUd5Tlp1Q282ckZrUjR2MHVkaHZVNWZua3JTV2RuYjNtZnR1Qg?oc=5",
+        "source": "Ruhr Nachrichten",
+        "published_at": "2026-11-28T12:43:16+00:00"
       }
     ]
   }
