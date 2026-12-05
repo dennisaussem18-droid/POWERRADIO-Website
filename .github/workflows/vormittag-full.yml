@@ -86,8 +86,16 @@ jobs:
               # The artist identifies this release as a live album; its name omits "live".
               known_live_albums={('pinkfloyd','delicatesoundofthunder')}
               return any((norm(x.get('artist','')),norm(v)) in known_live_albums for v in albums)
+          def recording_version_verified(x):
+              # A second "Time" entry had the same duration as the rejected concert
+              # recording but omitted its album. Accept this title only with its studio
+              # album identified, rather than treating missing metadata as a new version.
+              if norm(x.get('artist',''))=='pinkfloyd' and norm(x.get('title',''))=='time':
+                  album=' '.join(str(x.get(k,'') or '') for k in ('album','album_title'))
+                  return 'darksideofthemoon' in norm(album)
+              return True
           def valid(x):
-              return not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
+              return recording_version_verified(x) and not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
           all_lists=list(records(api(base+'/playlists')))
           names={x['id']:x['title'] for x in all_lists if isinstance(x.get('id'),int) and x.get('title')}
           owned={556384}|{pid for pid,name in names.items() if name.startswith('POWER RADIO – Der Vormittag ')}
