@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T02:23:11.282234+00:00",
+  "updated_at": "2026-12-06T12:02:24.870956+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -79,16 +79,10 @@
     ],
     "Jülich": [
       {
-        "title": "Sperrung in Jülich wird verlängert - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOOXlaU25ZVXFWVzZzbnhhelRNSXhjTlUtcVVoQlh6eUs3VHFqYjVQbF9qbm53NndmenpBWU9BbnQ5NW16WVZyc3RuNFk5R21vbmxLV0Y1aGZBUnJBNDJMcE5HaXRoaUk1SjcyMWU0Tng0WUhPOFlaeThHYmY4R3RkQUpR?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-04T07:42:00+00:00"
-      },
-      {
-        "title": "Aktualisiert und mit Vorlesefunktion - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43T2gwa29wN01GNElGaEdveXZRZy1QSjBzMTN5bVZSLUdSTngwU2VIT3I3c2Z0QmxCWjZRd01USk1LMEo1VWszd19vb1lORWNG?oc=5",
+        "title": "Jülich ist mehr als ein Wohnort - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EXy1VdWJmU0lFNl9pZGpPWDJqU0xlMjlOVFFPOVU3VkZsampiREFUcTV6ZlVFem1DUGVfZzlxR3VRYlJOX0pHd0tuZllJc29PaUFtUUI4ZEc4U2pIdFlFWFhndFc0TUVmcnhBU0ZaVEZxMklZbGc?oc=5",
         "source": "HERZOG Kultur",
-        "published_at": "2026-12-04T07:00:10+00:00"
+        "published_at": "2026-12-06T09:11:46+00:00"
       },
       {
         "title": "Reifenschaden bremst Castortransport aus: 36. Castor kommt noch nicht nach Ahaus - Münsterland Zeitung",
@@ -113,6 +107,12 @@
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbVhCekt2czJ5aTQ5LVR6RVp5MVdKdDNRVnkwLUQ3MF9XWVpOdkIxZDVoS0RxMEVHWk9sZ28wSWRwQnRrcVBGRDhwQjk1RnlneXZWMTVPTEdxQlVUbDlwX2ZRV2VZazcycENTTlk5blRKNXI3c1pHcFNtN3JaZEJwbU9qbUhScXZGc2FuY2FHSUxHd1JpWTFFeV9OMTd6eXRiVlZkdWVBeUZfUXRS?oc=5",
         "source": "nachrichten-heute.net",
         "published_at": "2026-12-03T10:47:07+00:00"
+      },
+      {
+        "title": "Polizei-News Jülich, 03.12.26: Zwei Verletzte nach Verkehrsunfall - News.de",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTmhuQ2hvSnRhQ1Z3akJCdWhVLUJvam5GYzlWMGlGUFhzNUttekQtNmxFLTVudVRhTUpIYW55SGhfc0NKajVtcjQwamx1U2VBMDNfOGJKQjFWUlZrSUdFTW9yamdUdGxmZzk2dVRoaDlWNmgzSzlJNmN0SEQzMllqM0kxbHVhVmFsZGVQbGxiSy1uOE9Tbk5ubDljZ2pOQWdLZjc4LVcwRWxXdnRhN2VUdkdpME5aM0VSTWdrRQ?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-03T10:34:02+00:00"
       }
     ],
     "Aachen": [
