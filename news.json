@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T12:02:24.870956+00:00",
+  "updated_at": "2026-12-06T20:37:28.558789+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -7,12 +7,6 @@
         "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbFZUU1o0TDRVVVV5c0RoQ0NQTkZBMmpGU3Jyei00RnluVW84eUY4MjE0QU1YeURsbFRIQTlwSXFtOG5wN2JUOXJzMEZKenBQN1JmbHpGRkNEOHZvWHJLN1BuUE5lOExoSDVWWk9xb2o1QldYWHpORVp5b3dkZGN1Mlk0bk5tREF2b1N5SzVGeTE2Wi1YX2hyc0FuUkgzX1Y4YS1HN1ZDSHA3bG5jU1JUZGFYZi1kSXdNdWdnb2VvR29ZeU56SF9EQ0FNNEl2QUZTdllOTUZqcnhUcFROOFVUZmxhV084TGxxTnIyRw?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-05T11:29:00+00:00"
-      },
-      {
-        "title": "Sitzung vom Rat des Pastoralen Raumes - Bistum Aachen",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUFVibUF3Vm9Vc3JkNzM4bFJvOUdTU25IQVVPMjQxSWRqcXB6Y0dQNmVTS0t1cG1FcnJNTnEyek8wYnp6bnVwNDk3TmpsRVFDelR6Rm9CM2taNi1ZTURhMUx6TFFiVjRFRzR4eGExa0xGeEZOc2NIaEdsRlhULWdQYWlrcXV1SjRzRjFSRmlhNWl0SHpkSkNNZUVDR1FtZw?oc=5",
-        "source": "Bistum Aachen",
-        "published_at": "2026-12-01T20:00:54+00:00"
       },
       {
         "title": "Polizei-News Langerwehe, 01.12.26: Verkehrsunfall beim Ausfahren aus Supermarktparkplatz - News.de",
@@ -27,16 +21,22 @@
         "published_at": "2026-12-02T11:44:02+00:00"
       },
       {
+        "title": "Polizei-News Düren, 02.12.26: Handtasche entrissen und geflüchtet - Die Polizei sucht Zeugen - News.de",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRDltWGJtaG9LaUZtb0o1UGExVFdLZzNvY2JGSHFpLVBzdEJpRDVndlJNdnZ3MHA3RmdvdWlEX0ZLam5LWmNMbnZRZF9zeUFTQkZaeUhVelJaYk4tRnF0aU9EUkhnYmo1N19BWE5vMUMtQlhldVlnZ0tSSGl5N1dTdm1pSHc4UHc3WUxROFVIQk9OUDlybldoWA?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-02T11:44:02+00:00"
+      },
+      {
         "title": "Polizei-News Jülich, 03.12.26: Zwei Verletzte nach Verkehrsunfall - News.de",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTmhuQ2hvSnRhQ1Z3akJCdWhVLUJvam5GYzlWMGlGUFhzNUttekQtNmxFLTVudVRhTUpIYW55SGhfc0NKajVtcjQwamx1U2VBMDNfOGJKQjFWUlZrSUdFTW9yamdUdGxmZzk2dVRoaDlWNmgzSzlJNmN0SEQzMllqM0kxbHVhVmFsZGVQbGxiSy1uOE9Tbk5ubDljZ2pOQWdLZjc4LVcwRWxXdnRhN2VUdkdpME5aM0VSTWdrRQ?oc=5",
         "source": "News.de",
         "published_at": "2026-12-03T10:34:02+00:00"
       },
       {
-        "title": "Polizei-News Düren, 02.12.26: Handtasche entrissen und geflüchtet - Die Polizei sucht Zeugen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQRDltWGJtaG9LaUZtb0o1UGExVFdLZzNvY2JGSHFpLVBzdEJpRDVndlJNdnZ3MHA3RmdvdWlEX0ZLam5LWmNMbnZRZF9zeUFTQkZaeUhVelJaYk4tRnF0aU9EUkhnYmo1N19BWE5vMUMtQlhldVlnZ0tSSGl5N1dTdm1pSHc4UHc3WUxROFVIQk9OUDlybldoWA?oc=5",
+        "title": "Polizei-News Düren, 03.12.26: Zeugensuche nach Einbruch - News.de",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQN2hYajNJTE1yTHhBUzVvbFRxS1pzaG55SmhDTy0yWXJYZXpwSWdnbEJWTTQ1di1abnNPajFkdnFodmx1SVd6Tkd6REFndmIwX2I2aVdSem13RkNCMGVZWHE4RldxNEdLcWpRNWhQSzNCanNSYnVpNkJlQkZnRTlrcGtyaHpaazljUU9tZmZRNXhOSkpNcFg4SGFSaFhFbHdJVkM2clhB?oc=5",
         "source": "News.de",
-        "published_at": "2026-12-02T11:44:02+00:00"
+        "published_at": "2026-12-03T10:34:02+00:00"
       }
     ],
     "Düren": [
@@ -71,10 +71,10 @@
         "published_at": "2026-12-05T15:36:35+00:00"
       },
       {
-        "title": "Nur jeder vierte Baum im Kreis Düren ist gesund - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSTRka3FvQXZ3RXFHUzNBcHdwZF9BWEx4QVF5Wm1TSW1vVVpaN1FKSFBNR2FZTDNTZy1BX0hQN1VHQW5XRGk5Z1RlYVV1alF4VkNRMlliN3puZXA4N05IbjhQVHJUX2d2MFEzNmNVZ1hNcVdMY25qSlVQSXAyb09SLWVwclkxTnVMaHBtYjZ2eHhvdw?oc=5",
+        "title": "Düren Demons bereiten Footballsaison 2027 vor - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMzJjbjhLQVU3NkV4WkNQa0U1WEVONUx0YW00NTl4ZmNYV21fYm8wNGl5RktFTXNmUXdfYUdoUUYtdkltME5LcmJUdm9mQUpWR2V5M1RkdWpLR09NT1NSc2lLU2xqZmJrdHBwWEhSVno4aEVfSmFWcHN3d3NfV2h0Y2tmT1JfWGhzRlNaVjE3bw?oc=5",
         "source": "Radio Rur",
-        "published_at": "2026-12-04T11:53:00+00:00"
+        "published_at": "2026-12-04T11:47:00+00:00"
       }
     ],
     "Jülich": [
@@ -82,7 +82,7 @@
         "title": "Jülich ist mehr als ein Wohnort - HERZOG Kultur",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EXy1VdWJmU0lFNl9pZGpPWDJqU0xlMjlOVFFPOVU3VkZsampiREFUcTV6ZlVFem1DUGVfZzlxR3VRYlJOX0pHd0tuZllJc29PaUFtUUI4ZEc4U2pIdFlFWFhndFc0TUVmcnhBU0ZaVEZxMklZbGc?oc=5",
         "source": "HERZOG Kultur",
-        "published_at": "2026-12-06T09:11:46+00:00"
+        "published_at": "2026-12-06T10:00:20+00:00"
       },
       {
         "title": "Reifenschaden bremst Castortransport aus: 36. Castor kommt noch nicht nach Ahaus - Münsterland Zeitung",
