@@ -108,6 +108,13 @@ jobs:
           previous=[p for p in all_lists if isinstance(p.get('id'),int) and str(p.get('title','')).startswith('POWER RADIO – Der Vormittag ') and re.search(r'\d{4}-\d{2}-\d{2}',p['title']) and re.search(r'\d{4}-\d{2}-\d{2}',p['title']).group()<day]
           previous.sort(key=lambda p:p['title'],reverse=True)
           previous_id=edition.get('previous_playlist_id') or (previous[0]['id'] if previous else 556384)
+          previous_snapshot={}
+          if os.path.exists('radio/vormittag-last-success.json'):
+              candidate_snapshot=json.load(open('radio/vormittag-last-success.json',encoding='utf-8'))
+              if (candidate_snapshot.get('playlist_id')==previous_id
+                      and candidate_snapshot.get('verification_status')=='confirmed'
+                      and str(candidate_snapshot.get('date',''))<day):
+                  previous_snapshot=candidate_snapshot
           prior=api(base+'/playlists/'+str(previous_id))
           prior_ids=list(dict.fromkeys(e['track_id'] for e in prior['entries']))
           old=[]
@@ -121,7 +128,8 @@ jobs:
           print('BASELINE PLAYLIST VERIFIED',previous_id,'entries',len(prior_ids),'songs',prior_song_count,'eligible',len(old),'duration',prior.get('duration'))
           assert len(old)>=30,'Yesterday music baseline unavailable'
           print('BASELINE MUSIC VERIFIED',previous_id,len(old),json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in old],ensure_ascii=False))
-          oldkeys={identity(x) for x in old}
+          oldkeys=({identity(x) for x in old}|prior_song_identities
+                   |{identity(x) for x in previous_snapshot.get('songs',[])})
           chartkeys={tuple(norm(v) for v in pair) for pair in edition['current_chart_candidates']}
           modern_chartkeys={tuple(norm(v) for v in pair) for pair in edition.get('current_nonseasonal_chart_candidates',edition['current_chart_candidates'])}
           advertising=[]
@@ -314,12 +322,9 @@ jobs:
           # With equal-length editions, also keep the retained count near 60% of yesterday.
           reference_duration=prior.get('duration',0)
           reference_song_count=prior_song_count
-          if os.path.exists('radio/vormittag-last-success.json'):
-              saved=json.load(open('radio/vormittag-last-success.json',encoding='utf-8'))
-              if (saved.get('playlist_id')==previous_id and saved.get('verification_status')=='confirmed'
-                      and str(saved.get('date',''))<day and isinstance(saved.get('song_count'),int)):
-                  reference_song_count=saved['song_count']
-                  reference_duration=saved.get('duration_seconds',reference_duration)
+          if isinstance(previous_snapshot.get('song_count'),int):
+              reference_song_count=previous_snapshot['song_count']
+              reference_duration=previous_snapshot.get('duration_seconds',reference_duration)
           same_window=abs(reference_duration-window_seconds)<=120
           retention_goal=min(round(reference_song_count*.60),len(old)) if same_window else None
           best=fit_music(old,fresh,modern_chartkeys,rng,minimum_count,maximum_count,target-1,retention_goal)
