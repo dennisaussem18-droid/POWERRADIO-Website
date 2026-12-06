@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-06T13:22:34+01:00",
+  "updated_at": "2026-12-06T17:50:59+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Frostwarnung für den Kreis Düren",
+        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-06T13:10:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-07T10:00:00+01:00"
+      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -60,6 +69,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Frostwarnung für den Kreis Düren",
+        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-06T13:10:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-07T10:00:00+01:00"
+      },
       {
         "title": "Zimmerbrand in Gürzenich – Feuerwehr rettet Katze",
         "summary": "In einem Wohnhaus an der Valencienner Straße in Gürzenich kam es am Samstag zu einem Zimmerbrand. Alle Bewohner hatten das Gebäude bereits verlassen. Die Feuerwehr brachte das Feuer rasch unter Kontrolle und rettete eine Katze. Rund 50 Einsatzkräfte waren beteiligt.",
@@ -206,6 +224,15 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Frostwarnung für den Kreis Düren",
+        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-06T13:10:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-07T10:00:00+01:00"
+      },
       {
         "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
         "summary": "Am Donnerstag wurde in ein Haus an der Mariengartenstraße eingebrochen. Die Täter entwendeten unter anderem ein Portemonnaie. Die Kriminalpolizei ermittelt und bittet um Hinweise unter 02421 949 0.",
