@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T17:50:59+01:00",
+  "updated_at": "2026-12-06T19:03:51+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -331,6 +331,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Frostwarnung für die StädteRegion Aachen",
+        "summary": "Der Deutsche Wetterdienst warnt von Sonntag, 17 Uhr, bis Montag, 10 Uhr, vor leichtem Frost zwischen 0 und minus 3 Grad. Frostschutzmaßnahmen können erforderlich sein.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-06T13:10:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-07T10:00:00+01:00"
+      },
       {
         "title": "Steigende Sicherheitskosten für den Weihnachtsmarkt",
         "summary": "Die Finanzierung der Sicherheitsmaßnahmen bleibt eine Herausforderung. Der Veranstalter führt jährlich Gespräche mit der Stadt; die langfristige Finanzierung ist noch offen.",
