@@ -3192,6 +3192,168 @@
       "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47490602085",
       "checked": "2026-12-06",
       "purpose": "Latest confirmed 5 December edition557736; 14399seconds,51songs,30privateConrad/Katja moderations, RegioSnack advertisement. Read fresh current success manifest."
+    },
+    {
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47616446809",
+      "checked": "2026-12-06",
+      "purpose": "All 30 new private Conrad/Katja MP3s and 572 seconds verified in this run. Music duration fitting failed before playlist creation or schedule writes; recovery reuses only these same-day uploads."
     }
-  ]
+  ],
+  "moderation_resume": {
+    "date": "2026-12-06",
+    "source_run_id": 47616446809,
+    "source_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47616446809",
+    "tracks": [
+      {
+        "index": 1,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732922
+      },
+      {
+        "index": 2,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732923
+      },
+      {
+        "index": 3,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732924
+      },
+      {
+        "index": 4,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732925
+      },
+      {
+        "index": 5,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732926
+      },
+      {
+        "index": 6,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732928
+      },
+      {
+        "index": 7,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732929
+      },
+      {
+        "index": 8,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732930
+      },
+      {
+        "index": 9,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732933
+      },
+      {
+        "index": 10,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732936
+      },
+      {
+        "index": 11,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732938
+      },
+      {
+        "index": 12,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732939
+      },
+      {
+        "index": 13,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732940
+      },
+      {
+        "index": 14,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732941
+      },
+      {
+        "index": 15,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732942
+      },
+      {
+        "index": 16,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732943
+      },
+      {
+        "index": 17,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732944
+      },
+      {
+        "index": 18,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732945
+      },
+      {
+        "index": 19,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732946
+      },
+      {
+        "index": 20,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732947
+      },
+      {
+        "index": 21,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732948
+      },
+      {
+        "index": 22,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732949
+      },
+      {
+        "index": 23,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732950
+      },
+      {
+        "index": 24,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732951
+      },
+      {
+        "index": 25,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732952
+      },
+      {
+        "index": 26,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732953
+      },
+      {
+        "index": 27,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732954
+      },
+      {
+        "index": 28,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732955
+      },
+      {
+        "index": 29,
+        "voice": "de-DE-ConradNeural",
+        "id": 20732956
+      },
+      {
+        "index": 30,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20732957
+      }
+    ]
+  }
 }

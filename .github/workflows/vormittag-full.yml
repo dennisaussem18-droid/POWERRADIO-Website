@@ -111,9 +111,14 @@ jobs:
           prior=api(base+'/playlists/'+str(previous_id))
           prior_ids=list(dict.fromkeys(e['track_id'] for e in prior['entries']))
           old=[]
+          prior_song_identities=set()
           for tid in prior_ids:
               x=track(tid)
+              if x.get('type')=='song' and all(key(x)):
+                  prior_song_identities.add(identity(x))
               if valid(x) and identity(x) in originalkeys and identity(x) not in {identity(y) for y in old}: old.append(x)
+          prior_song_count=len(prior_song_identities)
+          print('BASELINE PLAYLIST VERIFIED',previous_id,'entries',len(prior_ids),'songs',prior_song_count,'eligible',len(old),'duration',prior.get('duration'))
           assert len(old)>=30,'Yesterday music baseline unavailable'
           print('BASELINE MUSIC VERIFIED',previous_id,len(old),json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in old],ensure_ascii=False))
           oldkeys={identity(x) for x in old}
@@ -137,113 +142,191 @@ jobs:
               x=track(x['id'])
               if valid(x) and identity(x) in originalkeys and key(x)==(norm(artist),norm(song)) and identity(x) not in oldkeys|{identity(t) for t in fresh}:
                   fresh.append(x)
+          print('FRESH LIBRARY POOL VERIFIED',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in fresh],ensure_ascii=False))
           print('LIBRARY SEARCH VERIFIED',len(edition['candidates']),'queries;',len(fresh),'new exact playable matches; baseline',previous_id,len(old))
           assert len(fresh)>=20,'Not enough verified new library titles; existing programme retained'
           assert len(edition['moderations'])==30 and len(set(edition['moderations']))==30
           scripts=[('de-DE-ConradNeural' if i%2==0 else 'de-DE-KatjaNeural',v) for i,v in enumerate(edition['moderations'])]
-          mods=[]
-          for i,(voice,script) in enumerate(scripts):
-              for attempt in range(6):
-                  f=f'moderation-{day}-{uuid.uuid4().hex}-{i}.mp3'
-                  try:
-                      speech=subprocess.run(['edge-tts','--voice',voice,'--rate=+0%','--text',script,'--write-media',f],capture_output=True,timeout=180)
-                      if speech.returncode==0 and os.path.getsize(f)>0: break
-                  except (subprocess.TimeoutExpired,OSError):
-                      pass
-                  if attempt==5: raise SystemExit('Speech generation failed after retries; previous programme retained')
-                  print('VOICE RETRY',i+1,voice,'attempt',attempt+1,flush=True)
-                  time.sleep(min(10*2**attempt,60))
-              raw=subprocess.check_output(['curl','--silent','--show-error','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-H','Accept: application/json','-F',f'track=@{f};type=audio/mpeg','-F','private=true','https://api.radioadmin.laut.fm'+base+'/tracks'])
-              pending=int(json.loads(raw)['id'])
-              tid=None
-              for _ in range(90):
-                  try:
-                      found=[x['id'] for x in records(api(base+'/tracks/'+str(pending))) if isinstance(x.get('id'),int) and x['id']>0 and x.get('private') is True and x.get('duration',0)>0]
-                      if len(set(found))==1: tid=found[0];break
-                  except Exception: pass
-                  time.sleep(10)
-              if tid is None: raise SystemExit('Upload nicht bestaetigt')
-              api(base+'/tracks/'+str(tid),'PATCH',{'title':f'Vormittag Moderation {i+1}','artist':'POWER RADIO','type':'moderation'})
-              mods.append(tid)
-              print('MODERATION VOICE VERIFIED',i+1,voice,tid,flush=True)
+          resume=edition.get('moderation_resume') or {}
+          resuming=resume.get('date')==day
+          if resuming:
+              uploaded=resume['tracks']
+              assert len(uploaded)==len(scripts) and isinstance(resume.get('source_run_id'),int)
+              assert all(x.get('index')==i+1 and x.get('voice')==scripts[i][0] and isinstance(x.get('id'),int) and x['id']>1
+                         for i,x in enumerate(uploaded)), 'Resume voice provenance invalid'
+              mods=[x['id'] for x in uploaded]
+              print('TODAYS UPLOADED MODERATIONS RESUMED',len(mods),'source run',resume['source_run_id'],
+                    'no additional audio generated or deleted')
+          else:
+              mods=[]
+              for i,(voice,script) in enumerate(scripts):
+                  for attempt in range(6):
+                      f=f'moderation-{day}-{uuid.uuid4().hex}-{i}.mp3'
+                      try:
+                          speech=subprocess.run(['edge-tts','--voice',voice,'--rate=+0%','--text',script,'--write-media',f],capture_output=True,timeout=180)
+                          if speech.returncode==0 and os.path.getsize(f)>0: break
+                      except (subprocess.TimeoutExpired,OSError):
+                          pass
+                      if attempt==5: raise SystemExit('Speech generation failed after retries; previous programme retained')
+                      print('VOICE RETRY',i+1,voice,'attempt',attempt+1,flush=True)
+                      time.sleep(min(10*2**attempt,60))
+                  raw=subprocess.check_output(['curl','--silent','--show-error','--fail-with-body','--max-time','120','-H','Authorization: Bearer '+token,'-H','Origin: LautfmMCP','-H','Accept: application/json','-F',f'track=@{f};type=audio/mpeg','-F','private=true','https://api.radioadmin.laut.fm'+base+'/tracks'])
+                  pending=int(json.loads(raw)['id'])
+                  tid=None
+                  for _ in range(90):
+                      try:
+                          found=[x['id'] for x in records(api(base+'/tracks/'+str(pending))) if isinstance(x.get('id'),int) and x['id']>0 and x.get('private') is True and x.get('duration',0)>0]
+                          if len(set(found))==1: tid=found[0];break
+                      except Exception: pass
+                      time.sleep(10)
+                  if tid is None: raise SystemExit('Upload nicht bestaetigt')
+                  api(base+'/tracks/'+str(tid),'PATCH',{'title':f'Vormittag Moderation {i+1}','artist':'POWER RADIO','type':'moderation'})
+                  mods.append(tid)
+                  print('MODERATION VOICE VERIFIED',i+1,voice,tid,flush=True)
           if len(set(mods))!=len(scripts) or set(mods)&set(prior_ids): raise SystemExit('Moderationen nicht neu oder nicht eindeutig')
           expected=[]
           mod_tracks=[track(m) for m in mods]
           assert all(x.get('private') is True and x.get('type')=='moderation' and x.get('duration',0)>0 for x in mod_tracks), 'Private moderation verification failed'
+          if resuming:
+              assert all(x.get('own') is True and x.get('artist')=='POWER RADIO'
+                         and x.get('title')==f'Vormittag Moderation {i+1}' for i,x in enumerate(mod_tracks)), 'Resume ownership or index changed'
+              for x in mod_tracks:
+                  stamp=x.get('created_at')
+                  assert isinstance(stamp,str) and datetime.datetime.fromisoformat(stamp.replace('Z','+00:00')).astimezone(ZoneInfo('Europe/Berlin')).date().isoformat()==day, 'Resume upload was not created today'
+              print('SAME-DAY PRIVATE AUDIO VERIFIED',len(mod_tracks))
           mod_seconds=sum(x['duration'] for x in mod_tracks)
           ad_seconds=sum(x['duration'] for x in advertising)
           target=window_seconds-mod_seconds-ad_seconds
           print('PRIVATE MODERATIONS VERIFIED',len(mod_tracks),'duration',mod_seconds)
           
-          # Exact-cardinality duration fitting also handles a short previous edition.
-          def best_count_subset(items,count,limit):
-              if count<0 or count>len(items) or limit<0: return None
-              limit=int(limit)
+          # Fit both the retained and new song counts exactly by duration.
+          # Sampling alone can miss feasible combinations when many recordings are long.
+          def count_sums(items,max_count,limit):
               mask=(1<<(limit+1))-1
-              bits=[1]+[0]*count
+              bits=[1]+[0]*max_count
               history=[]
-              for x in items:
+              for i,x in enumerate(items):
                   duration=int(x['duration'])
                   assert duration==x['duration'], 'Non-integer track duration'
                   history.append(bits.copy())
-                  for k in range(count,0,-1):
+                  for k in range(min(max_count,i+1),0,-1):
                       bits[k]|=(bits[k-1]<<duration)&mask
-              if not bits[count]: return None
-              total=bits[count].bit_length()-1
-              remaining=count
-              seconds_left=total
-              selected=[]
+              return bits,history
+          
+          def restore_subset(items,history,count,total):
+              if count==0:
+                  assert total==0
+                  return []
+              chosen=[]
               for i in range(len(items)-1,-1,-1):
-                  if (history[i][remaining]>>seconds_left)&1: continue
-                  selected.append(items[i])
-                  seconds_left-=int(items[i]['duration'])
-                  remaining-=1
-                  if remaining==0: break
-              assert remaining==0 and seconds_left==0
-              return total,selected
-          def better_music(candidate,best):
-              if best is None: return True
-              def score(x): return x[0],-abs(x[2]/len(x[1])-.60)
-              return score(candidate)>score(best)
+                  if (history[i][count]>>total)&1:
+                      continue
+                  duration=int(items[i]['duration'])
+                  assert total>=duration and (history[i][count-1]>>(total-duration))&1
+                  chosen.append(items[i])
+                  total-=duration
+                  count-=1
+                  if count==0:
+                      break
+              assert count==0 and total==0
+              return chosen
+          
+          def best_sum_pair(old_bits,new_bits,limit,preferred_old_seconds):
+              if not old_bits or not new_bits:
+                  return None
+              values=[]
+              remaining=old_bits
+              while remaining:
+                  low=remaining&-remaining
+                  value=low.bit_length()-1
+                  remaining^=low
+                  if value<=limit:
+                      values.append(value)
+              values.sort(key=lambda value:abs(value-preferred_old_seconds))
+              best=None
+              for old_seconds in values:
+                  cap=limit-old_seconds
+                  possible=new_bits&((1<<(cap+1))-1)
+                  if not possible:
+                      continue
+                  new_seconds=possible.bit_length()-1
+                  candidate=(old_seconds+new_seconds,old_seconds,new_seconds)
+                  if best is None or candidate[0]>best[0]:
+                      best=candidate
+                  if candidate[0]==limit:
+                      break
+              return best
+          
+          def fit_music(old,fresh,modern_keys,rng,minimum_count,maximum_count,limit,retention_goal=None):
+              counts=[]
+              for count in range(minimum_count,maximum_count+1):
+                  keep=min(round(count*.60),len(old))
+                  new=count-keep
+                  if keep/count>=.55 and new<=len(fresh):
+                      counts.append((count,keep,new))
+              if not counts:
+                  return None
+              def score(candidate):
+                  total,chosen,keep,new=candidate
+                  ratio_error=abs(keep/len(chosen)-.60)
+                  if retention_goal is None:
+                      return total,-ratio_error
+                  return total,-abs(keep-retention_goal),-ratio_error
+              theoretical=max(score((limit,[None]*count,keep,new)) for count,keep,new in counts)
+              # Reserve one current nonseasonal chart title. Prefer a new title when found.
+              modern=[(x,False) for x in fresh if key(x) in modern_keys]
+              modern += [(x,True) for x in old if key(x) in modern_keys]
+              best=None
+              for reserved,is_old in modern:
+                  cap=limit-int(reserved['duration'])
+                  if cap<0:
+                      continue
+                  old_pool=[x for x in old if x['id']!=reserved['id']]
+                  new_pool=[x for x in fresh if x['id']!=reserved['id']]
+                  rng.shuffle(old_pool)
+                  rng.shuffle(new_pool)
+                  feasible=[(count,keep,new,keep-int(is_old),new-int(not is_old)) for count,keep,new in counts
+                            if 0<=keep-int(is_old)<=len(old_pool) and 0<=new-int(not is_old)<=len(new_pool)]
+                  if not feasible:
+                      continue
+                  old_bits,old_history=count_sums(old_pool,max(x[3] for x in feasible),cap)
+                  new_bits,new_history=count_sums(new_pool,max(x[4] for x in feasible),cap)
+                  for count,keep,new,old_count,new_count in feasible:
+                      pair=best_sum_pair(old_bits[old_count],new_bits[new_count],cap,
+                                         limit*keep/count-(reserved['duration'] if is_old else 0))
+                      if pair is None:
+                          continue
+                      seconds,old_seconds,new_seconds=pair
+                      chosen=([reserved]+restore_subset(old_pool,old_history,old_count,old_seconds)
+                              +restore_subset(new_pool,new_history,new_count,new_seconds))
+                      candidate=(seconds+reserved['duration'],chosen,keep,new)
+                      assert len(chosen)==count and sum(x['duration'] for x in chosen)==candidate[0]
+                      if best is None or score(candidate)>score(best):
+                          best=candidate
+                  if best is not None and score(best)==theoretical:
+                      break
+              return best
+          
           assert modern_chartkeys<=chartkeys, 'Chart target definitions disagree'
           rng=random.Random(day)
-          minimum_count=30 if slot_hours==2 else min(54,max(len(mods),round(len(old)/.60)))
+          minimum_count=len(mods)
           maximum_count=34 if slot_hours==2 else 68
-          best=None
-          for _ in range(24000):
-              count=rng.randint(minimum_count,maximum_count)
-              keep=min(round(count*.60),len(old));new=count-keep
-              if keep/count<.55: continue
-              if keep>len(old) or new>len(fresh): continue
-              chosen=rng.sample(old,keep)+rng.sample(fresh,new)
-              if not any(key(x) in chartkeys for x in chosen): continue
-              if not any(key(x) in modern_chartkeys for x in chosen): continue
-              total=sum(x['duration'] for x in chosen)
-              candidate=(total,chosen,keep,new)
-              if total<=target-1 and better_music(candidate,best): best=candidate
-          # With only thirty Friday songs available, test the full feasible count range.
-          # The old set stays intact; the required new set is fitted exactly by duration.
-          fresh_for_fit=fresh.copy()
-          rng.shuffle(fresh_for_fit)
-          for count in range(minimum_count,maximum_count+1):
-              keep=min(round(count*.60),len(old));new=count-keep
-              if keep!=len(old) or keep/count<.55 or new>len(fresh): continue
-              held=old.copy()
-              held_seconds=sum(x['duration'] for x in held)
-              required=[None] if any(key(x) in modern_chartkeys for x in held) else [x for x in fresh_for_fit if key(x) in modern_chartkeys]
-              for required_track in required:
-                  reserved=[] if required_track is None else [required_track]
-                  reserved_seconds=sum(x['duration'] for x in reserved)
-                  pool=[x for x in fresh_for_fit if not reserved or x['id']!=required_track['id']]
-                  result=best_count_subset(pool,new-len(reserved),target-1-held_seconds-reserved_seconds)
-                  if result is None: continue
-                  seconds,new_tracks=result
-                  chosen=held+reserved+new_tracks
-                  if not any(key(x) in chartkeys for x in chosen) or not any(key(x) in modern_chartkeys for x in chosen): continue
-                  candidate=(held_seconds+reserved_seconds+seconds,chosen,keep,new)
-                  if better_music(candidate,best): best=candidate
-          assert best is not None and target-120<=best[0]<target,'Cannot fill broadcast window safely'
+          # With equal-length editions, also keep the retained count near 60% of yesterday.
+          reference_duration=prior.get('duration',0)
+          reference_song_count=prior_song_count
+          if os.path.exists('radio/vormittag-last-success.json'):
+              saved=json.load(open('radio/vormittag-last-success.json',encoding='utf-8'))
+              if (saved.get('playlist_id')==previous_id and saved.get('verification_status')=='confirmed'
+                      and str(saved.get('date',''))<day and isinstance(saved.get('song_count'),int)):
+                  reference_song_count=saved['song_count']
+                  reference_duration=saved.get('duration_seconds',reference_duration)
+          same_window=abs(reference_duration-window_seconds)<=120
+          retention_goal=min(round(reference_song_count*.60),len(old)) if same_window else None
+          best=fit_music(old,fresh,modern_chartkeys,rng,minimum_count,maximum_count,target-1,retention_goal)
+          assert best is not None and target-120<=best[0]<target, 'Cannot fill broadcast window safely'
           seconds,chosen,kept,new=best
+          print('EXACT MUSIC FIT VERIFIED',seconds,'retained',kept,'new',new,'previous songs',prior_song_count,
+                'verified reference songs',reference_song_count,'retention goal',retention_goal)
           # Treat featured credits as the same artist and keep the sequence feasible.
           def order_music(chosen,rng):
               chosen=chosen.copy()
