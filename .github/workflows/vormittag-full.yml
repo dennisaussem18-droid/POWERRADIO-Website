@@ -115,6 +115,7 @@ jobs:
               x=track(tid)
               if valid(x) and identity(x) in originalkeys and identity(x) not in {identity(y) for y in old}: old.append(x)
           assert len(old)>=30,'Yesterday music baseline unavailable'
+          print('BASELINE MUSIC VERIFIED',previous_id,len(old),json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in old],ensure_ascii=False))
           oldkeys={identity(x) for x in old}
           chartkeys={tuple(norm(v) for v in pair) for pair in edition['current_chart_candidates']}
           modern_chartkeys={tuple(norm(v) for v in pair) for pair in edition.get('current_nonseasonal_chart_candidates',edition['current_chart_candidates'])}
@@ -128,13 +129,13 @@ jobs:
           # Search the entire station library by exact artist/title, every daily run.
           for artist,song in edition['candidates']:
               q=urllib.parse.urlencode(dict(artist=artist,title=song,type='song'))
-              matches=[x for x in records(api(base+'/tracks?'+q)) if valid(x) and key(x)==(norm(artist),norm(song))]
+              matches=[x for x in records(api(base+'/tracks?'+q)) if valid(x) and identity(x) in originalkeys and key(x)==(norm(artist),norm(song))]
               if not matches: continue
               preferred_seconds=220 if slot_hours==2 else 300
               x=sorted(matches,key=lambda t:(abs(t['duration']-preferred_seconds),t['id']))[0]
               # Resolve the ID again: search results alone are not playability evidence.
               x=track(x['id'])
-              if valid(x) and key(x)==(norm(artist),norm(song)) and identity(x) not in oldkeys|{identity(t) for t in fresh}:
+              if valid(x) and identity(x) in originalkeys and key(x)==(norm(artist),norm(song)) and identity(x) not in oldkeys|{identity(t) for t in fresh}:
                   fresh.append(x)
           print('LIBRARY SEARCH VERIFIED',len(edition['candidates']),'queries;',len(fresh),'new exact playable matches; baseline',previous_id,len(old))
           assert len(fresh)>=20,'Not enough verified new library titles; existing programme retained'
@@ -267,6 +268,9 @@ jobs:
                   ordered.append(x)
                   chosen.remove(x)
               return ordered
+          assert all(valid(x) and identity(x) in originalkeys for x in chosen), 'Invalid or non-original recording selected'
+          assert len({identity(x) for x in chosen})==len(chosen), 'Duplicate musical work selected'
+          print('RECORDING FILTER VERIFIED',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in chosen],ensure_ascii=False))
           ordered=order_music(chosen,rng)
           selected=[x['id'] for x in ordered]
           assert len(selected)>=len(mods), 'Each moderation needs a music block'
