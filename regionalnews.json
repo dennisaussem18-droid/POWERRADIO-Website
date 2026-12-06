@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T00:48:45+01:00",
+  "updated_at": "2026-12-06T02:49:54+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -18,6 +18,14 @@
         "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
         "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
         "published_at": "2026-12-05T12:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Dichtungsmittel gelangt in den Wehebach",
+        "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
+        "url": "https://dn-news.de/dueren/2026/12/04/wver-dichtungsmittel-gelangte-aus-dem-inneren-der-wehebachtalsperre-in-den-unterlauf-des-wegebachs/?amp=1",
+        "source": "Wasserverband Eifel-Rur / DN-News",
+        "published_at": "2026-12-04T14:15:00+01:00",
         "priority": "normal"
       },
       {
@@ -76,6 +84,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/134173/6404381",
         "source": "Feuerwehr Düren",
         "published_at": "2026-12-05T15:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Düren plant 238 Millionen Euro für Grundschulausbau",
+        "summary": "Der Haupt- und Finanzausschuss berät am 10. Dezember über den Ausbau der Ganztagsbetreuung an 19 Grundschulen. Die geplanten Investitionen betragen insgesamt 238 Millionen Euro; die Finanzierung ist bislang nur teilweise gesichert.",
+        "url": "https://dn-news.de/dueren/2026/12/05/238-millionen-euro-fuer-den-ausbau-des-offenen-ganztags-an-duerener-grundschulen/",
+        "source": "DN-News",
+        "published_at": "2026-12-05T13:20:00+01:00",
         "priority": "normal"
       },
       {
@@ -223,14 +239,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T13:29:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
-        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
-        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T13:23:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -352,10 +360,10 @@
     "Aachen": [
       {
         "title": "Amtliche Warnung vor Nebel",
-        "summary": "Der Deutsche Wetterdienst warnt in der StädteRegion Aachen vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen. Die Warnung gilt bis Sonntag, 10 Uhr.",
+        "summary": "Gebietsweise Nebel mit Sichtweiten unter 150 Metern. Fahrweise an plötzlich auftretende Sichtbehinderungen anpassen.",
         "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
         "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-05T20:37:00+01:00",
+        "published_at": "2026-12-05T23:48:00+01:00",
         "expires_at": "2026-12-06T10:00:00+01:00",
         "priority": "normal"
       },
