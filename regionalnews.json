@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-06T10:11:26+01:00",
+  "updated_at": "2026-12-06T13:22:34+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
-        "expires_at": "2026-12-06T12:00:00+01:00",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
-        "published_at": "2026-12-05T12:31:00+01:00",
-        "priority": "normal"
-      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -83,15 +74,6 @@
         "url": "https://dn-news.de/dueren/2026/12/05/238-millionen-euro-fuer-den-ausbau-des-offenen-ganztags-an-duerener-grundschulen/",
         "source": "DN-News",
         "published_at": "2026-12-05T13:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
-        "expires_at": "2026-12-06T12:00:00+01:00",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
-        "published_at": "2026-12-05T12:31:00+01:00",
         "priority": "normal"
       },
       {
@@ -225,15 +207,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der Deutsche Wetterdienst warnt im Kreis Düren bis Sonntag, 12 Uhr, vor Frost.",
-        "expires_at": "2026-12-06T12:00:00+01:00",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
-        "published_at": "2026-12-05T12:31:00+01:00",
-        "priority": "normal"
-      },
-      {
         "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
         "summary": "Am Donnerstag wurde in ein Haus an der Mariengartenstraße eingebrochen. Die Täter entwendeten unter anderem ein Portemonnaie. Die Kriminalpolizei ermittelt und bittet um Hinweise unter 02421 949 0.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403797",
@@ -331,15 +304,6 @@
       }
     ],
     "Aachen": [
-      {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der Deutsche Wetterdienst warnt im Gebiet der Städteregion Aachen bis Sonntag, 12 Uhr, vor Frost.",
-        "expires_at": "2026-12-06T12:00:00+01:00",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
-        "source": "Deutscher Wetterdienst (via Wetterdienst.de)",
-        "published_at": "2026-12-05T12:31:00+01:00",
-        "priority": "normal"
-      },
       {
         "title": "Steigende Sicherheitskosten für den Weihnachtsmarkt",
         "summary": "Die Finanzierung der Sicherheitsmaßnahmen bleibt eine Herausforderung. Der Veranstalter führt jährlich Gespräche mit der Stadt; die langfristige Finanzierung ist noch offen.",
