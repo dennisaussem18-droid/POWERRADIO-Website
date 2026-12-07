@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T21:00:41+01:00",
+  "updated_at": "2026-12-07T22:13:17+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -54,6 +54,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor Nebel",
+        "summary": "Gebietsweise Sichtweiten unter 150 Metern. Fahrweise anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T18:42:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T03:00:00+01:00"
+      },
       {
         "title": "Amtliche Warnung vor Glätte",
         "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
@@ -207,14 +216,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-02T12:05:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Lkw-Fahrer nach Unfall mit E-Scooter",
-        "summary": "Am Friedrich-Ebert-Platz wurde ein 42-jähriger E-Scooter-Fahrer bei einer Kollision mit einem Lkw leicht verletzt. Der Lkw-Fahrer fuhr weiter. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402192",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-02T12:05:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -327,12 +328,30 @@
     ],
     "Aachen": [
       {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Es besteht Glättegefahr. Fahrweise anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T10:00:00+01:00"
+      },
+      {
         "title": "Busfahrt zwischen Baesweiler und Aachen wird günstiger",
         "summary": "Ab Januar 2027 kostet ein Einzelticket für Erwachsene zwischen Baesweiler und Aachen 5,50 Euro. Die vergünstigte Regelung gilt bis Ende Juni 2028.",
         "url": "https://www.antenneac.de/artikel/strecke-zwischen-baesweiler-und-aachen-wird-guenstiger-2826560",
         "source": "Antenne AC",
         "published_at": "2026-12-07T12:47:00+01:00",
         "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Leichter Frost um minus ein Grad.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T07:00:00+01:00"
       },
       {
         "title": "Alemannia Aachen gewinnt 5:1 gegen Havelse",
