@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T16:47:32+01:00",
+  "updated_at": "2026-12-07T21:00:41+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -71,6 +71,22 @@
         "published_at": "2026-12-07T12:32:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-08T07:00:00+01:00"
+      },
+      {
+        "title": "Polizei sucht Zeugen nach Unfall mit Lieferfahrzeug",
+        "summary": "Ein 16-jähriger Rollerfahrer stürzte am 1. Dezember auf der Straße An Gut Nazareth und verletzte sich leicht. Die Polizei sucht Hinweise zu einem gelben Lieferfahrzeug, das nach dem Unfall weiterfuhr.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6405114",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-07T12:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Motorradfahrer nach Polizeiverfolgung verurteilt",
+        "summary": "Ein 33-jähriger Motorradfahrer wurde nach einer Polizeiverfolgung im August 2025 zu einer erheblichen Geldstrafe und einer Führerscheinsperre verurteilt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6405118",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-07T12:00:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Polizei sieht nach Kinder-Chats keine konkrete Gefährdung",
@@ -198,22 +214,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6402192",
         "source": "Polizei Düren",
         "published_at": "2026-12-02T12:05:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Senior am Dürener Hauptbahnhof bestohlen und verletzt",
-        "summary": "Ein Unbekannter entriss einem 74-Jährigen am Dienstag die Handtasche. Der Senior erlitt leichte Verletzungen. Die Kriminalpolizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402191",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-02T12:05:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Powervolleys verlieren in Halle",
-        "summary": "Die SWD Powervolleys Düren unterlagen den Volley Goats Mitteldeutschland am Dienstag mit 2:3 nach Sätzen. Es war ihre zweite Saisonniederlage.",
-        "url": "https://www.radiorur.de/artikel/powervolleys-kassieren-zweite-niederlage-der-saison-2822118",
-        "source": "Radio Rur",
-        "published_at": "2026-12-02T08:17:00+01:00",
         "priority": "normal"
       }
     ],
