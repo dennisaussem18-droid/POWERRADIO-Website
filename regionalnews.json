@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T19:03:51+01:00",
+  "updated_at": "2026-12-07T02:58:16+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -232,6 +232,14 @@
         "published_at": "2026-12-06T13:10:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-07T10:00:00+01:00"
+      },
+      {
+        "title": "Garagenbrand in Jülich-Welldorf gelöscht",
+        "summary": "Am Samstag brannte eine freistehende Garage an der Güstener Straße. Die Feuerwehr löschte den Brand und beendete den Einsatz gegen 10:10 Uhr. Wegen möglicher Kraftstoff- und Schaummittelrückstände im Abwasser wurden die zuständigen Stellen informiert.",
+        "url": "https://heinsberg-magazin.de/2026/12/06/juelich-brand-einer-garage-in-welldorf/",
+        "source": "Heinsberg Magazin / Feuerwehr Jülich",
+        "published_at": "2026-12-06T00:00:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
