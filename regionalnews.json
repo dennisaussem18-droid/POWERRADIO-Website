@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T14:42:20+01:00",
+  "updated_at": "2026-12-07T15:59:01+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -288,6 +288,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Busfahrt zwischen Baesweiler und Aachen wird günstiger",
+        "summary": "Ab Januar 2027 kostet ein Einzelticket für Erwachsene zwischen Baesweiler und Aachen 5,50 Euro. Die vergünstigte Regelung gilt bis Ende Juni 2028.",
+        "url": "https://www.antenneac.de/artikel/strecke-zwischen-baesweiler-und-aachen-wird-guenstiger-2826560",
+        "source": "Antenne AC",
+        "published_at": "2026-12-07T12:47:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Karlspreis 2027 geht an Mark Carney",
         "summary": "Kanadas Premierminister Mark Carney erhält den Internationalen Karlspreis für seinen Einsatz für engere Beziehungen zwischen Kanada und Europa. Die Verleihung ist für den 6. Mai 2027 im Aachener Rathaus geplant.",
