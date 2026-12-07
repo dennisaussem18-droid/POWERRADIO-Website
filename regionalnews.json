@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-07T15:59:01+01:00",
+  "updated_at": "2026-12-07T16:47:32+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T10:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T07:00:00+01:00"
+      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -36,6 +54,24 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T10:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T07:00:00+01:00"
+      },
       {
         "title": "Polizei sieht nach Kinder-Chats keine konkrete Gefährdung",
         "summary": "Die Polizei Aachen hat besorgniserregende Chat-Inhalte von Kindern aus dem Kreis Düren untersucht. Hinweise auf eine ernsthafte Umsetzung ergaben sich nicht. Das Verfahren wurde wegen fehlender Strafmündigkeit eingestellt. Schule, Jugendamt und Opferschutz sind eingebunden.",
@@ -179,25 +215,27 @@
         "source": "Radio Rur",
         "published_at": "2026-12-02T08:17:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Französische Austauschschüler besuchen Dürener Rathaus",
-        "summary": "57 Jugendliche nehmen am Austausch zwischen dem Stiftischen Gymnasium und seiner Partnerschule in Lillebonne teil. Die Stadt empfing die Gruppe im Rathaus.",
-        "url": "https://dn-news.de/dueren/2026/12/01/austauschschuelerinnen-und-schueler-aus-lillebonne-zu-gast-im-rathaus-2/",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-01T16:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Dürener Tierschutzjugend gewinnt NRW-Preis",
-        "summary": "Die Jugendgruppe Waschbären-Bande erhält 3.000 Euro für ihr seit 2021 gepflegtes Biotop auf dem Gelände des Dürener Tierheims.",
-        "url": "https://www.radiorur.de/artikel/tierschutzverein-im-kreis-dueren-ausgezeichnet-2821484",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T13:29:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Warnung vor Glätte",
+        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T10:00:00+01:00"
+      },
+      {
+        "title": "Amtliche Warnung vor Frost",
+        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
+        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+        "source": "Deutscher Wetterdienst",
+        "published_at": "2026-12-07T12:32:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-08T07:00:00+01:00"
+      },
       {
         "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
         "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
@@ -294,6 +332,14 @@
         "url": "https://www.antenneac.de/artikel/strecke-zwischen-baesweiler-und-aachen-wird-guenstiger-2826560",
         "source": "Antenne AC",
         "published_at": "2026-12-07T12:47:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Alemannia Aachen gewinnt 5:1 gegen Havelse",
+        "summary": "Im letzten Heimspiel des Jahres gewann Alemannia Aachen am Sonntag gegen den TSV Havelse mit 5:1. Mika Schroers erzielte drei Tore.",
+        "url": "https://www.antenneac.de/artikel/alemannia-aachen-ueberrollt-die-gaete-aus-havelse-2826151",
+        "source": "Antenne AC",
+        "published_at": "2026-12-07T06:50:00+01:00",
         "priority": "normal"
       },
       {
