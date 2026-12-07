@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-07T10:06:06+01:00",
+  "updated_at": "2026-12-07T13:40:06+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -33,25 +33,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T07:44:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "RWE konkretisiert Zeitplan für Indesee",
-        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
-        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Langerweher Tafel nimmt am 10. Dezember von 11 bis 18 Uhr Weihnachtskisten mit haltbaren Lebensmitteln in der neuen Aula der Europaschule an.",
-        "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei sieht nach Kinder-Chats keine konkrete Gefährdung",
+        "summary": "Die Polizei Aachen hat besorgniserregende Chat-Inhalte von Kindern aus dem Kreis Düren untersucht. Hinweise auf eine ernsthafte Umsetzung ergaben sich nicht. Das Verfahren wurde wegen fehlender Strafmündigkeit eingestellt. Schule, Jugendamt und Opferschutz sind eingebunden.",
+        "url": "https://aktuell.meinestadt.de/kreis-aachen/polizeimeldungen/851341245",
+        "source": "Polizei Aachen / Staatsanwaltschaft Aachen via meinestadt.de",
+        "published_at": "2026-12-07T12:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zimmerbrand in Gürzenich – Feuerwehr rettet Katze",
         "summary": "In einem Wohnhaus an der Valencienner Straße in Gürzenich kam es am Samstag zu einem Zimmerbrand. Alle Bewohner hatten das Gebäude bereits verlassen. Die Feuerwehr brachte das Feuer rasch unter Kontrolle und rettete eine Katze. Rund 50 Einsatzkräfte waren beteiligt.",
@@ -277,22 +269,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T07:44:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "RWE konkretisiert Zeitplan für Indesee",
-        "summary": "Die Befüllung mit Rurwasser soll 2030 beginnen. Nach rund 25 Jahren soll der geplante See erstmals seinen Zielwasserstand erreichen.",
-        "url": "https://www.radiorur.de/artikel/rwe-legt-zeitplan-fuer-indesee-befuellung-vor-2820373",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Tafeln sammeln Weihnachtskisten im Kreis Düren",
-        "summary": "Die Jülicher Tafel nimmt am 8. Dezember von 10 bis 18 Uhr Weihnachtskisten mit haltbaren Lebensmitteln im KuBa an.",
-        "url": "https://www.radiorur.de/artikel/weihnachtskistenaktion-der-tafeln-im-kreis-2820372",
-        "source": "Radio Rur",
-        "published_at": "2026-11-30T13:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -422,14 +398,6 @@
         "url": "https://www.antenneac.de/artikel/altes-aachener-grundwasserwerk-wird-wieder-in-betrieb-gehen-2820533",
         "source": "Antenne AC",
         "published_at": "2026-11-30T14:26:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei stellt mutmaßlichen Autoaufbrecher",
-        "summary": "Die Polizei stellte in der Nacht zum Sonntag einen Verdächtigen. Er soll im Bereich der Alfonsstraße mindestens drei Fahrzeuge aufgebrochen haben.",
-        "url": "https://www.antenneac.de/artikel/polizei-nimmt-mutmasslichen-autoaufbrecher-auf-frischer-tat-2820457",
-        "source": "Antenne AC",
-        "published_at": "2026-11-30T13:22:00+01:00",
         "priority": "normal"
       }
     ]
