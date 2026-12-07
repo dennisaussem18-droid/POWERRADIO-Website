@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06T20:37:28.558789+00:00",
+  "updated_at": "2026-12-07T02:35:59.056423+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -7,6 +7,12 @@
         "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPbFZUU1o0TDRVVVV5c0RoQ0NQTkZBMmpGU3Jyei00RnluVW84eUY4MjE0QU1YeURsbFRIQTlwSXFtOG5wN2JUOXJzMEZKenBQN1JmbHpGRkNEOHZvWHJLN1BuUE5lOExoSDVWWk9xb2o1QldYWHpORVp5b3dkZGN1Mlk0bk5tREF2b1N5SzVGeTE2Wi1YX2hyc0FuUkgzX1Y4YS1HN1ZDSHA3bG5jU1JUZGFYZi1kSXdNdWdnb2VvR29ZeU56SF9EQ0FNNEl2QUZTdllOTUZqcnhUcFROOFVUZmxhV084TGxxTnIyRw?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-05T11:29:00+00:00"
+      },
+      {
+        "title": "Sitzung vom Rat des Pastoralen Raumes - Bistum Aachen",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQUFVibUF3Vm9Vc3JkNzM4bFJvOUdTU25IQVVPMjQxSWRqcXB6Y0dQNmVTS0t1cG1FcnJNTnEyek8wYnp6bnVwNDk3TmpsRVFDelR6Rm9CM2taNi1ZTURhMUx6TFFiVjRFRzR4eGExa0xGeEZOc2NIaEdsRlhULWdQYWlrcXV1SjRzRjFSRmlhNWl0SHpkSkNNZUVDR1FtZw?oc=5",
+        "source": "Bistum Aachen",
+        "published_at": "2026-12-01T20:00:54+00:00"
       },
       {
         "title": "Polizei-News Langerwehe, 01.12.26: Verkehrsunfall beim Ausfahren aus Supermarktparkplatz - News.de",
@@ -31,12 +37,6 @@
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOTmhuQ2hvSnRhQ1Z3akJCdWhVLUJvam5GYzlWMGlGUFhzNUttekQtNmxFLTVudVRhTUpIYW55SGhfc0NKajVtcjQwamx1U2VBMDNfOGJKQjFWUlZrSUdFTW9yamdUdGxmZzk2dVRoaDlWNmgzSzlJNmN0SEQzMllqM0kxbHVhVmFsZGVQbGxiSy1uOE9Tbk5ubDljZ2pOQWdLZjc4LVcwRWxXdnRhN2VUdkdpME5aM0VSTWdrRQ?oc=5",
         "source": "News.de",
         "published_at": "2026-12-03T10:34:02+00:00"
-      },
-      {
-        "title": "Polizei-News Düren, 03.12.26: Zeugensuche nach Einbruch - News.de",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQN2hYajNJTE1yTHhBUzVvbFRxS1pzaG55SmhDTy0yWXJYZXpwSWdnbEJWTTQ1di1abnNPajFkdnFodmx1SVd6Tkd6REFndmIwX2I2aVdSem13RkNCMGVZWHE4RldxNEdLcWpRNWhQSzNCanNSYnVpNkJlQkZnRTlrcGtyaHpaazljUU9tZmZRNXhOSkpNcFg4SGFSaFhFbHdJVkM2clhB?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-03T10:34:02+00:00"
       }
     ],
     "Düren": [
@@ -59,16 +59,16 @@
         "published_at": "2026-12-01T17:07:28+00:00"
       },
       {
-        "title": "Amira Aly und Christian Düren – mit Baby im Gepäck zurück auf dem Red Carpet - STERN.de",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY1p5V0dzc3BhbFhDUGZBWEJoSUVETXM0Q2tpR0xLSmdsY0hGaWU4UlRVbVRLY1UySVgxdXhWSUdlYnpKZ3RtV3Bua1NvcmdHMlFhVnBiYmdWb1hiZ0UtZ0ZWT1JmLXBJOFVlWVpzOWVwX2g1ZmJuVW1NdzZmUnh4QjNhTzJTTnFnV0dvUnVwdVg2UkJyODFaNnJ3WlQxYkFRR1lVSzNjeW51UTJjb21NVl9leFNsMUVJcGc?oc=5",
-        "source": "STERN.de",
-        "published_at": "2026-12-03T08:52:00+00:00"
-      },
-      {
         "title": "Zimmerbrand in Düren: Feuerwehr rettet Katze aus brennendem Wohnhaus - DIE ZEIT",
         "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPbnlZVjZoemZTTC10SWt6c0lJUmROUHdUNXFjOFRyTW05NzNaUkppS1BUOVpTaWZpLXJmQWtRX2otemZVd2R6UzBzUWxNU29tRlZxRUxudXhSMERiZG1meExuNmZaYXktbTg2V0VQNkt5TFJuSS04b080ci1sNkp0ejVWQzhfbks3M1E?oc=5",
         "source": "DIE ZEIT",
         "published_at": "2026-12-05T15:36:35+00:00"
+      },
+      {
+        "title": "Amira Aly und Christian Düren – mit Baby im Gepäck zurück auf dem Red Carpet - STERN.de",
+        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQY1p5V0dzc3BhbFhDUGZBWEJoSUVETXM0Q2tpR0xLSmdsY0hGaWU4UlRVbVRLY1UySVgxdXhWSUdlYnpKZ3RtV3Bua1NvcmdHMlFhVnBiYmdWb1hiZ0UtZ0ZWT1JmLXBJOFVlWVpzOWVwX2g1ZmJuVW1NdzZmUnh4QjNhTzJTTnFnV0dvUnVwdVg2UkJyODFaNnJ3WlQxYkFRR1lVSzNjeW51UTJjb21NVl9leFNsMUVJcGc?oc=5",
+        "source": "STERN.de",
+        "published_at": "2026-12-03T08:52:00+00:00"
       },
       {
         "title": "Düren Demons bereiten Footballsaison 2027 vor - Radio Rur",
