@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-07T09:29:15+01:00",
+  "updated_at": "2026-12-07T10:06:06+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Frostwarnung für den Kreis Düren",
-        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-06T13:10:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-07T10:00:00+01:00"
-      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -61,15 +52,6 @@
       }
     ],
     "Düren": [
-      {
-        "title": "Amtliche Frostwarnung für den Kreis Düren",
-        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-06T13:10:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-07T10:00:00+01:00"
-      },
       {
         "title": "Zimmerbrand in Gürzenich – Feuerwehr rettet Katze",
         "summary": "In einem Wohnhaus an der Valencienner Straße in Gürzenich kam es am Samstag zu einem Zimmerbrand. Alle Bewohner hatten das Gebäude bereits verlassen. Die Feuerwehr brachte das Feuer rasch unter Kontrolle und rettete eine Katze. Rund 50 Einsatzkräfte waren beteiligt.",
@@ -217,15 +199,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Frostwarnung für den Kreis Düren",
-        "summary": "Der Deutsche Wetterdienst warnt von Sonntag 17 Uhr bis Montag 10 Uhr vor Frost. Bei Bedarf sollten Frostschutzmaßnahmen getroffen werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-06T13:10:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-07T10:00:00+01:00"
-      },
-      {
         "title": "Garagenbrand in Jülich-Welldorf gelöscht",
         "summary": "Am Samstag brannte eine freistehende Garage an der Güstener Straße. Die Feuerwehr löschte den Brand und beendete den Einsatz gegen 10:10 Uhr. Wegen möglicher Kraftstoff- und Schaummittelrückstände im Abwasser wurden die zuständigen Stellen informiert.",
         "url": "https://heinsberg-magazin.de/2026/12/06/juelich-brand-einer-garage-in-welldorf/",
@@ -323,15 +296,6 @@
       }
     ],
     "Aachen": [
-      {
-        "title": "Amtliche Frostwarnung für die StädteRegion Aachen",
-        "summary": "Der Deutsche Wetterdienst warnt von Sonntag, 17 Uhr, bis Montag, 10 Uhr, vor leichtem Frost zwischen 0 und minus 3 Grad. Frostschutzmaßnahmen können erforderlich sein.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-06T13:10:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-07T10:00:00+01:00"
-      },
       {
         "title": "Karlspreis 2027 geht an Mark Carney",
         "summary": "Kanadas Premierminister Mark Carney erhält den Internationalen Karlspreis für seinen Einsatz für engere Beziehungen zwischen Kanada und Europa. Die Verleihung ist für den 6. Mai 2027 im Aachener Rathaus geplant.",
