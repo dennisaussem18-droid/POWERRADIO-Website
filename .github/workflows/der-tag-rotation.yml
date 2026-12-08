@@ -23,6 +23,7 @@ jobs:
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
           EVENT: ${{ github.event_name }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
           RUN_ID: ${{ github.run_id }}
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
@@ -184,6 +185,48 @@ jobs:
 
               return False
 
+          def is_karneval(x):
+              return x.get('id')==15341324 or (
+                  x.get('type')=='song'
+                  and re.search(r'karneval|fasching|fastnacht',
+                      ' '.join(str(x.get(k,'')) for k in ('genre','tags')),
+                      re.I)
+                  or x.get('type')=='song' and bool(re.search(r'\bkarneval der stars\b',str(x.get('album','')),re.I))
+              )
+
+          # This maintenance commit cleans the on-air edition instead of regenerating the rotation.
+          if os.environ['EVENT']=='push' and os.environ.get('HEAD_MESSAGE','').strip()=='Clean verified carnival tracks from Der Tag':
+              schedule=api('/schedule')
+              catalog={pid:title for title,pid in playlists().items()}
+              pids=sorted({pid for pid in expand(schedule)
+                  if pid in catalog and is_day(catalog[pid])
+                  and 'R0002-47821896473-1' in catalog[pid]})
+              assert 558316 in pids, 'Live edition not scheduled; no change'
+              initial={pid:[e['track_id'] for e in api('/playlists/'+str(pid))['entries']]
+                       for pid in pids}
+              ids=sorted({t for seq in initial.values() for t in seq})
+              metadata={}
+              for i in range(0,len(ids),30):
+                  batch=set(ids[i:i+30])
+                  metadata.update({x['id']:x for x in records(api('/tracks/'+','.join(map(str,ids[i:i+30]))))
+                      if isinstance(x.get('id'),int) and x['id'] in batch and 'type' in x})
+              targets={pid:{t for t in seq if is_karneval(metadata.get(t,{'id':t}))}
+                       for pid,seq in initial.items()}
+              assert all(len(targets[pid])<=4 and len(seq)>=10 for pid,seq in initial.items())
+              for pid,tids in targets.items():
+                  if not tids:
+                      continue
+                  path='/playlists/'+str(pid)
+                  assert [e['track_id'] for e in api(path)['entries']]==initial[pid]
+                  for tid in sorted(tids):
+                      print('ENTFERNE',pid,tid,metadata.get(tid,{}).get('title','Bütze de Luxe'),flush=True)
+                      api(path+'/entries/'+str(tid),'DELETE')
+                  assert [e['track_id'] for e in api(path)['entries']]==[t for t in initial[pid] if t not in tids]
+                  print('VERIFIZIERT',pid,flush=True)
+              assert 15341324 not in [e['track_id'] for e in api('/playlists/558316')['entries']]
+              print('BEREINIGUNG BESTAETIGT',len(pids),'Stundenbloecke geprueft;',sum(map(len,targets.values())),'Zuordnungen entfernt',flush=True)
+              raise SystemExit(0)
+
           def is_song(x):
               genre=str(x.get('genre','')).lower()
 
@@ -192,6 +235,7 @@ jobs:
                   and 120<=x.get('duration',0)<=420
                   and not x.get('private')
                   and not is_live(x)
+                  and not is_karneval(x)
                   and not any(w in genre for w in (
                       'schlager','volksmusik',
                       'ballermann'
@@ -236,7 +280,7 @@ jobs:
               low=title.lower()
 
               if any(w in low for w in (
-                  'schlager','hörspiel','test',
+                  'schlager','hörspiel','test','karneval','fasching',
                   'volksmusik','ballermann',
                   'live mitschnitte',
                   'live-mitschnitte',
@@ -680,6 +724,7 @@ jobs:
           for seq in blocks:
               for t in seq:
                   if meta[t].get('type')=='song':
+                      assert not is_karneval(meta[t]), 'Karnevalstitel im Stundenblock'
                       assert not is_live(meta[t]), \
                           'Live-Musik im Stundenblock'
 
