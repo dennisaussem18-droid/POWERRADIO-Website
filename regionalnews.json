@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T13:08:59+01:00",
+  "updated_at": "2026-12-08T14:14:26+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -8,14 +8,6 @@
         "url": "https://dn-news.de/dueren/2026/12/04/wver-dichtungsmittel-gelangte-aus-dem-inneren-der-wehebachtalsperre-in-den-unterlauf-des-wegebachs/?amp=1",
         "source": "Wasserverband Eifel-Rur / DN-News",
         "published_at": "2026-12-04T14:15:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
-        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
-        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T13:23:00+01:00",
         "priority": "normal"
       }
     ],
@@ -253,23 +245,31 @@
         "source": "Antenne AC",
         "published_at": "2026-12-02T07:52:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kostenlose Online-Sprechstunde zur Patientenverfügung",
-        "summary": "Die Betreuungsbehörde des Kreises Düren informiert am 9. Dezember ab 18 Uhr online über Patientenverfügungen und Vorsorgevollmachten. Wegen begrenzter Plätze wird eine vorherige Anmeldung empfohlen.",
-        "url": "https://www.radiorur.de/artikel/info-veranstaltung-zu-patientenverfuegung-2821477",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T13:23:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "34 Container in Eschweiler aufgebrochen",
+        "summary": "Auf einem Garagenhof an der Kölner Straße wurden zwischen Freitag und Montag 34 Container aufgebrochen. Unter anderem fehlen Werkzeuge und Elektrogeräte. Die Polizei sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6406113",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-08T12:59:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "STAWAG erhöht Wasserpreise ab Januar",
         "summary": "In Aachen wird Trinkwasser teurer. Die STAWAG erhöht ihre Wasserpreise zum 1. Januar 2027.",
         "url": "https://www.antenneac.de/artikel/stawag-wasserpreis-steigt-ab-januar-2827438",
         "source": "Antenne AC",
         "published_at": "2026-12-08T10:52:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Kundgebungen für Demokratie in Aachen und Eschweiler",
+        "summary": "Am Dienstag sind eine Menschen- und Lichterkette ab 16:30 Uhr am Eschweiler Rathaus und eine Kundgebung gegen 17 Uhr am Aachener Elisenbrunnen angekündigt. Anlass ist die politische Entwicklung in Sachsen-Anhalt.",
+        "url": "https://www.antenneac.de/artikel/licht-an-hass-aus-proteste-und-kundgebungen-2827233",
+        "source": "Antenne AC",
+        "published_at": "2026-12-08T07:42:00+01:00",
         "priority": "normal"
       },
       {
@@ -406,14 +406,6 @@
         "url": "https://www.news.de/lokales/860235229/blaulicht-news-polizei-einsatz-aachen-01-12-26-zollbetrug-heute/1/",
         "source": "news.de / Zoll",
         "published_at": "2026-12-01T16:57:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Prozess um 31 mutmaßliche Straftaten in Aachen",
-        "summary": "Am Landgericht Aachen begann am 1. Dezember ein Verfahren gegen einen 45-Jährigen. Das Gericht prüft unter anderem Vorwürfe der Körperverletzung und eine mögliche Unterbringung in einer psychiatrischen Einrichtung.",
-        "url": "https://www.radiorur.de/artikel/prozessauftakt-in-aachen-um-31-straftaten-2821494",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T13:31:00+01:00",
         "priority": "normal"
       }
     ]
