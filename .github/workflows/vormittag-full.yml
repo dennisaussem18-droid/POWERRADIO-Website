@@ -153,6 +153,57 @@ jobs:
           print('FRESH LIBRARY POOL VERIFIED',json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in fresh],ensure_ascii=False))
           print('LIBRARY SEARCH VERIFIED',len(edition['candidates']),'queries;',len(fresh),'new exact playable matches; baseline',previous_id,len(old))
           assert len(fresh)>=20,'Not enough verified new library titles; existing programme retained'
+          # Replacement candidates are researched familiar original hits. Current songs
+          # are an occasional addition, not a mandatory daily novelty.
+          known_hits={}
+          for hit in edition['known_hit_catalogue']:
+              assert (isinstance(hit.get('year'),int) and 1970<=hit['year']<=now.year
+                      and isinstance(hit.get('rank'),int) and 1<=hit['rank']<=100
+                      and hit.get('source')=='https://www.offiziellecharts.de/charts/single-jahr/for-date-'+str(hit['year'])
+                      and hit.get('checked')==day), 'Annual chart evidence missing or stale'
+              hit_identity=identity(hit)
+              assert hit_identity not in known_hits, 'Duplicate familiar hit evidence'
+              known_hits[hit_identity]=hit
+          policy=edition['music_policy']
+          assert policy.get('maximum_current_discoveries')==1
+          discovery_days=policy.get('current_discovery_weekdays',[])
+          assert all(isinstance(d,int) and 0<=d<=6 for d in discovery_days)
+          def replacement_pool(items,rng,weekday):
+              familiar=[x for x in items if identity(x) in known_hits]
+              discoveries=[x for x in items if identity(x) not in known_hits and key(x) in modern_chartkeys]
+              # Query the whole library every day. Permit only one researched current
+              # discovery on two days of the week; all remaining replacements are hits.
+              current=[]
+              if weekday in discovery_days:
+                  for pair in edition['current_nonseasonal_chart_candidates']:
+                      exact=tuple(norm(v) for v in pair)
+                      options=[x for x in discoveries if key(x)==exact]
+                      if options:
+                          current=[options[0]]
+                          break
+              pool=familiar+current
+              required=current.copy()
+              groups=[
+                  ('german',lambda hit:hit.get('language')=='de',policy.get('prefer_german_hit')),
+                  ('seventies',lambda hit:1970<=hit['year']<1980,policy.get('prefer_seventies_hit')),
+              ]
+              for name,predicate,enabled in groups:
+                  options=[x for x in familiar if predicate(known_hits[identity(x)])]
+                  if enabled and options and not any(identity(x) in known_hits and predicate(known_hits[identity(x)]) for x in required):
+                      # Strongly familiar top-chart choices, varied deterministically by date.
+                      ranked=sorted(options,key=lambda x:(known_hits[identity(x)]['rank'],x['id']))
+                      unused=[x for x in ranked if x['id'] not in {y['id'] for y in required}]
+                      if unused:
+                          required.append(rng.choice(unused[:10]))
+                  print('REPLACEMENT GROUP VERIFIED',name,'available',len(options))
+              assert len({x['id'] for x in pool})==len(pool)
+              assert len({x['id'] for x in required})==len(required)
+              return pool,required
+          fresh,required_fresh_tracks=replacement_pool(fresh,random.Random(day+'replacement-policy'),now.weekday())
+          assert len(fresh)>=20, 'Not enough familiar verified replacements; previous programme retained'
+          print('KNOWN HIT POOL VERIFIED',len(fresh),'familiar',sum(identity(x) in known_hits for x in fresh),
+                'current-only',sum(identity(x) not in known_hits for x in fresh),
+                'required IDs',[x['id'] for x in required_fresh_tracks])
           assert len(edition['moderations'])==30 and len(set(edition['moderations']))==30
           scripts=[('de-DE-ConradNeural' if i%2==0 else 'de-DE-KatjaNeural',v) for i,v in enumerate(edition['moderations'])]
           resume=edition.get('moderation_resume') or {}
@@ -265,13 +316,29 @@ jobs:
                       break
               return best
           
-          def fit_music(old,fresh,modern_keys,rng,minimum_count,maximum_count,limit,retention_goal=None):
+          def fit_music(old,fresh,required,rng,minimum_count,maximum_count,limit,retention_goal=None):
+              old_ids={x['id'] for x in old}
+              fresh_ids={x['id'] for x in fresh}
+              assert not old_ids&fresh_ids, 'Retained and replacement pools overlap'
+              required_ids={x['id'] for x in required}
+              assert len(required_ids)==len(required) and required_ids<=old_ids|fresh_ids
+              reserved_old=sum(x['id'] in old_ids for x in required)
+              reserved_new=len(required)-reserved_old
+              reserved_seconds=sum(int(x['duration']) for x in required)
+              cap=limit-reserved_seconds
+              if cap<0:
+                  return None
+              old_pool=[x for x in old if x['id'] not in required_ids]
+              new_pool=[x for x in fresh if x['id'] not in required_ids]
+              rng.shuffle(old_pool)
+              rng.shuffle(new_pool)
               counts=[]
               for count in range(minimum_count,maximum_count+1):
                   keep=min(round(count*.60),len(old))
                   new=count-keep
-                  if keep/count>=.55 and new<=len(fresh):
-                      counts.append((count,keep,new))
+                  oc,nc=keep-reserved_old,new-reserved_new
+                  if keep/count>=.55 and 0<=oc<=len(old_pool) and 0<=nc<=len(new_pool):
+                      counts.append((count,keep,new,oc,nc))
               if not counts:
                   return None
               def score(candidate):
@@ -280,39 +347,22 @@ jobs:
                   if retention_goal is None:
                       return total,-ratio_error
                   return total,-abs(keep-retention_goal),-ratio_error
-              theoretical=max(score((limit,[None]*count,keep,new)) for count,keep,new in counts)
-              # Reserve one current nonseasonal chart title. Prefer a new title when found.
-              modern=[(x,False) for x in fresh if key(x) in modern_keys]
-              modern += [(x,True) for x in old if key(x) in modern_keys]
+              old_bits,old_history=count_sums(old_pool,max(x[3] for x in counts),cap)
+              new_bits,new_history=count_sums(new_pool,max(x[4] for x in counts),cap)
+              reserved_old_seconds=sum(x['duration'] for x in required if x['id'] in old_ids)
               best=None
-              for reserved,is_old in modern:
-                  cap=limit-int(reserved['duration'])
-                  if cap<0:
+              for count,keep,new,old_count,new_count in counts:
+                  pair=best_sum_pair(old_bits[old_count],new_bits[new_count],cap,
+                                     limit*keep/count-reserved_old_seconds)
+                  if pair is None:
                       continue
-                  old_pool=[x for x in old if x['id']!=reserved['id']]
-                  new_pool=[x for x in fresh if x['id']!=reserved['id']]
-                  rng.shuffle(old_pool)
-                  rng.shuffle(new_pool)
-                  feasible=[(count,keep,new,keep-int(is_old),new-int(not is_old)) for count,keep,new in counts
-                            if 0<=keep-int(is_old)<=len(old_pool) and 0<=new-int(not is_old)<=len(new_pool)]
-                  if not feasible:
-                      continue
-                  old_bits,old_history=count_sums(old_pool,max(x[3] for x in feasible),cap)
-                  new_bits,new_history=count_sums(new_pool,max(x[4] for x in feasible),cap)
-                  for count,keep,new,old_count,new_count in feasible:
-                      pair=best_sum_pair(old_bits[old_count],new_bits[new_count],cap,
-                                         limit*keep/count-(reserved['duration'] if is_old else 0))
-                      if pair is None:
-                          continue
-                      seconds,old_seconds,new_seconds=pair
-                      chosen=([reserved]+restore_subset(old_pool,old_history,old_count,old_seconds)
-                              +restore_subset(new_pool,new_history,new_count,new_seconds))
-                      candidate=(seconds+reserved['duration'],chosen,keep,new)
-                      assert len(chosen)==count and sum(x['duration'] for x in chosen)==candidate[0]
-                      if best is None or score(candidate)>score(best):
-                          best=candidate
-                  if best is not None and score(best)==theoretical:
-                      break
+                  seconds,old_seconds,new_seconds=pair
+                  chosen=(required.copy()+restore_subset(old_pool,old_history,old_count,old_seconds)
+                          +restore_subset(new_pool,new_history,new_count,new_seconds))
+                  candidate=(seconds+reserved_seconds,chosen,keep,new)
+                  assert len(chosen)==count and sum(x['duration'] for x in chosen)==candidate[0]
+                  if best is None or score(candidate)>score(best):
+                      best=candidate
               return best
           
           assert modern_chartkeys<=chartkeys, 'Chart target definitions disagree'
@@ -327,9 +377,24 @@ jobs:
               reference_duration=previous_snapshot.get('duration_seconds',reference_duration)
           same_window=abs(reference_duration-window_seconds)<=120
           retention_goal=min(round(reference_song_count*.60),len(old)) if same_window else None
-          best=fit_music(old,fresh,modern_chartkeys,rng,minimum_count,maximum_count,target-1,retention_goal)
+          best=fit_music(old,fresh,required_fresh_tracks,rng,minimum_count,maximum_count,target-1,retention_goal)
           assert best is not None and target-120<=best[0]<target, 'Cannot fill broadcast window safely'
           seconds,chosen,kept,new=best
+          new_selected=[x for x in chosen if identity(x) not in oldkeys]
+          assert len(new_selected)==new, 'Canonical replacement count disagrees'
+          assert {x['id'] for x in required_fresh_tracks}<={x['id'] for x in new_selected}, 'Required familiar hit missing'
+          current_selected=[x for x in new_selected if identity(x) not in known_hits]
+          assert len(current_selected)<=1 and (not current_selected or now.weekday() in discovery_days), 'Too many current discoveries'
+          assert all(identity(x) in known_hits or key(x) in modern_chartkeys for x in new_selected), 'Unresearched replacement'
+          hit_proof=[]
+          for x in new_selected:
+              hit=known_hits.get(identity(x))
+              hit_proof.append(dict(id=x['id'],artist=x['artist'],title=x['title'],
+                                   classification='familiar-annual-hit' if hit else 'occasional-current-chart',
+                                   annual_year=hit['year'] if hit else None,annual_rank=hit['rank'] if hit else None,
+                                   language=hit.get('language') if hit else None,
+                                   source=hit['source'] if hit else 'https://www.offiziellecharts.de/charts/single'))
+          print('KNOWN HIT POLICY VERIFIED',json.dumps(hit_proof,ensure_ascii=False))
           print('EXACT MUSIC FIT VERIFIED',seconds,'retained',kept,'new',new,'previous songs',prior_song_count,
                 'verified reference songs',reference_song_count,'retention goal',retention_goal)
           # Treat featured credits as the same artist and keep the sequence feasible.
@@ -338,7 +403,7 @@ jobs:
               rng.shuffle(chosen)
               ordered=[]
               def decade(x):
-                  y=str(x.get('release_year') or x.get('releaseyear') or '')
+                  y=str(x.get('release_year') or x.get('releaseyear') or known_hits.get(identity(x),{}).get('year') or '')
                   return int(y)//10 if y.isdigit() else None
               while chosen:
                   last=identity(ordered[-1])[0] if ordered else None

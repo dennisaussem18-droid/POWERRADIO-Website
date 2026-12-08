@@ -1,537 +1,557 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "moderations": [
-    "Guten Vormittag bei POWER RADIO. Alex begrüßt euch am Montag, dem siebten Dezember. Unsere Moderationen sind KI-generiert. Lisa und ich sind bis vierzehn Uhr mit Musik und Hinweisen aus unserer Region für euch da. Kommt gut in die neue Woche.",
-    "Hier ist Lisa. Der eine hat schon einiges erledigt, die andere kommt vielleicht gerade erst richtig in den Tag. Wir liefern für beide Tempi die passende Begleitung. Und falls heute noch ein kleiner Neustart nötig ist: Der nächste Song wäre ein guter Anfang.",
-    "Alex hier. Eine volle Woche beginnt manchmal mit einem ziemlich vollen Zettel. Vielleicht lohnt es sich, zuerst die eine Sache herauszusuchen, die heute wirklich wichtig ist. Der Rest bekommt anschließend seinen Platz. Wir kümmern uns währenddessen um die Musik.",
-    "Lisa mit einem Verkehrshinweis für Jülich: Die Einmündung Adenauerstraße am Westring bleibt laut Straßen Nordrhein-Westfalen bis Freitag, den elften Dezember, gesperrt. Grund sind die Umbauarbeiten am Knotenpunkt. Achtet vor Ort auf die Beschilderung und prüft eure Strecke vor der Fahrt.",
-    "Alex am Mikrofon. Ein gutes Intro ist wie eine vertraute Tür: Sie geht auf, und man weiß sofort, wo man ist. Vielleicht erkennt ihr heute ein Lied schon an einem einzigen Klang. Lasst euch überraschen, welche Erinnerungen der Vormittag noch mitbringt.",
-    "Hier ist Lisa mit einem Tipp für morgen in Aachen. In der Zentralbibliothek an der Couvenstraße findet am Dienstag von sechzehn Uhr dreißig bis siebzehn Uhr dreißig Dialog in Deutsch statt. Die Gesprächsrunde ist kostenlos und vor Ort ohne Anmeldung zugänglich. Erste Deutschkenntnisse sind wichtig.",
-    "Alex bei POWER RADIO. Ein Gruß geht an alle in der Werkstatt, im Büro, im Laden oder auf ihrer nächsten Tour. Vielleicht ist das Radio bei euch gerade Teil des Arbeitstags. Schön, wenn wir zwischen zwei Aufgaben auch einmal für einen kleinen musikalischen Umweg sorgen dürfen.",
-    "Lisa hier. Bei der Volkshochschule Rur-Eifel in Düren läuft derzeit ein Filmclub über Klassiker der Filmgeschichte. Die Reihe trifft sich laut Stadt montags von neunzehn Uhr dreißig bis einundzwanzig Uhr in der Violengasse. Informationen zu Anmeldung und Teilnahme bekommt ihr direkt bei der VHS.",
-    "Alex hier. Manche Songs brauchen einen großen Refrain, andere ziehen einen schon mit ihrem Rhythmus hinein. Vielleicht sitzt ihr gerade ganz still und wippt trotzdem mit dem Fuß. Auch das zählt natürlich als gute Beteiligung an unserem Vormittag.",
-    "Hier ist Lisa mit dem siebten Türchen aus Jülich. Die Stadt verlost heute ein Set mit Hexenturm-Schlüsselanhängern, dazu einen Einkaufsgutschein. Die Teilnahmeinformationen stehen auf der städtischen Seite Jülich im Advent. Veranstalter dieser Kalenderaktion ist die Stadt, die täglich neue Gewinne vorstellt.",
-    "Alex am Mikrofon. Der Montag muss nicht an jeder Stelle gleich perfekt laufen. Wenn die erste Tasse kalt geworden ist oder ein Termin länger dauert, bleibt trotzdem noch ein ganzer Tag übrig. Hoffentlich hat der auch eine angenehme Überraschung für euch auf Lager.",
-    "Lisa bei POWER RADIO. Beim Suchen nach dem Schlüssel findet man zuverlässig drei andere Dinge, die zuletzt vermisst wurden. Nur der Schlüssel hält sich noch zurück. Falls ihr gerade schon wieder alles ausräumt: Vielleicht wartet er tatsächlich in der Tasche von gestern.",
-    "Alex hier. Ein Lied kann im Hintergrund angenehm begleiten oder plötzlich die ganze Aufmerksamkeit bekommen. Beides hat seinen Moment. Vielleicht gönnt ihr euch bei der nächsten vertrauten Stimme einfach einmal die Zeit, bis zum letzten Ton zuzuhören.",
-    "Hier ist Lisa. Wer nach der Arbeit noch einen Bummel plant: Der Dürener Weihnachtsmarkt auf dem Marktplatz ist laut Stadt täglich von elf bis einundzwanzig Uhr angekündigt. Montags steht ab neunzehn Uhr das Programm unter dem Motto Glühwein und Kölsch. Aktuelle Angaben findet ihr bei der Stadt.",
-    "Alex bei POWER RADIO. Mittags stellt sich wieder die Frage, was heute auf den Teller kommt. Vielleicht ist schon etwas vorbereitet, vielleicht wird gemeinsam spontan entschieden. Wir wünschen euch eine Pause, in der auch das Gespräch am Tisch nicht zu kurz kommt.",
-    "Lisa am Mikrofon. An einem abwechslungsreichen Musikmix mag ich, dass nach einem vertrauten Klassiker etwas ganz anderes kommen darf. Eine andere Stimme, ein anderer Rhythmus, ein neues Tempo. Genau diese kleinen Wechsel machen unseren Vormittag heute für mich spannend.",
-    "Alex mit einem musikalischen Hallo nach Langerwehe, Düren, Jülich und Aachen. Manche Wege hier in der Region sind Alltag, andere führen heute vielleicht zu einem neuen Ziel. Wo auch immer ihr gerade zuhört: Wir freuen uns, ein Stück mitfahren zu dürfen.",
-    "Hier ist Lisa. Noch einmal zum Vormerken: Morgen, am achten Dezember, gibt es in der Aachener Zentralbibliothek die offene Gesprächsrunde Dialog in Deutsch. Sie beginnt um sechzehn Uhr dreißig. Wer seine vorhandenen Deutschkenntnisse im Gespräch anwenden möchte, kann laut Veranstaltungsseite ohne Anmeldung vorbeikommen.",
-    "Alex hier. Zu manchen Filmszenen gehört im Kopf sofort die passende Musik, selbst wenn man den Film lange nicht gesehen hat. Vielleicht wäre das eine schöne Idee für euren nächsten Filmabend: diesmal bewusst auch auf den Soundtrack zu achten.",
-    "Lisa mit einem frühen Tipp fürs nächste Wochenende in Jülich. Die Jahresgabenausstellung des Kunstvereins im Hexenturm ist am zwölften und dreizehnten Dezember jeweils von zwölf bis achtzehn Uhr angekündigt. Vielleicht lässt sich schon jetzt ein gemeinsamer Besuch verabreden.",
-    "Alex am Mikrofon. Zwischen all den Dezemberplänen darf ruhig noch ein Abend frei bleiben, für den man gar nichts organisieren muss. Vielleicht wird genau daraus später die schönste Verabredung. Für heute bleiben wir erst einmal bei guter Musik und diesem Montag.",
-    "Hier ist Lisa mit einer Erinnerung für Autofahrer in Jülich. Die Sperrung der Einmündung Adenauerstraße am Westring ist laut Straßen Nordrhein-Westfalen bis zum elften Dezember verlängert. Wenn euer Weg dort entlangführt, berücksichtigt den Hinweis und die Beschilderung vor Ort.",
-    "Alex bei POWER RADIO. Wenn in einer Runde mehrere Musikgeschmäcker zusammenkommen, gibt es bestimmt irgendwann diesen einen Song, auf den sich plötzlich alle einigen. Vielleicht habt ihr euren gemeinsamen Favoriten längst gefunden. Wir halten heute jedenfalls noch einige unterschiedliche musikalische Farben für euch bereit.",
-    "Lisa hier. Für einen späteren Spaziergang durch Jülich lohnt der Blick zum Alten Rathaus auf dem Marktplatz. Der beleuchtete Fensterkalender bekommt täglich ab siebzehn Uhr ein weiteres Fenster dazu. Nach Angaben der Stadt geht die Beleuchtung spätestens um zweiundzwanzig Uhr aus.",
-    "Alex am Mikrofon. Manchmal ist das Beste am Heimweg die Aussicht auf einen ganz gewöhnlichen Abend. Etwas essen, jemandem vom Tag erzählen und irgendwann die Füße hochlegen. Falls das bei euch noch ein paar Stunden dauert, begleiten wir euch vorher gern weiter.",
-    "Hier ist Lisa. Der Dürener VHS-Filmclub bespricht Filme, die die Teilnehmenden zuvor zu Hause angesehen haben. Die laufende Montagsreihe reicht laut Stadt bis zum einundzwanzigsten Dezember. Wer sich dafür interessiert, sollte Teilnahme und Anmeldung vorab mit der Volkshochschule klären.",
-    "Alex hier. Unser Vierstundenmix geht langsam in seine letzte Runde. Vielleicht habt ihr heute einen Klassiker wiederentdeckt oder einen neueren Titel für euch gefunden. Noch bleiben uns ein paar Songs und ein Stück gemeinsame Zeit bis vierzehn Uhr.",
-    "Lisa bei POWER RADIO. Falls der Dezemberkalender langsam voll wird, darf auch eine kleine Verabredung genügen: ein Kaffee, ein kurzer Besuch oder ein gemeinsamer Heimweg. Es muss nicht jedes Treffen gleich ein großes Fest werden, damit man sich darüber freut.",
-    "Alex am Mikrofon. Danke, dass ihr uns an diesem siebten Dezember begleitet habt. Wir gehen jetzt in die letzte Musikrunde und wünschen euch, dass der Rest des Montags gut weiterläuft. Vielleicht bleibt am Ende sogar noch Zeit für etwas, das euch einfach Spaß macht.",
-    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Habt einen angenehmen Montagnachmittag und einen guten weiteren Start in die Woche. POWER RADIO begleitet euch weiter mit Musik für unsere Region. Für Langerwehe, Düren, Jülich und Aachen: mehr Musik, mehr Power."
+    "Guten Vormittag, hier ist Alex bei POWER RADIO. Heute ist Dienstag, der achte Dezember. Lisa und ich begleiten euch bis vierzehn Uhr mit unserem Musikmix und Tipps aus der Region. Unsere Moderationen sind KI-generiert. Schön, dass ihr dabei seid.",
+    "Hier ist Lisa. Der Dienstag hat schon Fahrt aufgenommen. Vielleicht läuft bei euch gerade die zweite Runde Kaffee, vielleicht wird schon das Mittagessen vorbereitet. Wir bringen den passenden Rhythmus dazu und lassen zwischen den Aufgaben auch ein bisschen Platz zum Durchatmen.",
+    "Alex am Mikrofon. Bei manchen Liedern meldet sich die Erinnerung schneller als der Titel: der erste Urlaub ohne Eltern, ein alter Lieblingsladen oder die Fahrt zum ersten Konzert. Mal sehen, welcher unserer Songs heute bei euch so eine kleine Tür aufmacht.",
+    "Lisa mit einem Hinweis für Düren: Der Seniorenrat stellt sich heute in der Sozialhütte auf dem Weihnachtsmarkt vor. Die Stadt kündigt dort Begegnungen mit den Mitgliedern an. Wer die Arbeit des Seniorenrates kennenlernen möchte, kann den Marktbesuch also mit einem Gespräch verbinden.",
+    "Alex hier. Ein kurzer Gruß geht an alle, die heute Dinge reparieren, Pakete sortieren oder schon den nächsten Auftrag im Blick haben. Eure Arbeit sieht man oft erst, wenn sie einmal fehlt. Für die nächsten Minuten gibt es erst einmal Musik dazu.",
+    "Hier ist Lisa mit einem Termin aus Aachen. Heute um siebzehn Uhr tagt das Bürgerforum auf Burg Frankenberg, im Seminarraum eins an der Goffartstraße. Auf der Tagesordnung stehen Anliegen aus der Bürgerschaft. Die Einzelheiten und Themen findet ihr im Veranstaltungskalender der Stadt.",
+    "Alex bei POWER RADIO. Eine gute Melodie muss man nicht erklären. Sie funktioniert im Autoradio genauso wie aus dem kleinen Küchenlautsprecher. Und manchmal reicht sogar das leise Mitsummen, damit aus einem ganz gewöhnlichen Dienstag ein etwas besserer Vormittag wird.",
+    "Lisa hier. In der Aachener Zentralbibliothek gibt es heute Nachmittag wieder Dialog in Deutsch. Von sechzehn Uhr dreißig bis siebzehn Uhr dreißig wird dort gemeinsam gesprochen. Die kostenlose Runde an der Couvenstraße ist ohne Anmeldung zugänglich; erste Deutschkenntnisse sollten vorhanden sein.",
+    "Alex am Mikrofon. Früher wurde beim Lieblingslied noch schnell die Aufnahmetaste gedrückt. Heute ist der Song viel leichter wiederzufinden, aber dieser eine Moment im Radio bleibt trotzdem besonders. Vielleicht läuft euer persönlicher Wiederhörmoment ja gerade in unserem Vormittag.",
+    "Hier ist Lisa mit dem achten Türchen aus Jülich. Die Stadt verlost heute eine Isolierkanne mit Teesieb und Jülicher Stadtmotiv, dazu einen Einkaufsgutschein. Wer teilnehmen möchte, findet die Angaben auf der Stadtseite Jülich im Advent. Es handelt sich um eine Aktion der Stadt.",
+    "Alex hier. Beim gemeinsamen Mittagessen gibt es manchmal zwei Gruppen: Die einen haben schon morgens einen Plan, die anderen entscheiden erst, wenn der Hunger da ist. Vielleicht trefft ihr euch heute einfach in der Mitte. Hauptsache, die Pause bekommt auch wirklich ihren Platz.",
+    "Lisa bei POWER RADIO. Ein Tipp für Kornelimünster und Walheim: Bezirksbürgermeister Jakob von Thenen bietet heute von fünfzehn Uhr dreißig bis sechzehn Uhr dreißig eine Sprechstunde im Bezirksamt am Schulberg an. Dafür ist eine vorherige telefonische Anmeldung nötig. Die Kontaktdaten stehen auf aachen.de.",
+    "Alex am Mikrofon. Pop, Rock und Dance haben unterschiedliche Farben, aber einen ziemlich guten gemeinsamen Nenner: Songs, die hängenbleiben. Wir springen heute zwischen verschiedenen Jahrzehnten und lassen die Musik die Verbindung herstellen. Vielleicht entdeckt ihr dabei auch einen lange vergessenen Favoriten wieder.",
+    "Hier ist Lisa. Auf einem vollen Schreibtisch kann schon eine freie Ecke für überraschend gute Laune sorgen. Nicht gleich alles umräumen, vielleicht erst einmal nur die eine Tasse zurück in die Küche bringen. Für die musikalische Ordnung kümmern wir uns währenddessen um den nächsten Song.",
+    "Alex bei POWER RADIO. Zu zweit eine Strecke fahren und sich auf die Musik einigen: Das kann ganz unkompliziert sein, oder zu einer kleinen Verhandlung werden. Ich finde, ein guter Refrain ist oft das überzeugendste Argument. Mal hören, ob wir euch gleich beide erreichen.",
+    "Lisa hier mit einer Erinnerung für den Nachmittag in Aachen. Dialog in Deutsch beginnt heute um sechzehn Uhr dreißig in der Zentralbibliothek an der Couvenstraße fünfzehn. Es geht darum, vorhandene Sprachkenntnisse im Gespräch anzuwenden. Ein klassischer Unterrichtskurs ist diese offene Gesprächsrunde nicht.",
+    "Alex hier. Ein Gruß nach Langerwehe, Düren, Jülich und Aachen. Manche von euch sind nur kurz unterwegs, andere haben noch eine längere Tour vor sich. Wo das Radio heute mitfahren darf, wünschen wir euch einen angenehmen Weg und gute Begegnungen am Ziel.",
+    "Hier ist Lisa. Beim Bürgerforum heute Abend in Aachen geht es unter anderem um den möglichen offenen Verlauf des Beverbachs im Bereich Viktoriaallee und Oppenhoffallee. Beginn ist um siebzehn Uhr auf Burg Frankenberg. Das ist ein angekündigtes Beratungsthema; ein Ergebnis steht damit noch nicht fest.",
+    "Alex am Mikrofon. Musik auf Deutsch kann mit einem einzigen Satz eine ganze Geschichte anstoßen. Man hört ein vertrautes Wort und hat sofort ein Bild im Kopf. Zusammen mit internationalen Hits gehört das für mich zu einem Vormittag, bei dem verschiedene Stimmen ihren Platz bekommen.",
+    "Lisa bei POWER RADIO. In Jülich leuchten am Alten Rathaus auf dem Marktplatz jeden Abend weitere Fenster des Adventskalenders. Nach Angaben der Stadt kommt ab siebzehn Uhr jeweils ein Fenster hinzu. Die Bilder haben Kindertagesstätten gestaltet; spätestens um zweiundzwanzig Uhr wird die Beleuchtung ausgeschaltet.",
+    "Alex hier. Der Satz: Das mache ich später, ist manchmal sehr praktisch. Nur wenn sich zu viele Dinge gleichzeitig darin verstecken, wird später ziemlich voll. Vielleicht lässt sich heute eine Kleinigkeit gleich erledigen. Den Soundtrack für den kleinen Erfolg haben wir schon dabei.",
+    "Hier ist Lisa. Noch ein Hinweis aus Düren: Heute ist der Seniorenrat in der Sozialhütte auf dem Weihnachtsmarkt vertreten. Ein Marktbesuch kann also auch Gelegenheit sein, die Menschen hinter dieser Interessenvertretung kennenzulernen. Die Ankündigung und weitere Informationen stehen auf der Internetseite der Stadt.",
+    "Alex bei POWER RADIO. Kennt ihr das, wenn ihr bei einem Song jahrelang eine ganz eigene Textzeile mitgesungen habt? Und irgendwann stellt sich heraus, dass da etwas völlig anderes steht. Solange die Begeisterung stimmt, hat das private Konzert trotzdem seinen Charme.",
+    "Lisa am Mikrofon. Ein Blick voraus nach Jülich: Am kommenden Samstag und Sonntag, dem zwölften und dreizehnten Dezember, ist die Jahresgabenausstellung im Hexenturm jeweils von zwölf bis achtzehn Uhr angekündigt. Der Kunstverein zeigt dort kleine Arbeiten aus verschiedenen künstlerischen Bereichen.",
+    "Alex hier. Zwischen einem langen Termin und dem nächsten Anruf bleiben manchmal nur wenige Minuten. Vielleicht reicht es trotzdem für einen freundlichen Satz an jemanden, den man sonst nur im Vorbeigehen sieht. So eine kleine Unterbrechung kann einem Tag eine ganz andere Richtung geben.",
+    "Hier ist Lisa. Für die Sprechstunde von Jakob von Thenen heute Nachmittag in Kornelimünster und Walheim noch einmal wichtig: Bitte vorher telefonisch anmelden. Der Termin ist von fünfzehn Uhr dreißig bis sechzehn Uhr dreißig am Schulberg zwanzig geplant. Die Stadt Aachen nennt auf ihrer Seite die Telefonnummer.",
+    "Alex am Mikrofon. Unser Vormittag kommt langsam auf die Zielgerade. Noch ist Zeit für ein paar Songs, die Energie mitbringen oder einfach angenehm begleiten. Wenn ihr gerade erst eingeschaltet habt: Schön, dass ihr für diese letzte Runde noch bei uns seid.",
+    "Lisa bei POWER RADIO. Eine Isolierkanne für unterwegs und ein Einkaufsgutschein stecken heute im virtuellen Adventskalender der Stadt Jülich. Die Teilnahme ist an den heutigen Kalendertag gebunden. Wer sich dafür interessiert, sollte direkt auf der städtischen Adventsseite nach den genauen Angaben schauen.",
+    "Alex hier. Danke fürs Zuhören an diesem achten Dezember. Vielleicht ist etwas von eurer Liste erledigt, vielleicht hat sich der Tag ganz anders entwickelt als geplant. Wir geben euch für die letzten Minuten noch Musik mit und wünschen einen guten Übergang in den Nachmittag.",
+    "Hier ist Lisa, und auch Alex verabschiedet sich aus dem Vormittag. Habt einen schönen Dienstagnachmittag und kommt gut durch den weiteren Tag. POWER RADIO bleibt an eurer Seite, für Langerwehe, Düren, Jülich und Aachen. Mehr Musik, mehr Power."
   ],
   "candidates": [
     [
-      "Bruce Springsteen",
-      "Dancing In The Dark"
+      "Mungo Jerry",
+      "In The Summertime"
     ],
     [
-      "Bryan Adams",
-      "Run To You"
+      "The Beatles",
+      "Let It Be"
     ],
     [
-      "Don Henley",
-      "The Boys Of Summer"
+      "Simon & Garfunkel",
+      "Cecilia"
     ],
     [
-      "Steve Winwood",
-      "Higher Love"
+      "Simon & Garfunkel",
+      "Bridge Over Troubled Water"
     ],
     [
-      "Go West",
-      "We Close Our Eyes"
+      "The Kinks",
+      "Lola"
     ],
     [
-      "Nik Kershaw",
-      "Wouldn't It Be Good"
+      "Free",
+      "All Right Now"
     ],
     [
-      "Howard Jones",
-      "What Is Love?"
+      "Creedence Clearwater Revival",
+      "Up Around The Bend"
     ],
     [
-      "Talk Talk",
-      "Such A Shame"
+      "Deep Purple",
+      "Black Night"
     ],
     [
-      "Tears For Fears",
-      "Everybody Wants To Rule The World"
+      "Wings",
+      "Mull Of Kintyre"
     ],
     [
-      "OMD",
-      "If You Leave"
+      "John Travolta & Olivia Newton-John",
+      "You're The One That I Want"
     ],
     [
-      "Pet Shop Boys",
-      "West End Girls"
+      "Bee Gees",
+      "Stayin' Alive"
     ],
     [
-      "Erasure",
-      "Sometimes"
+      "Bee Gees",
+      "Night Fever"
+    ],
+    [
+      "Gerry Rafferty",
+      "Baker Street"
+    ],
+    [
+      "ABBA",
+      "Take A Chance On Me"
+    ],
+    [
+      "John Paul Young",
+      "Love Is In The Air"
+    ],
+    [
+      "Genesis",
+      "Follow You Follow Me"
+    ],
+    [
+      "Queen",
+      "We Are The Champions"
+    ],
+    [
+      "Bonnie Tyler",
+      "It's A Heartache"
+    ],
+    [
+      "Suzi Quatro",
+      "If You Can't Give Me Love"
+    ],
+    [
+      "Dee D. Jackson",
+      "Automatic Lover"
+    ],
+    [
+      "Peter Schilling",
+      "Major Tom (Völlig Losgelöst)"
+    ],
+    [
+      "Nena",
+      "99 Luftballons"
+    ],
+    [
+      "Mike Oldfield",
+      "Moonlight Shadow"
+    ],
+    [
+      "Culture Club",
+      "Do You Really Want To Hurt Me"
+    ],
+    [
+      "Geier Sturzflug",
+      "Bruttosozialprodukt"
+    ],
+    [
+      "Rod Stewart",
+      "Baby Jane"
+    ],
+    [
+      "Michael Jackson",
+      "Billie Jean"
     ],
     [
       "New Order",
       "Blue Monday"
     ],
     [
-      "Depeche Mode",
-      "People Are People"
+      "Kajagoogoo",
+      "Too Shy"
     ],
     [
-      "The Human League",
-      "Human"
+      "David Bowie",
+      "Let's Dance"
+    ],
+    [
+      "Men Without Hats",
+      "The Safety Dance"
     ],
     [
       "Eurythmics",
-      "Would I Lie To You?"
+      "Sweet Dreams (Are Made Of This)"
     ],
     [
-      "a-ha",
-      "Hunting High And Low"
+      "Frankie Goes To Hollywood",
+      "Relax"
     ],
     [
-      "INXS",
-      "New Sensation"
+      "Talk Talk",
+      "Such A Shame"
+    ],
+    [
+      "Alphaville",
+      "Big In Japan"
+    ],
+    [
+      "Stevie Wonder",
+      "I Just Called To Say I Love You"
+    ],
+    [
+      "Real Life",
+      "Send Me An Angel"
+    ],
+    [
+      "Bronski Beat",
+      "Smalltown Boy"
+    ],
+    [
+      "RAF",
+      "Self Control"
+    ],
+    [
+      "Herbert Grönemeyer",
+      "Männer"
+    ],
+    [
+      "Klaus Lage Band",
+      "1000 und 1 Nacht (Zoom!)"
+    ],
+    [
+      "Wham!",
+      "Wake Me Up Before You Go-Go"
+    ],
+    [
+      "Queen",
+      "Radio Ga Ga"
+    ],
+    [
+      "Nik Kershaw",
+      "Wouldn't It Be Good"
+    ],
+    [
+      "Kenny Loggins",
+      "Footloose"
+    ],
+    [
+      "George Michael",
+      "Careless Whisper"
+    ],
+    [
+      "Tina Turner",
+      "What's Love Got To Do With It"
+    ],
+    [
+      "Van Halen",
+      "Jump"
+    ],
+    [
+      "Nena",
+      "Irgendwie, Irgendwo, Irgendwann"
+    ],
+    [
+      "Scorpions",
+      "Wind Of Change"
+    ],
+    [
+      "Bryan Adams",
+      "(Everything I Do) I Do It For You"
     ],
     [
       "Roxette",
-      "Dressed For Success"
+      "Joyride"
     ],
     [
-      "Belinda Carlisle",
-      "Heaven Is A Place On Earth"
+      "Torfrock",
+      "Beinhart"
     ],
     [
-      "Kim Wilde",
-      "Cambodia"
+      "Seal",
+      "Crazy"
     ],
     [
-      "Cyndi Lauper",
-      "Time After Time"
+      "Londonbeat",
+      "I've Been Thinking About You"
     ],
     [
-      "Madonna",
-      "Open Your Heart"
+      "Roxette",
+      "Fading Like A Flower (Every Time You Leave)"
     ],
     [
-      "Michael Jackson",
-      "The Way You Make Me Feel"
+      "The Rembrandts",
+      "Just The Way It Is, Baby"
     ],
     [
-      "Prince",
-      "Kiss"
+      "The Farm",
+      "All Together Now"
     ],
     [
-      "Lionel Richie",
-      "Running With The Night"
+      "Guns N' Roses",
+      "You Could Be Mine"
     ],
     [
-      "Toto",
-      "Rosanna"
-    ],
-    [
-      "Mr. Mister",
-      "Broken Wings"
-    ],
-    [
-      "Cutting Crew",
-      "I've Been In Love Before"
-    ],
-    [
-      "The Hooters",
-      "All You Zombies"
-    ],
-    [
-      "Billy Idol",
-      "Eyes Without A Face"
-    ],
-    [
-      "The Outfield",
-      "Your Love"
-    ],
-    [
-      "The Cranberries",
-      "Dreams"
-    ],
-    [
-      "Alanis Morissette",
-      "Hand In My Pocket"
-    ],
-    [
-      "Sheryl Crow",
-      "If It Makes You Happy"
-    ],
-    [
-      "Shania Twain",
-      "You're Still The One"
-    ],
-    [
-      "Natalie Merchant",
-      "Carnival"
-    ],
-    [
-      "Paula Cole",
-      "Where Have All The Cowboys Gone?"
-    ],
-    [
-      "Joan Osborne",
-      "One Of Us"
-    ],
-    [
-      "Lisa Loeb",
-      "Stay (I Missed You)"
-    ],
-    [
-      "The Cardigans",
-      "Lovefool"
-    ],
-    [
-      "Garbage",
-      "Only Happy When It Rains"
-    ],
-    [
-      "No Doubt",
-      "Don't Speak"
-    ],
-    [
-      "Des'ree",
-      "You Gotta Be"
-    ],
-    [
-      "TLC",
-      "Waterfalls"
-    ],
-    [
-      "En Vogue",
-      "Don't Let Go (Love)"
-    ],
-    [
-      "All Saints",
-      "Never Ever"
-    ],
-    [
-      "Spice Girls",
-      "Stop"
-    ],
-    [
-      "Backstreet Boys",
-      "Larger Than Life"
-    ],
-    [
-      "Take That",
-      "Pray"
-    ],
-    [
-      "Robbie Williams",
-      "Let Me Entertain You"
-    ],
-    [
-      "R.E.M.",
-      "Losing My Religion"
-    ],
-    [
-      "Counting Crows",
-      "Mr. Jones"
-    ],
-    [
-      "Spin Doctors",
-      "Two Princes"
-    ],
-    [
-      "Goo Goo Dolls",
-      "Iris"
-    ],
-    [
-      "Matchbox Twenty",
-      "3AM"
-    ],
-    [
-      "New Radicals",
-      "You Get What You Give"
-    ],
-    [
-      "Semisonic",
-      "Closing Time"
-    ],
-    [
-      "The Wallflowers",
-      "One Headlight"
-    ],
-    [
-      "Deep Blue Something",
-      "Breakfast At Tiffany's"
-    ],
-    [
-      "Rusted Root",
-      "Send Me On My Way"
-    ],
-    [
-      "Fatboy Slim",
-      "Praise You"
-    ],
-    [
-      "The Chemical Brothers",
-      "Hey Boy Hey Girl"
-    ],
-    [
-      "Faithless",
-      "Insomnia"
+      "Stevie B.",
+      "Because I Love You (The Postman Song)"
     ],
     [
       "Robert Miles",
       "Children"
     ],
     [
+      "Faithless",
+      "Insomnia"
+    ],
+    [
+      "Fool's Garden",
+      "Lemon Tree"
+    ],
+    [
+      "Michael Jackson",
+      "They Don't Care About Us"
+    ],
+    [
+      "Mr. President",
+      "Coco Jamboo"
+    ],
+    [
+      "Spice Girls",
+      "Wannabe"
+    ],
+    [
       "Everything But The Girl",
       "Missing"
     ],
     [
-      "Modjo",
-      "Lady (Hear Me Tonight)"
+      "Backstreet Boys",
+      "Quit Playing Games (With My Heart)"
     ],
     [
-      "Spiller",
-      "Groovejet (If This Ain't Love)"
+      "Babylon Zoo",
+      "Spaceman"
     ],
     [
-      "Stardust",
-      "Music Sounds Better With You"
+      "Mark Morrison",
+      "Return Of The Mack"
     ],
     [
-      "Daft Punk",
-      "Digital Love"
+      "OMC",
+      "How Bizarre"
     ],
     [
-      "Moloko",
-      "The Time Is Now"
+      "X-Perience",
+      "A Neverending Dream"
     ],
     [
-      "Basement Jaxx",
-      "Red Alert"
-    ],
-    [
-      "Groove Armada",
-      "My Friend"
-    ],
-    [
-      "Roger Sanchez",
-      "Another Chance"
-    ],
-    [
-      "Sonique",
-      "It Feels So Good"
-    ],
-    [
-      "Kylie Minogue",
-      "Love At First Sight"
-    ],
-    [
-      "Sophie Ellis-Bextor",
-      "Get Over You"
-    ],
-    [
-      "Sugababes",
-      "Round Round"
-    ],
-    [
-      "Girls Aloud",
-      "Sound Of The Underground"
-    ],
-    [
-      "Nelly Furtado",
-      "I'm Like A Bird"
-    ],
-    [
-      "Anastacia",
-      "I'm Outta Love"
-    ],
-    [
-      "P!nk",
-      "Get The Party Started"
-    ],
-    [
-      "Kelly Clarkson",
-      "Behind These Hazel Eyes"
-    ],
-    [
-      "Avril Lavigne",
-      "Complicated"
-    ],
-    [
-      "Michelle Branch",
-      "Everywhere"
-    ],
-    [
-      "Maroon 5",
-      "This Love"
-    ],
-    [
-      "Train",
-      "Drops Of Jupiter"
-    ],
-    [
-      "Lifehouse",
-      "Hanging By A Moment"
-    ],
-    [
-      "The Calling",
-      "Wherever You Will Go"
-    ],
-    [
-      "The Fray",
-      "How To Save A Life"
-    ],
-    [
-      "Snow Patrol",
-      "Run"
-    ],
-    [
-      "Keane",
-      "Everybody's Changing"
-    ],
-    [
-      "Coldplay",
-      "Clocks"
-    ],
-    [
-      "The Killers",
-      "Human"
-    ],
-    [
-      "Kings Of Leon",
-      "Use Somebody"
-    ],
-    [
-      "Franz Ferdinand",
-      "Do You Want To"
-    ],
-    [
-      "Kaiser Chiefs",
-      "I Predict A Riot"
-    ],
-    [
-      "Amy Macdonald",
-      "This Is The Life"
-    ],
-    [
-      "KT Tunstall",
-      "Suddenly I See"
-    ],
-    [
-      "Amy Winehouse",
-      "Tears Dry On Their Own"
-    ],
-    [
-      "Duffy",
-      "Mercy"
-    ],
-    [
-      "Corinne Bailey Rae",
-      "Put Your Records On"
-    ],
-    [
-      "Juli",
-      "Geile Zeit"
-    ],
-    [
-      "Silbermond",
-      "Symphonie"
-    ],
-    [
-      "Wir sind Helden",
-      "Nur ein Wort"
-    ],
-    [
-      "Revolverheld",
-      "Spinner"
-    ],
-    [
-      "Sportfreunde Stiller",
-      "Ein Kompliment"
+      "Alanis Morissette",
+      "Ironic"
     ],
     [
       "Fettes Brot",
       "Jein"
     ],
     [
-      "Dua Lipa",
-      "Levitating"
+      "Enya",
+      "Only Time"
     ],
     [
-      "Harry Styles",
-      "Late Night Talking"
+      "Kylie Minogue",
+      "Can't Get You Out Of My Head"
     ],
     [
-      "Miley Cyrus",
-      "Flowers"
+      "Atomic Kitten",
+      "Whole Again"
     ],
     [
-      "Lady Gaga",
-      "The Edge Of Glory"
+      "Wheatus",
+      "Teenage Dirtbag"
     ],
     [
-      "Adele",
-      "Rolling In The Deep"
+      "Uncle Kracker",
+      "Follow Me"
     ],
     [
-      "Florence + The Machine",
-      "Shake It Out"
+      "Outkast",
+      "Ms. Jackson"
     ],
     [
-      "The Weeknd",
-      "Blinding Lights"
+      "Gorillaz",
+      "Clint Eastwood"
+    ],
+    [
+      "Alicia Keys",
+      "Fallin'"
+    ],
+    [
+      "Sarah Connor",
+      "From Sarah With Love"
+    ],
+    [
+      "Alcazar",
+      "Crying At The Discoteque"
+    ],
+    [
+      "Oomph!",
+      "Augen auf!"
+    ],
+    [
+      "Juli",
+      "Perfekte Welle"
+    ],
+    [
+      "Anastacia",
+      "Sick And Tired"
+    ],
+    [
+      "Anastacia",
+      "Left Outside Alone"
+    ],
+    [
+      "Britney Spears",
+      "Everytime"
+    ],
+    [
+      "Maroon 5",
+      "This Love"
+    ],
+    [
+      "Natasha Bedingfield",
+      "These Words"
+    ],
+    [
+      "Britney Spears",
+      "Toxic"
+    ],
+    [
+      "Silbermond",
+      "Symphonie"
+    ],
+    [
+      "Paul van Dyk & Peter Heppner",
+      "Wir sind wir"
+    ],
+    [
+      "Wir sind Helden",
+      "Denkmal"
     ],
     [
       "Daft Punk",
       "Get Lucky"
     ],
     [
-      "Calvin Harris",
-      "Feel So Close"
+      "Passenger",
+      "Let Her Go"
+    ],
+    [
+      "Capital Cities",
+      "Safe And Sound"
+    ],
+    [
+      "Imagine Dragons",
+      "Radioactive"
+    ],
+    [
+      "P!nk feat. Nate Ruess",
+      "Just Give Me A Reason"
+    ],
+    [
+      "Klingande",
+      "Jubel"
+    ],
+    [
+      "Justin Timberlake",
+      "Mirrors"
+    ],
+    [
+      "Sportfreunde Stiller",
+      "Applaus!! Applaus!!"
     ],
     [
       "Avicii",
       "Hey Brother"
     ],
     [
-      "Ellie Goulding",
-      "Lights"
+      "OneRepublic",
+      "Counting Stars"
     ],
     [
-      "Jessie Ware",
-      "Free Yourself"
+      "Katy Perry",
+      "Roar"
     ],
     [
-      "Purple Disco Machine & Sophie and the Giants",
-      "Hypnotized"
+      "Pharrell Williams",
+      "Happy"
+    ],
+    [
+      "Andreas Bourani",
+      "Auf uns"
+    ],
+    [
+      "Mark Forster feat. Sido",
+      "Au revoir"
     ],
     [
       "Clean Bandit feat. Jess Glynne",
       "Rather Be"
     ],
     [
-      "Kygo feat. Conrad Sewell",
-      "Firestone"
+      "Ed Sheeran",
+      "I See Fire"
     ],
     [
-      "Lost Frequencies feat. Calum Scott",
-      "Where Are You Now"
+      "Marlon Roudette",
+      "When The Beat Drops Out"
     ],
     [
-      "Tame Impala",
-      "Dracula"
+      "George Ezra",
+      "Budapest"
+    ],
+    [
+      "John Legend",
+      "All Of Me"
+    ],
+    [
+      "Kiesza",
+      "Hideaway"
+    ],
+    [
+      "Revolverheld",
+      "Ich lass für dich das Licht an"
+    ],
+    [
+      "Adel Tawil",
+      "Lieder"
+    ],
+    [
+      "Coldplay",
+      "A Sky Full Of Stars"
+    ],
+    [
+      "Taylor Swift",
+      "Shake It Off"
+    ],
+    [
+      "Sia",
+      "Chandelier"
+    ],
+    [
+      "Milky Chance",
+      "Stolen Dance"
+    ],
+    [
+      "Udo Lindenberg & Apache 207",
+      "Komet"
+    ],
+    [
+      "Miley Cyrus",
+      "Flowers"
+    ],
+    [
+      "Peter Fox feat. Inéz",
+      "Zukunft Pink"
+    ],
+    [
+      "Tom Odell",
+      "Another Love"
+    ],
+    [
+      "David Kushner",
+      "Daylight"
+    ],
+    [
+      "Taylor Swift",
+      "Anti-Hero"
+    ],
+    [
+      "Harry Styles",
+      "As It Was"
+    ],
+    [
+      "Rosa Linn",
+      "Snap"
+    ],
+    [
+      "Teddy Swims",
+      "Mr. Know It All"
     ],
     [
       "Tate McRae",
@@ -544,72 +564,12 @@
     [
       "Ashe",
       "Stop The Wedding!"
-    ],
-    [
-      "Temper City",
-      "Self Aware"
-    ],
-    [
-      "Sombr",
-      "My Body Isn't Ready"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
-    ],
-    [
-      "Katy Perry",
-      "The One That Got Away"
-    ],
-    [
-      "Zara Larsson",
-      "Lush Life"
-    ],
-    [
-      "The Killers",
-      "Mr. Brightside"
-    ],
-    [
-      "Wham!",
-      "Last Christmas"
-    ],
-    [
-      "Mariah Carey",
-      "All I Want For Christmas Is You"
-    ],
-    [
-      "Sia",
-      "Snowman"
-    ],
-    [
-      "Shakin' Stevens",
-      "Merry Christmas Everyone"
-    ],
-    [
-      "Kelly Clarkson",
-      "Underneath The Tree"
-    ],
-    [
-      "Chris Rea",
-      "Driving Home For Christmas"
     ]
   ],
   "current_chart_candidates": [
     [
-      "Tame Impala",
-      "Dracula"
+      "Teddy Swims",
+      "Mr. Know It All"
     ],
     [
       "Tate McRae",
@@ -622,72 +582,12 @@
     [
       "Ashe",
       "Stop The Wedding!"
-    ],
-    [
-      "Temper City",
-      "Self Aware"
-    ],
-    [
-      "Sombr",
-      "My Body Isn't Ready"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
-    ],
-    [
-      "Katy Perry",
-      "The One That Got Away"
-    ],
-    [
-      "Zara Larsson",
-      "Lush Life"
-    ],
-    [
-      "The Killers",
-      "Mr. Brightside"
-    ],
-    [
-      "Wham!",
-      "Last Christmas"
-    ],
-    [
-      "Mariah Carey",
-      "All I Want For Christmas Is You"
-    ],
-    [
-      "Sia",
-      "Snowman"
-    ],
-    [
-      "Shakin' Stevens",
-      "Merry Christmas Everyone"
-    ],
-    [
-      "Kelly Clarkson",
-      "Underneath The Tree"
-    ],
-    [
-      "Chris Rea",
-      "Driving Home For Christmas"
     ]
   ],
   "current_nonseasonal_chart_candidates": [
     [
-      "Tame Impala",
-      "Dracula"
+      "Teddy Swims",
+      "Mr. Know It All"
     ],
     [
       "Tate McRae",
@@ -700,30 +600,6 @@
     [
       "Ashe",
       "Stop The Wedding!"
-    ],
-    [
-      "Temper City",
-      "Self Aware"
-    ],
-    [
-      "Sombr",
-      "My Body Isn't Ready"
-    ],
-    [
-      "Olivia Rodrigo",
-      "The Cure"
-    ],
-    [
-      "Taylor Swift",
-      "Patient Zero"
-    ],
-    [
-      "Teddy Swims",
-      "Mr. Know It All"
-    ],
-    [
-      "Ravyn Lenae",
-      "Love Me Not"
     ]
   ],
   "original_artist_pairs": [
@@ -1189,7 +1065,7 @@
     ],
     [
       "Sportfreunde Stiller",
-      "Applaus Applaus"
+      "Applaus!! Applaus!!"
     ],
     [
       "Queen",
@@ -3414,73 +3290,1650 @@
     [
       "Lost Frequencies feat. Calum Scott",
       "Where Are You Now"
+    ],
+    [
+      "Mungo Jerry",
+      "In The Summertime"
+    ],
+    [
+      "The Beatles",
+      "Let It Be"
+    ],
+    [
+      "Simon & Garfunkel",
+      "Cecilia"
+    ],
+    [
+      "Simon & Garfunkel",
+      "Bridge Over Troubled Water"
+    ],
+    [
+      "The Kinks",
+      "Lola"
+    ],
+    [
+      "Free",
+      "All Right Now"
+    ],
+    [
+      "Creedence Clearwater Revival",
+      "Up Around The Bend"
+    ],
+    [
+      "Deep Purple",
+      "Black Night"
+    ],
+    [
+      "Wings",
+      "Mull Of Kintyre"
+    ],
+    [
+      "John Travolta & Olivia Newton-John",
+      "You're The One That I Want"
+    ],
+    [
+      "Bee Gees",
+      "Stayin' Alive"
+    ],
+    [
+      "Bee Gees",
+      "Night Fever"
+    ],
+    [
+      "Gerry Rafferty",
+      "Baker Street"
+    ],
+    [
+      "ABBA",
+      "Take A Chance On Me"
+    ],
+    [
+      "John Paul Young",
+      "Love Is In The Air"
+    ],
+    [
+      "Genesis",
+      "Follow You Follow Me"
+    ],
+    [
+      "Queen",
+      "We Are The Champions"
+    ],
+    [
+      "Bonnie Tyler",
+      "It's A Heartache"
+    ],
+    [
+      "Suzi Quatro",
+      "If You Can't Give Me Love"
+    ],
+    [
+      "Dee D. Jackson",
+      "Automatic Lover"
+    ],
+    [
+      "Peter Schilling",
+      "Major Tom (Völlig Losgelöst)"
+    ],
+    [
+      "Mike Oldfield",
+      "Moonlight Shadow"
+    ],
+    [
+      "Culture Club",
+      "Do You Really Want To Hurt Me"
+    ],
+    [
+      "Geier Sturzflug",
+      "Bruttosozialprodukt"
+    ],
+    [
+      "Rod Stewart",
+      "Baby Jane"
+    ],
+    [
+      "Kajagoogoo",
+      "Too Shy"
+    ],
+    [
+      "David Bowie",
+      "Let's Dance"
+    ],
+    [
+      "Men Without Hats",
+      "The Safety Dance"
+    ],
+    [
+      "Frankie Goes To Hollywood",
+      "Relax"
+    ],
+    [
+      "Stevie Wonder",
+      "I Just Called To Say I Love You"
+    ],
+    [
+      "Real Life",
+      "Send Me An Angel"
+    ],
+    [
+      "RAF",
+      "Self Control"
+    ],
+    [
+      "Herbert Grönemeyer",
+      "Männer"
+    ],
+    [
+      "Klaus Lage Band",
+      "1000 und 1 Nacht (Zoom!)"
+    ],
+    [
+      "Queen",
+      "Radio Ga Ga"
+    ],
+    [
+      "George Michael",
+      "Careless Whisper"
+    ],
+    [
+      "Tina Turner",
+      "What's Love Got To Do With It"
+    ],
+    [
+      "Van Halen",
+      "Jump"
+    ],
+    [
+      "Nena",
+      "Irgendwie, Irgendwo, Irgendwann"
+    ],
+    [
+      "Bryan Adams",
+      "(Everything I Do) I Do It For You"
+    ],
+    [
+      "Torfrock",
+      "Beinhart"
+    ],
+    [
+      "Londonbeat",
+      "I've Been Thinking About You"
+    ],
+    [
+      "Roxette",
+      "Fading Like A Flower (Every Time You Leave)"
+    ],
+    [
+      "The Rembrandts",
+      "Just The Way It Is, Baby"
+    ],
+    [
+      "The Farm",
+      "All Together Now"
+    ],
+    [
+      "Guns N' Roses",
+      "You Could Be Mine"
+    ],
+    [
+      "Stevie B.",
+      "Because I Love You (The Postman Song)"
+    ],
+    [
+      "Fool's Garden",
+      "Lemon Tree"
+    ],
+    [
+      "Michael Jackson",
+      "They Don't Care About Us"
+    ],
+    [
+      "Mr. President",
+      "Coco Jamboo"
+    ],
+    [
+      "Backstreet Boys",
+      "Quit Playing Games (With My Heart)"
+    ],
+    [
+      "Babylon Zoo",
+      "Spaceman"
+    ],
+    [
+      "Mark Morrison",
+      "Return Of The Mack"
+    ],
+    [
+      "OMC",
+      "How Bizarre"
+    ],
+    [
+      "X-Perience",
+      "A Neverending Dream"
+    ],
+    [
+      "Enya",
+      "Only Time"
+    ],
+    [
+      "Uncle Kracker",
+      "Follow Me"
+    ],
+    [
+      "Outkast",
+      "Ms. Jackson"
+    ],
+    [
+      "Gorillaz",
+      "Clint Eastwood"
+    ],
+    [
+      "Alicia Keys",
+      "Fallin'"
+    ],
+    [
+      "Sarah Connor",
+      "From Sarah With Love"
+    ],
+    [
+      "Alcazar",
+      "Crying At The Discoteque"
+    ],
+    [
+      "Oomph!",
+      "Augen auf!"
+    ],
+    [
+      "Anastacia",
+      "Sick And Tired"
+    ],
+    [
+      "Britney Spears",
+      "Everytime"
+    ],
+    [
+      "Natasha Bedingfield",
+      "These Words"
+    ],
+    [
+      "Paul van Dyk & Peter Heppner",
+      "Wir sind wir"
+    ],
+    [
+      "Passenger",
+      "Let Her Go"
+    ],
+    [
+      "Capital Cities",
+      "Safe And Sound"
+    ],
+    [
+      "Imagine Dragons",
+      "Radioactive"
+    ],
+    [
+      "P!nk feat. Nate Ruess",
+      "Just Give Me A Reason"
+    ],
+    [
+      "Justin Timberlake",
+      "Mirrors"
+    ],
+    [
+      "Katy Perry",
+      "Roar"
+    ],
+    [
+      "Andreas Bourani",
+      "Auf uns"
+    ],
+    [
+      "Mark Forster feat. Sido",
+      "Au revoir"
+    ],
+    [
+      "Ed Sheeran",
+      "I See Fire"
+    ],
+    [
+      "Marlon Roudette",
+      "When The Beat Drops Out"
+    ],
+    [
+      "John Legend",
+      "All Of Me"
+    ],
+    [
+      "Revolverheld",
+      "Ich lass für dich das Licht an"
+    ],
+    [
+      "Adel Tawil",
+      "Lieder"
+    ],
+    [
+      "Coldplay",
+      "A Sky Full Of Stars"
+    ],
+    [
+      "Sia",
+      "Chandelier"
+    ],
+    [
+      "Udo Lindenberg & Apache 207",
+      "Komet"
+    ],
+    [
+      "Peter Fox feat. Inéz",
+      "Zukunft Pink"
+    ],
+    [
+      "David Kushner",
+      "Daylight"
+    ],
+    [
+      "Taylor Swift",
+      "Anti-Hero"
+    ],
+    [
+      "Rosa Linn",
+      "Snap"
     ]
   ],
-  "previous_playlist_id": 557981,
+  "previous_playlist_id": 558214,
   "advertising_track_id": 20714962,
   "broadcast_policy": {
     "default": "10-14",
     "friday": "10-12",
     "friday_protected": "12-14"
   },
+  "music_policy": {
+    "description": "Familiar Pop/Rock/Dance originals from1970s onward; all replacement slots backed by official annual charts except an occasional single suitable current-chart discovery; no Schlager.",
+    "current_discovery_weekdays": [
+      1,
+      4
+    ],
+    "maximum_current_discoveries": 1,
+    "prefer_german_hit": true,
+    "prefer_seventies_hit": true
+  },
+  "known_hit_catalogue": [
+    {
+      "artist": "Mungo Jerry",
+      "title": "In The Summertime",
+      "language": "en",
+      "year": 1970,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "The Beatles",
+      "title": "Let It Be",
+      "language": "en",
+      "year": 1970,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Simon & Garfunkel",
+      "title": "Cecilia",
+      "language": "en",
+      "year": 1970,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Simon & Garfunkel",
+      "title": "Bridge Over Troubled Water",
+      "language": "en",
+      "year": 1970,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "The Kinks",
+      "title": "Lola",
+      "language": "en",
+      "year": 1970,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Free",
+      "title": "All Right Now",
+      "language": "en",
+      "year": 1970,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Creedence Clearwater Revival",
+      "title": "Up Around The Bend",
+      "language": "en",
+      "year": 1970,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Deep Purple",
+      "title": "Black Night",
+      "language": "en",
+      "year": 1970,
+      "rank": 38,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Wings",
+      "title": "Mull Of Kintyre",
+      "language": "en",
+      "year": 1978,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "John Travolta & Olivia Newton-John",
+      "title": "You're The One That I Want",
+      "language": "en",
+      "year": 1978,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Bee Gees",
+      "title": "Stayin' Alive",
+      "language": "en",
+      "year": 1978,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Bee Gees",
+      "title": "Night Fever",
+      "language": "en",
+      "year": 1978,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Gerry Rafferty",
+      "title": "Baker Street",
+      "language": "en",
+      "year": 1978,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "ABBA",
+      "title": "Take A Chance On Me",
+      "language": "en",
+      "year": 1978,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "John Paul Young",
+      "title": "Love Is In The Air",
+      "language": "en",
+      "year": 1978,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Genesis",
+      "title": "Follow You Follow Me",
+      "language": "en",
+      "year": 1978,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Queen",
+      "title": "We Are The Champions",
+      "language": "en",
+      "year": 1978,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Bonnie Tyler",
+      "title": "It's A Heartache",
+      "language": "en",
+      "year": 1978,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Suzi Quatro",
+      "title": "If You Can't Give Me Love",
+      "language": "en",
+      "year": 1978,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Dee D. Jackson",
+      "title": "Automatic Lover",
+      "language": "en",
+      "year": 1978,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Peter Schilling",
+      "title": "Major Tom (Völlig Losgelöst)",
+      "language": "de",
+      "year": 1983,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Nena",
+      "title": "99 Luftballons",
+      "language": "de",
+      "year": 1983,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Mike Oldfield",
+      "title": "Moonlight Shadow",
+      "language": "en",
+      "year": 1983,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Culture Club",
+      "title": "Do You Really Want To Hurt Me",
+      "language": "en",
+      "year": 1983,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Geier Sturzflug",
+      "title": "Bruttosozialprodukt",
+      "language": "de",
+      "year": 1983,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Rod Stewart",
+      "title": "Baby Jane",
+      "language": "en",
+      "year": 1983,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Michael Jackson",
+      "title": "Billie Jean",
+      "language": "en",
+      "year": 1983,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "New Order",
+      "title": "Blue Monday",
+      "language": "en",
+      "year": 1983,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Kajagoogoo",
+      "title": "Too Shy",
+      "language": "en",
+      "year": 1983,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "David Bowie",
+      "title": "Let's Dance",
+      "language": "en",
+      "year": 1983,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Men Without Hats",
+      "title": "The Safety Dance",
+      "language": "en",
+      "year": 1983,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Eurythmics",
+      "title": "Sweet Dreams (Are Made Of This)",
+      "language": "en",
+      "year": 1983,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Frankie Goes To Hollywood",
+      "title": "Relax",
+      "language": "en",
+      "year": 1984,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Talk Talk",
+      "title": "Such A Shame",
+      "language": "en",
+      "year": 1984,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Alphaville",
+      "title": "Big In Japan",
+      "language": "en",
+      "year": 1984,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Stevie Wonder",
+      "title": "I Just Called To Say I Love You",
+      "language": "en",
+      "year": 1984,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Real Life",
+      "title": "Send Me An Angel",
+      "language": "en",
+      "year": 1984,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Bronski Beat",
+      "title": "Smalltown Boy",
+      "language": "en",
+      "year": 1984,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "RAF",
+      "title": "Self Control",
+      "language": "en",
+      "year": 1984,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Herbert Grönemeyer",
+      "title": "Männer",
+      "language": "de",
+      "year": 1984,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Klaus Lage Band",
+      "title": "1000 und 1 Nacht (Zoom!)",
+      "language": "de",
+      "year": 1984,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Wham!",
+      "title": "Wake Me Up Before You Go-Go",
+      "language": "en",
+      "year": 1984,
+      "rank": 23,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Queen",
+      "title": "Radio Ga Ga",
+      "language": "en",
+      "year": 1984,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Nik Kershaw",
+      "title": "Wouldn't It Be Good",
+      "language": "en",
+      "year": 1984,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Kenny Loggins",
+      "title": "Footloose",
+      "language": "en",
+      "year": 1984,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "George Michael",
+      "title": "Careless Whisper",
+      "language": "en",
+      "year": 1984,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Tina Turner",
+      "title": "What's Love Got To Do With It",
+      "language": "en",
+      "year": 1984,
+      "rank": 35,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Van Halen",
+      "title": "Jump",
+      "language": "en",
+      "year": 1984,
+      "rank": 48,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Nena",
+      "title": "Irgendwie, Irgendwo, Irgendwann",
+      "language": "de",
+      "year": 1984,
+      "rank": 49,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Scorpions",
+      "title": "Wind Of Change",
+      "language": "en",
+      "year": 1991,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Bryan Adams",
+      "title": "(Everything I Do) I Do It For You",
+      "language": "en",
+      "year": 1991,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Roxette",
+      "title": "Joyride",
+      "language": "en",
+      "year": 1991,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Torfrock",
+      "title": "Beinhart",
+      "language": "de",
+      "year": 1991,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Seal",
+      "title": "Crazy",
+      "language": "en",
+      "year": 1991,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Londonbeat",
+      "title": "I've Been Thinking About You",
+      "language": "en",
+      "year": 1991,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Roxette",
+      "title": "Fading Like A Flower (Every Time You Leave)",
+      "language": "en",
+      "year": 1991,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "The Rembrandts",
+      "title": "Just The Way It Is, Baby",
+      "language": "en",
+      "year": 1991,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "The Farm",
+      "title": "All Together Now",
+      "language": "en",
+      "year": 1991,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Guns N' Roses",
+      "title": "You Could Be Mine",
+      "language": "en",
+      "year": 1991,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Stevie B.",
+      "title": "Because I Love You (The Postman Song)",
+      "language": "en",
+      "year": 1991,
+      "rank": 30,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Robert Miles",
+      "title": "Children",
+      "language": "en",
+      "year": 1996,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Faithless",
+      "title": "Insomnia",
+      "language": "en",
+      "year": 1996,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Fool's Garden",
+      "title": "Lemon Tree",
+      "language": "en",
+      "year": 1996,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Michael Jackson",
+      "title": "They Don't Care About Us",
+      "language": "en",
+      "year": 1996,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Mr. President",
+      "title": "Coco Jamboo",
+      "language": "en",
+      "year": 1996,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Spice Girls",
+      "title": "Wannabe",
+      "language": "en",
+      "year": 1996,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Everything But The Girl",
+      "title": "Missing",
+      "language": "en",
+      "year": 1996,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Backstreet Boys",
+      "title": "Quit Playing Games (With My Heart)",
+      "language": "en",
+      "year": 1996,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Babylon Zoo",
+      "title": "Spaceman",
+      "language": "en",
+      "year": 1996,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Mark Morrison",
+      "title": "Return Of The Mack",
+      "language": "en",
+      "year": 1996,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "OMC",
+      "title": "How Bizarre",
+      "language": "en",
+      "year": 1996,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "X-Perience",
+      "title": "A Neverending Dream",
+      "language": "en",
+      "year": 1996,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Alanis Morissette",
+      "title": "Ironic",
+      "language": "en",
+      "year": 1996,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Fettes Brot",
+      "title": "Jein",
+      "language": "de",
+      "year": 1996,
+      "rank": 47,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Enya",
+      "title": "Only Time",
+      "language": "en",
+      "year": 2001,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Kylie Minogue",
+      "title": "Can't Get You Out Of My Head",
+      "language": "en",
+      "year": 2001,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Atomic Kitten",
+      "title": "Whole Again",
+      "language": "en",
+      "year": 2001,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Wheatus",
+      "title": "Teenage Dirtbag",
+      "language": "en",
+      "year": 2001,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Uncle Kracker",
+      "title": "Follow Me",
+      "language": "en",
+      "year": 2001,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Outkast",
+      "title": "Ms. Jackson",
+      "language": "en",
+      "year": 2001,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Gorillaz",
+      "title": "Clint Eastwood",
+      "language": "en",
+      "year": 2001,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Alicia Keys",
+      "title": "Fallin'",
+      "language": "en",
+      "year": 2001,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Sarah Connor",
+      "title": "From Sarah With Love",
+      "language": "en",
+      "year": 2001,
+      "rank": 23,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Alcazar",
+      "title": "Crying At The Discoteque",
+      "language": "en",
+      "year": 2001,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Oomph!",
+      "title": "Augen auf!",
+      "language": "de",
+      "year": 2004,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Juli",
+      "title": "Perfekte Welle",
+      "language": "de",
+      "year": 2004,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Anastacia",
+      "title": "Sick And Tired",
+      "language": "en",
+      "year": 2004,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Anastacia",
+      "title": "Left Outside Alone",
+      "language": "en",
+      "year": 2004,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "Everytime",
+      "language": "en",
+      "year": 2004,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Maroon 5",
+      "title": "This Love",
+      "language": "en",
+      "year": 2004,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Natasha Bedingfield",
+      "title": "These Words",
+      "language": "en",
+      "year": 2004,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "Toxic",
+      "language": "en",
+      "year": 2004,
+      "rank": 37,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Silbermond",
+      "title": "Symphonie",
+      "language": "de",
+      "year": 2004,
+      "rank": 38,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Paul van Dyk & Peter Heppner",
+      "title": "Wir sind wir",
+      "language": "de",
+      "year": 2004,
+      "rank": 49,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Wir sind Helden",
+      "title": "Denkmal",
+      "language": "de",
+      "year": 2004,
+      "rank": 82,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Daft Punk",
+      "title": "Get Lucky",
+      "language": "en",
+      "year": 2013,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Passenger",
+      "title": "Let Her Go",
+      "language": "en",
+      "year": 2013,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Capital Cities",
+      "title": "Safe And Sound",
+      "language": "en",
+      "year": 2013,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Imagine Dragons",
+      "title": "Radioactive",
+      "language": "en",
+      "year": 2013,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "P!nk feat. Nate Ruess",
+      "title": "Just Give Me A Reason",
+      "language": "en",
+      "year": 2013,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Klingande",
+      "title": "Jubel",
+      "language": "en",
+      "year": 2013,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Justin Timberlake",
+      "title": "Mirrors",
+      "language": "en",
+      "year": 2013,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Sportfreunde Stiller",
+      "title": "Applaus!! Applaus!!",
+      "language": "de",
+      "year": 2013,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Avicii",
+      "title": "Hey Brother",
+      "language": "en",
+      "year": 2013,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Counting Stars",
+      "language": "en",
+      "year": 2013,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Katy Perry",
+      "title": "Roar",
+      "language": "en",
+      "year": 2013,
+      "rank": 23,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Pharrell Williams",
+      "title": "Happy",
+      "language": "en",
+      "year": 2014,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Andreas Bourani",
+      "title": "Auf uns",
+      "language": "de",
+      "year": 2014,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Mark Forster feat. Sido",
+      "title": "Au revoir",
+      "language": "de",
+      "year": 2014,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Clean Bandit feat. Jess Glynne",
+      "title": "Rather Be",
+      "language": "en",
+      "year": 2014,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Ed Sheeran",
+      "title": "I See Fire",
+      "language": "en",
+      "year": 2014,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Marlon Roudette",
+      "title": "When The Beat Drops Out",
+      "language": "en",
+      "year": 2014,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "George Ezra",
+      "title": "Budapest",
+      "language": "en",
+      "year": 2014,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "John Legend",
+      "title": "All Of Me",
+      "language": "en",
+      "year": 2014,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Kiesza",
+      "title": "Hideaway",
+      "language": "en",
+      "year": 2014,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Revolverheld",
+      "title": "Ich lass für dich das Licht an",
+      "language": "de",
+      "year": 2014,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Adel Tawil",
+      "title": "Lieder",
+      "language": "de",
+      "year": 2014,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "A Sky Full Of Stars",
+      "language": "en",
+      "year": 2014,
+      "rank": 33,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Shake It Off",
+      "language": "en",
+      "year": 2014,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Sia",
+      "title": "Chandelier",
+      "language": "en",
+      "year": 2014,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Milky Chance",
+      "title": "Stolen Dance",
+      "language": "en",
+      "year": 2014,
+      "rank": 47,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Udo Lindenberg & Apache 207",
+      "title": "Komet",
+      "language": "de",
+      "year": 2023,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Miley Cyrus",
+      "title": "Flowers",
+      "language": "en",
+      "year": 2023,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Peter Fox feat. Inéz",
+      "title": "Zukunft Pink",
+      "language": "de",
+      "year": 2023,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Tom Odell",
+      "title": "Another Love",
+      "language": "en",
+      "year": 2023,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "David Kushner",
+      "title": "Daylight",
+      "language": "en",
+      "year": 2023,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Anti-Hero",
+      "language": "en",
+      "year": 2023,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Harry Styles",
+      "title": "As It Was",
+      "language": "en",
+      "year": 2023,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    },
+    {
+      "artist": "Rosa Linn",
+      "title": "Snap",
+      "language": "en",
+      "year": 2023,
+      "rank": 33,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08"
+    }
+  ],
   "sources": [
     {
-      "url": "https://www.juelich.de/aktuelles?news=Information_von_Stra_ss_en_NRW_03_12_2026",
-      "published": "2026-12-03",
-      "checked": "2026-12-07",
+      "url": "https://www.dueren.de/seniorenrat/seniorenrat_aktuelles",
+      "checked": "2026-12-08",
       "moderations": [
         4,
         22
       ],
-      "facts": "Straßen.NRW announcement republished by Jülich: closure of Adenauerstraße/Westring junction extended through Friday11December. Do not describe entire B56 as closed."
+      "facts": "Original city page explicitly 8 December2026: Seniorenrat at Sozialhütte on Christmas market. Do not invent a time."
     },
     {
-      "url": "https://www.aachen.de/kalender/wiederkehrende-termine/stadtbibliothek/2024-12-17-dialog-in-deutsch-dienstag/38569:103",
-      "checked": "2026-12-07",
+      "url": "https://www.aachen.de/kalender/2026/q4/beteiligung/2026-12-08-sitzung-des-buergerforums/",
+      "checked": "2026-12-08",
       "moderations": [
         6,
         18
       ],
-      "facts": "Original event explicitly dated8December2026,16:30–17:30,CentralLibrary Couvenstraße15; free conversation group, in-person without registration, basic German needed. Say tomorrow, not today."
+      "facts": "8December2026,17:00,BurgFrankenbergSeminarraum1,Goffartstraße45. Topics include potential Beverbach uncovering at Viktoria/Oppenhoffallee. Consultation announced, no decision claimed."
     },
     {
-      "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/streifzuege-durch-die-filmgeschichte-mit-der-vhs-rur-eifel",
-      "published": "2026-11-11",
-      "checked": "2026-12-07",
+      "url": "https://www.aachen.de/kalender/wiederkehrende-termine/stadtbibliothek/2024-12-17-dialog-in-deutsch-dienstag/38569:103",
+      "checked": "2026-12-08",
       "moderations": [
         8,
-        26
+        16
       ],
-      "facts": "Ongoing VHS film club23November–21December2026,Mondays19:30–21:00,Violengasse; discussion of previously viewed films, registration required. Do not promise spontaneous entry or available places."
+      "facts": "Original occurrence8December2026,16:30–17:30,CentralLibraryCouvenstraße15; free conversation group, no registration,basic German needed; not formal instruction."
     },
     {
       "url": "https://www.juelich.de/advent",
-      "checked": "2026-12-07",
+      "checked": "2026-12-08",
       "moderations": [
         10,
         20,
-        24
+        24,
+        28
       ],
-      "facts": "7th calendar prize Hexenturm keyring set plus shopping voucher; upcoming exhibition12/13December12–18;window calendarAltesRathaus17:00 until22:00 at latest."
+      "facts": "8th virtual calendar prize insulated flask with tea strainer and city skyline plus10€shoppingvoucher; today's entries only, city organiser. WindowcalendarAltesRathaus17:00–22:00latest,Kitaart. ExhibitionHexenturm12/13Dec12–18."
     },
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/duerener-weihnachtsmarkt",
-      "checked": "2026-12-07",
+      "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/011226-sprechstunde-von-thenen/",
+      "published": "2026-12-01",
+      "checked": "2026-12-08",
       "moderations": [
-        14
+        12,
+        26
       ],
-      "facts": "Düren Christmas marketMarktplatz11–21; Mondays19:00 Glühwein und Kölsch programme."
+      "facts": "JakobvonThenenKornelimünster/Walheimofficehour8Dec15:30–16:30,Schulberg20,firstfloor; prior telephone registration0241432-8420 required."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1970",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1978",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1983",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1984",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1991",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1996",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2001",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2004",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2013",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2014",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
+    },
+    {
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
+      "checked": "2026-12-08",
+      "purpose": "Primary official annual single chart: familiar replacement-title evidence. Individual artist/title/year/rank in known_hit_catalogue. Covers and Schlager excluded in curated catalogue."
     },
     {
       "url": "https://www.offiziellecharts.de/charts/single",
-      "checked": "2026-12-07",
+      "checked": "2026-12-08",
       "chart_week": "2026-12-04/2026-12-10",
-      "purpose": "Current nonseasonal and seasonal candidates rechecked on original chart; no invented chart positions announced."
+      "purpose": "Current nonseasonal suitable candidates: TeddySwims#84,TateMcRae#18,AlexWarren#64,Ashe#33; at most1 fresh current-only title on Tue/Fri, no daily novelty requirement."
     },
     {
-      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47618384008",
-      "checked": "2026-12-07",
-      "purpose": "Confirmed prior playlist557981;52songs,30privateConrad/Katja moderations,14399seconds. Exact duration fitter and canonical rotation guard already present; generate all30freshMP3s today."
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47760705323",
+      "checked": "2026-12-08",
+      "purpose": "Confirmed yesterday baseline558214,52verifiedmusictracks,30privateConrad/Katjavoices,14399sec. Generate all30newvoices today."
     }
   ]
 }
