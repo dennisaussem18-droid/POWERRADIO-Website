@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-07T22:13:17+01:00",
+  "updated_at": "2026-12-08T01:48:50+01:00",
   "regions": {
     "Langerwehe": [
       {
         "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
         "source": "Deutscher Wetterdienst",
         "published_at": "2026-12-07T12:54:00+01:00",
@@ -55,17 +55,8 @@
     ],
     "Düren": [
       {
-        "title": "Amtliche Warnung vor Nebel",
-        "summary": "Gebietsweise Sichtweiten unter 150 Metern. Fahrweise anpassen.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T18:42:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T03:00:00+01:00"
-      },
-      {
         "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
         "source": "Deutscher Wetterdienst",
         "published_at": "2026-12-07T12:54:00+01:00",
@@ -221,7 +212,7 @@
     "Jülich": [
       {
         "title": "Amtliche Warnung vor Glätte",
-        "summary": "Der DWD warnt ab heute 17:00 Uhr bis Dienstag 10:00 Uhr. Es besteht Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
         "source": "Deutscher Wetterdienst",
         "published_at": "2026-12-07T12:54:00+01:00",
@@ -328,8 +319,16 @@
     ],
     "Aachen": [
       {
+        "title": "Polizei warnt vor Betrug und Trickdiebstahl in der StädteRegion",
+        "summary": "Nach mehreren Fällen in Stolberg, Eschweiler und Herzogenrath warnt die Polizei vor Personen, die sich als Polizeibeamte, Pflegekräfte oder Mitarbeiter von Versorgungsunternehmen ausgeben. Die Kriminalpolizei ermittelt.",
+        "url": "https://www.antenneac.de/artikel/polizei-warnt-vor-betruegern-und-dieben-2826820",
+        "source": "Antenne AC",
+        "published_at": "2026-12-07T15:12:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Amtliche Warnung vor Glätte",
-        "summary": "Es besteht Glättegefahr. Fahrweise anpassen.",
+        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
         "source": "Deutscher Wetterdienst",
         "published_at": "2026-12-07T12:54:00+01:00",
