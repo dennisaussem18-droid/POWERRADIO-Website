@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T12:09:44+01:00",
+  "updated_at": "2026-12-08T13:08:59+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -264,6 +264,22 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "STAWAG erhöht Wasserpreise ab Januar",
+        "summary": "In Aachen wird Trinkwasser teurer. Die STAWAG erhöht ihre Wasserpreise zum 1. Januar 2027.",
+        "url": "https://www.antenneac.de/artikel/stawag-wasserpreis-steigt-ab-januar-2827438",
+        "source": "Antenne AC",
+        "published_at": "2026-12-08T10:52:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Aachener Kioske dürfen wieder sonntags öffnen",
+        "summary": "Kioske in Aachen dürfen wieder offiziell sonntags öffnen. Die Stadt hat die Betreiber über die je nach Standort unterschiedlichen zulässigen Öffnungszeiten informiert.",
+        "url": "https://www.antenneac.de/artikel/kioske-duerfen-wieder-sonntags-oeffnen-2827191",
+        "source": "Antenne AC",
+        "published_at": "2026-12-08T06:53:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei warnt vor Betrug und Trickdiebstahl in der StädteRegion",
         "summary": "Nach mehreren Fällen in Stolberg, Eschweiler und Herzogenrath warnt die Polizei vor Personen, die sich als Polizeibeamte, Pflegekräfte oder Mitarbeiter von Versorgungsunternehmen ausgeben. Die Kriminalpolizei ermittelt.",
