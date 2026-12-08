@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T01:48:50+01:00",
+  "updated_at": "2026-12-08T03:10:49+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -54,6 +54,30 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Stadt warnt vor falschen Spendensammlern; VdK spendet 1.300 Euro",
+        "summary": "Der VdK unterstützt den Dürener Inklusionsbeirat mit 1.300 Euro. Zugleich warnt die Stadt vor einer nicht autorisierten Spendensammlung in Birkesdorf und rät, im Zweifel bei der Verwaltung nachzufragen.",
+        "url": "https://dn-news.de/dueren/2026/12/07/vdk-unterstuetzt-die-arbeit-des-duerener-inklusionsbeirates-mit-1-300-euro/",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-07T16:27:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Weihnachtsmarkt sammelt für Suppenküche und Kinderheim",
+        "summary": "Beim Benefiztag am 5. Dezember traten Musiker ohne Gage auf. Die Erlöse gehen zu gleichen Teilen an die Dürener Suppenküche und das Kinderheim St. Josef.",
+        "url": "https://dn-news.de/dueren/2026/12/07/grosser-spendentag-auf-dem-duerener-weihnachtsmarkt-musik-nikolaeuse-auf-vespas-und-viel-herz-fuer-den-guten-zweck/",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-07T14:46:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Dürener Schüler entwickeln Dünger aus Kaffeesatz",
+        "summary": "Drei Schüler des Gymnasiums am Wirteltor erreichten mit ihrem Düngerkonzept im Juni den zweiten Platz im Bundesfinale von business@school. Nun tauschten sie sich mit der städtischen Wirtschaftsförderung über Gründungsförderung aus.",
+        "url": "https://dn-news.de/dueren/2026/12/07/vom-kaffeesatz-zur-geschaeftsidee-duerener-schueler-zeigen-wie-gruendergeist-entsteht/",
+        "source": "WIN.DN / DN-News",
+        "published_at": "2026-12-07T14:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Glätte",
         "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
@@ -190,22 +214,6 @@
         "url": "https://www.dueren-magazin.de/22432-dueren-neue-liniennummern-fuer-die-rurtalbahn-aus-rb-21-nord-und-rb-21-sued-werden-rb-21-und-rb-23",
         "source": "Düren-Magazin / Rurtalbahn GmbH",
         "published_at": "2026-12-03T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Neuer Mietspiegel für Düren ab Januar 2027",
-        "summary": "Die Fortschreibung des Mietspiegels ergibt einen durchschnittlichen Anstieg der erfassten Mieten um 3,9 Prozent. Der Median steigt um 4,9 Prozent. Die neuen Unterlagen und ein aktualisierter Mietspiegelrechner sollen im Januar 2027 vorliegen.",
-        "url": "https://dn-news.de/dueren/2026/12/02/neuer-mietspiegel-fuer-dueren-so-stark-steigen-die-mieten/",
-        "source": "DN-News",
-        "published_at": "2026-12-02T19:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Wohnhausbrand in Birkesdorf",
-        "summary": "Ein Brand in der Kopernikusstraße am 1. Dezember beschädigte ein Wohnhaus so stark, dass es derzeit nicht bewohnbar ist. Niemand wurde verletzt. Die Polizei untersucht die Ursache.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402193",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-02T12:05:00+01:00",
         "priority": "normal"
       }
     ],
