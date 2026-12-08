@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T03:10:49+01:00",
+  "updated_at": "2026-12-08T04:52:17+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -332,6 +332,14 @@
         "url": "https://www.antenneac.de/artikel/polizei-warnt-vor-betruegern-und-dieben-2826820",
         "source": "Antenne AC",
         "published_at": "2026-12-07T15:12:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Versuchter Fahrradraub in Baesweiler – Polizei sucht Zeugen",
+        "summary": "Im Carl-Alexander-Park wurde ein 23-jähriger Radfahrer am Freitag von drei Unbekannten vom Fahrrad gestoßen und leicht verletzt. Die Täter flüchteten ohne das Fahrrad. Die Polizei Aachen bittet um Hinweise.",
+        "url": "https://www.antenneac.de/artikel/baesweiler-versuchter-raub-2826689",
+        "source": "Antenne AC",
+        "published_at": "2026-12-07T14:07:00+01:00",
         "priority": "normal"
       },
       {
