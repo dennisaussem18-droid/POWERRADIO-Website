@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T04:52:17+01:00",
+  "updated_at": "2026-12-08T07:53:01+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -10,15 +10,6 @@
         "published_at": "2026-12-07T12:54:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-08T10:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T07:00:00+01:00"
       },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
@@ -42,14 +33,6 @@
         "url": "https://www.news.de/lokales/860233234/blaulicht-news-polizei-einsatz-langerwehe-01-12-26-verkehrsunfall-in-langerwehe-heute/1/",
         "source": "news.de / Polizei Düren",
         "published_at": "2026-12-01T10:43:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Generationentag in der Kreisverwaltung",
-        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
-        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T07:44:00+01:00",
         "priority": "normal"
       }
     ],
@@ -86,15 +69,6 @@
         "published_at": "2026-12-07T12:54:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-08T10:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T07:00:00+01:00"
       },
       {
         "title": "Polizei sucht Zeugen nach Unfall mit Lieferfahrzeug",
@@ -228,15 +202,6 @@
         "expires_at": "2026-12-08T10:00:00+01:00"
       },
       {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Der DWD warnt ab heute 16:00 Uhr bis Dienstag 07:00 Uhr. Leichter Frost um minus ein Grad.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T07:00:00+01:00"
-      },
-      {
         "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
         "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6405117",
@@ -315,14 +280,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T13:23:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Generationentag in der Kreisverwaltung",
-        "summary": "Am 2. Dezember beginnt um 12:30 Uhr der Generationentag des Kreises Düren. Bürger und Fachkräfte diskutieren über gesellschaftlichen Zusammenhalt und Teilhabe. Eine Anmeldung ist erwünscht.",
-        "url": "https://www.radiorur.de/artikel/generationentag-in-der-kreisverwaltung-2821001",
-        "source": "Radio Rur",
-        "published_at": "2026-12-01T07:44:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -360,13 +317,12 @@
         "priority": "normal"
       },
       {
-        "title": "Amtliche Warnung vor Frost",
-        "summary": "Leichter Frost um minus ein Grad.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:32:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T07:00:00+01:00"
+        "title": "Polizei ermittelt Tatverdächtige nach Tankstellenüberfällen",
+        "summary": "Die Polizei Aachen hat mehrere Jugendliche als Tatverdächtige nach einem Überfall in Alsdorf identifiziert. Beweismittel deuten auf einen Zusammenhang mit einem früheren Überfall in Baesweiler hin. Die Ermittlungen dauern an.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6405092",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-07T11:50:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Alemannia Aachen gewinnt 5:1 gegen Havelse",
