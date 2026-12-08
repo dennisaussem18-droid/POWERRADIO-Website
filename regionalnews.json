@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T17:34:44+01:00",
+  "updated_at": "2026-12-08T23:50:04+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -26,6 +26,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6405829",
         "source": "Polizei Düren",
         "published_at": "2026-12-08T10:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Berufungsverfahren wegen Diebstählen in Düren",
+        "summary": "Am Landgericht Aachen stehen seit Dienstag zwei Berufungsverfahren wegen Diebstählen in Düren an. Es geht um einen mutmaßlichen Einbruch in einen Getränkemarkt und einen Ladendiebstahl in einem Supermarkt. Beide Fälle wurden bereits am Amtsgericht verhandelt.",
+        "url": "https://www.radiorur.de/artikel/zwei-prozesse-wegen-diebstahls-in-dueren-2827176",
+        "source": "Radio Rur",
+        "published_at": "2026-12-08T06:42:00+01:00",
         "priority": "normal"
       },
       {
@@ -162,14 +170,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/46-einrichtungen-und-vereine-erhalten-insgesamt-46000-euro",
         "source": "Stadt Düren",
         "published_at": "2026-12-03T07:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Neue Liniennummern bei der Rurtalbahn ab 13. Dezember",
-        "summary": "Zum Fahrplanwechsel wird die bisherige RB 21 Süd zwischen Düren und Heimbach zur RB 23. Die Verbindung über Jülich nach Linnich behält die Nummer RB 21. Der neue Verkehrsvertrag sichert den Betrieb zunächst bis 2037.",
-        "url": "https://www.dueren-magazin.de/22432-dueren-neue-liniennummern-fuer-die-rurtalbahn-aus-rb-21-nord-und-rb-21-sued-werden-rb-21-und-rb-23",
-        "source": "Düren-Magazin / Rurtalbahn GmbH",
-        "published_at": "2026-12-03T00:00:00+01:00",
         "priority": "normal"
       }
     ],
