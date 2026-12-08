@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-08T07:53:01+01:00",
+  "updated_at": "2026-12-08T10:06:24+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T10:00:00+01:00"
-      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -60,15 +51,6 @@
         "source": "WIN.DN / DN-News",
         "published_at": "2026-12-07T14:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T10:00:00+01:00"
       },
       {
         "title": "Polizei sucht Zeugen nach Unfall mit Lieferfahrzeug",
@@ -193,15 +175,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T10:00:00+01:00"
-      },
-      {
         "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
         "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6405117",
@@ -298,15 +271,6 @@
         "source": "Antenne AC",
         "published_at": "2026-12-07T14:07:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Glätte",
-        "summary": "Bis Dienstag, 8. Dezember, 10 Uhr besteht Glättegefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-07T12:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-08T10:00:00+01:00"
       },
       {
         "title": "Busfahrt zwischen Baesweiler und Aachen wird günstiger",
@@ -426,22 +390,6 @@
         "url": "https://www.radiorur.de/artikel/prozessauftakt-in-aachen-um-31-straftaten-2821494",
         "source": "Radio Rur",
         "published_at": "2026-12-01T13:31:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor Taschendieben auf Weihnachtsmärkten",
-        "summary": "Die Polizei Aachen weist darauf hin, dass Taschendiebe das Gedränge auf Weihnachtsmärkten ausnutzen. Besucher sollten ihre Wertsachen besonders im Blick behalten.",
-        "url": "https://www.antenneac.de/artikel/volle-gassen-leichte-beute-polizei-aachen-warnt-vor-2821199",
-        "source": "Polizei Aachen / Antenne AC",
-        "published_at": "2026-12-01T10:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alemannia Aachen trifft im Mittelrheinpokal auf Elsdorf",
-        "summary": "Im Viertelfinale muss Alemannia Aachen beim Landesligisten SC 08 Elsdorf antreten. Die Viertelfinalspiele sind für den 16. bis 18. Februar 2027 vorgesehen.",
-        "url": "https://www.antenneac.de/artikel/alemannia-muss-nach-elsdorf-vichttal-empfaengt-fortuna-koeln-2821040",
-        "source": "Antenne AC",
-        "published_at": "2026-12-01T08:35:00+01:00",
         "priority": "normal"
       }
     ]
