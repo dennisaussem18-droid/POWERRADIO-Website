@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08T10:06:24+01:00",
+  "updated_at": "2026-12-08T12:09:44+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -17,17 +17,25 @@
         "source": "Radio Rur",
         "published_at": "2026-12-01T13:23:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Verkehrsunfall auf der Jüngersdorfer Straße",
-        "summary": "Beim Verlassen eines Supermarktparkplatzes kollidierten am Montag zwei Autos. Eine 37-jährige Frau wurde leicht verletzt. Die Polizei schätzt den Sachschaden auf rund 5.500 Euro.",
-        "url": "https://www.news.de/lokales/860233234/blaulicht-news-polizei-einsatz-langerwehe-01-12-26-verkehrsunfall-in-langerwehe-heute/1/",
-        "source": "news.de / Polizei Düren",
-        "published_at": "2026-12-01T10:43:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei sucht Zeugen nach Angriff vor der Stadtbücherei",
+        "summary": "Zwei Unbekannte schlugen am Montag vor der Dürener Stadtbücherei auf einen 23-Jährigen ein. Er wurde leicht verletzt ins Krankenhaus gebracht. Die Polizei ermittelt und bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6405830",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-08T10:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Seniorin in der Wernersstraße beraubt",
+        "summary": "Ein Unbekannter entriss am Montag einer 75-Jährigen ihren Rucksack. Die Frau blieb unverletzt. Der Rucksack wurde ohne Wertgegenstände gefunden. Die Kriminalpolizei sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6405829",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-08T10:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Stadt warnt vor falschen Spendensammlern; VdK spendet 1.300 Euro",
         "summary": "Der VdK unterstützt den Dürener Inklusionsbeirat mit 1.300 Euro. Zugleich warnt die Stadt vor einer nicht autorisierten Spendensammlung in Birkesdorf und rät, im Zweifel bei der Verwaltung nachzufragen.",
