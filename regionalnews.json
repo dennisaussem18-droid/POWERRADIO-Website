@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T16:41:31+01:00",
+  "updated_at": "2026-12-09T17:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -281,6 +281,14 @@
         "priority": "normal"
       },
       {
+        "title": "Zwei neue Haltepunkte für die Euregiobahn in Alsdorf",
+        "summary": "Zum Fahrplanwechsel am 13. Dezember hält die RB 20 erstmals in Alsdorf-Business Park und Alsdorf-Mariagrube. Die StädteRegion Aachen hat die beiden neuen Haltepunkte am Dienstag eröffnet.",
+        "url": "https://www.antenneac.de/artikel/neue-haltepunkte-fuer-euregiobahn-2828383",
+        "source": "Antenne AC",
+        "published_at": "2026-12-09T08:54:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Mehrere Einbrüche im Aachener Kurhaus",
         "summary": "Unbekannte drangen zwischen dem 4. und 6. Dezember in Küchenräume ein. Lebensmittel und eine Küchenmaschine fehlen. Die Kriminalpolizei ermittelt.",
         "url": "https://www.antenneac.de/artikel/mehrere-einbrueche-im-aachener-kurhaus-2828374",
@@ -406,14 +414,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6403472",
         "source": "Polizei Aachen",
         "published_at": "2026-12-03T19:07:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bundespolizei vollstreckt Untersuchungshaftbefehl",
-        "summary": "Bei einer Kontrolle auf der A4 nach der Einreise aus den Niederlanden nahm die Bundespolizei einen 34-Jährigen aufgrund eines Untersuchungshaftbefehls wegen Wohnungseinbruchdiebstahls fest.",
-        "url": "https://www.presseportal.de/blaulicht/pm/70116/6402727",
-        "source": "Bundespolizei",
-        "published_at": "2026-12-03T08:52:00+01:00",
         "priority": "normal"
       }
     ]
