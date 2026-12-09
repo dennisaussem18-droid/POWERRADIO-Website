@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T20:41:30+01:00",
+  "updated_at": "2026-12-09T22:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,13 +12,12 @@
         "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
-        "title": "Amtliche Nebelwarnung bis 22 Uhr",
-        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
-        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T17:31:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-09T22:00:00+01:00"
+        "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
+        "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
+        "source": "Radio Rur",
+        "published_at": "2026-12-09T10:49:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Europaschule beteiligt sich an Klimaschutz-Pflanzaktion",
@@ -56,13 +55,12 @@
         "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
-        "title": "Amtliche Nebelwarnung bis 22 Uhr",
-        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
-        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T17:31:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-09T22:00:00+01:00"
+        "title": "Kreis Düren zeichnet Ehrenamtliche und Waldbrandhelfer aus",
+        "summary": "Der Kreis hat in Düren zehn Ehrenpreise für soziales Engagement vergeben. Helfer beim Waldbrand im Hürtgenwald erhielten einen Sonderpreis.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
+        "source": "Radio Rur",
+        "published_at": "2026-12-09T10:49:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Einbruch in Kaufhaus in der Wirtelstraße",
@@ -220,15 +218,6 @@
         "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
-        "title": "Amtliche Nebelwarnung bis 22 Uhr",
-        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
-        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T17:31:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-09T22:00:00+01:00"
-      },
-      {
         "title": "22.000 Bäume und Sträucher für den Klimaschutz ausgegeben",
         "summary": "Im Brückenkopf-Park wurden am 5. Dezember Pflanzen an Bürger aus dem Kreisgebiet verteilt. Mehr als 1.200 Anträge gingen für die Klimaschutzaktion ein.",
         "url": "https://dueren-magazin.de/22447-kreis-dueren-22-000-baeume-und-straeucher-fuer-den-klimaschutz-ausgegeben",
@@ -302,15 +291,6 @@
         "published_at": "2026-12-09T18:54:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-10T22:00:00+01:00"
-      },
-      {
-        "title": "Amtliche Nebelwarnung bis 22 Uhr",
-        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
-        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T17:31:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-09T22:00:00+01:00"
       },
       {
         "title": "Alemannia Aachen erhält neuen Rasen für Trainingsplatz",
