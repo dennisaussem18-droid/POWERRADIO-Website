@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-09T17:41:32+01:00",
+  "updated_at": "2026-12-09T19:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Nebelwarnung bis 22 Uhr",
+        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
+        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T17:31:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-09T22:00:00+01:00"
+      },
       {
         "title": "Europaschule beteiligt sich an Klimaschutz-Pflanzaktion",
         "summary": "Die Europaschule Langerwehe erhielt Pflanzen für ihren Schulgarten. Die Pflanz-AG will sie gemeinsam mit Schülerinnen und Schülern einsetzen.",
@@ -28,6 +37,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Nebelwarnung bis 22 Uhr",
+        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
+        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T17:31:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-09T22:00:00+01:00"
+      },
       {
         "title": "Einbruch in Kaufhaus in der Wirtelstraße",
         "summary": "Unbekannte stahlen am Dienstag Parfüm aus einem Dürener Kaufhaus. Die Kriminalpolizei ermittelt und bittet Zeugen um Hinweise.",
@@ -179,17 +197,18 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Autofahrerin bei Unfall auf der L13 leicht verletzt",
-        "summary": "Am Donnerstag kollidierten nahe der Monschauer Landstraße ein Auto und eine Sattelzugmaschine. Eine Autofahrerin wurde leicht verletzt. Der Sachschaden beträgt rund 5.500 Euro.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403796",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-04T10:50:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Nebelwarnung bis 22 Uhr",
+        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
+        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T17:31:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-09T22:00:00+01:00"
+      },
       {
         "title": "22.000 Bäume und Sträucher für den Klimaschutz ausgegeben",
         "summary": "Im Brückenkopf-Park wurden am 5. Dezember Pflanzen an Bürger aus dem Kreisgebiet verteilt. Mehr als 1.200 Anträge gingen für die Klimaschutzaktion ein.",
@@ -256,6 +275,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Nebelwarnung bis 22 Uhr",
+        "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
+        "url": "https://www.tixio.de/1387518-warnung-vor-nebel-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T17:31:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-09T22:00:00+01:00"
+      },
       {
         "title": "Alemannia Aachen erhält neuen Rasen für Trainingsplatz",
         "summary": "Der Trainingsplatz Athen erhält vom 10. bis 14. Dezember einen neuen Rasen. Der erst im August verlegte Belag hat nicht ausreichend Wurzeln gebildet und erhöht das Verletzungsrisiko für die Spieler.",
@@ -406,14 +434,6 @@
         "url": "https://www.antenneac.de/artikel/unfall-auf-der-a44-stau-zwischen-aachen-brand-und-dem-kreuz-2824072",
         "source": "Antenne AC",
         "published_at": "2026-12-04T06:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Fußgänger bei Busunfall in Aachen schwer verletzt",
-        "summary": "Auf der Jülicher Straße wurde am Donnerstag ein 34-jähriger Fußgänger von einem Linienbus erfasst und schwer verletzt. Laut Polizei besteht keine Lebensgefahr mehr. Die zeitweiligen Straßensperrungen wurden gegen 18:40 Uhr aufgehoben.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6403472",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-03T19:07:00+01:00",
         "priority": "normal"
       }
     ]
