@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T22:41:32+01:00",
+  "updated_at": "2026-12-10T00:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -218,6 +218,14 @@
         "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
+        "title": "Ehrenamtlicher Einkaufsdienst unterstützt Menschen in Jülich",
+        "summary": "Der Seniorenbeirat bietet Menschen, die nicht selbst einkaufen können, Hilfe bei Besorgungen und der Ausleihe von Büchereimedien. Das Angebot ist kostenlos; gegebenenfalls fallen Fahrtkosten an.",
+        "url": "https://www.radiorur.de/artikel/ehrenamtlicher-einkaufsdienst-in-juelich-2828711",
+        "source": "Radio Rur",
+        "published_at": "2026-12-09T13:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "22.000 Bäume und Sträucher für den Klimaschutz ausgegeben",
         "summary": "Im Brückenkopf-Park wurden am 5. Dezember Pflanzen an Bürger aus dem Kreisgebiet verteilt. Mehr als 1.200 Anträge gingen für die Klimaschutzaktion ein.",
         "url": "https://dueren-magazin.de/22447-kreis-dueren-22-000-baeume-und-straeucher-fuer-den-klimaschutz-ausgegeben",
@@ -272,14 +280,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-03T11:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Neue Liniennummern bei der Rurtalbahn ab 13. Dezember",
-        "summary": "Zum Fahrplanwechsel wird die bisherige RB 21 Süd zwischen Düren und Heimbach zur RB 23. Die Verbindung über Jülich nach Linnich behält die Nummer RB 21. Der neue Verkehrsvertrag sichert den Betrieb zunächst bis 2037.",
-        "url": "https://www.dueren-magazin.de/22432-dueren-neue-liniennummern-fuer-die-rurtalbahn-aus-rb-21-nord-und-rb-21-sued-werden-rb-21-und-rb-23",
-        "source": "Düren-Magazin / Rurtalbahn GmbH",
-        "published_at": "2026-12-03T00:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -291,6 +291,14 @@
         "published_at": "2026-12-09T18:54:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-10T22:00:00+01:00"
+      },
+      {
+        "title": "RWTH erhält rund 22 Millionen Euro für KI-Robotik",
+        "summary": "Das Land Nordrhein-Westfalen fördert die Entwicklung lernfähiger Roboter an der RWTH. Im Projekt KIRO.NRW arbeiten sechs Hochschulen und zwei Fraunhofer-Institute zusammen.",
+        "url": "https://www.antenneac.de/artikel/ki-roboter-22-millionen-fuer-rwth-2828710",
+        "source": "Antenne AC",
+        "published_at": "2026-12-09T13:19:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Alemannia Aachen erhält neuen Rasen für Trainingsplatz",
