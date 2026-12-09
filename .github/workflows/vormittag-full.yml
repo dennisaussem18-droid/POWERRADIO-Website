@@ -95,7 +95,7 @@ jobs:
                   return 'darksideofthemoon' in norm(album)
               return True
           def valid(x):
-              return recording_version_verified(x) and not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann')) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
+              return recording_version_verified(x) and not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann','karneval','fasching','fastnacht')) and x['id'] not in {14243294,15341324} and key(x)!=(norm('Nina Chuba'),norm('Wildberry Lillet')) and not re.search(r'karneval der stars',str(x.get('album','')),re.I) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
           all_lists=list(records(api(base+'/playlists')))
           names={x['id']:x['title'] for x in all_lists if isinstance(x.get('id'),int) and x.get('title')}
           owned={556384}|{pid for pid,name in names.items() if name.startswith('POWER RADIO – Der Vormittag ')}
@@ -333,20 +333,23 @@ jobs:
               rng.shuffle(old_pool)
               rng.shuffle(new_pool)
               counts=[]
+              lower, upper = (3, 6) if slot_hours==2 else (5, 9)
+              preferred = 4 if slot_hours==2 else 6
               for count in range(minimum_count,maximum_count+1):
-                  keep=min(round(count*.60),len(old))
-                  new=count-keep
-                  oc,nc=keep-reserved_old,new-reserved_new
-                  if keep/count>=.55 and 0<=oc<=len(old_pool) and 0<=nc<=len(new_pool):
-                      counts.append((count,keep,new,oc,nc))
+                  for new in range(lower,upper+1):
+                      keep=count-new
+                      oc,nc=keep-reserved_old,new-reserved_new
+                      if keep/count>=.75 and 0<=oc<=len(old_pool) and 0<=nc<=len(new_pool):
+                          counts.append((count,keep,new,oc,nc))
               if not counts:
                   return None
               def score(candidate):
                   total,chosen,keep,new=candidate
-                  ratio_error=abs(keep/len(chosen)-.60)
-                  if retention_goal is None:
-                      return total,-ratio_error
-                  return total,-abs(keep-retention_goal),-ratio_error
+                  count_error=abs(new-preferred)
+                  keep_error=abs(keep-retention_goal) if retention_goal is not None else 0
+                  near_window=total>=limit-29
+                  # Aim for a small refresh as soon as the runtime is close enough.
+                  return near_window, (0 if near_window else total), -count_error, -keep_error, total
               old_bits,old_history=count_sums(old_pool,max(x[3] for x in counts),cap)
               new_bits,new_history=count_sums(new_pool,max(x[4] for x in counts),cap)
               reserved_old_seconds=sum(x['duration'] for x in required if x['id'] in old_ids)
@@ -369,14 +372,14 @@ jobs:
           rng=random.Random(day)
           minimum_count=len(mods)
           maximum_count=34 if slot_hours==2 else 68
-          # With equal-length editions, also keep the retained count near 60% of yesterday.
+          # With equal-length editions, retain almost all of the previous music.
           reference_duration=prior.get('duration',0)
           reference_song_count=prior_song_count
           if isinstance(previous_snapshot.get('song_count'),int):
               reference_song_count=previous_snapshot['song_count']
               reference_duration=previous_snapshot.get('duration_seconds',reference_duration)
           same_window=abs(reference_duration-window_seconds)<=120
-          retention_goal=min(round(reference_song_count*.60),len(old)) if same_window else None
+          retention_goal=min(max(0,reference_song_count-(4 if slot_hours==2 else 6)),len(old)) if same_window else None
           best=fit_music(old,fresh,required_fresh_tracks,rng,minimum_count,maximum_count,target-1,retention_goal)
           assert best is not None and target-120<=best[0]<target, 'Cannot fill broadcast window safely'
           seconds,chosen,kept,new=best
