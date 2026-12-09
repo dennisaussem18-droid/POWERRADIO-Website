@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-09T09:41:31+01:00",
+  "updated_at": "2026-12-09T11:41:32+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
-        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
-        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD via Tixio / Meteozentrale",
-        "published_at": "2026-12-08T12:52:00+01:00",
-        "priority": "breaking",
-        "expires_at": "2026-12-09T11:00:00+01:00"
-      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -21,15 +12,6 @@
       }
     ],
     "Düren": [
-      {
-        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
-        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
-        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD via Tixio / Meteozentrale",
-        "published_at": "2026-12-08T12:52:00+01:00",
-        "priority": "breaking",
-        "expires_at": "2026-12-09T11:00:00+01:00"
-      },
       {
         "title": "Polizei sucht Zeugen nach Angriff vor der Stadtbücherei",
         "summary": "Zwei Unbekannte schlugen am Montag vor der Dürener Stadtbücherei auf einen 23-Jährigen ein. Er wurde leicht verletzt ins Krankenhaus gebracht. Die Polizei ermittelt und bittet um Hinweise.",
@@ -185,15 +167,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
-        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
-        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD via Tixio / Meteozentrale",
-        "published_at": "2026-12-08T12:52:00+01:00",
-        "priority": "breaking",
-        "expires_at": "2026-12-09T11:00:00+01:00"
-      },
-      {
         "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
         "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6405117",
@@ -248,17 +221,33 @@
         "source": "Düren-Magazin / Rurtalbahn GmbH",
         "published_at": "2026-12-03T00:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "600.000 Euro für Ökosystemverbund Hambach",
-        "summary": "Bund und Land fördern die Vernetzung von Wäldern, Gewässern und weiteren Lebensräumen im Tagebauumfeld mit rund 600.000 Euro. Die Planungen beginnen 2027 unter Beteiligung von Jülich und weiteren Anrainerkommunen.",
-        "url": "https://www.juelich.de/aktuelles?news=F_oe_rderbescheid_f_ue_r_den_Oe_kosystemverbund_Hambach",
-        "source": "Stadt Jülich / Neuland Hambach",
-        "published_at": "2026-12-02T10:05:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Zwei Verletzte bei Unfall in Eschweiler",
+        "summary": "Auf der Talstraße kollidierten am Dienstag zwei Autos. Zwei Menschen wurden leicht verletzt. Ein Drogenvortest beim mutmaßlichen Verursacher fiel positiv aus; die Polizei stellte seinen Führerschein sicher.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6406698",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-09T10:48:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Unfallflucht auf der Vaalser Straße",
+        "summary": "Am Sonntagabend beschädigte ein Kleinwagen drei geparkte Autos. Die Polizei sucht einen schwarzen Opel Corsa und bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6406686",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-09T10:38:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Mehrere Einbrüche im Aachener Kurhaus",
+        "summary": "Unbekannte drangen zwischen dem 4. und 6. Dezember in Küchenräume ein. Lebensmittel und eine Küchenmaschine fehlen. Die Kriminalpolizei ermittelt.",
+        "url": "https://www.antenneac.de/artikel/mehrere-einbrueche-im-aachener-kurhaus-2828374",
+        "source": "Antenne AC",
+        "published_at": "2026-12-09T08:46:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "34 Container in Eschweiler aufgebrochen",
         "summary": "Auf einem Garagenhof an der Kölner Straße wurden zwischen Freitag und Montag 34 Container aufgebrochen. Unter anderem fehlen Werkzeuge und Elektrogeräte. Die Polizei sucht Zeugen.",
@@ -266,15 +255,6 @@
         "source": "Polizei Aachen",
         "published_at": "2026-12-08T12:59:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
-        "summary": "Für die StädteRegion Aachen gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
-        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD via Tixio / Meteozentrale",
-        "published_at": "2026-12-08T12:52:00+01:00",
-        "priority": "breaking",
-        "expires_at": "2026-12-09T11:00:00+01:00"
       },
       {
         "title": "STAWAG erhöht Wasserpreise ab Januar",
