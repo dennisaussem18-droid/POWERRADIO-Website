@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-08T15:34:36.676064+00:00",
+  "updated_at": "2026-12-09T01:53:13.774498+00:00",
   "regions": {
     "Langerwehe": [
       {
         "title": "Nach Unfall: A4 Richtung Aachen wieder freigegeben - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQNTJKNUdXNXFSalFBcjAyeERaZmZjcnZPc0ZJWldUalVRSklYVndVcFpqTXJfSFpRU092VGpES0hTUGVST1hVYUtiX0xGelpmeUF2enNoS0NhQ09vVGE0bDZLNVhhR2NwSXV6RXJqa0JvY1JzNWl2cGlaRGMwbnpHMUQ1SEoydjJ2Qkl1em4wZEE3d3dRNVpRbkVtTVE3SGJVUmFYU2FyNVJSb1l4SW94ZnlNRDlJaFZ1NUdsUVh5N1JjZHVJT0E5Yg?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-07T19:16:00+00:00"
+        "published_at": "2026-12-07T11:16:00+00:00"
       },
       {
         "title": "Romantische Weihnachtsmärkte in NRW Diese 6 Burgen und Schlösser leuchten am 2. Advent - Ruhr Nachrichten",
@@ -59,16 +59,16 @@
         "published_at": "2026-12-07T12:08:00+00:00"
       },
       {
-        "title": "Brisante Details zu mutmaßlichem Mord-Komplott unter Schülern kommen ans Licht - T-Online",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPeFYzaXRmbUV2b2tMaFhGQTdyb2FVTEt2YTY0R2s3dnZab1c1TklZYXBac211VU1PUkUybXU5WFdXYlQ1RjMwOWx4WkpVT05ZRTNNekNpTEk2ZGJxQ0Riams4YXNPLVdFeHFWSWF3Q3VuaWlJY3hnTHBCQ1FoTkczaUhoVUJjYjJxSWpjd04tOUFENjlwOV9zQllxTjFKYUlmRW11ZmNHWjN4eWEzS2dERk0zZjJSb2VFSVYxUVNva29wX2NLMzJEZWVia1pnT2piZHBPdks3QVQ2RVdRekZoc2NUNFB0djg?oc=5",
-        "source": "T-Online",
-        "published_at": "2026-12-01T17:07:28+00:00"
-      },
-      {
         "title": "Grausamer Klassenchat: Ermittler: Neunjährige in Düren verfolgten keine ernste Mordabsicht - n-tv.de",
         "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb2RIamhtWE0xVWlGb3RkZy1mY1dYTWhOVlBkUV9UQThneGdOd2F5THBJc1lkSWtpbVNvM19RYkJXeURkWnJlVkpwVWRrOVhGMlJ0U1ItWlNGbkw2b2pJMkJZem1adVh0Qm5Lal9DZGxNaWh6T2R6NDlQNzhqUHd6eVZvXzJ2dEMyckZxUWhEU3JxR053TlMzVkJ6TEhERHV4S0VEdDJLWmVZdGZON3Z1dGdyWQ?oc=5",
         "source": "n-tv.de",
         "published_at": "2026-12-07T14:25:37+00:00"
+      },
+      {
+        "title": "Wetter in Düren: Vorhersage und Regenradar - Hit Radio FFH",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5kVml4M01zVXZvTGhhRG1rR3VEdWctcDRjSkVkNEppWFJqYm9LTUFaZFR4bk9FSnVuY1hubTg2dHM5LUdLcVpEQXg5TEtlMXVEbmdyRHFXc25DRmNuVFE?oc=5",
+        "source": "Hit Radio FFH",
+        "published_at": "2026-12-08T22:20:42+00:00"
       },
       {
         "title": "Düren erhöht Gebühren: Sargbestattungen und Müllabfuhr werden deutlich teurer - Aachener Zeitung",
@@ -79,22 +79,16 @@
     ],
     "Jülich": [
       {
+        "title": "Jülich ist mehr als ein Wohnort - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EXy1VdWJmU0lFNl9pZGpPWDJqU0xlMjlOVFFPOVU3VkZsampiREFUcTV6ZlVFem1DUGVfZzlxR3VRYlJOX0pHd0tuZllJc29PaUFtUUI4ZEc4U2pIdFlFWFhndFc0TUVmcnhBU0ZaVEZxMklZbGc?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-06T10:00:20+00:00"
+      },
+      {
         "title": "Stadtwerke Jülich spenden 2.500 Euro an die Tafel - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaTJrM21rSlowU1RkZDlEc0QzZ2Vld2JwTGwxZzNjdU9kdW8wekw0Sno1UFR2aFI5U0l5ZnNjLVh0dUZsTXdreUFSTHBsWjl0R0E5dk1PblVRUERfaVlmSmxXZDF6V3Fpc1ZWcHdhQW44NnI0SUhfZWJoVC05dnFTRlk4UjRIbFloS1VheUxFNmVwN1k?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-08T09:41:00+00:00"
-      },
-      {
-        "title": "Neuer „Look“ und neue Nummer für die Bahn - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPMnRxNUlRcjJmQUZaRWJKZE5WOTBPdVNBbnRPaWdlZ1dqLWlES0xCVDk4YjJNdk8zS2E3WWJjQW1fNFdvcFU5R3NfWEVYNmVDS0JHTzN6Z2tJS2NnZjEyMGFwT2pVZkh4NXhfN25SUTY2Q3M0Y015eDVPRTNrRjZUcTlmTkhTOVJ2NmNXdGI2RnpSM3ZJa1MtMmR3?oc=5",
-        "source": "HERZOG Kultur",
-        "published_at": "2026-12-08T14:02:58+00:00"
-      },
-      {
-        "title": "Reifenschaden bremst Castortransport aus: 36. Castor kommt noch nicht nach Ahaus - Münsterland Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOUTJVRTVUdWVUVGdLMVhZUGVsUWpwX015aU9LY3RvSjdlMlR4cF9iZW9xQkJpQWRjWHIxZmMzV1pQakJtUnA5c2t3QnZyb3JRT0FpMURzVTVWTFJNUERrYlRGQ1dOWW9ybDJsa1VwQXpvY19ZcU8wbUExOVJsLVBfazRMcmNRblM3MHFhNzBvbFVldTc0SUxCdXJpWm9rYmtHVVhlYklRUkk4QTJWUnd0UWlSc2k4Mk1HeVZ6cEZGVkNNaHc2UlE?oc=5",
-        "source": "Münsterland Zeitung",
-        "published_at": "2026-12-04T15:40:00+00:00"
       },
       {
         "title": "Nürnberger Amtschef freigestellt: „Nicht länger hinnehmbar“ - wie gehts mit Jülich weiter? - NN.de",
@@ -109,10 +103,16 @@
         "published_at": "2026-12-02T08:56:00+00:00"
       },
       {
-        "title": "dueren-magazin.de - Jülich: Mit dem E-Scooter gestürzt und schwer verletzt - dueren-magazin.de",
-        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNU1NIdW9EQWw1NFoxNE81SVhQcmxRYjlyMXFsdWZKc09LMHV1cDVyNFc0aDdNeDFabDVSbGFjX2tZNTRlS3FjLXZ5c3ZselV1X3lfNGZ1Z3ppSFk0bDcxOTNkUlZmUnVFblhnbTlJX01uN0l0cTdTZDBadkRfSDVzM1VaT0ZaeVhGcDlGNTE5YldHV3BidFHSAZsBQVVfeXFMTTBCN1RPMkM3aEVOTTdiRnRoczY2ZTVyNUZSNThEM05lUFFNY09MSVU4RnhWaGxvQ3h0aXJabmRyZGQwTTByNE5IaGs3bFZiczdPQnNlV1Bwc0hQQ0RwTGZaeGxfcVoyOGZvTG9Ca2VjTGExVjhhQjhJOTlEeFJuSE1ITWhlMjZJMnVUOWtlclhOMXpwQjgzYXZ6bDQ?oc=5",
-        "source": "dueren-magazin.de",
-        "published_at": "2026-12-07T11:45:59+00:00"
+        "title": "Tischtennis: SV Union Velbert holt Remis in Jülich in zweiter Liga - Super Tipp Online",
+        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdk5fSlJEUHk1cXhMUUI0dkwtNTE2dnZReGgweUtmNzJwMWtyMkFoX2ZOV0dWLV91dDlLekFQdDdBUEIyZ2kwelpSZDQ4ZjRzdEN5eEtWanI2WTg2anNDZ1BfUkhmU1RGZlI5c2M1Ri0wRjBYdnZXSENtcjVmNlhoWWRZeVZiNlIwWVMwUWpSRWZFRGVTaGtaeXQySWxSTURrTzlneTFaRU9LMTd6anM5dlV5d0dXMGVkTzhoQjc3SUE?oc=5",
+        "source": "Super Tipp Online",
+        "published_at": "2026-12-07T09:00:48+00:00"
+      },
+      {
+        "title": "Baumarbeiten in der Promenade - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYzF5NGlvQ2ZZUXdqWnRSSkhDZmpEZjdrY3Q2RFhQMnZqNkp3NEVhY1ZMMEFfanlXOU5YTlllZmVVMlN2MzJUSEswb0VaRXU2ZmduZDhERHZ5RjVjOWZxcGs5bm1XS0N2X1dhNkp0QWRpNG1nWWdnR05WdWhKTkhocWlEU2EwTTVsSWRvVWV5U18zVUdLdG0xMUdQYm9XbnZHcVE?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-08T14:34:14+00:00"
       }
     ],
     "Aachen": [
@@ -141,16 +141,16 @@
         "published_at": "2026-12-07T08:18:00+00:00"
       },
       {
-        "title": "Mark Carney erhält Internationalen Karlspreis 2027 in Aachen - FAZ",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORFp0bHFFb0M4WlVfRlhxaEd2d3RYLVVLRDFEeWp0SUNFeGRsNU42RlN4U01OcDVEeXEtOGp4SWw2QmUwb1ZDUVdCX3FKX2Q3MW11TU9ETm41cDEyWU82Z1J1bUVXUWVEY25ValZ0ekZiVnRkNGVPUGFzcXdyX2lwU2RaMkhkMS15NmdWODNyRlBaMXE2UjN4aVFZX1VyanIyWm14TlNkRXc0U0hDZWxtdm1SY0JZOFItOXhjeXlxdUp0UQ?oc=5",
-        "source": "FAZ",
-        "published_at": "2026-12-05T10:18:19+00:00"
+        "title": "Aachen | Kanadischer Premierminister Carney erhält Karlspreis - Radio Westfalica",
+        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNTjVtV3lXUmN3MndoR3RmSGpyWXJIUUVZRWJISWVkNGhvdlg0SDhrZEp3UFRIQU9HWGlUZm1rZlBHcmxGZWNDVlEzYnMtbG5oWTM4czU4ZGdyc28yVm44N214V3BwZzZoaDhQX1kyUDNGdjdiVFJVd0l4M3dOMndoUUtxTVdYSGxwU3dIMXNHUlJrWGZxY2FkQTNpQURWYnZTaFp2NVBweVNKQmFQR0szdFdNXzlUX0NUaFdwVjA2cGxMS1QycnEtTFNZRk9yM0k?oc=5",
+        "source": "Radio Westfalica",
+        "published_at": "2026-12-05T10:18:00+00:00"
       },
       {
-        "title": "Aachen | Kanadischer Premierminister Carney erhält Karlspreis - Radio Hochstift",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOWGFLYU5CcGJ2WFE5Z0huZ1lXZHZ5cXQtT1RNcWNJYXpraEhuQ2NpeHliRzNITHh1QjlHa1c4N0RXcWhGeWE1M3hLZFRkSHM0a3V5YU5UOFZMOXlLT3hlT05UR0Fsc1JMdWdoOTFZQUxZcURDWmlacTRTbV9HR1h2Z1p0azQyQnNmTm5GWGwtQlBKY3RxUUl0Ni1xemQ0SVZoZHFJZ3doTWlUdnBhWDVDaVpjdTNqSUZoSk83bHR2SkRtZw?oc=5",
-        "source": "Radio Hochstift",
-        "published_at": "2026-12-05T10:18:00+00:00"
+        "title": "Fettdonnerstag 2026: So feiern die jecken Weiber in Aachen - WDR",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOdFVvVUYxSm10T3lVNl9SaVJYNzlyOFMwX0lDVV9Pam0xMHk5TmZwbVVxNTlWSkFwbVdsNGRFdXdDS2JZLU1MNDd5WERLWVEyZEp0ZEFYcmg4dF9VdmFzbmY0VWhCamhCbjFUSThwbm9wemc1blNSblZrVDVqM2ZoOA?oc=5",
+        "source": "WDR",
+        "published_at": "2026-12-02T08:00:00+00:00"
       }
     ]
   }
