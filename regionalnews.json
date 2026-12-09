@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-08T23:50:04+01:00",
+  "updated_at": "2026-12-09T01:43:26+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
+        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
+        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD via Tixio / Meteozentrale",
+        "published_at": "2026-12-08T12:52:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-12-09T11:00:00+01:00"
+      },
       {
         "title": "Dichtungsmittel gelangt in den Wehebach",
         "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
@@ -12,6 +21,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
+        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
+        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD via Tixio / Meteozentrale",
+        "published_at": "2026-12-08T12:52:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-12-09T11:00:00+01:00"
+      },
       {
         "title": "Polizei sucht Zeugen nach Angriff vor der Stadtbücherei",
         "summary": "Zwei Unbekannte schlugen am Montag vor der Dürener Stadtbücherei auf einen 23-Jährigen ein. Er wurde leicht verletzt ins Krankenhaus gebracht. Die Polizei ermittelt und bittet um Hinweise.",
@@ -163,17 +181,18 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-03T11:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Dürener Schatztruhe spendet 46.000 Euro",
-        "summary": "Der Verein Dürener Schatztruhe hat 46 Einrichtungen und Vereinen insgesamt 46.000 Euro aus dem Verkauf gespendeter Kleidung übergeben. Rund 40 Ehrenamtliche unterstützen die Arbeit des Vereins.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/46-einrichtungen-und-vereine-erhalten-insgesamt-46000-euro",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-03T07:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
+        "summary": "Für den Kreis Düren gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
+        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD via Tixio / Meteozentrale",
+        "published_at": "2026-12-08T12:52:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-12-09T11:00:00+01:00"
+      },
       {
         "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
         "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
@@ -255,6 +274,15 @@
         "source": "Polizei Aachen",
         "published_at": "2026-12-08T12:59:00+01:00",
         "priority": "normal"
+      },
+      {
+        "title": "Amtliche Warnung vor markanter Glätte bis 11 Uhr",
+        "summary": "Für die StädteRegion Aachen gilt am Mittwoch bis 11 Uhr eine Warnung vor Glatteis durch gefrierenden Regen. Unnötige Fahrten möglichst vermeiden und mit Verkehrsbehinderungen rechnen.",
+        "url": "https://www.tixio.de/1386103-warnung-vor-markante-glaette-gilt-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD via Tixio / Meteozentrale",
+        "published_at": "2026-12-08T12:52:00+01:00",
+        "priority": "breaking",
+        "expires_at": "2026-12-09T11:00:00+01:00"
       },
       {
         "title": "STAWAG erhöht Wasserpreise ab Januar",
