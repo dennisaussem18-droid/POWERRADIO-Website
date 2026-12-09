@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T11:41:32+01:00",
+  "updated_at": "2026-12-09T12:41:40+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,6 +12,22 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Einbürgerung von 33 Menschen im Dürener Rathaus",
+        "summary": "25 Erwachsene und acht Kinder aus insgesamt 16 Herkunftsländern erhielten ihre Einbürgerungsurkunden. Bürgermeister Frank Peter Ullrich begrüßte sie.",
+        "url": "https://dn-news.de/dueren/2026/12/08/einbuergerungsurkunden-fuer-33-menschen-aus-16-nationen/?amp=1",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-08T16:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Düren plant höhere Gebühren für Müllabfuhr und Friedhöfe",
+        "summary": "Der Betriebsausschuss berät am 9. Dezember über höhere Gebühren ab Januar. Die Abfallgebühren sollen um rund 13 Prozent steigen, auch Friedhof und Straßenreinigung werden teurer. Die Entscheidung des Rates steht noch aus.",
+        "url": "https://dn-news.de/dueren/2026/12/08/duerener-service-betrieb-kosten-fuer-beerdigung-fast-verfuenffacht-auch-muellabfuhr-wird-teurer/?amp=1",
+        "source": "DN-News",
+        "published_at": "2026-12-08T13:09:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei sucht Zeugen nach Angriff vor der Stadtbücherei",
         "summary": "Zwei Unbekannte schlugen am Montag vor der Dürener Stadtbücherei auf einen 23-Jährigen ein. Er wurde leicht verletzt ins Krankenhaus gebracht. Die Polizei ermittelt und bittet um Hinweise.",
@@ -26,6 +42,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6405829",
         "source": "Polizei Düren",
         "published_at": "2026-12-08T10:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Stadtbücherei schließt über die Feiertage",
+        "summary": "Die Dürener Stadtbücherei bleibt vom 23. Dezember bis einschließlich 2. Januar geschlossen. Am 4. Januar öffnet sie wieder um 12 Uhr. Digitale Angebote bleiben verfügbar.",
+        "url": "https://dn-news.de/dueren/2026/12/08/stadtbuecherei-bleibt-zwischen-den-jahren-geschlossen-4/?amp=1",
+        "source": "Stadt Düren / DN-News",
+        "published_at": "2026-12-08T09:40:00+01:00",
         "priority": "normal"
       },
       {
@@ -146,22 +170,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403218",
         "source": "Polizei Düren",
         "published_at": "2026-12-03T13:10:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Raub am Hauptbahnhof: Polizei sucht Zeugen",
-        "summary": "Ein 36-jähriger Mann aus Jülich wurde am Mittwoch am Dürener Hauptbahnhof schwer verletzt und um 1.200 Euro beraubt. Die Kriminalpolizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402972",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-03T11:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Einbruch in Gewerbegebäude an der Glashüttenstraße",
-        "summary": "Unbekannte stahlen in der Nacht zum Mittwoch Computer aus einem Gewerbegebäude. Die Polizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402971",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-03T11:00:00+01:00",
         "priority": "normal"
       }
     ],
