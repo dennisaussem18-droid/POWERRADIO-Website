@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-09T19:41:31+01:00",
+  "updated_at": "2026-12-09T20:41:30+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "DWD warnt am Donnerstag vor Windböen",
+        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T18:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-10T22:00:00+01:00"
+      },
       {
         "title": "Amtliche Nebelwarnung bis 22 Uhr",
         "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
@@ -37,6 +46,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "DWD warnt am Donnerstag vor Windböen",
+        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T18:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-10T22:00:00+01:00"
+      },
       {
         "title": "Amtliche Nebelwarnung bis 22 Uhr",
         "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
@@ -189,17 +207,18 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei stoppt verkehrsunsicheren Lkw",
-        "summary": "Bei einer Kontrolle im Bereich Talbenden stellte die Polizei eine Überladung von mehr als 15 Prozent, ungesicherte Ladung und erhebliche technische Mängel fest. Die Weiterfahrt wurde untersagt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403795",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-04T10:50:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "DWD warnt am Donnerstag vor Windböen",
+        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T18:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-10T22:00:00+01:00"
+      },
       {
         "title": "Amtliche Nebelwarnung bis 22 Uhr",
         "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
@@ -275,6 +294,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "DWD warnt am Donnerstag vor Windböen",
+        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "DWD (via Tixio)",
+        "published_at": "2026-12-09T18:54:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-10T22:00:00+01:00"
+      },
       {
         "title": "Amtliche Nebelwarnung bis 22 Uhr",
         "summary": "Der DWD warnt vor verbreitetem Nebel mit Sichtweiten unter 150 Metern. Autofahrer sollten ihre Fahrweise an die eingeschränkte Sicht anpassen.",
@@ -426,14 +454,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6403576",
         "source": "Polizei Aachen",
         "published_at": "2026-12-04T08:24:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Unfall auf der A44 bei Aachen-Brand",
-        "summary": "Bei einem Auffahrunfall mit drei Autos auf der A44 zwischen Aachen-Brand und dem Aachener Kreuz wurde am Freitagmorgen eine Person leicht verletzt. Die Autobahn in Richtung Mönchengladbach war vorübergehend voll gesperrt.",
-        "url": "https://www.antenneac.de/artikel/unfall-auf-der-a44-stau-zwischen-aachen-brand-und-dem-kreuz-2824072",
-        "source": "Antenne AC",
-        "published_at": "2026-12-04T06:50:00+01:00",
         "priority": "normal"
       }
     ]
