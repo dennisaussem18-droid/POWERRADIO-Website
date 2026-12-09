@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T01:43:26+01:00",
+  "updated_at": "2026-12-09T09:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -256,14 +256,6 @@
         "source": "Stadt Jülich / Neuland Hambach",
         "published_at": "2026-12-02T10:05:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "10,6 Millionen Euro für den Hambach Loop",
-        "summary": "Bund und Land fördern die ersten Abschnitte des Rad- und Wanderwegenetzes rund um den Tagebau Hambach. Jülich gehört zu den sechs beteiligten Kommunen. Bis 2029 sollen rund 23 Kilometer entstehen; der Baustart ist ab 2028 vorgesehen.",
-        "url": "https://www.antenneac.de/artikel/millionenfoerderung-fuer-radwege-am-tagebau-hambach-2822024",
-        "source": "Antenne AC",
-        "published_at": "2026-12-02T07:52:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -410,22 +402,6 @@
         "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/031226-mozartstrasse-fussgaengerampel-defekt/",
         "source": "Stadt Aachen",
         "published_at": "2026-12-03T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Pfandringe für öffentliche Mülleimer geplant",
-        "summary": "Die Aachener Ratskoalition möchte Vorschläge des Bürgerrats für mehr Sauberkeit umsetzen. An stark frequentierten Orten sollen Pfandflaschen künftig neben öffentlichen Abfallbehältern abgestellt werden können.",
-        "url": "https://www.antenneac.de/artikel/aachen-soll-sauberer-werden-2822026",
-        "source": "Antenne AC",
-        "published_at": "2026-12-02T07:54:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Grenzregionen fordern mehr Mitsprache in der EU",
-        "summary": "Die Arbeitsgemeinschaft Charlemagne hat beim Euregio Summit in Eupen eine gemeinsame Erklärung verabschiedet. Sie fordert leichteren Zugang zu Fördermitteln und weniger grenzüberschreitende Hindernisse.",
-        "url": "https://www.antenneac.de/artikel/euregio-summit-grenzregionen-fordern-mehr-einfluss-auf-eu-politik-2822018",
-        "source": "Antenne AC",
-        "published_at": "2026-12-02T07:45:00+01:00",
         "priority": "normal"
       }
     ]
