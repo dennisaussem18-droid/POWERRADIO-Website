@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T15:41:31+01:00",
+  "updated_at": "2026-12-09T16:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -257,6 +257,14 @@
     ],
     "Aachen": [
       {
+        "title": "Alemannia Aachen erhält neuen Rasen für Trainingsplatz",
+        "summary": "Der Trainingsplatz Athen erhält vom 10. bis 14. Dezember einen neuen Rasen. Der erst im August verlegte Belag hat nicht ausreichend Wurzeln gebildet und erhöht das Verletzungsrisiko für die Spieler.",
+        "url": "https://www.antenneac.de/artikel/neuer-rasen-fuer-alemannia-trainingsplatz-2828684",
+        "source": "Antenne AC",
+        "published_at": "2026-12-09T12:57:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Zwei Verletzte bei Unfall in Eschweiler",
         "summary": "Auf der Talstraße kollidierten am Dienstag zwei Autos. Zwei Menschen wurden leicht verletzt. Ein Drogenvortest beim mutmaßlichen Verursacher fiel positiv aus; die Polizei stellte seinen Führerschein sicher.",
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6406698",
@@ -406,14 +414,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/70116/6402727",
         "source": "Bundespolizei",
         "published_at": "2026-12-03T08:52:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Fußgängerfurt an der Mozartstraße gesperrt",
-        "summary": "Die Stadt Aachen sperrt die Fußgängerfurt an der Kreuzung Mozartstraße, Reumontstraße und Südstraße wegen einer defekten Ampel. Die Anlage soll voraussichtlich bis Ende der kommenden Woche erneuert werden. Der Busverkehr ist nicht betroffen.",
-        "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/031226-mozartstrasse-fussgaengerampel-defekt/",
-        "source": "Stadt Aachen",
-        "published_at": "2026-12-03T00:00:00+01:00",
         "priority": "normal"
       }
     ]
