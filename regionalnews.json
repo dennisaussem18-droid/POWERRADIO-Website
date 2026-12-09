@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T12:41:40+01:00",
+  "updated_at": "2026-12-09T14:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,6 +12,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Einbruch in Kaufhaus in der Wirtelstraße",
+        "summary": "Unbekannte stahlen am Dienstag Parfüm aus einem Dürener Kaufhaus. Die Kriminalpolizei ermittelt und bittet Zeugen um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6406607",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-09T10:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Einbürgerung von 33 Menschen im Dürener Rathaus",
         "summary": "25 Erwachsene und acht Kinder aus insgesamt 16 Herkunftsländern erhielten ihre Einbürgerungsurkunden. Bürgermeister Frank Peter Ullrich begrüßte sie.",
@@ -162,14 +170,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403796",
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Mofafahrer bei Unfall verletzt – Polizei sucht Zeugen",
-        "summary": "Ein 17-jähriger Mofafahrer stürzte am Dienstag auf der Josef-Schregel-Straße in Düren und verletzte sich. Die Polizei sucht Zeugen, darunter eine Frau, die dem Jugendlichen nach dem Unfall half.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403218",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-03T13:10:00+01:00",
         "priority": "normal"
       }
     ],
