@@ -31,7 +31,9 @@ jobs:
           slot_start_hour,slot_hours=window_policy(now.weekday())
           slot_end_hour=slot_start_hour+slot_hours
           window_seconds=slot_hours*3600
-          if now.hour>=10: raise SystemExit('Production window closed; existing schedule preserved')
+          if now.hour>=10:
+              print('Production window closed; existing schedule preserved')
+              raise SystemExit(0)
           base='/stations/1687'
           token=os.environ['LAUTFM_TOKEN']
           def api(path,method='GET',body=None):
