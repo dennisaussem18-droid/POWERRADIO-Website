@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:41:31+01:00",
+  "updated_at": "2026-12-10T23:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -36,6 +36,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Windböenwarnung für Düren bis Freitagmorgen",
+        "summary": "Der DWD warnt bis Freitag 1 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.ventusky.com/de/duren/warnungen",
+        "source": "DWD via Ventusky",
+        "published_at": "2026-12-10T18:21:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-11T01:00:00+01:00"
+      },
       {
         "title": "17-Jähriger bei E-Scooter-Unfall schwer verletzt",
         "summary": "Auf der Euskirchener Straße kollidierte ein Jugendlicher am 9. Dezember mit einem abbiegenden Auto. Der Rettungsdienst brachte ihn zur stationären Behandlung ins Krankenhaus.",
