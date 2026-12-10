@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T14:57:59.233092+00:00",
+  "updated_at": "2026-12-10T05:45:14.041828+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -13,6 +13,12 @@
         "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOaEdqSmwyT1h4dVc2UlNLR3ZMaGNVOXNZRnYxVmVDWEowbVJhemU4a2hEbGZaeGI5cTUyTkhVUmlWT2stM1hERUFHcUhCTzVjVVBOREprZlhOdmVHR25RbFNvZFV3V3N3enFjRFdodUlxMUN6YWlrMEVMMkM1MEt0b3VkQ2dkNkN6ZTBkUTVyZDMzdkZoWHU1RnQ2SDhoNUh4bllNLXdvQ0UtV2NDdmo3aWdPU3VnM3BfSmxmSFdwQmNpN2lFVmRZY21maDlITXJXZGZLT196Z0ZFOVd4aExaWV9LeGJxWXVJcGNBWEF4VkhFbkM1?oc=5",
         "source": "Ruhr Nachrichten",
         "published_at": "2026-12-06T09:25:00+00:00"
+      },
+      {
+        "title": "Unfall auf der A4 Richtung Aachen: Auto und Lkw stoßen zusammen - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMW0wNERtaFZrQ2F0ejlQaV9DSkczLTUyMEt3aVdoeGl2Q0dDLUVRby1YMlRvdTMxUm1HaUpyRHBOUm5WWS1aR0VsNzRYSEJKRmZMMU9KdHRYQ2pPc1pQTWdjY0dyN3ZiNUFfTzVFNXFNRVhmNlgtbzNEeWR1NEFKMXprYzdhN0lsSVphdGl2dWp5N0RZU0FUdVFBWEx6Sl9xQkpQRzFLdmtveHdrVi1GVmRXMlpVc2RvcElFa1ZTNkxwbkljdVdIOUFNQnh1bFRNc1NoSTUzSjh5LVU?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-09T15:00:22+00:00"
       },
       {
         "title": "Revival zum Jubiläum: Langerweher Schauspieler seit 50 Jahren auf der Bühne - Aachener Zeitung",
@@ -41,34 +47,34 @@
         "published_at": "2026-12-07T08:00:00+00:00"
       },
       {
-        "title": "Kreis Düren: Polizei prüft bedrohliche Kinder-Chats - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVDk3Nlh4ZjNuS2dNOEpfdFcyVUtoVjI4cURRd3pUWFYtQlJHZEpaVlhmQ3RlM0NtVHlqMlF2b1F4eUhScDNvUERPVU5reUx4aFBscHJ0aFZnS0RjbVpwbXp1aEEweE9UWGItQmZUR21RZlJQR1E5eDdHNUhkNWZJUmtUQ1lEajJpUmFEMTY0ODQ5TDJmRVBR?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-07T11:31:00+00:00"
-      },
-      {
-        "title": "Grausamer Klassenchat: Ermittler: Neunjährige in Düren verfolgten keine ernste Mordabsicht - n-tv.de",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPb2RIamhtWE0xVWlGb3RkZy1mY1dYTWhOVlBkUV9UQThneGdOd2F5THBJc1lkSWtpbVNvM19RYkJXeURkWnJlVkpwVWRrOVhGMlJ0U1ItWlNGbkw2b2pJMkJZem1adVh0Qm5Lal9DZGxNaWh6T2R6NDlQNzhqUHd6eVZvXzJ2dEMyckZxUWhEU3JxR053TlMzVkJ6TEhERHV4S0VEdDJLWmVZdGZON3Z1dGdyWQ?oc=5",
-        "source": "n-tv.de",
-        "published_at": "2026-12-07T14:25:37+00:00"
-      },
-      {
-        "title": "Polizei gibt Entwarnung: Neunjährige in Düren wollten anderes Kind nicht töten - RP Online",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQc0djRUJhVFJualF1LWRxbmlGRFVqbXRaeG5iUmFRUHFrUllUS3ZZbFA1WG5qQ0czX1htTWdUMHowcWFjZ0pERlBTSmJtT3VTQlQybUJKbVFlcTBwZHQwR3Z6d1NLbFVXU0FLVW1aTFF3SXg0RERSS240VjNmNXBzWnFFQzhqTW52Mi1RRmp6d1JMeEtBcmYyekVCeGYtZzgyVi1PTXNR?oc=5",
-        "source": "RP Online",
-        "published_at": "2026-12-07T13:22:00+00:00"
-      },
-      {
         "title": "„Du lobst dich immer selber!“ Christian Düren öffnet Amira Aly die Augen - RTL.de",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbVAzMXNvWm5JVmZLaV9jSXlkUm1pWjdLd1JGakl4Tl9jdG9jak5RelRUbWQ4eHduY3JKV3lVOE5pVFljdC1ZUUtZWXN5RFlOR185NWZDa1lTUThoajhQSmtaX2FZVmJldU1VQVZpWTNNVVRJNVVBYTRWZUowR1V0QzBvdjJ2djZUZ0R4OTJ2VzVwS05nTGVMQVRYYURrNzRFZkQ2T2JFa3Z4V1c4WXZBSDgzVkMzOEliUEhhU01VVkxWOFE?oc=5",
         "source": "RTL.de",
         "published_at": "2026-12-09T12:42:01+00:00"
       },
       {
+        "title": "Düren | Polizei: Neunjährige wollten anderes Kind nicht töten - Radio Hochstift",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMHZhMGZoNGZ1Mm9RNHhjWWtJSGZGdE5LcVZmOE1DTVl2SVdzU0Zlb0lGVkl0ZGZUQ0pNTkU1STVyNkVxdTBVdnRWRjZNYjZYOHI5RG1fTHVrcXlTczBLZHVNLTczMHRLS21FNWZzZ3I4NUhWdTNhOWFyR3FSZDdFeFhFdEJKNHJSYzFmWGdnd05pWjVqXzUwaHFidkNtUWthcklvZVNZVzVXYTc2MGY5LUQ1WGRmVl84Q3d4NHJkTzNPa3M?oc=5",
+        "source": "Radio Hochstift",
+        "published_at": "2026-12-07T12:08:00+00:00"
+      },
+      {
+        "title": "Rucksack in Düren entrissen – Polizei sucht Zeugen - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQUUtKRThJeTIwajVPNnh1LUxFWTFnT3dVbXhDR0dzdUE1cjBRNjVoUlZmbVpkR0JRX3VjcHdaRk16dWx1ZW5kMlpWbUt0RUV4UWtwUUdWS1Zyc2IxTWJSV2RsdEduZXFqMGJ1Q2dteVhaTGlqVVlRaGZEc01ia1JaU3g5eVZ0WFQyY2ZjRVFUUFlJWjg?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-08T09:38:00+00:00"
+      },
+      {
         "title": "Neunjährige in Düren wollten anderes Kind laut Polizei nicht töten Trotz Absprachen im Chat - Ruhr Nachrichten",
         "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNLWMyWnNINnhFNnI3cHFJeUd1Y21VdnlEZG15XzVfRVo0SHdoeDRQdDQ2NG16c2F6dnJTTjVMNUlOLWFsWVFNQm1nTGZmcUVSVmhYRFJCRnRqY3lNQmhIY2tjSnBBUk1NSWdxWkFkWDFZRFVDZENGMmNzWHBWZTRzbnZxbUlNbW1JWlhJeFFsdEttYnJ1RE42aG1vVEkwbmFRNjNSM1gzMjFKOFlKM2pfclNJWnVoSEVYNEZxSFpsV1pNNzZleU1Rb1ZoLUFHLTdWTDVidThSZy1JVklBLXdOMkJfVW0wbTVlb05qMQ?oc=5",
         "source": "Ruhr Nachrichten",
         "published_at": "2026-12-07T12:23:00+00:00"
+      },
+      {
+        "title": "Was heute wichtig war - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fY2NNak5jTGhCaEJpX1JhaFNxbFY2ei1WWTFSVmg2eDQyZmpDQUQ3OXRjTGYtT3Y1VkFGZGwzYldZMHlkMTFiZzBYaFo3TWlsLTBCUG5tNXlVNDFNeFdLUHNJYTdpVk9JX1MwZnUzOVpKcDdvZ01JYmpZNHp4SEU?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-08T19:00:00+00:00"
       }
     ],
     "Jülich": [
@@ -79,10 +85,10 @@
         "published_at": "2026-12-08T09:41:00+00:00"
       },
       {
-        "title": "Baumarbeiten in der Promenade - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYzF5NGlvQ2ZZUXdqWnRSSkhDZmpEZjdrY3Q2RFhQMnZqNkp3NEVhY1ZMMEFfanlXOU5YTlllZmVVMlN2MzJUSEswb0VaRXU2ZmduZDhERHZ5RjVjOWZxcGs5bm1XS0N2X1dhNkp0QWRpNG1nWWdnR05WdWhKTkhocWlEU2EwTTVsSWRvVWV5U18zVUdLdG0xMUdQYm9XbnZHcVE?oc=5",
+        "title": "Jülich ist mehr als ein Wohnort - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1EXy1VdWJmU0lFNl9pZGpPWDJqU0xlMjlOVFFPOVU3VkZsampiREFUcTV6ZlVFem1DUGVfZzlxR3VRYlJOX0pHd0tuZllJc29PaUFtUUI4ZEc4U2pIdFlFWFhndFc0TUVmcnhBU0ZaVEZxMklZbGc?oc=5",
         "source": "HERZOG Kultur",
-        "published_at": "2026-12-08T14:34:14+00:00"
+        "published_at": "2026-12-06T10:00:20+00:00"
       },
       {
         "title": "Nürnberger Amtschef freigestellt: „Nicht länger hinnehmbar“ - wie gehts mit Jülich weiter? - NN.de",
@@ -103,10 +109,10 @@
         "published_at": "2026-12-08T19:00:00+00:00"
       },
       {
-        "title": "Kreis Düren: Polizei prüft bedrohliche Kinder-Chats - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVDk3Nlh4ZjNuS2dNOEpfdFcyVUtoVjI4cURRd3pUWFYtQlJHZEpaVlhmQ3RlM0NtVHlqMlF2b1F4eUhScDNvUERPVU5reUx4aFBscHJ0aFZnS0RjbVpwbXp1aEEweE9UWGItQmZUR21RZlJQR1E5eDdHNUhkNWZJUmtUQ1lEajJpUmFEMTY0ODQ5TDJmRVBR?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-07T11:31:00+00:00"
+        "title": "Baumarbeiten in der Promenade - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYzF5NGlvQ2ZZUXdqWnRSSkhDZmpEZjdrY3Q2RFhQMnZqNkp3NEVhY1ZMMEFfanlXOU5YTlllZmVVMlN2MzJUSEswb0VaRXU2ZmduZDhERHZ5RjVjOWZxcGs5bm1XS0N2X1dhNkp0QWRpNG1nWWdnR05WdWhKTkhocWlEU2EwTTVsSWRvVWV5U18zVUdLdG0xMUdQYm9XbnZHcVE?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-08T14:34:14+00:00"
       }
     ],
     "Aachen": [
