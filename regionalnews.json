@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T12:41:31+01:00",
+  "updated_at": "2026-12-10T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -214,6 +214,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6407269",
         "source": "Polizei Düren",
         "published_at": "2026-12-10T09:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Urteil nach mutmaßlichen Bedrohungen und Angriffen in Jülich erwartet",
+        "summary": "Am Landgericht Aachen wird am Donnerstag das Urteil gegen einen 53-jährigen Mann erwartet. Ihm werden Bedrohungen und Angriffe gegen mehrere Menschen in Jülich vorgeworfen.",
+        "url": "https://www.radiorur.de/artikel/urteil-nach-bedrohungen-und-angriffen-in-juelich-erwartet-2829181",
+        "source": "Radio Rur",
+        "published_at": "2026-12-10T07:07:00+01:00",
         "priority": "normal"
       },
       {
