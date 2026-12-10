@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T23:41:32+01:00",
+  "updated_at": "2026-12-11T00:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -36,6 +36,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei zieht positive Bilanz nach Bürgerdialog im Satellitenviertel",
+        "summary": "Viele Menschen nutzten am Donnerstag trotz Regen das Gesprächsangebot der Polizei Düren an einer mobilen Kaffeebar. Im Mittelpunkt standen persönliche Anliegen, Polizeiarbeit und Prävention.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6408062",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-10T18:38:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Windböenwarnung für Düren bis Freitagmorgen",
         "summary": "Der DWD warnt bis Freitag 1 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -186,14 +194,6 @@
         "summary": "Die Polizei Aachen hat besorgniserregende Chat-Inhalte von Kindern aus dem Kreis Düren untersucht. Hinweise auf eine ernsthafte Umsetzung ergaben sich nicht. Das Verfahren wurde wegen fehlender Strafmündigkeit eingestellt. Schule, Jugendamt und Opferschutz sind eingebunden.",
         "url": "https://aktuell.meinestadt.de/kreis-aachen/polizeimeldungen/851341245",
         "source": "Polizei Aachen / Staatsanwaltschaft Aachen via meinestadt.de",
-        "published_at": "2026-12-07T12:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Wohnungsbrand in der Moltkestraße: Sieben Bewohner untersucht",
-        "summary": "Nach einem Küchenbrand am Sonntag wurden sieben Bewohner wegen Verdachts auf Rauchgasvergiftung ins Krankenhaus gebracht. Alle konnten ohne weitere Behandlung entlassen werden. Die Bewohner hatten das Feuer selbst gelöscht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405115",
-        "source": "Polizei Düren",
         "published_at": "2026-12-07T12:00:00+01:00",
         "priority": "normal"
       }
