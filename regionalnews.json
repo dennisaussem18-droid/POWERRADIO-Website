@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T00:41:31+01:00",
+  "updated_at": "2026-12-10T06:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -55,6 +55,14 @@
         "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
+        "title": "CDU und SPD wollen grüne Welle in Düren testen",
+        "summary": "Der Stadtrat soll am 16. Dezember über einen Antrag für intelligente Ampelsteuerung beraten. Ein Pilotprojekt soll prüfen, ob sich Wartezeiten und Stop-and-go-Verkehr reduzieren lassen.",
+        "url": "https://dn-news.de/dueren/2026/12/09/schwarz-rot-moechte-gruene-welle-in-dueren-testen/",
+        "source": "DN-News",
+        "published_at": "2026-12-09T16:13:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Kreis Düren zeichnet Ehrenamtliche und Waldbrandhelfer aus",
         "summary": "Der Kreis hat in Düren zehn Ehrenpreise für soziales Engagement vergeben. Helfer beim Waldbrand im Hürtgenwald erhielten einen Sonderpreis.",
         "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
@@ -68,6 +76,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6406607",
         "source": "Polizei Düren",
         "published_at": "2026-12-09T10:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Neuer Mietspiegel für Düren ab Januar 2027",
+        "summary": "Die durchschnittliche ortsübliche Nettokaltmiete steigt laut Stadt von 7,21 auf 7,49 Euro pro Quadratmeter. Der aktualisierte qualifizierte Mietspiegel gilt ab 1. Januar 2027.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-09T09:02:00+01:00",
         "priority": "normal"
       },
       {
@@ -188,22 +204,6 @@
         "url": "https://dn-news.de/dueren/2026/12/05/238-millionen-euro-fuer-den-ausbau-des-offenen-ganztags-an-duerener-grundschulen/",
         "source": "DN-News",
         "published_at": "2026-12-05T13:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Besitzer sichergestellter Schmuckstücke",
-        "summary": "Bei einem Einsatz am Dürener Bahnhof fand die Polizei am Donnerstag Schmuck, Drogen und ein gestohlenes Fahrrad. Die Kriminalpolizei sucht die Eigentümer des Schmucks und bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403933",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-04T12:16:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei lädt zum Kaffee ins Satellitenviertel ein",
-        "summary": "Am 10. Dezember können Interessierte von 10 bis 16 Uhr an der Berliner Straße, Ecke Gneisenaustraße, mit der Polizei ins Gespräch kommen. Getränke sind kostenlos, eine Anmeldung ist nicht nötig.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403794",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-04T10:50:00+01:00",
         "priority": "normal"
       }
     ],
