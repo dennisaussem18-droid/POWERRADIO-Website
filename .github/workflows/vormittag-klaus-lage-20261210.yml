@@ -1,0 +1,50 @@
+name: POWER RADIO – Remove one verified Vormittag song
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vormittag-klaus-lage-20261210.yml']
+permissions:
+  contents: read
+concurrency:
+  group: power-vormittag-full
+  cancel-in-progress: false
+jobs:
+  remove:
+    if: github.event.head_commit.message == 'Remove verified Vormittag song 8880860'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove only the confirmed entry and read back playlist
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          from urllib.parse import urlparse
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          assert datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()=='2026-12-10'
+          title='POWER RADIO – Der Vormittag 2026-12-10 (Redaktion 2)'
+          target,prev,next_track=8880860,273985,20748778
+          path='/playlists/558820'
+          def api(s,method='GET'):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+s,
+                  method=method,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                  'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=35) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def verified():
+              p=api(path)
+              assert p.get('title')==title and p['shuffled'] is False
+              return [e['track_id'] for e in p['entries']]
+          before=verified()
+          assert len(before)>=75
+          assert before.count(target)==1 and before.count(next_track)==1
+          pos=before.index(target)
+          assert pos>0 and before[pos-1:pos+2]==[prev,target,next_track], 'Song does not match on-air history'
+          assert verified()==before, 'Playlist changed concurrently'
+          api(path+'/entries/'+str(target),'DELETE')
+          assert verified()==before[:pos]+before[pos+1:], 'Exact removal not verified'
+          print('VERIFIED: Only Klaus Lage Band - 1000 und 1 Nacht (Zoom!) removed from 558820; other entries unchanged.',flush=True)
+          PY
