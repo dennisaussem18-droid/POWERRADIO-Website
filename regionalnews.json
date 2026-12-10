@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T13:41:31+01:00",
+  "updated_at": "2026-12-10T14:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -284,6 +284,14 @@
     ],
     "Aachen": [
       {
+        "title": "Seniorin verliert Goldschmuck nach Schockanruf",
+        "summary": "Eine 82-Jährige übergab am Dienstag Goldschmuck im unteren sechsstelligen Wert an Betrüger. Die Polizei Aachen warnt vor falschen Kautionsforderungen und rät, verdächtige Anrufe zu beenden und selbst die 110 zu wählen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6407701",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-10T13:12:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Neue Verkehrsführung auf der Pontstraße ab Januar",
         "summary": "Ab Januar wird der Autoverkehr am Ende der Pontstraße über die Saarstraße auf den Alleenring geleitet. Die direkte Verbindung zur Roermonder Straße entfällt vorerst. Der obere Abschnitt ist wieder für Autos geöffnet.",
         "url": "https://www.antenneac.de/artikel/neue-verkehrsfuehrung-auf-pontstrasse-2829211",
@@ -434,14 +442,6 @@
         "url": "https://www.antenneac.de/artikel/karlspreis-2027-geht-an-mark-carney-2825267",
         "source": "Antenne AC",
         "published_at": "2026-12-05T12:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei neue Geparden im Aachener Tierpark",
-        "summary": "Die Gepardenbrüder Caven und Kiano aus Stuttgart sind im Aachener Tierpark eingezogen. Sie sollen zum europäischen Erhaltungszuchtprogramm beitragen. Wann Besucher sie sehen können, steht noch nicht fest.",
-        "url": "https://www.antenneac.de/artikel/neue-geparden-im-aachener-tierpark-2824513",
-        "source": "Antenne AC",
-        "published_at": "2026-12-04T12:17:00+01:00",
         "priority": "normal"
       }
     ]
