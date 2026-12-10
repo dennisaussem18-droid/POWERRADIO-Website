@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-10T14:41:32+01:00",
+  "updated_at": "2026-12-10T22:41:31+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "DWD warnt am Donnerstag vor Windböen",
-        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T18:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-10T22:00:00+01:00"
-      },
       {
         "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
         "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
@@ -60,15 +51,6 @@
         "source": "Antenne AC",
         "published_at": "2026-12-10T06:38:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "DWD warnt am Donnerstag vor Windböen",
-        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T18:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
         "title": "CDU und SPD wollen grüne Welle in Düren testen",
@@ -225,15 +207,6 @@
         "priority": "normal"
       },
       {
-        "title": "DWD warnt am Donnerstag vor Windböen",
-        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T18:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-10T22:00:00+01:00"
-      },
-      {
         "title": "Ehrenamtlicher Einkaufsdienst unterstützt Menschen in Jülich",
         "summary": "Der Seniorenbeirat bietet Menschen, die nicht selbst einkaufen können, Hilfe bei Besorgungen und der Ausleihe von Büchereimedien. Das Angebot ist kostenlos; gegebenenfalls fallen Fahrtkosten an.",
         "url": "https://www.radiorur.de/artikel/ehrenamtlicher-einkaufsdienst-in-juelich-2828711",
@@ -284,6 +257,15 @@
     ],
     "Aachen": [
       {
+        "title": "Neue Windböenwarnung für Aachen bis Freitagmorgen",
+        "summary": "Der DWD warnt von Donnerstag 22 Uhr bis Freitag 1 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
+        "source": "DWD (via Wetterdienst.de)",
+        "published_at": "2026-12-10T18:22:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-11T01:00:00+01:00"
+      },
+      {
         "title": "Seniorin verliert Goldschmuck nach Schockanruf",
         "summary": "Eine 82-Jährige übergab am Dienstag Goldschmuck im unteren sechsstelligen Wert an Betrüger. Die Polizei Aachen warnt vor falschen Kautionsforderungen und rät, verdächtige Anrufe zu beenden und selbst die 110 zu wählen.",
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6407701",
@@ -306,15 +288,6 @@
         "source": "Antenne AC",
         "published_at": "2026-12-10T06:38:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "DWD warnt am Donnerstag vor Windböen",
-        "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.tixio.de/1387627-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
-        "source": "DWD (via Tixio)",
-        "published_at": "2026-12-09T18:54:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-10T22:00:00+01:00"
       },
       {
         "title": "RWTH erhält rund 22 Millionen Euro für KI-Robotik",
