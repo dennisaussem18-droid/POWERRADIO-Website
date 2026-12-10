@@ -1,0 +1,89 @@
+name: POWER RADIO – Remove one verified Morgen song
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/morgen-single-song-20261210.yml']
+permissions:
+  contents: read
+concurrency:
+  group: power-morning-song-edit
+  cancel-in-progress: false
+jobs:
+  remove:
+    if: github.event.head_commit.message == 'Remove verified Morgen song 1579256'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Remove only the confirmed entry and read back playlist
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from concurrent.futures import ThreadPoolExecutor
+          assert datetime.now(ZoneInfo('Europe/Berlin')).date().isoformat()=='2026-12-10'
+          path='/playlists/558493'
+          title='Der Morgen bei PowerRadio – Rotation 2 – Stunde 4 – 48068251311'
+          target,prior=1579256,834332
+          def api(s,method='GET',data=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+s,
+                  data=json.dumps(data).encode() if data is not None else None,
+                  method=method,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                  'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=18) as r:
+                  raw=r.read()
+                  return json.loads(raw) if raw else None
+          def verified():
+              p=api(path)
+              assert p.get('title')==title and p['shuffled'] is False
+              return [e['track_id'] for e in p['entries']],int(p['duration'])
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def track(tid):
+              a=[x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x]
+              assert len(a)==1,'Track metadata ambiguous'
+              return a[0]
+          slots=api('/schedule')['entries']
+          assert [e['playlist_id'] for e in slots if e['slot']<=81<e['slot']+e['duration']]==[558493], 'Thursday 09:00 schedule changed'
+          before,length=verified()
+          assert before.count(target)==1
+          pos=before.index(target)
+          assert pos>0 and before[pos-1]==prior, 'Song order disagrees with public history'
+          orig=track(target)
+          assert orig['title']=='Earned It' and 'the weeknd' in str(orig['artist']).lower()
+          expected=before[:pos]+before[pos+1:]
+          # Retain a full hour if the removed song leaves this slot short.
+          replacement=None
+          if length-orig['duration']<3600:
+              others=set()
+              for pid in (558489,558490,558492):
+                  others.update(e['track_id'] for e in api('/playlists/'+str(pid))['entries'])
+              for tid,artist,needle in [(1359857,'kiesza','hideaway')]:
+                  t=track(tid)
+                  if tid not in before and tid not in others and artist in str(t['artist']).lower() and needle in t['title'].lower() and 3600<=length-orig['duration']+t['duration']<=length+30:
+                      replacement=tid
+                      break
+          assert verified()==(before,length), 'Playlist changed concurrently'
+          api(path+'/entries/'+str(target),'DELETE')
+          assert verified()[0]==expected, 'Exact removal not verified'
+          print('VERIFIED REMOVAL: The Weeknd - Earned It (1579256), only this track removed from 558493.',flush=True)
+          if replacement:
+              api(path,'POST',{'track_id':replacement})
+              expected=expected+[replacement]
+              assert verified()[0]==expected and verified()[1]>=3600, 'Replacement not verified'
+              print('VERIFIED REPLACEMENT: Kiesza - Hideaway, appended to maintain a full hour.',flush=True)
+          def audit(tid):
+              try:
+                  t=track(tid)
+                  if t.get('type')=='song' and not t.get('private'):
+                      return [tid,t.get('title'),t.get('artist'),t.get('genre')]
+              except Exception: return None
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              print('CANDIDATES IN 09:00 PLAYLIST',json.dumps([r for r in pool.map(audit,expected) if r],ensure_ascii=False),flush=True)
+          PY
