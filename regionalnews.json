@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T09:41:35+01:00",
+  "updated_at": "2026-12-10T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -45,6 +45,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "17-Jähriger bei E-Scooter-Unfall schwer verletzt",
+        "summary": "Auf der Euskirchener Straße kollidierte ein Jugendlicher am 9. Dezember mit einem abbiegenden Auto. Der Rettungsdienst brachte ihn zur stationären Behandlung ins Krankenhaus.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6407268",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-10T09:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Galeria-Filiale in Düren von Schließung bedroht",
         "summary": "Laut Medienberichten soll das Dürener Kaufhaus schließen. Der Insolvenzverwalter prüft die Standorte; eine endgültige Entscheidung steht noch aus.",
@@ -197,17 +205,17 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-07T12:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Zimmerbrand in Gürzenich – Feuerwehr rettet Katze",
-        "summary": "In einem Wohnhaus an der Valencienner Straße in Gürzenich kam es am Samstag zu einem Zimmerbrand. Alle Bewohner hatten das Gebäude bereits verlassen. Die Feuerwehr brachte das Feuer rasch unter Kontrolle und rettete eine Katze. Rund 50 Einsatzkräfte waren beteiligt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/134173/6404381",
-        "source": "Feuerwehr Düren",
-        "published_at": "2026-12-05T15:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Falscher Handwerker bestiehlt Seniorin",
+        "summary": "Ein Unbekannter verschaffte sich am 9. Dezember unter einem Vorwand Zutritt zur Wohnung einer Seniorin in der Nordstraße und entwendete Schmuck und eine Geldbörse. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6407269",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-10T09:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt am Donnerstag vor Windböen",
         "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
@@ -263,22 +271,6 @@
         "url": "https://www.radiorur.de/artikel/sperrung-in-juelich-wird-verlaengert-2824176",
         "source": "Radio Rur",
         "published_at": "2026-12-04T08:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Leichtverletzte bei Unfall nahe Welldorf",
-        "summary": "Am Mittwoch kollidierten zwei Autos an der Einmündung B55/L213. Beide Fahrer wurden laut Polizei leicht verletzt und ins Krankenhaus gebracht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402973",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-03T11:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Verdächtige nach Ladendiebstahl festgenommen",
-        "summary": "Nach einem Parfumdiebstahl im Wert von rund 1.200 Euro erkannte ein Filialleiter zwei Verdächtige wieder. Die Polizei nahm sie vorläufig fest.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6402975",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-03T11:00:00+01:00",
         "priority": "normal"
       }
     ],
