@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T06:41:31+01:00",
+  "updated_at": "2026-12-10T09:41:35+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -45,6 +45,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Galeria-Filiale in Düren von Schließung bedroht",
+        "summary": "Laut Medienberichten soll das Dürener Kaufhaus schließen. Der Insolvenzverwalter prüft die Standorte; eine endgültige Entscheidung steht noch aus.",
+        "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T06:38:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt am Donnerstag vor Windböen",
         "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
@@ -197,14 +205,6 @@
         "source": "Feuerwehr Düren",
         "published_at": "2026-12-05T15:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Düren plant 238 Millionen Euro für Grundschulausbau",
-        "summary": "Der Haupt- und Finanzausschuss berät am 10. Dezember über den Ausbau der Ganztagsbetreuung an 19 Grundschulen. Die geplanten Investitionen betragen insgesamt 238 Millionen Euro; die Finanzierung ist bislang nur teilweise gesichert.",
-        "url": "https://dn-news.de/dueren/2026/12/05/238-millionen-euro-fuer-den-ausbau-des-offenen-ganztags-an-duerener-grundschulen/",
-        "source": "DN-News",
-        "published_at": "2026-12-05T13:20:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -283,6 +283,22 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Neue Verkehrsführung auf der Pontstraße ab Januar",
+        "summary": "Ab Januar wird der Autoverkehr am Ende der Pontstraße über die Saarstraße auf den Alleenring geleitet. Die direkte Verbindung zur Roermonder Straße entfällt vorerst. Der obere Abschnitt ist wieder für Autos geöffnet.",
+        "url": "https://www.antenneac.de/artikel/neue-verkehrsfuehrung-auf-pontstrasse-2829211",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T08:02:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Galeria in Aachen vorerst nicht auf der Schließungsliste",
+        "summary": "Das Aachener Kaufhaus steht laut Medienberichten zunächst nicht auf der Schließungsliste. Die Zukunft des Standorts bleibt wegen eines geplanten Gebäudeverkaufs und der laufenden Prüfung offen.",
+        "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T06:38:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt am Donnerstag vor Windböen",
         "summary": "Für Donnerstag, 10. Dezember, von 10 bis 22 Uhr sind Windböen bis 60 km/h angekündigt. Lose Gegenstände sollten gesichert werden.",
@@ -426,22 +442,6 @@
         "url": "https://www.antenneac.de/artikel/neue-geparden-im-aachener-tierpark-2824513",
         "source": "Antenne AC",
         "published_at": "2026-12-04T12:17:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Steigende Sicherheitskosten für den Weihnachtsmarkt",
-        "summary": "Die Finanzierung der Sicherheitsmaßnahmen bleibt eine Herausforderung. Der Veranstalter führt jährlich Gespräche mit der Stadt; die langfristige Finanzierung ist noch offen.",
-        "url": "https://www.antenneac.de/artikel/aachener-weihnachtsmarkt-steigende-sicherheitskosten-2824174",
-        "source": "Antenne AC",
-        "published_at": "2026-12-04T08:47:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zigarettenautomat in Aachen gesprengt – Polizei sucht Zeugen",
-        "summary": "Unbekannte sprengten in der Nacht zum Freitag einen Zigarettenautomaten an der Lintertstraße. Die Kriminalpolizei ermittelt und bittet um Hinweise. Die Höhe der Beute ist noch unbekannt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6403576",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-04T08:24:00+01:00",
         "priority": "normal"
       }
     ]
