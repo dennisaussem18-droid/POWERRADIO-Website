@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T22:55:36.851612+00:00",
+  "updated_at": "2026-12-11T12:04:24.570399+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -19,12 +19,6 @@
         "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNMW0wNERtaFZrQ2F0ejlQaV9DSkczLTUyMEt3aVdoeGl2Q0dDLUVRby1YMlRvdTMxUm1HaUpyRHBOUm5WWS1aR0VsNzRYSEJKRmZMMU9KdHRYQ2pPc1pQTWdjY0dyN3ZiNUFfTzVFNXFNRVhmNlgtbzNEeWR1NEFKMXprYzdhN0lsSVphdGl2dWp5N0RZU0FUdVFBWEx6Sl9xQkpQRzFLdmtveHdrVi1GVmRXMlpVc2RvcElFa1ZTNkxwbkljdVdIOUFNQnh1bFRNc1NoSTUzSjh5LVU?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-09T15:00:22+00:00"
-      },
-      {
-        "title": "Tipps: Die schönsten Weihnachtsmärkte in NRW - RP Online",
-        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdXdxd1U5TzR3VUtPa0xjV1hHZ1dUaDMzNjk3TmNvWU92VHRnc0NXd2VUa0hvOEE3aklnaGJoLVBLc0I4OXM1OFZHenlMSFYzaEpZRjQyeE9MZjJmZEF4MnVUMWU1TkRXcFZFYk5UUHRZRmZOdVFSU2xIcldTak91cmlqTjVCeWVVeFhfT2E1aHVtaTRWMTFISUdDU0JEOG5OeHlvV1dQSndsMVgxMkFXZWhGWXE4UQ?oc=5",
-        "source": "RP Online",
-        "published_at": "2026-12-04T14:23:30+00:00"
       },
       {
         "title": "Revival zum Jubiläum: Langerweher Schauspieler seit 50 Jahren auf der Bühne - Aachener Zeitung",
@@ -47,16 +41,22 @@
         "published_at": "2026-12-07T08:00:00+00:00"
       },
       {
+        "title": "Zwei Verletzte bei Unfall in Düren-Rölsdorf - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQaHkwZTY2UWNZMW5PeEVVVDdVWFBNN1pnSHNwWTg3ZFFLWjFOaUVPZ2VVUFNEVmtLVXpWa3hjS0haTW1OX2xqVHRKOVoyNGVVQWtoV1ZmVWt4emNWbW0wRDl3SUpmNUdZUzNtN3ZyQmp5eGxlUXlyakM0OEk3bkdLUmppYmlxQVlWa0JpMHp3?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-11T05:46:00+00:00"
+      },
+      {
         "title": "„Du lobst dich immer selber!“ Christian Düren öffnet Amira Aly die Augen - RTL.de",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPbVAzMXNvWm5JVmZLaV9jSXlkUm1pWjdLd1JGakl4Tl9jdG9jak5RelRUbWQ4eHduY3JKV3lVOE5pVFljdC1ZUUtZWXN5RFlOR185NWZDa1lTUThoajhQSmtaX2FZVmJldU1VQVZpWTNNVVRJNVVBYTRWZUowR1V0QzBvdjJ2djZUZ0R4OTJ2VzVwS05nTGVMQVRYYURrNzRFZkQ2T2JFa3Z4V1c4WXZBSDgzVkMzOEliUEhhU01VVkxWOFE?oc=5",
         "source": "RTL.de",
         "published_at": "2026-12-09T12:42:01+00:00"
       },
       {
-        "title": "Kreis Düren: Polizei prüft bedrohliche Kinder-Chats - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVDk3Nlh4ZjNuS2dNOEpfdFcyVUtoVjI4cURRd3pUWFYtQlJHZEpaVlhmQ3RlM0NtVHlqMlF2b1F4eUhScDNvUERPVU5reUx4aFBscHJ0aFZnS0RjbVpwbXp1aEEweE9UWGItQmZUR21RZlJQR1E5eDdHNUhkNWZJUmtUQ1lEajJpUmFEMTY0ODQ5TDJmRVBR?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-07T11:31:00+00:00"
+        "title": "Galeria-Kaufhäuser: Aachen bleibt Düren muss schließen? - Antenne AC",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTEhsSTFYTzNyeEZJQVpldkhIX0wzelUyTHVRMVVXX2Q2ME1yaWhvT010SU1nVDA4MnQ0YUpyeVV3azhTbk5sTHprNGtfaGtBci1UdENlcjRlSm0xVjV6NjhZWW9rZnJaLUotMmt3cWRUNG5zRXRCTzA3OG1Lckk2dE5DaHNETUVBaHREMTdlT0JCcGh2Zm5lS25NbkVvQQ?oc=5",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T05:38:00+00:00"
       },
       {
         "title": "Düren | Polizei: Neunjährige wollten anderes Kind nicht töten - Radio Hochstift",
@@ -65,16 +65,10 @@
         "published_at": "2026-12-07T12:08:00+00:00"
       },
       {
-        "title": "Besuch des griechischen Botschafters im Kreis Düren - DN-News",
-        "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNQlRCdlVCbTVFT2ZsdGtPaTFOT09KYUM0R29YRWRkX2JFQUFLc2g1ZDgxaVRTZWlpdFdSZWF2Tl9uMjIycDZuMnpxUEFUb05JNnoza2NUT3Z1QmlZQ2tIVkg3dEpFeXlmcm9nOE5QUGkzX2Jvamt1ZHpZejFwcDNWM1BHNkIyQ3RQWGxzRkl0Mi1tS1kw0gGcAUFVX3lxTE5sZXYwYlJuU2h1U05jSlhycW9VOF9ldUxENkhnbS1tTnVqUGY5a3lKOG43V1htOUJIcl8zemowRGxJQWdXSzU3dzB6LVNQdFYwNDNTSGF0cklFTVRXT1dETV9NME5fQWF4bVZ1b25YZGhzVlVzQjJXWnZZdW9ma0hXMzhBSVh2OEVMVkswSjNERjA5YzE5bjRld1RHNg?oc=5",
-        "source": "DN-News",
-        "published_at": "2026-12-08T09:17:52+00:00"
-      },
-      {
-        "title": "Düren erhöht Gebühren: Sargbestattungen und Müllabfuhr werden deutlich teurer - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPdGoyOFkxMUdrSjI3VnZRZW5YYXlvdU9KNHFYMUxKd1ZuWVd3VDFpOVNYZkpySDctbWFEM1RmYm5zenN1REFBZWJaNWNxb2FZWEVLTWNqal9EZlJoWXJHcTFRUlYxQnVtTl9DNTJRTXpzLXUxdVZPbDF1RVp4djNQSGl6eko5RHBYbnhMeVRTdEUtektIQTJiNXBDX0FDNHp0RThBVVZycHhvQV9nNWNScHB4b3MyYkVGbnpVOVZORWJKNHllQ2tUZ190TjNHZU1GV1V2d3RnTE5GVkJQcFlfeDlpNHJFNTNoMDQ1Yg?oc=5",
+        "title": "Was heute wichtig war - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fY2NNak5jTGhCaEJpX1JhaFNxbFY2ei1WWTFSVmg2eDQyZmpDQUQ3OXRjTGYtT3Y1VkFGZGwzYldZMHlkMTFiZzBYaFo3TWlsLTBCUG5tNXlVNDFNeFdLUHNJYTdpVk9JX1MwZnUzOVpKcDdvZ01JYmpZNHp4SEU?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-04T12:00:00+00:00"
+        "published_at": "2026-12-10T19:00:00+00:00"
       }
     ],
     "Jülich": [
@@ -85,10 +79,10 @@
         "published_at": "2026-12-10T12:42:00+00:00"
       },
       {
-        "title": "Baumarbeiten in der Promenade - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYzF5NGlvQ2ZZUXdqWnRSSkhDZmpEZjdrY3Q2RFhQMnZqNkp3NEVhY1ZMMEFfanlXOU5YTlllZmVVMlN2MzJUSEswb0VaRXU2ZmduZDhERHZ5RjVjOWZxcGs5bm1XS0N2X1dhNkp0QWRpNG1nWWdnR05WdWhKTkhocWlEU2EwTTVsSWRvVWV5U18zVUdLdG0xMUdQYm9XbnZHcVE?oc=5",
+        "title": "Bewährtes Team: Stadtwerke spenden für die Tafel - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNM2R6ZGpoaFRtOXZQeGVJYlAyc0VEb2Ffb3Zlc2F2UjIxOGNUUkdnWUpYSXlqeUpWckRtNTNGLTdhM0VPZHFKaXJHcDJZZXFGLTQzMUVyM1pxZF9WODNKTG9fejB4RjZhVzhyck9OVkx3dHhTY0JUSDQxRnJxWkppM0tmQTNKYldUUWtkVUR1b1BsTXc5cU5SekZSTnNzMHhjWGdRLVZWUnJKSTJQc0J2bA?oc=5",
         "source": "HERZOG Kultur",
-        "published_at": "2026-12-08T14:34:14+00:00"
+        "published_at": "2026-12-10T15:00:07+00:00"
       },
       {
         "title": "Nach Kritik in Causa Jülich: Stadt Nürnberg reagiert - Amt sei weiterhin handlungsfähig - NN.de",
@@ -97,22 +91,22 @@
         "published_at": "2026-12-10T08:46:31+00:00"
       },
       {
-        "title": "Tischtennis: SV Union Velbert holt Remis in Jülich in zweiter Liga - Super Tipp Online",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNdk5fSlJEUHk1cXhMUUI0dkwtNTE2dnZReGgweUtmNzJwMWtyMkFoX2ZOV0dWLV91dDlLekFQdDdBUEIyZ2kwelpSZDQ4ZjRzdEN5eEtWanI2WTg2anNDZ1BfUkhmU1RGZlI5c2M1Ri0wRjBYdnZXSENtcjVmNlhoWWRZeVZiNlIwWVMwUWpSRWZFRGVTaGtaeXQySWxSTURrTzlneTFaRU9LMTd6anM5dlV5d0dXMGVkTzhoQjc3SUE?oc=5",
-        "source": "Super Tipp Online",
-        "published_at": "2026-12-07T09:00:48+00:00"
-      },
-      {
-        "title": "Urteil nach Bedrohungen und Angriffen in Jülich erwartet - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOHVGa3J0VzFVeDh0QUd3XzdieC1BcnotcHJLd0drWXZnLVNYSkl6S2stS3ZQLXVGUTNWSnl1NjV0alNHODNEQy1ING40SVk5Z20yZW5OVC1vX1FaSmVlbFBhQkZ1N1puMTI2ZUlMeE9ud0M1STFwQWN6QjAzU2FBaWxUMDMzQ2ZLdlBmVzk4a0U0bXZkZGJjMlRoRXN5UQ?oc=5",
+        "title": "Stadtwerke Jülich spenden 2.500 Euro an die Tafel - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQaTJrM21rSlowU1RkZDlEc0QzZ2Vld2JwTGwxZzNjdU9kdW8wekw0Sno1UFR2aFI5U0l5ZnNjLVh0dUZsTXdreUFSTHBsWjl0R0E5dk1PblVRUERfaVlmSmxXZDF6V3Fpc1ZWcHdhQW44NnI0SUhfZWJoVC05dnFTRlk4UjRIbFloS1VheUxFNmVwN1k?oc=5",
         "source": "Radio Rur",
-        "published_at": "2026-12-10T06:07:00+00:00"
+        "published_at": "2026-12-08T09:41:00+00:00"
       },
       {
         "title": "Neuer „Look“ und neue Nummer für die Bahn - HERZOG Kultur",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBnSm1VR1Vpd3lMbTM4YzBYN2N0c3YzNkY1MGtHN3F3TjZpQ0tSOG5CY1F6OWRMN0syT1BJbkhib05xTzhmR1JEaXlseG9ULXBS?oc=5",
         "source": "HERZOG Kultur",
         "published_at": "2026-12-08T15:00:36+00:00"
+      },
+      {
+        "title": "Urteil nach Bedrohungen und Angriffen in Jülich erwartet - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOOHVGa3J0VzFVeDh0QUd3XzdieC1BcnotcHJLd0drWXZnLVNYSkl6S2stS3ZQLXVGUTNWSnl1NjV0alNHODNEQy1ING40SVk5Z20yZW5OVC1vX1FaSmVlbFBhQkZ1N1puMTI2ZUlMeE9ud0M1STFwQWN6QjAzU2FBaWxUMDMzQ2ZLdlBmVzk4a0U0bXZkZGJjMlRoRXN5UQ?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-10T06:07:00+00:00"
       }
     ],
     "Aachen": [
@@ -120,7 +114,7 @@
         "title": "Blaulicht aktuell: Polizeieinsätze, Unfälle und Feuerwehreinsätze in der Region auf einen Blick - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNZ0JRQmJRRzJCSDVFS3pocTRrQUU5ZnkySlRzS2pMRDZKcUp3aXJJWnhEckduRWFlZ0FTdVAyU29PWjBxVTZ6alRmT1BWRW5jM2tGd05KQUNPUmt4YmtqaEx4T3h3TUxVUjJWU1diZFJNN2s1WHJXcXFLVU1vT0JEeHZ1cXJTQUl1empwTWd2cHllZTFUM2tpTTRxT3NIYWZaN1Q1RXRxMUxERkZIRWNDWVZPaUV1bmZocHhvdkMtczJXWG5rRVBubHJyUWlENXg5S2NmUkkxVW5HMzVieEVlUThwdEdnUQ?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-10T08:50:39+00:00"
+        "published_at": "2026-12-10T15:00:00+00:00"
       },
       {
         "title": "Geplante Tötung von Schülerinnen im Chat: Das haben die Ermittlungen der Polizei ergeben - WDR",
@@ -129,10 +123,10 @@
         "published_at": "2026-12-07T08:00:00+00:00"
       },
       {
-        "title": "RWTH Aachen bringt Brennstoffzellen-Technik für Lkw in die Praxis - verkehrsrundschau.de",
-        "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSTI2cXk3X3M2T2pxenRHeWVNU0VoU0Zob05MU0dZMDBRa01LNGZJc0xWeTVqTXlnemp1cHAyck41VEVaTmpGSUlFY2Zodzc3Smw5bU5zU0FhRjZmNXVSQkxkMi1POUpBT01GbnR2TWM1TTlSdnZqSHQ5cHVYeDZXdF9ncjRFZzNtSC1sbGgzRVRFcVZJM3BFMzBVd1F0ejlWZmt1X3hibk40WXl5WkZhbVRTYUo4UzVoQ3pwUEk4Ny1iU3RpN3FfWFdRTHo?oc=5",
-        "source": "verkehrsrundschau.de",
-        "published_at": "2026-12-07T08:18:00+00:00"
+        "title": "Galeria-Kaufhäuser: Aachen bleibt Düren muss schließen? - Antenne AC",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQTEhsSTFYTzNyeEZJQVpldkhIX0wzelUyTHVRMVVXX2Q2ME1yaWhvT010SU1nVDA4MnQ0YUpyeVV3azhTbk5sTHprNGtfaGtBci1UdENlcjRlSm0xVjV6NjhZWW9rZnJaLUotMmt3cWRUNG5zRXRCTzA3OG1Lckk2dE5DaHNETUVBaHREMTdlT0JCcGh2Zm5lS25NbkVvQQ?oc=5",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T05:38:00+00:00"
       },
       {
         "title": "Aachen meldet positive DFB-Prüfung: Wirtschaftliche Leistungsfähigkeit bestätigt - Liga 3 News",
@@ -147,10 +141,10 @@
         "published_at": "2026-12-07T06:00:00+00:00"
       },
       {
-        "title": "Schroers trifft dreimal: Aachen feiert den dritten Sieg in Folge - Liga 3 News",
-        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNndBckROR3lKU0ZOczVWcnZfUm9ScFhmamo5ZVd3WklBX1Z0cUpYWUtmbUtaREpzV19hR3FGbE41OGE2M1REbUI0aUdkVVEtNUtZOG9oZzF2OWZFcnFiX3VsX0lqSWtwOEw3ZVdpSGdwcldpLXVveWYya2lidTl0Y1gtdEZfVm9w0gGOAUFVX3lxTFBHTzRjSDdEZHU4cVAxeUtPMFlXVW02OGx3MzJFV1FoQ0tJb0JRZjAxY3ZqTjdndGZHUTJPZndZcExrWk5tSzRRT1hQaWZ6d3dWX2Jnd0JrMHVxMjA1VlR4VVFsMEVjWEJ3Ti1DMU5NNlBhVkFuNnZBSlFnaHZEZ0Y5WXNuN3RXM0xhWmhFUVE?oc=5",
-        "source": "Liga 3 News",
-        "published_at": "2026-12-07T17:03:49+00:00"
+        "title": "DFB-Frauen Nations League: Erstes Heimspiel gegen Schottland am 6. März in Aachen - News zur deutschen Nationalmannschaft",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOeU9EQ3lqSFllSmNoeW93alRIR1M0a1BHNlRycmFmdWU1ZHE5N085U2dyZHhLeENNU1J2a2lBNzA3TVhqa2JhbjVWUUFSell2eUh4d3l5UXlObjlBU1A0bHZVeUc0STlhZ0Y3LTN6c1ZRLTJ6dlhiU0JQNjdvWHhTOFk0YjRmY1NHYmFHeUxJTWhWaFVrZE02TTVOVTBIU2ZqY014dUY1cWFHYVh6dWc?oc=5",
+        "source": "News zur deutschen Nationalmannschaft",
+        "published_at": "2026-12-11T09:53:00+00:00"
       }
     ]
   }
