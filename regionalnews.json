@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T00:41:31+01:00",
+  "updated_at": "2026-12-11T01:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -45,13 +45,12 @@
         "priority": "normal"
       },
       {
-        "title": "Amtliche Windböenwarnung für Düren bis Freitagmorgen",
-        "summary": "Der DWD warnt bis Freitag 1 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.ventusky.com/de/duren/warnungen",
-        "source": "DWD via Ventusky",
-        "published_at": "2026-12-10T18:21:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-11T01:00:00+01:00"
+        "title": "Erster Seniorennachmittag für Innenstadt und Rölsdorf gut besucht",
+        "summary": "Die Stadt Düren zieht eine positive Bilanz der Premiere im Haus der Stadt. Insgesamt fanden zwischen September und Dezember elf kostenlose Seniorennachmittage im Stadtgebiet statt. Das Angebot richtet sich an Menschen ab 66 Jahren.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/erfolgreiche-premiere-erster-seniorennachmittag-fuer-das-alte-stadtgebiet-und-roelsdorf-begeistert",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-10T09:31:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "17-Jähriger bei E-Scooter-Unfall schwer verletzt",
@@ -265,15 +264,6 @@
       }
     ],
     "Aachen": [
-      {
-        "title": "Neue Windböenwarnung für Aachen bis Freitagmorgen",
-        "summary": "Der DWD warnt von Donnerstag 22 Uhr bis Freitag 1 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
-        "source": "DWD (via Wetterdienst.de)",
-        "published_at": "2026-12-10T18:22:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-11T01:00:00+01:00"
-      },
       {
         "title": "Seniorin verliert Goldschmuck nach Schockanruf",
         "summary": "Eine 82-Jährige übergab am Dienstag Goldschmuck im unteren sechsstelligen Wert an Betrüger. Die Polizei Aachen warnt vor falschen Kautionsforderungen und rät, verdächtige Anrufe zu beenden und selbst die 110 zu wählen.",
