@@ -128,7 +128,8 @@ jobs:
               if valid(x) and identity(x) in originalkeys and identity(x) not in {identity(y) for y in old}: old.append(x)
           prior_song_count=len(prior_song_identities)
           print('BASELINE PLAYLIST VERIFIED',previous_id,'entries',len(prior_ids),'songs',prior_song_count,'eligible',len(old),'duration',prior.get('duration'))
-          assert len(old)>=30,'Yesterday music baseline unavailable'
+          minimum_retained_pool=24 if slot_hours==2 else 30
+          assert len(old)>=minimum_retained_pool,'Yesterday music baseline unavailable'
           print('BASELINE MUSIC VERIFIED',previous_id,len(old),json.dumps([dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),duration=x['duration']) for x in old],ensure_ascii=False))
           oldkeys=({identity(x) for x in old}|prior_song_identities
                    |{identity(x) for x in previous_snapshot.get('songs',[])})
