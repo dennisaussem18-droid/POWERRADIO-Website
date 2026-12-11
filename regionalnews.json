@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T08:41:31+01:00",
+  "updated_at": "2026-12-11T09:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -42,6 +42,14 @@
         "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
         "source": "Antenne AC",
         "published_at": "2026-12-11T06:53:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Verletzte bei Unfall in Düren-Rölsdorf",
+        "summary": "Am Donnerstag kollidierten zwei Autos an der Kreuzung Lendersdorfer Straße/Monschauer Landstraße. Beide Fahrer wurden leicht verletzt; die Feuerwehr befreite einen eingeklemmten Fahrer. Die Polizei ermittelt.",
+        "url": "https://www.radiorur.de/artikel/zwei-verletzte-bei-unfall-in-dueren-roelsdorf-2830093",
+        "source": "Radio Rur",
+        "published_at": "2026-12-11T06:46:00+01:00",
         "priority": "normal"
       },
       {
@@ -187,14 +195,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-07T12:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Motorradfahrer nach Polizeiverfolgung verurteilt",
-        "summary": "Ein 33-jähriger Motorradfahrer wurde nach einer Polizeiverfolgung im August 2025 zu einer erheblichen Geldstrafe und einer Führerscheinsperre verurteilt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405118",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-07T12:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -252,14 +252,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6403797",
         "source": "Polizei Düren",
         "published_at": "2026-12-04T10:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Sperrung an Adenauerstraße und Westring verlängert",
-        "summary": "Die Einmündung an der B56 bleibt wegen länger dauernder Umbauarbeiten bis Freitag, 11. Dezember, gesperrt. Die Markierung des neuen Radwegs soll erst im Frühjahr erfolgen.",
-        "url": "https://www.radiorur.de/artikel/sperrung-in-juelich-wird-verlaengert-2824176",
-        "source": "Radio Rur",
-        "published_at": "2026-12-04T08:42:00+01:00",
         "priority": "normal"
       }
     ],
