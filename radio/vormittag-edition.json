@@ -1,505 +1,473 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "moderations": [
-    "Guten Vormittag, hier ist Alex bei POWER RADIO. Heute ist Donnerstag, der zehnte Dezember. Lisa und ich begleiten euch bis vierzehn Uhr mit Musik und Tipps aus unserer Region. Unsere Moderationen sind KI-generiert. Schön, dass ihr eingeschaltet habt.",
-    "Hier ist Lisa. Der Donnerstag bringt für manche schon das Wochenende in Sicht, andere haben noch einen langen Arbeitstag vor sich. Ganz gleich, was bei euch auf dem Plan steht: Wir halten euch musikalisch Gesellschaft und lassen zwischen den Aufgaben auch ein bisschen Luft.",
-    "Alex am Mikrofon. Vertraute Songs können in einer anderen Reihenfolge plötzlich wieder ganz frisch klingen. Nach einer ruhigen Stimme kommt ein kräftiger Rhythmus, nach einer Gitarre vielleicht ein Synthesizer. Genau diese kleinen Begegnungen machen unseren Musikmix heute spannend.",
-    "Lisa mit einem Tipp für heute in Aachen. Im Innenhof des Ludwig Forums findet von sechzehn bis zweiundzwanzig Uhr das Winterglühen statt. Der kleine Design-Weihnachtsmarkt setzt auf handgemachte Dinge und kulinarische Angebote. Ihr findet das Museum an der Jülicher Straße.",
-    "Alex hier. Ein Lied erkennen, bevor die Stimme überhaupt einsetzt: Das ist ein kleines Vergnügen, das im Radio immer wieder funktioniert. Vielleicht reicht euch heute ein Schlagzeug, eine Klavierfigur oder ein einziger Gitarrenton. Mal sehen, wer beim nächsten Intro zuerst Bescheid weiß.",
-    "Hier ist Lisa mit einem Kochthema aus Düren. Die VHS Rur-Eifel kündigt heute von achtzehn Uhr bis einundzwanzig Uhr fünfundvierzig den Kurs Wintersuppen an. Es geht um klassische und ausgefallenere Varianten. Teilnahme, Anmeldung und verfügbare Plätze bitte direkt mit der Volkshochschule klären.",
-    "Alex bei POWER RADIO. Ein Gruß geht an alle, die gerade eine Lieferung entgegennehmen, einen Auftrag fertigstellen oder den Laden am Laufen halten. Vielleicht hört ihr nur nebenbei zu. Umso schöner, wenn euch ein vertrauter Song zwischendurch doch einmal ein Lächeln entlockt.",
-    "Lisa am Mikrofon. Hinter dem zehnten Türchen des virtuellen Jülicher Adventskalenders stecken heute Christbaumkugeln mit dem Stadtmotiv, dazu ein Einkaufsgutschein. Wer mitmachen möchte, findet die Teilnahmeinformationen auf der Seite Jülich im Advent. Diese Kalenderaktion wird von der Stadt veranstaltet.",
-    "Alex hier. Manchmal bringt jemand einen Song mit, den man selbst nie ausgesucht hätte, und plötzlich wird daraus ein gemeinsamer Favorit. Ein guter Grund, bei Musik ab und zu die Ohren offen zu halten. Auch zwischen vertrauten Lieblingstiteln ist dafür noch Platz.",
-    "Hier ist Lisa. Wer über eine eigene Geschäftsidee nachdenkt, findet heute einen passenden Termin bei der VHS Rur-Eifel in Düren. Der Workshop zur Existenzgründung ist von achtzehn bis einundzwanzig Uhr dreißig angekündigt. Ob eine Teilnahme noch möglich ist, erfahrt ihr direkt bei der VHS.",
-    "Alex am Mikrofon. Ein freundliches Wort an der Kasse, ein kurzes Danke nach einem Telefonat: Das sind kleine Dinge, die kaum Zeit brauchen. Und manchmal bleiben genau sie von einem vollen Vormittag hängen. Hoffentlich begegnet euch heute auch so ein angenehmer Moment.",
-    "Lisa bei POWER RADIO. Ein früher Hinweis für die nächste Woche in Jülich: Am Donnerstag, dem siebzehnten Dezember, ist um siebzehn Uhr Winterglühen an der St.-Franz-Sales-Kirche geplant. Auf der Wiese soll gemeinsam ein Tannenbaum geschmückt werden. Selbst gestalteter Baumschmuck ist ausdrücklich willkommen.",
-    "Alex hier. In einem guten Refrain steckt manchmal mehr Energie als in der nächsten Tasse Kaffee. Man sitzt noch ganz ruhig da, aber der Fuß hat längst seinen eigenen Takt gefunden. Wenn das bei euch gerade so ist: Wir nehmen es als gutes Zeichen.",
-    "Hier ist Lisa. Beim heutigen Winterglühen im Ludwig Forum Aachen gehört auch gemeinsames Kerzenziehen zum angekündigten Angebot. Der Markt im Innenhof läuft von sechzehn bis zweiundzwanzig Uhr. Vielleicht ist das nachher ein Anlass, mit jemandem zusammen durch die Stadt zu gehen.",
-    "Alex bei POWER RADIO. Die Mittagspause darf ruhig etwas haben, worauf man sich schon vorher freut. Ein warmes Essen, ein kurzer Spaziergang oder einfach ein paar Minuten ohne den nächsten Termin. Wir wünschen euch, dass ihr heute einen passenden Moment dafür findet.",
-    "Lisa hier. Wenn man einen Song lange nicht gehört hat, kann der Text überraschend schnell wieder da sein. Nur bei der zweiten Strophe wird es manchmal etwas leiser. Das private Mitsingkonzert darf natürlich trotzdem weitergehen, auch mit einer kleinen Improvisation zwischendurch.",
-    "Alex am Mikrofon. Ein Gruß nach Langerwehe, Düren, Jülich und Aachen. Manche Wege sind heute kurz, andere führen quer durch unsere Region. Wo ihr uns auch hört: Danke fürs Mitnehmen. Wir legen für die nächste Strecke wieder Musik auf.",
-    "Hier ist Lisa. Im heutigen Jülicher Adventskalender werden Christbaumkugeln mit der Skyline der Stadt verlost. Dazu gehört ein Einkaufsgutschein. Die Teilnahme ist an den zehnten Dezember gebunden; die genaue Adresse und alle Angaben stehen auf der städtischen Adventsseite.",
-    "Alex hier. Bei manchen Platten entdeckt man beim erneuten Hören ein Instrument, das vorher kaum aufgefallen ist. Eine kleine zweite Melodie oder eine Stimme ganz im Hintergrund. Vielleicht lohnt es sich beim nächsten vertrauten Song, heute einmal genau darauf zu achten.",
-    "Lisa am Mikrofon. Ein warmer Suppentopf passt gut zu einem gemeinsamen Winterabend. Wer daraus mehr machen möchte, findet bei der VHS Rur-Eifel heute einen angekündigten Kochkurs zu Wintersuppen. Er beginnt um achtzehn Uhr. Fragen zu Anmeldung und freien Plätzen beantwortet die Volkshochschule.",
-    "Alex bei POWER RADIO. Ein gutes Gespräch braucht nicht immer einen großen Anlass. Manchmal fängt es mit einer ganz gewöhnlichen Frage an und dauert dann länger als geplant. Wenn euch heute so ein Gespräch begegnet, wünschen wir euch genug Zeit, es auch zu genießen.",
-    "Hier ist Lisa. Für das Winterglühen im Jülicher Nordviertel könnt ihr schon jetzt eine kleine Bastelidee sammeln: Selbst gestalteter Schmuck soll am siebzehnten Dezember den gemeinsamen Tannenbaum verzieren. Beginn ist um siebzehn Uhr auf der Wiese an der St.-Franz-Sales-Kirche.",
-    "Alex am Mikrofon. Ein Musikmix darf verschiedene Generationen an einen Tisch bringen. Der eine erinnert sich an die Single von damals, die andere kennt den Song erst seit gestern. Wenn am Ende beide beim Refrain mitgehen, ist das doch eine schöne Verbindung.",
-    "Lisa hier. Eine kleine Pause am Fenster kann reichen, um kurz auf andere Gedanken zu kommen. Einmal den Blick vom Bildschirm lösen, die Schultern bewegen und den nächsten Schritt sortieren. Wir bleiben währenddessen mit der Musik bei euch und eurem Donnerstag.",
-    "Alex bei POWER RADIO. Zu manchen Liedern gehört im Kopf sofort ein bestimmter Mensch. Jemand, mit dem man lange unterwegs war, oder eine Stimme, die besonders laut mitgesungen hat. Vielleicht wäre heute ein guter Tag, diesem Menschen genau davon zu erzählen.",
-    "Hier ist Lisa. Noch einmal der Hinweis für Aachen: Das heutige Winterglühen im Ludwig Forum ist für sechzehn bis zweiundzwanzig Uhr angekündigt. Im Innenhof stehen handgemachte Geschenkideen und kreatives Design im Mittelpunkt. Die aktuellen Einzelheiten findet ihr direkt auf der Seite des Museums.",
-    "Alex hier. Unser Vormittag kommt langsam auf die Zielgerade. Noch bleiben uns ein paar musikalische Minuten bis vierzehn Uhr. Vielleicht hört ihr dabei einen Favoriten, der euch schon lange begleitet, oder findet einen neuen Grund, einen bekannten Song wieder öfter aufzulegen.",
-    "Lisa am Mikrofon. Der Donnerstag muss nicht jede offene Aufgabe der Woche auf einmal lösen. Vielleicht genügt es, eine Sache ordentlich abzuschließen und den Rest gut zu sortieren. Wir wünschen euch für die nächsten Stunden einen Plan, der auch noch Platz für eine Pause lässt.",
-    "Alex bei POWER RADIO. Danke, dass ihr heute mit uns durch den Vormittag gegangen seid. Wir geben euch für die letzte Musikrunde noch ein bisschen Schwung mit. Hoffentlich hält der Nachmittag auch etwas bereit, auf das ihr euch wirklich freuen könnt.",
-    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Habt einen schönen Donnerstagnachmittag und einen guten weiteren zehnten Dezember. POWER RADIO begleitet euch weiter mit Musik für Langerwehe, Düren, Jülich und Aachen. Mehr Musik, mehr Power."
+    "Guten Vormittag bei POWER RADIO. Alex begrüßt euch am Freitag, dem elften Dezember. Unsere Moderationen sind KI-generiert. Lisa und ich begleiten euch heute bis zwölf Uhr. Schön, dass ihr dabei seid.",
+    "Hier ist Lisa. Noch ein paar Aufgaben, dann kommt das Wochenende näher. Wir geben eurem Freitag den passenden Rhythmus, ganz gleich, wie lang eure Liste heute noch ist.",
+    "Alex am Mikrofon. Ein vertrautes Intro kann reichen, und schon ist die Stimmung eine andere. Vielleicht erkennt ihr den nächsten Song schneller als die Menschen neben euch.",
+    "Lisa mit einem Abendtipp für Düren: Im KOMM beginnt heute um neunzehn Uhr dreißig die Latin Night. Zum Auftakt ist ein halbstündiger Salsa-Tanzkurs angekündigt. Weitere Informationen gibt es direkt beim Kulturzentrum.",
+    "Alex hier. Ein Gruß an alle, die ausliefern, reparieren, verkaufen oder organisieren. Vielleicht läuft bei euch gerade viel gleichzeitig. Wir kümmern uns zwischen euren Aufgaben um die Musik.",
+    "Hier ist Lisa. Die Stadt Jülich berichtet über Lebensmittelkisten für bedürftige Senioren. Mitarbeiter und Auszubildende der Stadtwerke stellen sie gemeinsam zusammen. Eine Gärtnerei unterstützt die Weihnachtsaktion zusätzlich mit Weihnachtssternen.",
+    "Alex bei POWER RADIO. Manchmal hört man einen Song und weiß wieder, wo man ihn zum ersten Mal mochte. Eine schöne Erinnerung braucht eben nicht immer ein Foto.",
+    "Lisa am Mikrofon. Im heutigen Jülicher Adventskalender werden ein Kugelschreiber mit Stadtmotiv und ein Hexenturm-Magnet verlost, dazu ein Einkaufsgutschein. Die Teilnahmeangaben stehen auf der städtischen Adventsseite.",
+    "Alex hier. Musik macht auch einen gewöhnlichen Weg ein bisschen weniger gewöhnlich. Wenn wir heute mit euch mitfahren dürfen, wünschen wir eine angenehme Strecke und ein gutes Ankommen.",
+    "Hier ist Lisa mit einem Tipp für morgen in Aachen. Das Jugendstreichorchester der städtischen Musikschule spielt am Samstag um vierzehn Uhr dreißig im Weihnachtsdorf am Büchel.",
+    "Alex am Mikrofon. Ein guter Refrain lässt sich manchmal nicht überhören. Selbst wenn das Radio nebenbei läuft, hat der Fuß plötzlich seinen eigenen Takt. Das darf heute gern passieren.",
+    "Lisa bei POWER RADIO. In Gürzenich ist morgen Advent unterm Kirchturm geplant. Der Weihnachtsmarkt auf dem Platz hinter der Kirche läuft am Samstag von fünfzehn bis zweiundzwanzig Uhr.",
+    "Alex hier. Ein kurzes Danke nach einem Telefonat oder ein freundlicher Gruß im Vorbeigehen: Vielleicht bleibt von eurem Freitag gerade so eine kleine Begegnung besonders angenehm hängen.",
+    "Hier ist Lisa. Die Jahresgabenausstellung im Jülicher Hexenturm ist morgen und am Sonntag jeweils von zwölf bis achtzehn Uhr angekündigt. Der Kunstverein zeigt dort kleine Arbeiten aus verschiedenen Bereichen.",
+    "Alex bei POWER RADIO. Hoffentlich bekommt eure nächste Pause heute auch wirklich ihren Platz. Ein bisschen essen, etwas trinken und für einen Moment an etwas anderes denken.",
+    "Lisa am Mikrofon. Vielleicht habt ihr am Wochenende Lust, ein altes Lieblingsalbum wieder aufzulegen. Manchmal wartet zwischen den bekannten Singles noch ein Song, den man fast vergessen hatte.",
+    "Alex hier. Ein musikalisches Hallo nach Langerwehe, Düren, Jülich und Aachen. Wo ihr uns auch hört: Danke fürs Mitnehmen. Wir freuen uns auf die nächste gemeinsame Musikrunde.",
+    "Hier ist Lisa. Noch einmal zur Latin Night heute im Dürener KOMM: Los geht es um neunzehn Uhr dreißig, zunächst mit Salsa-Grundschritten. Die Veranstaltung findet in der Pleußmühle statt.",
+    "Alex am Mikrofon. Wenn unterschiedliche Musikgeschmäcker zusammenkommen, hilft manchmal dieser eine Song, auf den sich plötzlich alle einigen. Vielleicht liefern wir heute euren gemeinsamen Favoriten.",
+    "Lisa hier. Morgen Nachmittag sind am Aachener Büchel junge Musikerinnen und Musiker zu hören. Das Jugendstreichorchester der Musikschule beginnt um vierzehn Uhr dreißig. Ein Tipp für euren Samstagsbummel.",
+    "Alex bei POWER RADIO. Noch ist Freitagvormittag. Der eine freut sich schon auf freie Tage, die andere arbeitet am Wochenende weiter. Wir wünschen euch für beide Pläne gute Gesellschaft.",
+    "Hier ist Lisa. Beim Jülicher Adventskalender zählen für das heutige Türchen die Nachrichten vom elften Dezember. Kugelschreiber, Hexenturm-Magnet und Einkaufsgutschein sind angekündigt. Veranstalter ist die Stadt Jülich.",
+    "Alex hier. Man muss nicht jede Minute verplanen, damit ein Wochenende schön wird. Vielleicht entsteht der beste Moment erst dann, wenn noch ein bisschen Platz für eine spontane Idee bleibt.",
+    "Lisa am Mikrofon. Morgen öffnet der Weihnachtsmarkt hinter der Gürzenicher Kirche um fünfzehn Uhr. Advent unterm Kirchturm ist bis zweiundzwanzig Uhr angekündigt. Die Einzelheiten stehen im Veranstaltungskalender der Stadt Düren.",
+    "Alex bei POWER RADIO. Eine andere Stimme, ein anderer Rhythmus und ein neues Jahrzehnt: Solche Wechsel halten einen Musikmix lebendig. Und vertraute Songs dürfen dabei ihren festen Platz behalten.",
+    "Hier ist Lisa. Im Jülicher Hexenturm könnt ihr am Wochenende Kunst entdecken. Die Ausstellung ist Samstag und Sonntag jeweils von zwölf bis achtzehn Uhr angekündigt. Vielleicht lässt sich ein gemeinsamer Besuch verabreden.",
+    "Alex am Mikrofon. Unser Vormittag geht langsam in seine letzte Runde. Noch bleiben uns ein paar musikalische Minuten, bevor um zwölf Uhr das nächste Programm übernimmt.",
+    "Lisa hier. Wenn heute noch etwas von der Wochenliste offen bleibt, darf es trotzdem ein guter Freitag werden. Hoffentlich habt ihr auch einen kleinen Grund, euch auf den Nachmittag zu freuen.",
+    "Alex bei POWER RADIO. Danke für eure gemeinsame Zeit an diesem elften Dezember. Wir geben euch für die letzten Minuten noch Musik mit und wünschen einen angenehmen weiteren Freitag.",
+    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Ab zwölf Uhr geht es mit dem Freitags-Countdown weiter. Habt einen schönen Nachmittag. POWER RADIO: mehr Musik, mehr Power."
   ],
   "candidates": [
     [
-      "Boney M.",
-      "Ma Baker"
+      "ABBA",
+      "Fernando"
     ],
     [
-      "Baccara",
-      "Yes Sir, I Can Boogie"
+      "Sailor",
+      "A Glass Of Champagne"
     ],
     [
-      "Bonnie Tyler",
-      "Lost In France"
+      "Sailor",
+      "Girls, Girls, Girls"
+    ],
+    [
+      "Harpo",
+      "Moviestar"
     ],
     [
       "ABBA",
-      "Knowing Me, Knowing You"
-    ],
-    [
-      "Space",
-      "Magic Fly"
-    ],
-    [
-      "Smokie",
-      "Lay Back In The Arms Of Someone"
-    ],
-    [
-      "John Paul Young",
-      "Standing In The Rain"
-    ],
-    [
-      "Chicago",
-      "If You Leave Me Now"
-    ],
-    [
-      "Rose Royce",
-      "Car Wash"
-    ],
-    [
-      "Eagles",
-      "Hotel California"
-    ],
-    [
-      "ABBA",
-      "Money, Money, Money"
-    ],
-    [
-      "Hot Chocolate",
-      "So You Win Again"
-    ],
-    [
-      "Donna Summer",
-      "I Feel Love"
-    ],
-    [
-      "David Dundas",
-      "Another Funny Honeymoon"
-    ],
-    [
-      "Baccara",
-      "Sorry, I'm A Lady"
-    ],
-    [
-      "David Dundas",
-      "Jeans On"
-    ],
-    [
-      "David Bowie",
-      "Sound And Vision"
+      "Mamma Mia"
     ],
     [
       "Boney M.",
       "Daddy Cool"
     ],
     [
-      "Heart",
-      "Barracuda"
+      "Brotherhood Of Man",
+      "Save Your Kisses For Me"
     ],
     [
-      "Falco",
-      "Jeanny Part I"
+      "Silver Convention",
+      "Fly, Robin, Fly"
     ],
     [
-      "Level 42",
-      "Lessons In Love"
+      "Tina Charles",
+      "I Love To Love"
     ],
     [
-      "Münchener Freiheit",
-      "Ohne dich (schlaf ich heut Nacht nicht ein)"
+      "ABBA",
+      "Dancing Queen"
     ],
     [
-      "Europe",
-      "The Final Countdown"
+      "Hot Chocolate",
+      "You Sexy Thing"
     ],
     [
-      "Elton John",
-      "Nikita"
+      "Penny McLean",
+      "Lady Bump"
     ],
     [
-      "Pet Shop Boys",
-      "West End Girls"
+      "Donna Summer",
+      "Love To Love You Baby"
     ],
     [
-      "Frankie Goes To Hollywood",
-      "Rage Hard"
+      "Hello",
+      "New York Groove"
     ],
     [
-      "Madonna",
-      "Papa Don't Preach"
+      "John Miles",
+      "Music"
     ],
     [
-      "Peter Gabriel",
-      "Sledgehammer"
+      "Elton John & Kiki Dee",
+      "Don't Go Breaking My Heart"
     ],
     [
-      "Bangles",
-      "Manic Monday"
-    ],
-    [
-      "Nu Shooz",
-      "I Can't Wait"
+      "Andrea True Connection",
+      "More More More"
     ],
     [
       "Queen",
-      "A Kind Of Magic"
+      "Bohemian Rhapsody"
     ],
     [
-      "Falco",
-      "The Sound Of Musik"
-    ],
-    [
-      "Cock Robin",
-      "The Promise You Made"
-    ],
-    [
-      "Survivor",
-      "Burning Heart"
-    ],
-    [
-      "a-ha",
-      "The Sun Always Shines On T.V."
-    ],
-    [
-      "Berlin",
-      "Take My Breath Away"
-    ],
-    [
-      "Trio Rio",
-      "New York - Rio - Tokyo"
-    ],
-    [
-      "Depeche Mode",
-      "Stripped"
-    ],
-    [
-      "Lionel Richie",
-      "Say You, Say Me"
-    ],
-    [
-      "Münchener Freiheit",
-      "Tausendmal du"
-    ],
-    [
-      "Mr. Mister",
-      "Kyrie"
-    ],
-    [
-      "Chris De Burgh",
-      "The Lady In Red"
-    ],
-    [
-      "Mr. Mister",
-      "Broken Wings"
-    ],
-    [
-      "Rednex",
-      "Wish You Were Here"
-    ],
-    [
-      "The Cranberries",
-      "Zombie"
-    ],
-    [
-      "Bryan Adams",
-      "Have You Ever Really Loved A Woman?"
-    ],
-    [
-      "Take That",
-      "Back For Good"
-    ],
-    [
-      "La Bouche",
-      "Be My Lover"
-    ],
-    [
-      "Edwyn Collins",
-      "A Girl Like You"
-    ],
-    [
-      "Die Fantastischen Vier",
-      "Sie ist weg"
-    ],
-    [
-      "The Offspring",
-      "Self Esteem"
-    ],
-    [
-      "The Connells",
-      "'74-'75"
-    ],
-    [
-      "Shaggy",
-      "Boombastic"
-    ],
-    [
-      "Andru Donalds",
-      "Mishale"
-    ],
-    [
-      "Michael Jackson",
-      "You Are Not Alone"
-    ],
-    [
-      "Diana King",
-      "Shy Guy"
-    ],
-    [
-      "East 17",
-      "Stay Another Day"
-    ],
-    [
-      "Nightcrawlers",
-      "Push The Feeling On"
-    ],
-    [
-      "TLC",
-      "Waterfalls"
-    ],
-    [
-      "Green Day",
-      "Basket Case"
-    ],
-    [
-      "Die Ärzte",
-      "Ein Song namens Schunder"
-    ],
-    [
-      "Die Prinzen",
-      "Du musst ein Schwein sein"
-    ],
-    [
-      "Michael Jackson",
-      "Earth Song"
-    ],
-    [
-      "Simply Red",
-      "Fairground"
-    ],
-    [
-      "DJ BoBo",
-      "Freedom"
-    ],
-    [
-      "Tokio Hotel",
-      "Durch den Monsun"
-    ],
-    [
-      "Söhne Mannheims",
-      "Und wenn ein Lied"
-    ],
-    [
-      "Juanes",
-      "La camisa negra"
-    ],
-    [
-      "Fettes Brot",
-      "Emanuela"
-    ],
-    [
-      "Nena",
-      "Liebe ist"
-    ],
-    [
-      "James Blunt",
-      "You're Beautiful"
+      "Desireless",
+      "Voyage voyage"
     ],
     [
       "Madonna",
-      "Hung Up"
+      "La isla bonita"
     ],
     [
-      "Sugababes",
-      "Push The Button"
+      "Pet Shop Boys",
+      "It's A Sin"
     ],
     [
-      "Ich + Ich",
-      "Du erinnerst mich an Liebe"
+      "Whitney Houston",
+      "I Wanna Dance With Somebody (Who Loves Me)"
     ],
     [
-      "Mario",
-      "Let Me Love You"
+      "John Farnham",
+      "You're The Voice"
     ],
     [
-      "Robbie Williams",
-      "Tripping"
+      "Richard Sanderson",
+      "Reality"
     ],
     [
-      "Christina Stürmer",
-      "Ich lebe"
+      "Jan Hammer",
+      "Crockett's Theme"
     ],
     [
-      "Sarah Connor",
-      "Living To Love You"
+      "Billy Idol",
+      "Sweet Sixteen"
     ],
     [
-      "Rihanna",
-      "Pon de Replay"
+      "Bee Gees",
+      "You Win Again"
     ],
     [
-      "Gwen Stefani",
-      "Hollaback Girl"
+      "Rick Astley",
+      "Never Gonna Give You Up"
     ],
     [
-      "Gorillaz",
-      "Feel Good Inc"
+      "Clowns & Helden",
+      "Ich liebe dich"
     ],
     [
-      "Daniel Powter",
-      "Bad Day"
+      "Starship",
+      "Nothing's Gonna Stop Us Now"
+    ],
+    [
+      "Madonna",
+      "Who's That Girl"
+    ],
+    [
+      "Bangles",
+      "Walk Like An Egyptian"
+    ],
+    [
+      "Living In A Box",
+      "Living In A Box"
+    ],
+    [
+      "U2",
+      "With Or Without You"
     ],
     [
       "Depeche Mode",
-      "Precious"
+      "Strangelove"
     ],
     [
-      "Nena",
-      "Willst du mit mir gehn"
+      "Aretha Franklin & George Michael",
+      "I Knew You Were Waiting (For Me)"
+    ],
+    [
+      "Depeche Mode",
+      "Never Let Me Down Again"
+    ],
+    [
+      "Genesis",
+      "Land Of Confusion"
+    ],
+    [
+      "Johnny Hates Jazz",
+      "Shattered Dreams"
+    ],
+    [
+      "New Order",
+      "True Faith"
+    ],
+    [
+      "Black",
+      "Wonderful Life"
+    ],
+    [
+      "Michael Jackson",
+      "Bad"
+    ],
+    [
+      "Eiffel 65",
+      "Blue (Da Ba Dee)"
+    ],
+    [
+      "Britney Spears",
+      "...Baby One More Time"
+    ],
+    [
+      "Emilia",
+      "Big Big World"
+    ],
+    [
+      "Whitney Houston",
+      "My Love Is Your Love"
+    ],
+    [
+      "Christina Aguilera",
+      "Genie In A Bottle"
+    ],
+    [
+      "Blondie",
+      "Maria"
+    ],
+    [
+      "Die Fantastischen Vier",
+      "MfG (Mit freundlichen Grüßen)"
     ],
     [
       "Backstreet Boys",
-      "Incomplete"
+      "I Want It That Way"
     ],
     [
-      "Moby",
-      "Lift Me Up"
+      "Liquido",
+      "Narcotic"
+    ],
+    [
+      "Cher",
+      "Believe"
+    ],
+    [
+      "TLC",
+      "No Scrubs"
+    ],
+    [
+      "Jennifer Lopez",
+      "If You Had My Love"
+    ],
+    [
+      "Shania Twain",
+      "That Don't Impress Me Much"
+    ],
+    [
+      "Texas",
+      "Summer Son"
+    ],
+    [
+      "Cher",
+      "Strong Enough"
+    ],
+    [
+      "Echt",
+      "Du trägst keine Liebe in dir"
+    ],
+    [
+      "Britney Spears",
+      "(You Drive Me) Crazy"
+    ],
+    [
+      "Ricky Martin",
+      "Livin' la vida loca"
+    ],
+    [
+      "Sixpence None The Richer",
+      "Kiss Me"
+    ],
+    [
+      "Lenny Kravitz",
+      "Fly Away"
+    ],
+    [
+      "Backstreet Boys",
+      "Larger Than Life"
+    ],
+    [
+      "Lady Gaga",
+      "Poker Face"
+    ],
+    [
+      "Emilíana Torrini",
+      "Jungle Drum"
+    ],
+    [
+      "Cassandra Steen feat. Adel Tawil",
+      "Stadt"
+    ],
+    [
+      "Mando Diao",
+      "Dance With Somebody"
+    ],
+    [
+      "Razorlight",
+      "Wire To Wire"
+    ],
+    [
+      "Silbermond",
+      "Irgendwas bleibt"
+    ],
+    [
+      "Gossip",
+      "Heavy Cross"
+    ],
+    [
+      "The Black Eyed Peas",
+      "I Gotta Feeling"
+    ],
+    [
+      "Katy Perry",
+      "Hot N Cold"
+    ],
+    [
+      "Polarkreis 18",
+      "Allein allein"
+    ],
+    [
+      "Peter Fox",
+      "Haus am See"
+    ],
+    [
+      "Beyoncé",
+      "Halo"
+    ],
+    [
+      "The Killers",
+      "Human"
+    ],
+    [
+      "Lady Gaga",
+      "Paparazzi"
+    ],
+    [
+      "Cascada",
+      "Evacuate The Dancefloor"
+    ],
+    [
+      "Sportfreunde Stiller",
+      "Ein Kompliment"
     ],
     [
       "Ich + Ich",
-      "Dienen"
+      "Pflaster"
     ],
     [
-      "Green Day",
-      "Boulevard Of Broken Dreams"
+      "Amy Macdonald",
+      "This Is The Life"
     ],
     [
-      "Kelly Clarkson",
-      "Since U Been Gone"
+      "P!nk",
+      "Sober"
     ],
     [
-      "Ellie Goulding",
-      "Love Me Like You Do"
+      "Linkin Park",
+      "New Divide"
     ],
     [
-      "Sido feat. Andreas Bourani",
-      "Astronaut"
+      "Agnes",
+      "Release Me"
     ],
     [
-      "Adele",
-      "Hello"
+      "Kings Of Leon",
+      "Use Somebody"
     ],
     [
-      "Kygo feat. Conrad",
-      "Firestone"
+      "OneRepublic",
+      "Secrets"
     ],
     [
-      "Philipp Dittberner & Marv",
-      "Wolke 4"
+      "La Roux",
+      "Bulletproof"
     ],
     [
-      "Namika",
-      "Lieblingsmensch"
+      "Alan Walker",
+      "Faded"
     ],
     [
-      "Sarah Connor",
-      "Wie schön du bist"
+      "The Chainsmokers feat. Daya",
+      "Don't Let Me Down"
     ],
     [
-      "Jason Derulo",
-      "Want To Want Me"
+      "Twenty One Pilots",
+      "Stressed Out"
     ],
     [
-      "Ed Sheeran",
-      "Photograph"
+      "Rag'n'Bone Man",
+      "Human"
     ],
     [
-      "Kygo feat. Parson James",
-      "Stole The Show"
+      "Justin Timberlake",
+      "Can't Stop The Feeling!"
     ],
     [
-      "Mark Ronson feat. Bruno Mars",
-      "Uptown Funk!"
+      "Justin Bieber",
+      "Love Yourself"
+    ],
+    [
+      "The Chainsmokers feat. Halsey",
+      "Closer"
+    ],
+    [
+      "Mark Forster",
+      "Wir sind gross"
+    ],
+    [
+      "Lukas Graham",
+      "7 Years"
+    ],
+    [
+      "Shawn Mendes",
+      "Treat You Better"
+    ],
+    [
+      "Coldplay",
+      "Hymn For The Weekend"
+    ],
+    [
+      "Max Giesinger",
+      "80 Millionen"
+    ],
+    [
+      "Twenty One Pilots",
+      "Heathens"
+    ],
+    [
+      "Shawn Mendes",
+      "Stitches"
+    ],
+    [
+      "DNCE",
+      "Cake By The Ocean"
+    ],
+    [
+      "EFF",
+      "Stimme"
     ],
     [
       "Glasperlenspiel",
       "Geiles Leben"
     ],
     [
-      "Joris",
-      "Herz über Kopf"
+      "Zara Larsson",
+      "Lush Life"
     ],
     [
-      "Hozier",
-      "Take Me To Church"
+      "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "Rockabye"
     ],
     [
-      "Avicii",
-      "Waiting For Love"
-    ],
-    [
-      "James Bay",
-      "Hold Back The River"
-    ],
-    [
-      "Walk The Moon",
-      "Shut Up And Dance"
+      "The Strumbellas",
+      "Spirits"
     ],
     [
       "Mark Forster",
-      "Flash mich"
+      "Chöre"
     ],
     [
-      "Years & Years",
-      "King"
-    ],
-    [
-      "Adam Lambert",
-      "Ghost Town"
-    ],
-    [
-      "Andreas Bourani",
-      "Auf anderen Wegen"
-    ],
-    [
-      "The Weeknd",
-      "Can't Feel My Face"
-    ],
-    [
-      "Udo Lindenberg & Apache 207",
-      "Komet"
-    ],
-    [
-      "Miley Cyrus",
-      "Flowers"
-    ],
-    [
-      "Tom Odell",
-      "Another Love"
-    ],
-    [
-      "Nina Chuba",
-      "Mangos mit Chili"
-    ],
-    [
-      "Taylor Swift",
-      "Anti-Hero"
-    ],
-    [
-      "Harry Styles",
-      "As It Was"
+      "Wincent Weiss",
+      "Musik sein"
     ],
     [
       "Teddy Swims",
@@ -1181,7 +1149,7 @@
     ],
     [
       "Eiffel 65",
-      "Blue Da Ba Dee"
+      "Blue (Da Ba Dee)"
     ],
     [
       "Stardust",
@@ -4342,9 +4310,313 @@
     [
       "Nina Chuba",
       "Mangos mit Chili"
+    ],
+    [
+      "ABBA",
+      "Fernando"
+    ],
+    [
+      "Sailor",
+      "A Glass Of Champagne"
+    ],
+    [
+      "Sailor",
+      "Girls, Girls, Girls"
+    ],
+    [
+      "Harpo",
+      "Moviestar"
+    ],
+    [
+      "ABBA",
+      "Mamma Mia"
+    ],
+    [
+      "Brotherhood Of Man",
+      "Save Your Kisses For Me"
+    ],
+    [
+      "Silver Convention",
+      "Fly, Robin, Fly"
+    ],
+    [
+      "Tina Charles",
+      "I Love To Love"
+    ],
+    [
+      "ABBA",
+      "Dancing Queen"
+    ],
+    [
+      "Hot Chocolate",
+      "You Sexy Thing"
+    ],
+    [
+      "Penny McLean",
+      "Lady Bump"
+    ],
+    [
+      "Donna Summer",
+      "Love To Love You Baby"
+    ],
+    [
+      "Hello",
+      "New York Groove"
+    ],
+    [
+      "John Miles",
+      "Music"
+    ],
+    [
+      "Elton John & Kiki Dee",
+      "Don't Go Breaking My Heart"
+    ],
+    [
+      "Andrea True Connection",
+      "More More More"
+    ],
+    [
+      "Queen",
+      "Bohemian Rhapsody"
+    ],
+    [
+      "Desireless",
+      "Voyage voyage"
+    ],
+    [
+      "Madonna",
+      "La isla bonita"
+    ],
+    [
+      "John Farnham",
+      "You're The Voice"
+    ],
+    [
+      "Richard Sanderson",
+      "Reality"
+    ],
+    [
+      "Jan Hammer",
+      "Crockett's Theme"
+    ],
+    [
+      "Billy Idol",
+      "Sweet Sixteen"
+    ],
+    [
+      "Bee Gees",
+      "You Win Again"
+    ],
+    [
+      "Clowns & Helden",
+      "Ich liebe dich"
+    ],
+    [
+      "Madonna",
+      "Who's That Girl"
+    ],
+    [
+      "Bangles",
+      "Walk Like An Egyptian"
+    ],
+    [
+      "Living In A Box",
+      "Living In A Box"
+    ],
+    [
+      "Aretha Franklin & George Michael",
+      "I Knew You Were Waiting (For Me)"
+    ],
+    [
+      "Black",
+      "Wonderful Life"
+    ],
+    [
+      "Michael Jackson",
+      "Bad"
+    ],
+    [
+      "Britney Spears",
+      "...Baby One More Time"
+    ],
+    [
+      "Emilia",
+      "Big Big World"
+    ],
+    [
+      "Whitney Houston",
+      "My Love Is Your Love"
+    ],
+    [
+      "Christina Aguilera",
+      "Genie In A Bottle"
+    ],
+    [
+      "Blondie",
+      "Maria"
+    ],
+    [
+      "Die Fantastischen Vier",
+      "MfG (Mit freundlichen Grüßen)"
+    ],
+    [
+      "Backstreet Boys",
+      "I Want It That Way"
+    ],
+    [
+      "Cher",
+      "Believe"
+    ],
+    [
+      "Jennifer Lopez",
+      "If You Had My Love"
+    ],
+    [
+      "Cher",
+      "Strong Enough"
+    ],
+    [
+      "Echt",
+      "Du trägst keine Liebe in dir"
+    ],
+    [
+      "Britney Spears",
+      "(You Drive Me) Crazy"
+    ],
+    [
+      "Ricky Martin",
+      "Livin' la vida loca"
+    ],
+    [
+      "Emilíana Torrini",
+      "Jungle Drum"
+    ],
+    [
+      "Cassandra Steen feat. Adel Tawil",
+      "Stadt"
+    ],
+    [
+      "Mando Diao",
+      "Dance With Somebody"
+    ],
+    [
+      "Razorlight",
+      "Wire To Wire"
+    ],
+    [
+      "Silbermond",
+      "Irgendwas bleibt"
+    ],
+    [
+      "Polarkreis 18",
+      "Allein allein"
+    ],
+    [
+      "Peter Fox",
+      "Haus am See"
+    ],
+    [
+      "Beyoncé",
+      "Halo"
+    ],
+    [
+      "Lady Gaga",
+      "Paparazzi"
+    ],
+    [
+      "Cascada",
+      "Evacuate The Dancefloor"
+    ],
+    [
+      "Ich + Ich",
+      "Pflaster"
+    ],
+    [
+      "Linkin Park",
+      "New Divide"
+    ],
+    [
+      "OneRepublic",
+      "Secrets"
+    ],
+    [
+      "Alan Walker",
+      "Faded"
+    ],
+    [
+      "The Chainsmokers feat. Daya",
+      "Don't Let Me Down"
+    ],
+    [
+      "Twenty One Pilots",
+      "Stressed Out"
+    ],
+    [
+      "Rag'n'Bone Man",
+      "Human"
+    ],
+    [
+      "Justin Bieber",
+      "Love Yourself"
+    ],
+    [
+      "The Chainsmokers feat. Halsey",
+      "Closer"
+    ],
+    [
+      "Mark Forster",
+      "Wir sind gross"
+    ],
+    [
+      "Lukas Graham",
+      "7 Years"
+    ],
+    [
+      "Shawn Mendes",
+      "Treat You Better"
+    ],
+    [
+      "Coldplay",
+      "Hymn For The Weekend"
+    ],
+    [
+      "Max Giesinger",
+      "80 Millionen"
+    ],
+    [
+      "Twenty One Pilots",
+      "Heathens"
+    ],
+    [
+      "Shawn Mendes",
+      "Stitches"
+    ],
+    [
+      "DNCE",
+      "Cake By The Ocean"
+    ],
+    [
+      "EFF",
+      "Stimme"
+    ],
+    [
+      "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "Rockabye"
+    ],
+    [
+      "The Strumbellas",
+      "Spirits"
+    ],
+    [
+      "Mark Forster",
+      "Chöre"
+    ],
+    [
+      "Wincent Weiss",
+      "Musik sein"
     ]
   ],
-  "previous_playlist_id": 558682,
+  "previous_playlist_id": 557572,
   "advertising_track_id": 20714962,
   "broadcast_policy": {
     "default": "10-14",
@@ -4381,1146 +4653,1079 @@
   },
   "known_hit_catalogue": [
     {
-      "artist": "Boney M.",
-      "title": "Ma Baker",
-      "language": "en",
-      "year": 1977,
-      "rank": 2,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Baccara",
-      "title": "Yes Sir, I Can Boogie",
-      "language": "en",
-      "year": 1977,
-      "rank": 3,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Bonnie Tyler",
-      "title": "Lost In France",
-      "language": "en",
-      "year": 1977,
-      "rank": 8,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
       "artist": "ABBA",
-      "title": "Knowing Me, Knowing You",
+      "title": "Fernando",
       "language": "en",
-      "year": 1977,
-      "rank": 9,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Space",
-      "title": "Magic Fly",
+      "artist": "Sailor",
+      "title": "A Glass Of Champagne",
       "language": "en",
-      "year": 1977,
-      "rank": 10,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Smokie",
-      "title": "Lay Back In The Arms Of Someone",
+      "artist": "Sailor",
+      "title": "Girls, Girls, Girls",
       "language": "en",
-      "year": 1977,
+      "year": 1976,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Harpo",
+      "title": "Moviestar",
+      "language": "en",
+      "year": 1976,
       "rank": 11,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "John Paul Young",
-      "title": "Standing In The Rain",
-      "language": "en",
-      "year": 1977,
-      "rank": 13,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Chicago",
-      "title": "If You Leave Me Now",
-      "language": "en",
-      "year": 1977,
-      "rank": 14,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Rose Royce",
-      "title": "Car Wash",
-      "language": "en",
-      "year": 1977,
-      "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Eagles",
-      "title": "Hotel California",
-      "language": "en",
-      "year": 1977,
-      "rank": 20,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
       "artist": "ABBA",
-      "title": "Money, Money, Money",
+      "title": "Mamma Mia",
       "language": "en",
-      "year": 1977,
-      "rank": 21,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Hot Chocolate",
-      "title": "So You Win Again",
-      "language": "en",
-      "year": 1977,
-      "rank": 24,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Donna Summer",
-      "title": "I Feel Love",
-      "language": "en",
-      "year": 1977,
-      "rank": 27,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "David Dundas",
-      "title": "Another Funny Honeymoon",
-      "language": "en",
-      "year": 1977,
-      "rank": 28,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Baccara",
-      "title": "Sorry, I'm A Lady",
-      "language": "en",
-      "year": 1977,
-      "rank": 31,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "David Dundas",
-      "title": "Jeans On",
-      "language": "en",
-      "year": 1977,
-      "rank": 33,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "David Bowie",
-      "title": "Sound And Vision",
-      "language": "en",
-      "year": 1977,
-      "rank": 42,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Boney M.",
       "title": "Daddy Cool",
       "language": "en",
-      "year": 1977,
-      "rank": 44,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Heart",
-      "title": "Barracuda",
+      "artist": "Brotherhood Of Man",
+      "title": "Save Your Kisses For Me",
       "language": "en",
-      "year": 1977,
-      "rank": 46,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Falco",
-      "title": "Jeanny Part I",
-      "language": "de",
-      "year": 1986,
-      "rank": 1,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Level 42",
-      "title": "Lessons In Love",
-      "language": "en",
-      "year": 1986,
-      "rank": 3,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Münchener Freiheit",
-      "title": "Ohne dich (schlaf ich heut Nacht nicht ein)",
-      "language": "de",
-      "year": 1986,
-      "rank": 4,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Europe",
-      "title": "The Final Countdown",
-      "language": "en",
-      "year": 1986,
-      "rank": 9,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Elton John",
-      "title": "Nikita",
-      "language": "en",
-      "year": 1986,
-      "rank": 12,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Pet Shop Boys",
-      "title": "West End Girls",
-      "language": "en",
-      "year": 1986,
-      "rank": 13,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Frankie Goes To Hollywood",
-      "title": "Rage Hard",
-      "language": "en",
-      "year": 1986,
-      "rank": 15,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Madonna",
-      "title": "Papa Don't Preach",
-      "language": "en",
-      "year": 1986,
+      "year": 1976,
       "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Peter Gabriel",
-      "title": "Sledgehammer",
+      "artist": "Silver Convention",
+      "title": "Fly, Robin, Fly",
       "language": "en",
-      "year": 1986,
-      "rank": 20,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Bangles",
-      "title": "Manic Monday",
+      "artist": "Tina Charles",
+      "title": "I Love To Love",
       "language": "en",
-      "year": 1986,
+      "year": 1976,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "ABBA",
+      "title": "Dancing Queen",
+      "language": "en",
+      "year": 1976,
       "rank": 22,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Nu Shooz",
-      "title": "I Can't Wait",
+      "artist": "Hot Chocolate",
+      "title": "You Sexy Thing",
       "language": "en",
-      "year": 1986,
-      "rank": 23,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
+      "year": 1976,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Penny McLean",
+      "title": "Lady Bump",
+      "language": "en",
+      "year": 1976,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Donna Summer",
+      "title": "Love To Love You Baby",
+      "language": "en",
+      "year": 1976,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Hello",
+      "title": "New York Groove",
+      "language": "en",
+      "year": 1976,
+      "rank": 30,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "John Miles",
+      "title": "Music",
+      "language": "en",
+      "year": 1976,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Elton John & Kiki Dee",
+      "title": "Don't Go Breaking My Heart",
+      "language": "en",
+      "year": 1976,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Andrea True Connection",
+      "title": "More More More",
+      "language": "en",
+      "year": 1976,
+      "rank": 45,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Queen",
-      "title": "A Kind Of Magic",
+      "title": "Bohemian Rhapsody",
       "language": "en",
-      "year": 1986,
-      "rank": 24,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Falco",
-      "title": "The Sound Of Musik",
-      "language": "de",
-      "year": 1986,
-      "rank": 27,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Cock Robin",
-      "title": "The Promise You Made",
-      "language": "en",
-      "year": 1986,
-      "rank": 29,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Survivor",
-      "title": "Burning Heart",
-      "language": "en",
-      "year": 1986,
-      "rank": 30,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "a-ha",
-      "title": "The Sun Always Shines On T.V.",
-      "language": "en",
-      "year": 1986,
-      "rank": 39,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Berlin",
-      "title": "Take My Breath Away",
-      "language": "en",
-      "year": 1986,
-      "rank": 43,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Trio Rio",
-      "title": "New York - Rio - Tokyo",
-      "language": "en",
-      "year": 1986,
-      "rank": 45,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Depeche Mode",
-      "title": "Stripped",
-      "language": "en",
-      "year": 1986,
-      "rank": 48,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Lionel Richie",
-      "title": "Say You, Say Me",
-      "language": "en",
-      "year": 1986,
-      "rank": 49,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Münchener Freiheit",
-      "title": "Tausendmal du",
-      "language": "de",
-      "year": 1986,
-      "rank": 53,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Mr. Mister",
-      "title": "Kyrie",
-      "language": "en",
-      "year": 1986,
-      "rank": 54,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Chris De Burgh",
-      "title": "The Lady In Red",
-      "language": "en",
-      "year": 1986,
-      "rank": 55,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Mr. Mister",
-      "title": "Broken Wings",
-      "language": "en",
-      "year": 1986,
-      "rank": 57,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Rednex",
-      "title": "Wish You Were Here",
-      "language": "en",
-      "year": 1995,
-      "rank": 3,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "The Cranberries",
-      "title": "Zombie",
-      "language": "en",
-      "year": 1995,
-      "rank": 4,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Bryan Adams",
-      "title": "Have You Ever Really Loved A Woman?",
-      "language": "en",
-      "year": 1995,
-      "rank": 6,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Take That",
-      "title": "Back For Good",
-      "language": "en",
-      "year": 1995,
-      "rank": 7,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "La Bouche",
-      "title": "Be My Lover",
-      "language": "en",
-      "year": 1995,
-      "rank": 9,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Edwyn Collins",
-      "title": "A Girl Like You",
-      "language": "en",
-      "year": 1995,
-      "rank": 14,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Die Fantastischen Vier",
-      "title": "Sie ist weg",
-      "language": "de",
-      "year": 1995,
-      "rank": 15,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "The Offspring",
-      "title": "Self Esteem",
-      "language": "en",
-      "year": 1995,
-      "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "The Connells",
-      "title": "'74-'75",
-      "language": "en",
-      "year": 1995,
-      "rank": 23,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Shaggy",
-      "title": "Boombastic",
-      "language": "en",
-      "year": 1995,
-      "rank": 26,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Andru Donalds",
-      "title": "Mishale",
-      "language": "en",
-      "year": 1995,
-      "rank": 27,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Michael Jackson",
-      "title": "You Are Not Alone",
-      "language": "en",
-      "year": 1995,
-      "rank": 30,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Diana King",
-      "title": "Shy Guy",
-      "language": "en",
-      "year": 1995,
-      "rank": 31,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "East 17",
-      "title": "Stay Another Day",
-      "language": "en",
-      "year": 1995,
-      "rank": 32,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Nightcrawlers",
-      "title": "Push The Feeling On",
-      "language": "en",
-      "year": 1995,
-      "rank": 37,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "TLC",
-      "title": "Waterfalls",
-      "language": "en",
-      "year": 1995,
-      "rank": 38,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Green Day",
-      "title": "Basket Case",
-      "language": "en",
-      "year": 1995,
-      "rank": 40,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Die Ärzte",
-      "title": "Ein Song namens Schunder",
-      "language": "de",
-      "year": 1995,
-      "rank": 42,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Die Prinzen",
-      "title": "Du musst ein Schwein sein",
-      "language": "de",
-      "year": 1995,
+      "year": 1976,
       "rank": 47,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Michael Jackson",
-      "title": "Earth Song",
-      "language": "en",
-      "year": 1995,
-      "rank": 48,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Simply Red",
-      "title": "Fairground",
-      "language": "en",
-      "year": 1995,
-      "rank": 54,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "DJ BoBo",
-      "title": "Freedom",
-      "language": "en",
-      "year": 1995,
-      "rank": 60,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Tokio Hotel",
-      "title": "Durch den Monsun",
-      "language": "de",
-      "year": 2005,
-      "rank": 2,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Söhne Mannheims",
-      "title": "Und wenn ein Lied",
-      "language": "de",
-      "year": 2005,
-      "rank": 5,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Juanes",
-      "title": "La camisa negra",
-      "language": "es",
-      "year": 2005,
-      "rank": 6,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Fettes Brot",
-      "title": "Emanuela",
-      "language": "de",
-      "year": 2005,
-      "rank": 11,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Nena",
-      "title": "Liebe ist",
-      "language": "de",
-      "year": 2005,
-      "rank": 14,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "James Blunt",
-      "title": "You're Beautiful",
-      "language": "en",
-      "year": 2005,
-      "rank": 16,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "artist": "Desireless",
+      "title": "Voyage voyage",
+      "language": "fr",
+      "year": 1987,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Madonna",
-      "title": "Hung Up",
+      "title": "La isla bonita",
       "language": "en",
-      "year": 2005,
-      "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Sugababes",
-      "title": "Push The Button",
+      "artist": "Pet Shop Boys",
+      "title": "It's A Sin",
       "language": "en",
-      "year": 2005,
+      "year": 1987,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Whitney Houston",
+      "title": "I Wanna Dance With Somebody (Who Loves Me)",
+      "language": "en",
+      "year": 1987,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "John Farnham",
+      "title": "You're The Voice",
+      "language": "en",
+      "year": 1987,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Richard Sanderson",
+      "title": "Reality",
+      "language": "en",
+      "year": 1987,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Jan Hammer",
+      "title": "Crockett's Theme",
+      "language": "en",
+      "year": 1987,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "Sweet Sixteen",
+      "language": "en",
+      "year": 1987,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Bee Gees",
+      "title": "You Win Again",
+      "language": "en",
+      "year": 1987,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Rick Astley",
+      "title": "Never Gonna Give You Up",
+      "language": "en",
+      "year": 1987,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Clowns & Helden",
+      "title": "Ich liebe dich",
+      "language": "de",
+      "year": 1987,
       "rank": 19,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Ich + Ich",
-      "title": "Du erinnerst mich an Liebe",
-      "language": "de",
-      "year": 2005,
-      "rank": 21,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Mario",
-      "title": "Let Me Love You",
+      "artist": "Starship",
+      "title": "Nothing's Gonna Stop Us Now",
       "language": "en",
-      "year": 2005,
-      "rank": 27,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Robbie Williams",
-      "title": "Tripping",
+      "artist": "Madonna",
+      "title": "Who's That Girl",
       "language": "en",
-      "year": 2005,
-      "rank": 29,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Christina Stürmer",
-      "title": "Ich lebe",
-      "language": "de",
-      "year": 2005,
-      "rank": 33,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Sarah Connor",
-      "title": "Living To Love You",
+      "artist": "Bangles",
+      "title": "Walk Like An Egyptian",
       "language": "en",
-      "year": 2005,
-      "rank": 35,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Rihanna",
-      "title": "Pon de Replay",
+      "artist": "Living In A Box",
+      "title": "Living In A Box",
       "language": "en",
-      "year": 2005,
-      "rank": 39,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Gwen Stefani",
-      "title": "Hollaback Girl",
+      "artist": "U2",
+      "title": "With Or Without You",
       "language": "en",
-      "year": 2005,
-      "rank": 41,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Gorillaz",
-      "title": "Feel Good Inc",
-      "language": "en",
-      "year": 2005,
-      "rank": 43,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Daniel Powter",
-      "title": "Bad Day",
-      "language": "en",
-      "year": 2005,
-      "rank": 52,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 32,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Depeche Mode",
-      "title": "Precious",
+      "title": "Strangelove",
       "language": "en",
-      "year": 2005,
-      "rank": 54,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1987,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Nena",
-      "title": "Willst du mit mir gehn",
+      "artist": "Aretha Franklin & George Michael",
+      "title": "I Knew You Were Waiting (For Me)",
+      "language": "en",
+      "year": 1987,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Depeche Mode",
+      "title": "Never Let Me Down Again",
+      "language": "en",
+      "year": 1987,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Genesis",
+      "title": "Land Of Confusion",
+      "language": "en",
+      "year": 1987,
+      "rank": 57,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Johnny Hates Jazz",
+      "title": "Shattered Dreams",
+      "language": "en",
+      "year": 1987,
+      "rank": 62,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "New Order",
+      "title": "True Faith",
+      "language": "en",
+      "year": 1987,
+      "rank": 68,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Black",
+      "title": "Wonderful Life",
+      "language": "en",
+      "year": 1987,
+      "rank": 69,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Michael Jackson",
+      "title": "Bad",
+      "language": "en",
+      "year": 1987,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Eiffel 65",
+      "title": "Blue (Da Ba Dee)",
+      "language": "en",
+      "year": 1999,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "...Baby One More Time",
+      "language": "en",
+      "year": 1999,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Emilia",
+      "title": "Big Big World",
+      "language": "en",
+      "year": 1999,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Whitney Houston",
+      "title": "My Love Is Your Love",
+      "language": "en",
+      "year": 1999,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Christina Aguilera",
+      "title": "Genie In A Bottle",
+      "language": "en",
+      "year": 1999,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Blondie",
+      "title": "Maria",
+      "language": "en",
+      "year": 1999,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Die Fantastischen Vier",
+      "title": "MfG (Mit freundlichen Grüßen)",
       "language": "de",
-      "year": 2005,
-      "rank": 58,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1999,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Backstreet Boys",
-      "title": "Incomplete",
+      "title": "I Want It That Way",
       "language": "en",
-      "year": 2005,
-      "rank": 59,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1999,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Moby",
-      "title": "Lift Me Up",
+      "artist": "Liquido",
+      "title": "Narcotic",
       "language": "en",
-      "year": 2005,
-      "rank": 60,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 1999,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cher",
+      "title": "Believe",
+      "language": "en",
+      "year": 1999,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "TLC",
+      "title": "No Scrubs",
+      "language": "en",
+      "year": 1999,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Jennifer Lopez",
+      "title": "If You Had My Love",
+      "language": "en",
+      "year": 1999,
+      "rank": 32,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shania Twain",
+      "title": "That Don't Impress Me Much",
+      "language": "en",
+      "year": 1999,
+      "rank": 34,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Texas",
+      "title": "Summer Son",
+      "language": "en",
+      "year": 1999,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cher",
+      "title": "Strong Enough",
+      "language": "en",
+      "year": 1999,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Echt",
+      "title": "Du trägst keine Liebe in dir",
+      "language": "de",
+      "year": 1999,
+      "rank": 41,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "(You Drive Me) Crazy",
+      "language": "en",
+      "year": 1999,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Ricky Martin",
+      "title": "Livin' la vida loca",
+      "language": "es",
+      "year": 1999,
+      "rank": 51,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sixpence None The Richer",
+      "title": "Kiss Me",
+      "language": "en",
+      "year": 1999,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Fly Away",
+      "language": "en",
+      "year": 1999,
+      "rank": 61,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Backstreet Boys",
+      "title": "Larger Than Life",
+      "language": "en",
+      "year": 1999,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lady Gaga",
+      "title": "Poker Face",
+      "language": "en",
+      "year": 2009,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Emilíana Torrini",
+      "title": "Jungle Drum",
+      "language": "en",
+      "year": 2009,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cassandra Steen feat. Adel Tawil",
+      "title": "Stadt",
+      "language": "de",
+      "year": 2009,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Mando Diao",
+      "title": "Dance With Somebody",
+      "language": "en",
+      "year": 2009,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Razorlight",
+      "title": "Wire To Wire",
+      "language": "en",
+      "year": 2009,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Silbermond",
+      "title": "Irgendwas bleibt",
+      "language": "de",
+      "year": 2009,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Gossip",
+      "title": "Heavy Cross",
+      "language": "en",
+      "year": 2009,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Black Eyed Peas",
+      "title": "I Gotta Feeling",
+      "language": "en",
+      "year": 2009,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Katy Perry",
+      "title": "Hot N Cold",
+      "language": "en",
+      "year": 2009,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Polarkreis 18",
+      "title": "Allein allein",
+      "language": "de",
+      "year": 2009,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Peter Fox",
+      "title": "Haus am See",
+      "language": "de",
+      "year": 2009,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Beyoncé",
+      "title": "Halo",
+      "language": "en",
+      "year": 2009,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Killers",
+      "title": "Human",
+      "language": "en",
+      "year": 2009,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lady Gaga",
+      "title": "Paparazzi",
+      "language": "en",
+      "year": 2009,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cascada",
+      "title": "Evacuate The Dancefloor",
+      "language": "en",
+      "year": 2009,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sportfreunde Stiller",
+      "title": "Ein Kompliment",
+      "language": "de",
+      "year": 2009,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Ich + Ich",
-      "title": "Dienen",
+      "title": "Pflaster",
       "language": "de",
-      "year": 2005,
+      "year": 2009,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Amy Macdonald",
+      "title": "This Is The Life",
+      "language": "en",
+      "year": 2009,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "P!nk",
+      "title": "Sober",
+      "language": "en",
+      "year": 2009,
+      "rank": 30,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "New Divide",
+      "language": "en",
+      "year": 2009,
+      "rank": 33,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Agnes",
+      "title": "Release Me",
+      "language": "en",
+      "year": 2009,
+      "rank": 37,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Kings Of Leon",
+      "title": "Use Somebody",
+      "language": "en",
+      "year": 2009,
+      "rank": 58,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Secrets",
+      "language": "en",
+      "year": 2009,
+      "rank": 60,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "La Roux",
+      "title": "Bulletproof",
+      "language": "en",
+      "year": 2009,
       "rank": 61,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Green Day",
-      "title": "Boulevard Of Broken Dreams",
+      "artist": "Alan Walker",
+      "title": "Faded",
       "language": "en",
-      "year": 2005,
-      "rank": 62,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Kelly Clarkson",
-      "title": "Since U Been Gone",
+      "artist": "The Chainsmokers feat. Daya",
+      "title": "Don't Let Me Down",
       "language": "en",
-      "year": 2005,
-      "rank": 63,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Ellie Goulding",
-      "title": "Love Me Like You Do",
-      "language": "en",
-      "year": 2015,
-      "rank": 4,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Sido feat. Andreas Bourani",
-      "title": "Astronaut",
-      "language": "de",
-      "year": 2015,
-      "rank": 6,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Adele",
-      "title": "Hello",
-      "language": "en",
-      "year": 2015,
+      "year": 2016,
       "rank": 7,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Kygo feat. Conrad",
-      "title": "Firestone",
+      "artist": "Twenty One Pilots",
+      "title": "Stressed Out",
       "language": "en",
-      "year": 2015,
+      "year": 2016,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Rag'n'Bone Man",
+      "title": "Human",
+      "language": "en",
+      "year": 2016,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Justin Timberlake",
+      "title": "Can't Stop The Feeling!",
+      "language": "en",
+      "year": 2016,
       "rank": 10,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Philipp Dittberner & Marv",
-      "title": "Wolke 4",
-      "language": "de",
-      "year": 2015,
-      "rank": 11,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Namika",
-      "title": "Lieblingsmensch",
-      "language": "de",
-      "year": 2015,
+      "artist": "Justin Bieber",
+      "title": "Love Yourself",
+      "language": "en",
+      "year": 2016,
       "rank": 12,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Sarah Connor",
-      "title": "Wie schön du bist",
-      "language": "de",
-      "year": 2015,
-      "rank": 13,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Jason Derulo",
-      "title": "Want To Want Me",
+      "artist": "The Chainsmokers feat. Halsey",
+      "title": "Closer",
       "language": "en",
-      "year": 2015,
-      "rank": 16,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Ed Sheeran",
-      "title": "Photograph",
-      "language": "en",
-      "year": 2015,
+      "year": 2016,
       "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Kygo feat. Parson James",
-      "title": "Stole The Show",
-      "language": "en",
-      "year": 2015,
-      "rank": 20,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "artist": "Mark Forster",
+      "title": "Wir sind gross",
+      "language": "de",
+      "year": 2016,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Mark Ronson feat. Bruno Mars",
-      "title": "Uptown Funk!",
+      "artist": "Lukas Graham",
+      "title": "7 Years",
       "language": "en",
-      "year": 2015,
+      "year": 2016,
       "rank": 22,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shawn Mendes",
+      "title": "Treat You Better",
+      "language": "en",
+      "year": 2016,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Hymn For The Weekend",
+      "language": "en",
+      "year": 2016,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Max Giesinger",
+      "title": "80 Millionen",
+      "language": "de",
+      "year": 2016,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Twenty One Pilots",
+      "title": "Heathens",
+      "language": "en",
+      "year": 2016,
+      "rank": 34,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shawn Mendes",
+      "title": "Stitches",
+      "language": "en",
+      "year": 2016,
+      "rank": 35,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "DNCE",
+      "title": "Cake By The Ocean",
+      "language": "en",
+      "year": 2016,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "EFF",
+      "title": "Stimme",
+      "language": "de",
+      "year": 2016,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Glasperlenspiel",
       "title": "Geiles Leben",
       "language": "de",
-      "year": 2015,
-      "rank": 24,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Joris",
-      "title": "Herz über Kopf",
-      "language": "de",
-      "year": 2015,
-      "rank": 26,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Hozier",
-      "title": "Take Me To Church",
+      "artist": "Zara Larsson",
+      "title": "Lush Life",
       "language": "en",
-      "year": 2015,
-      "rank": 30,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 54,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Avicii",
-      "title": "Waiting For Love",
+      "artist": "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "title": "Rockabye",
       "language": "en",
-      "year": 2015,
-      "rank": 32,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 59,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "James Bay",
-      "title": "Hold Back The River",
+      "artist": "The Strumbellas",
+      "title": "Spirits",
       "language": "en",
-      "year": 2015,
-      "rank": 33,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Walk The Moon",
-      "title": "Shut Up And Dance",
-      "language": "en",
-      "year": 2015,
-      "rank": 35,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 68,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
       "artist": "Mark Forster",
-      "title": "Flash mich",
+      "title": "Chöre",
       "language": "de",
-      "year": 2015,
-      "rank": 36,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 76,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     },
     {
-      "artist": "Years & Years",
-      "title": "King",
-      "language": "en",
-      "year": 2015,
-      "rank": 38,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Adam Lambert",
-      "title": "Ghost Town",
-      "language": "en",
-      "year": 2015,
-      "rank": 44,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Andreas Bourani",
-      "title": "Auf anderen Wegen",
+      "artist": "Wincent Weiss",
+      "title": "Musik sein",
       "language": "de",
-      "year": 2015,
-      "rank": 46,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "The Weeknd",
-      "title": "Can't Feel My Face",
-      "language": "en",
-      "year": 2015,
-      "rank": 47,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Udo Lindenberg & Apache 207",
-      "title": "Komet",
-      "language": "de",
-      "year": 2023,
-      "rank": 1,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Miley Cyrus",
-      "title": "Flowers",
-      "language": "en",
-      "year": 2023,
-      "rank": 2,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Tom Odell",
-      "title": "Another Love",
-      "language": "en",
-      "year": 2023,
-      "rank": 10,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Nina Chuba",
-      "title": "Mangos mit Chili",
-      "language": "de",
-      "year": 2023,
-      "rank": 15,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Taylor Swift",
-      "title": "Anti-Hero",
-      "language": "en",
-      "year": 2023,
-      "rank": 18,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
-    },
-    {
-      "artist": "Harry Styles",
-      "title": "As It Was",
-      "language": "en",
-      "year": 2023,
-      "rank": 25,
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10"
+      "year": 2016,
+      "rank": 81,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
     }
   ],
   "sources": [
     {
-      "url": "https://ludwigforum.de/event/wintergluehen-weihnachtsmarkt-im-innenhof/",
-      "checked": "2026-12-10",
+      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/latin-night",
+      "checked": "2026-12-11",
       "moderations": [
         4,
-        14,
-        26
+        18
       ],
-      "facts": "Today Thursday10December2026,16:00–22:00,mini design Christmas market in Ludwig Forum courtyard,JülicherStraße97–109,Aachen. Handmadeitems,food and candle making. Do not promise specific weather or availability."
+      "facts": "Today11December2026,19:30,LatinNight,KOMM–KulturzentrumPleußmühle,August-Klotz-Straße21,Düren.30-minute introductorySalsa workshop; no tickets/availability guarantee."
     },
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/wintersuppen-heigeliebtes-loeffelglueck",
-      "checked": "2026-12-10",
+      "url": "https://www.juelich.de/aktuelles?news=Stadtwerke_J_ue_lich_packen_erneut_Lebensmittelkisten_f_ue_r_Senioren",
+      "published": "2026-12-10",
+      "checked": "2026-12-11",
       "moderations": [
-        6,
-        20
+        6
       ],
-      "facts": "Today10December2026,18:00–21:45,VHSRur-Eifel cooking courseWintersuppen. Refer directly to VHS for participation, registration and availability; do not promise drop-in access."
+      "facts": "City reports employees and trainees of Stadtwerke packing food boxes for seniors in need. Blumen-GärtnereiSchayen contributes40Christmasstars. Do not invent distribution details or eligibility advice."
     },
     {
       "url": "https://www.juelich.de/advent",
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "moderations": [
         8,
-        18
+        14,
+        22,
+        26
       ],
-      "facts": "10th calendar prize: red/gold city-skyline Christmas baubles plus10€shoppingvoucher andsweet. Entries on10December only; city organiser. Not a radio-run giveaway."
+      "facts": "11th prize: skyline ballpointpen andHexenturm magnet plus10€shoppingvoucher; entries11December only, city organiser. Hexenturm art exhibition12/13December12–18."
     },
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/existenzgruendung-selbststaendig-werden-aber-wie",
-      "checked": "2026-12-10",
+      "url": "https://www.aachen.de/in-aachen-leben/kultur/musik-und-tanz/musikschule/newsverzeichnis-musikschule/adventsklaenge-der-musikschule-am-buechel/",
+      "published": "2026-12-09",
+      "checked": "2026-12-11",
       "moderations": [
-        10
+        10,
+        20
       ],
-      "facts": "Today10December2026,18:00–21:30,VHSRur-Eifel public workshop Existenzgründung. Refer provider for participation; no legal/financial advice or availability claim."
+      "facts": "TomorrowSaturday12December2026,14:30,Jugendstreichorchester of city music school atWeihnachtsdorfamBüchel. Do not confuse later20December concerts with tomorrow."
     },
     {
-      "url": "https://www.juelich.de/aktuelles?news=Wintergl_ue_hen_im_Nordviertel",
-      "published": "2026-12-08",
-      "checked": "2026-12-10",
+      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/advent-unterm-kirchturm",
+      "checked": "2026-12-11",
       "moderations": [
         12,
-        22
+        24
       ],
-      "facts": "Upcoming Thursday17December2026,17:00,on meadow atSt.-Franz-Sales-Kirche,JülichNordviertel. Collective Christmas tree decoration; homemade ornaments invited. Not today."
+      "facts": "TomorrowSaturday12December2026,15:00–22:00,Christmasmarket behind church inGürzenich,St.JohannesEvangelist. No invented programme/weather claims."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
       "url": "https://www.offiziellecharts.de/charts/single",
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "chart_week": "2026-12-04/2026-12-10",
-      "purpose": "Current nonseasonal candidates rechecked; Thursday not a discovery day. No compulsory current-chart novelty."
+      "purpose": "Latest chart still displayed on original at early11December check; new11–17December chart not yet shown. Suitable nonseasonal candidates rechecked; maximumone occasional current discovery allowedFriday. Do not announce a new chart week's positions."
     },
     {
-      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48241243362",
-      "checked": "2026-12-10",
-      "purpose": "Latest confirmed equal-length complete edition558682,52musictracks,30privateConrad/Katjavoices,14399sec. Seed all permissible verified originals from this four-hour baseline; excludeNinaChubaWildberryLillet. Generate all30newvoices."
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019",
+      "checked": "2026-12-11",
+      "purpose": "Latest verified equal-length Friday edition557572 dated4December,30musictracks,30privateConrad/Katjavoices,7198seconds. Original metadata re-extracted from completed successful run. Prefer this2h baseline instead of yesterday's4h edition; protect12–14Countdown."
     }
-  ]
+  ],
+  "previous_verified_reference": {
+    "date": "2026-12-04",
+    "playlist_id": 557572,
+    "duration_seconds": 7198,
+    "song_count": 30,
+    "verification_run_id": 47278587019,
+    "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019"
+  }
 }
