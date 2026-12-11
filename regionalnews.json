@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T01:41:31+01:00",
+  "updated_at": "2026-12-11T08:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -36,6 +36,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Kinofamilie Stürtz übernimmt Lumen zum Jahreswechsel",
+        "summary": "Die Betreiberfamilie des Aachener Cineplex übernimmt zum Jahreswechsel das Dürener Kino Lumen.",
+        "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
+        "source": "Antenne AC",
+        "published_at": "2026-12-11T06:53:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei zieht positive Bilanz nach Bürgerdialog im Satellitenviertel",
         "summary": "Viele Menschen nutzten am Donnerstag trotz Regen das Gesprächsangebot der Polizei Düren an einer mobilen Kaffeebar. Im Mittelpunkt standen persönliche Anliegen, Polizeiarbeit und Prävention.",
@@ -187,14 +195,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-07T12:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei sieht nach Kinder-Chats keine konkrete Gefährdung",
-        "summary": "Die Polizei Aachen hat besorgniserregende Chat-Inhalte von Kindern aus dem Kreis Düren untersucht. Hinweise auf eine ernsthafte Umsetzung ergaben sich nicht. Das Verfahren wurde wegen fehlender Strafmündigkeit eingestellt. Schule, Jugendamt und Opferschutz sind eingebunden.",
-        "url": "https://aktuell.meinestadt.de/kreis-aachen/polizeimeldungen/851341245",
-        "source": "Polizei Aachen / Staatsanwaltschaft Aachen via meinestadt.de",
-        "published_at": "2026-12-07T12:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -264,6 +264,22 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Straßensperrungen am Sonntag wegen ATG-Winterlauf",
+        "summary": "Rund 2.500 Teilnehmer werden am Sonntag beim Winterlauf erwartet. Die Strecke führt ab 11 Uhr von Venwegen über Kornelimünster und Hitfeld zum ATG-Sportplatz am Chorusberg. Autofahrer müssen mit Sperrungen rechnen.",
+        "url": "https://www.antenneac.de/artikel/strassensperrungen-wegen-winterlauf-2830115",
+        "source": "Antenne AC",
+        "published_at": "2026-12-11T07:02:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Cineplex im Kapuziner Karree schließt am Sonntag",
+        "summary": "Der Mietvertrag des Kinos läuft aus. Die Betreiberfamilie führt den Eden Palast und das Capitol weiter.",
+        "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
+        "source": "Antenne AC",
+        "published_at": "2026-12-11T06:53:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Seniorin verliert Goldschmuck nach Schockanruf",
         "summary": "Eine 82-Jährige übergab am Dienstag Goldschmuck im unteren sechsstelligen Wert an Betrüger. Die Polizei Aachen warnt vor falschen Kautionsforderungen und rät, verdächtige Anrufe zu beenden und selbst die 110 zu wählen.",
@@ -406,14 +422,6 @@
         "url": "https://www.antenneac.de/artikel/alemannia-aachen-ueberrollt-die-gaete-aus-havelse-2826151",
         "source": "Antenne AC",
         "published_at": "2026-12-07T06:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Karlspreis 2027 geht an Mark Carney",
-        "summary": "Kanadas Premierminister Mark Carney erhält den Internationalen Karlspreis für seinen Einsatz für engere Beziehungen zwischen Kanada und Europa. Die Verleihung ist für den 6. Mai 2027 im Aachener Rathaus geplant.",
-        "url": "https://www.antenneac.de/artikel/karlspreis-2027-geht-an-mark-carney-2825267",
-        "source": "Antenne AC",
-        "published_at": "2026-12-05T12:53:00+01:00",
         "priority": "normal"
       }
     ]
