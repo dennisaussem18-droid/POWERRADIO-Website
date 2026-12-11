@@ -1,508 +1,335 @@
 {
-  "schema_version": 3,
-  "date": "2026-12-10",
+  "schema_version": 4,
+  "date": "2026-12-11",
   "timezone": "Europe/Berlin",
   "station_id": 1687,
   "broadcast": {
-    "weekday": 3,
-    "start": "10:00",
-    "end": "14:00",
-    "target_seconds": 14400
+    "weekday": 4,
+    "start_hour": 10,
+    "end_hour": 12,
+    "target_seconds": 7200
   },
-  "previous_playlist_id": 558682,
-  "previous_verified_song_count": 52,
-  "previous_verified_duration_seconds": 14399,
-  "observed_previous_song_count": 52,
-  "eligible_previous_song_count": 51,
-  "observed_previous_duration_seconds": 14180,
-  "playlist_id": 558820,
-  "playlist_title": "POWER RADIO – Der Vormittag 2026-12-10 (Redaktion 2)",
-  "duration_seconds": 14399,
+  "previous_playlist_id": 557572,
+  "previous_verified_song_count": 30,
+  "previous_verified_duration_seconds": 7198,
+  "observed_previous_song_count": 26,
+  "eligible_previous_song_count": 25,
+  "observed_previous_duration_seconds": 7198,
+  "playlist_id": 558995,
+  "playlist_title": "POWER RADIO – Der Vormittag 2026-12-11 (Redaktion 2)",
+  "duration_seconds": 7199,
   "shuffled": false,
-  "song_count": 52,
-  "retained_song_count": 46,
-  "new_song_count": 6,
-  "retained_ratio_of_current_songs": 0.8846153846153846,
-  "retained_ratio_of_previous_verified_songs": 0.8846153846153846,
-  "rotation_note": "46 of the latest verified comparable four-hour edition's 52 music titles retained (88.5%); 6 titles newly added (11.5%). Canonical identities compared with fresh API baseline and last-success snapshot. All retained music reshuffled into a different verified order.",
+  "song_count": 30,
+  "retained_song_count": 26,
+  "new_song_count": 4,
+  "workflow_retained_track_count": 25,
+  "workflow_new_track_count": 5,
+  "retained_ratio_of_current_songs": 0.8666666666666667,
+  "retained_ratio_of_previous_verified_songs": 0.8666666666666667,
+  "rotation_note": "Canonical artist/title comparison against confirmed full 4 December edition:26 retained originals and4 genuinely new titles. Live API baseline now contains25 eligible songs, so workflow logs25 retained tracks and5 library additions. One addition restores Depeche Mode Strangelove using a different verified recording; it is not counted as a new song.",
   "songs": [
     {
-      "id": 3933573,
-      "artist": "Queen",
-      "title": "A Kind of Magic",
-      "duration": 283,
-      "retained_from_previous_playlist": false,
-      "album": "Greatest Hits II"
+      "id": 2610127,
+      "artist": "Harpo",
+      "title": "Moviestar",
+      "duration": 205,
+      "album": "Elmi's Witzige Oldie-Show Vol.2",
+      "retained": false
     },
     {
-      "id": 18948931,
-      "artist": "Alex Warren",
-      "title": "Ordinary",
+      "id": 1100761,
+      "artist": "Avicii feat. Aloe Blacc",
+      "title": "Wake Me Up",
+      "duration": 207,
+      "album": null,
+      "retained": true
+    },
+    {
+      "id": 101826,
+      "artist": "Donna Lewis",
+      "title": "I Love You Always Forever",
+      "duration": 236,
+      "album": "The Absolute Hits",
+      "retained": true
+    },
+    {
+      "id": 4565146,
+      "artist": "Mark Forster",
+      "title": "Wir sind gross",
+      "duration": 230,
+      "album": null,
+      "retained": false
+    },
+    {
+      "id": 34761,
+      "artist": "Billy Joel",
+      "title": "Tell Her About It",
       "duration": 232,
-      "retained_from_previous_playlist": true,
-      "album": ""
+      "album": "An Innocent Man",
+      "retained": true
     },
     {
-      "id": 1941340,
-      "artist": "Chris Norman & Suzi Quatro",
-      "title": "Stumblin' In",
-      "duration": 240,
-      "retained_from_previous_playlist": true,
-      "album": "Charts 1978"
+      "id": 18921024,
+      "artist": "Sombr",
+      "title": "Back to friends",
+      "duration": 199,
+      "album": "back to friends",
+      "retained": true
     },
     {
-      "id": 269106,
-      "artist": "The Police",
-      "title": "Every Breath You Take",
-      "duration": 256,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 8545025,
-      "artist": "En Vogue",
-      "title": "Dont Let Go (Love)",
-      "duration": 293,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 1548656,
-      "artist": "Jason Derulo",
-      "title": "Want To Want Me",
-      "duration": 227,
-      "retained_from_previous_playlist": false,
-      "album": null
-    },
-    {
-      "id": 273985,
-      "artist": "Tina Turner",
-      "title": "What's Love Got To Do With It",
-      "duration": 230,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 8880860,
-      "artist": "Klaus Lage Band",
-      "title": "1000 Und 1 Nacht (Zoom!)",
-      "duration": 206,
-      "retained_from_previous_playlist": true,
-      "album": "25 Jahre Deutsche Hitparade 1984 (1995) [0036]"
-    },
-    {
-      "id": 7212795,
-      "artist": "Roger Sanchez",
-      "title": "Another Chance",
-      "duration": 298,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 4131427,
-      "artist": "Captain Hollywood Project",
-      "title": "More And More",
-      "duration": 253,
-      "retained_from_previous_playlist": true,
-      "album": "16 Top Hits International 1-1993"
-    },
-    {
-      "id": 4012588,
-      "artist": "Ke$ha",
-      "title": "TiK ToK",
-      "duration": 233,
-      "retained_from_previous_playlist": true,
-      "album": "Dream Dance 55"
-    },
-    {
-      "id": 3528033,
-      "artist": "Culture Club",
-      "title": "Do You Really Want to Hurt Me",
-      "duration": 269,
-      "retained_from_previous_playlist": true,
-      "album": "At Worst...The Best of Boy George and Culture Club"
-    },
-    {
-      "id": 6914395,
-      "artist": "Simple Minds",
-      "title": "Alive And Kicking",
-      "duration": 289,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 4902143,
+      "id": 306283,
       "artist": "Glasperlenspiel",
-      "title": "Geiles Leben",
-      "duration": 321,
-      "retained_from_previous_playlist": false,
-      "album": null
-    },
-    {
-      "id": 5303247,
-      "artist": "Uncle Kracker",
-      "title": "Follow Me",
-      "duration": 230,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 2545142,
-      "artist": "M",
-      "title": "Pop Muzik",
-      "duration": 300,
-      "retained_from_previous_playlist": true,
-      "album": "One Hit Wonder - Volume 07 - CD2"
-    },
-    {
-      "id": 1408660,
-      "artist": "Die Ärzte",
-      "title": "Ein Song Namens Schunder",
-      "duration": 186,
-      "retained_from_previous_playlist": false,
-      "album": null
-    },
-    {
-      "id": 1487167,
-      "artist": "Simon & Garfunkel",
-      "title": "Bridge Over Troubled Water",
-      "duration": 296,
-      "retained_from_previous_playlist": true,
-      "album": "Bridge Over Troubled Water"
-    },
-    {
-      "id": 4578891,
-      "artist": "Oomph!",
-      "title": "Augen auf",
-      "duration": 212,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 9776393,
-      "artist": "K'Naan",
-      "title": "Wavin Flag",
-      "duration": 225,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 209825,
-      "artist": "Murray Head",
-      "title": "One Night In Bangkok",
-      "duration": 300,
-      "retained_from_previous_playlist": true,
-      "album": "Eighties"
-    },
-    {
-      "id": 894086,
-      "artist": "Bon Jovi",
-      "title": "Always",
-      "duration": 313,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 9624368,
-      "artist": "Basement Jaxx",
-      "title": "Red Alert",
-      "duration": 259,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 2470791,
-      "artist": "Nik Kershaw",
-      "title": "Wouldn't It Be Good",
-      "duration": 279,
-      "retained_from_previous_playlist": true,
-      "album": "Human Racing"
-    },
-    {
-      "id": 1359857,
-      "artist": "Kiesza",
-      "title": "Hideaway",
-      "duration": 274,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 421296,
-      "artist": "Depeche Mode",
-      "title": "Shake the Disease",
-      "duration": 291,
-      "retained_from_previous_playlist": true,
-      "album": "The Best of Depeche Mode, Volume 1"
-    },
-    {
-      "id": 6561418,
-      "artist": "Nick Straker Band",
-      "title": "A Walk In The Park",
-      "duration": 302,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 12817578,
-      "artist": "Münchener Freiheit",
-      "title": "Ohne Dich (schlaf' ich heut Nacht nicht ein)",
-      "duration": 308,
-      "retained_from_previous_playlist": false,
-      "album": "Ohne Dich (schlaf' ich heut Nacht nicht ein)"
+      "title": "Nie vergessen",
+      "duration": 221,
+      "album": "Grenzenlos",
+      "retained": true
     },
     {
       "id": 1096397,
       "artist": "P!nk",
       "title": "Who knew",
       "duration": 206,
-      "retained_from_previous_playlist": true,
-      "album": "Who knew"
+      "album": "Who knew",
+      "retained": true
     },
     {
-      "id": 10387532,
-      "artist": "Spice Girls",
-      "title": "Wannabe",
-      "duration": 236,
-      "retained_from_previous_playlist": true,
-      "album": ""
+      "id": 20387928,
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "duration": 214,
+      "album": "Aktuell [Self Aware, Traces]",
+      "retained": false
     },
     {
-      "id": 2533496,
-      "artist": "Commodores",
-      "title": "Nightshift",
-      "duration": 300,
-      "retained_from_previous_playlist": true,
-      "album": "Heart Rock - Rock fürs Herz - Vol. 3 (CD 1)"
+      "id": 34725,
+      "artist": "Kenny Loggins",
+      "title": "Danger Zone",
+      "duration": 215,
+      "album": "Top Gun Soundtrack",
+      "retained": true
     },
     {
-      "id": 4005680,
-      "artist": "Ashford & Simpson",
-      "title": "Solid",
-      "duration": 301,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 2523861,
-      "artist": "Bee Gees",
-      "title": "Tragedy",
-      "duration": 300,
-      "retained_from_previous_playlist": true,
-      "album": "Their Greatest Hits - The Record (CD 2)"
-    },
-    {
-      "id": 9353673,
-      "artist": "Melanie C",
-      "title": "I Turn to You",
-      "duration": 339,
-      "retained_from_previous_playlist": true,
-      "album": "Northern Star [Bonus Tracks]"
-    },
-    {
-      "id": 12822105,
-      "artist": "Anastacia",
-      "title": "Sick and Tired",
-      "duration": 261,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 5692417,
-      "artist": "Cyndi Lauper",
-      "title": "Time After Time",
-      "duration": 296,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 1476311,
-      "artist": "Cro",
-      "title": "Traum",
+      "id": 94547,
+      "artist": "Sade",
+      "title": "Smooth Operator",
       "duration": 258,
-      "retained_from_previous_playlist": true,
-      "album": "Kontor Summer Jam 2014"
+      "album": "The Best Of Sade",
+      "retained": true
     },
     {
-      "id": 11580531,
-      "artist": "John Paul Young",
-      "title": "Standing In The Rain",
-      "duration": 263,
-      "retained_from_previous_playlist": false,
-      "album": "RWB"
+      "id": 209817,
+      "artist": "Cutting Crew",
+      "title": "I just died in your arms",
+      "duration": 285,
+      "album": "Die Maxi",
+      "retained": true
     },
     {
-      "id": 15902308,
-      "artist": "Peter Fox feat. Inéz",
-      "title": "Zukunft Pink",
-      "duration": 279,
-      "retained_from_previous_playlist": true,
-      "album": ""
+      "id": 6135367,
+      "artist": "Gnarls Barkley",
+      "title": "Crazy",
+      "duration": 182,
+      "album": "St. Elsewhere",
+      "retained": true
     },
     {
-      "id": 7552654,
-      "artist": "Dua Lipa",
-      "title": "Break My Heart",
-      "duration": 264,
-      "retained_from_previous_playlist": true,
-      "album": "Break My Heart"
-    },
-    {
-      "id": 11772336,
-      "artist": "Alphaville",
-      "title": "Big In Japan",
-      "duration": 308,
-      "retained_from_previous_playlist": true,
-      "album": "Party Kult Hits: 80er Jahre [Disc 1]"
-    },
-    {
-      "id": 509026,
-      "artist": "Lighthouse Family",
-      "title": "Lifted",
-      "duration": 257,
-      "retained_from_previous_playlist": true,
-      "album": "100 Essential Hits - 90s"
-    },
-    {
-      "id": 1299895,
-      "artist": "Chic",
-      "title": "Le Freak",
-      "duration": 306,
-      "retained_from_previous_playlist": true,
-      "album": "The Best Of Dance Classics - V"
+      "id": 34349,
+      "artist": "Nick Kamen",
+      "title": "I promised myself",
+      "duration": 235,
+      "album": null,
+      "retained": true
     },
     {
       "id": 1222677,
       "artist": "Wet Wet Wet",
       "title": "Sweet Little Mystery",
       "duration": 220,
-      "retained_from_previous_playlist": true,
-      "album": "The Greatest Hits"
+      "album": "The Greatest Hits",
+      "retained": true
+    },
+    {
+      "id": 106209,
+      "artist": "Duran Duran",
+      "title": "Notorious",
+      "duration": 241,
+      "album": "Greatest",
+      "retained": true
+    },
+    {
+      "id": 100050,
+      "artist": "Jennifer Paige",
+      "title": "Crush",
+      "duration": 198,
+      "album": "Bravo Hits 23 CD2",
+      "retained": true
+    },
+    {
+      "id": 195137,
+      "artist": "Shanice",
+      "title": "I Love Your Smile",
+      "duration": 235,
+      "album": "Hairbrush Divas, Vol. 2 Disc 1",
+      "retained": true
+    },
+    {
+      "id": 509026,
+      "artist": "Lighthouse Family",
+      "title": "Lifted",
+      "duration": 257,
+      "album": "100 Essential Hits - 90s",
+      "retained": true
+    },
+    {
+      "id": 15841405,
+      "artist": "Depeche Mode",
+      "title": "Strangelove",
+      "duration": 220,
+      "album": "The Singles 86-98",
+      "retained": true
+    },
+    {
+      "id": 3774867,
+      "artist": "Whitney Houston",
+      "title": "I wanna dance with somebody who loves me",
+      "duration": 280,
+      "album": null,
+      "retained": false
+    },
+    {
+      "id": 34677,
+      "artist": "Wang Chung",
+      "title": "Dance Hall Days",
+      "duration": 238,
+      "album": "80's",
+      "retained": true
+    },
+    {
+      "id": 19506336,
+      "artist": "Tame Impala",
+      "title": "Dracula",
+      "duration": 205,
+      "album": "",
+      "retained": true
+    },
+    {
+      "id": 87836,
+      "artist": "Travis",
+      "title": "Sing",
+      "duration": 231,
+      "album": "Mr. Deeds",
+      "retained": true
+    },
+    {
+      "id": 1515744,
+      "artist": "The Human League",
+      "title": "Don't You Want Me",
+      "duration": 240,
+      "album": "-",
+      "retained": true
+    },
+    {
+      "id": 16501351,
+      "artist": "Tate McRae",
+      "title": "greedy",
+      "duration": 131,
+      "album": "",
+      "retained": true
+    },
+    {
+      "id": 195219,
+      "artist": "Johnny Hates Jazz",
+      "title": "Shattered Dreams",
+      "duration": 207,
+      "album": "Kneipenhits 80s Party Vol.2 Disc 2",
+      "retained": true
+    },
+    {
+      "id": 766691,
+      "artist": "Gin Blossoms",
+      "title": "Hey Jealousy",
+      "duration": 237,
+      "album": null,
+      "retained": true
+    },
+    {
+      "id": 277453,
+      "artist": "Florence + the Machine",
+      "title": "Dog Days Are Over",
+      "duration": 253,
+      "album": "Lungs",
+      "retained": true
     },
     {
       "id": 100188,
       "artist": "Mr. Big",
       "title": "To be with you",
       "duration": 204,
-      "retained_from_previous_playlist": true,
-      "album": "Hit Generation International Vol.2 CD1"
-    },
-    {
-      "id": 6739845,
-      "artist": "The Cure",
-      "title": "Friday I’m in Love",
-      "duration": 228,
-      "retained_from_previous_playlist": true,
-      "album": "Greatest Hits"
-    },
-    {
-      "id": 14069670,
-      "artist": "Lena Meyer Landrut",
-      "title": "Satellite",
-      "duration": 181,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 10221269,
-      "artist": "Torfrock",
-      "title": "Beinhart",
-      "duration": 267,
-      "retained_from_previous_playlist": true,
-      "album": "Beinhart"
-    },
-    {
-      "id": 9303492,
-      "artist": "George Michael",
-      "title": "Father Figure",
-      "duration": 318,
-      "retained_from_previous_playlist": true,
-      "album": ""
-    },
-    {
-      "id": 14951747,
-      "artist": "Harry Styles",
-      "title": "As It Was",
-      "duration": 240,
-      "retained_from_previous_playlist": true,
-      "album": "As It Was"
-    },
-    {
-      "id": 4902198,
-      "artist": "Nena",
-      "title": "99 Luftballons",
-      "duration": 296,
-      "retained_from_previous_playlist": true,
-      "album": null
-    },
-    {
-      "id": 20690948,
-      "artist": "Taylor Swift",
-      "title": "Patient Zero",
-      "duration": 230,
-      "retained_from_previous_playlist": true,
-      "album": "Aktuell [Golden Summer, Funeral]"
+      "album": "Hit Generation International Vol.2 CD1",
+      "retained": true
     }
   ],
   "new_song_chart_evidence": [
     {
-      "id": 12817578,
-      "artist": "Münchener Freiheit",
-      "title": "Ohne Dich (schlaf' ich heut Nacht nicht ein)",
+      "id": 20387928,
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "classification": "occasional-current-chart",
+      "annual_year": null,
+      "annual_rank": null,
+      "language": null,
+      "source": "https://www.offiziellecharts.de/charts/single"
+    },
+    {
+      "id": 4565146,
+      "artist": "Mark Forster",
+      "title": "Wir sind gross",
       "classification": "familiar-annual-hit",
-      "annual_year": 1986,
-      "annual_rank": 4,
+      "annual_year": 2016,
+      "annual_rank": 21,
       "language": "de",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
     },
     {
-      "id": 11580531,
-      "artist": "John Paul Young",
-      "title": "Standing In The Rain",
+      "id": 2610127,
+      "artist": "Harpo",
+      "title": "Moviestar",
       "classification": "familiar-annual-hit",
-      "annual_year": 1977,
-      "annual_rank": 13,
+      "annual_year": 1976,
+      "annual_rank": 11,
       "language": "en",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977"
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
     },
     {
-      "id": 1408660,
-      "artist": "Die Ärzte",
-      "title": "Ein Song Namens Schunder",
+      "id": 3774867,
+      "artist": "Whitney Houston",
+      "title": "I wanna dance with somebody who loves me",
       "classification": "familiar-annual-hit",
-      "annual_year": 1995,
-      "annual_rank": 42,
-      "language": "de",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995"
-    },
-    {
-      "id": 3933573,
-      "artist": "Queen",
-      "title": "A Kind of Magic",
-      "classification": "familiar-annual-hit",
-      "annual_year": 1986,
-      "annual_rank": 24,
+      "annual_year": 1987,
+      "annual_rank": 5,
       "language": "en",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986"
-    },
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+    }
+  ],
+  "recording_replacements": [
     {
-      "id": 4902143,
-      "artist": "Glasperlenspiel",
-      "title": "Geiles Leben",
-      "classification": "familiar-annual-hit",
-      "annual_year": 2015,
-      "annual_rank": 24,
-      "language": "de",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015"
-    },
-    {
-      "id": 1548656,
-      "artist": "Jason Derulo",
-      "title": "Want To Want Me",
-      "classification": "familiar-annual-hit",
-      "annual_year": 2015,
-      "annual_rank": 16,
-      "language": "en",
-      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015"
+      "id": 15841405,
+      "artist": "Depeche Mode",
+      "title": "Strangelove",
+      "duration": 220,
+      "previous_id": 141718,
+      "previous_duration": 294,
+      "reason": "Original title retained; currently playable exact-artist/title library recording verified.",
+      "chart_evidence": {
+        "id": 15841405,
+        "artist": "Depeche Mode",
+        "title": "Strangelove",
+        "classification": "familiar-annual-hit",
+        "annual_year": 1987,
+        "annual_rank": 43,
+        "language": "en",
+        "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+      }
     }
   ],
   "music_policy": {
@@ -534,435 +361,420 @@
     ]
   },
   "music_policy_verification": {
-    "preferred_new_song_count": 6,
+    "preferred_new_song_count": 4,
     "allowed_new_song_count": {
-      "minimum": 5,
-      "maximum": 9
+      "minimum": 3,
+      "maximum": 6
     },
-    "actual_new_song_count": 6,
-    "familiar_annual_chart_replacements": 6,
-    "current_chart_discoveries": 0,
-    "german_language_replacements": 3,
+    "actual_new_song_count": 4,
+    "familiar_annual_chart_replacements": 3,
+    "current_chart_discoveries": 1,
+    "german_language_replacements": 1,
     "seventies_replacements": 1,
     "annual_chart_years_checked": [
-      1977,
-      1986,
-      1995,
-      2005,
-      2015,
-      2023
+      1976,
+      1987,
+      1999,
+      2009,
+      2016
     ],
     "covers_or_schlager_selected": false,
     "karneval_selected": false,
     "live_recordings_selected": false,
     "wildberry_lillet_selected": false,
-    "day_of_week_discovery_allowed": false
+    "day_of_week_discovery_allowed": true
   },
-  "current_chart_discovery_songs": [],
+  "current_chart_discovery_songs": [
+    {
+      "id": 20387928,
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "classification": "occasional-current-chart",
+      "annual_year": null,
+      "annual_rank": null,
+      "language": null,
+      "source": "https://www.offiziellecharts.de/charts/single"
+    }
+  ],
   "moderation_tracks": [
     {
       "index": 1,
       "voice": "de-DE-ConradNeural",
-      "id": 20748772,
+      "id": 20751660,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 2,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748773,
+      "id": 20751661,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 3,
       "voice": "de-DE-ConradNeural",
-      "id": 20748774,
+      "id": 20751662,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 4,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748775,
+      "id": 20751663,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 5,
       "voice": "de-DE-ConradNeural",
-      "id": 20748776,
+      "id": 20751664,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 6,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748778,
+      "id": 20751665,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 7,
       "voice": "de-DE-ConradNeural",
-      "id": 20748779,
+      "id": 20751666,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 8,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748780,
+      "id": 20751667,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 9,
       "voice": "de-DE-ConradNeural",
-      "id": 20748783,
+      "id": 20751668,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 10,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748784,
+      "id": 20751669,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 11,
       "voice": "de-DE-ConradNeural",
-      "id": 20748785,
+      "id": 20751671,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 12,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748786,
+      "id": 20751672,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 13,
       "voice": "de-DE-ConradNeural",
-      "id": 20748787,
+      "id": 20751673,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 14,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748788,
+      "id": 20751674,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 15,
       "voice": "de-DE-ConradNeural",
-      "id": 20748789,
+      "id": 20751675,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 16,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748790,
+      "id": 20751676,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 17,
       "voice": "de-DE-ConradNeural",
-      "id": 20748791,
+      "id": 20751677,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 18,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748793,
+      "id": 20751678,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 19,
       "voice": "de-DE-ConradNeural",
-      "id": 20748794,
+      "id": 20751679,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 20,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748795,
+      "id": 20751680,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 21,
       "voice": "de-DE-ConradNeural",
-      "id": 20748796,
+      "id": 20751681,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 22,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748797,
+      "id": 20751682,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 23,
       "voice": "de-DE-ConradNeural",
-      "id": 20748799,
+      "id": 20751683,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 24,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748800,
+      "id": 20751684,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 25,
       "voice": "de-DE-ConradNeural",
-      "id": 20748801,
+      "id": 20751685,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 26,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748803,
+      "id": 20751686,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 27,
       "voice": "de-DE-ConradNeural",
-      "id": 20748804,
+      "id": 20751687,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 28,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748805,
+      "id": 20751688,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 29,
       "voice": "de-DE-ConradNeural",
-      "id": 20748806,
+      "id": 20751689,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     },
     {
       "index": 30,
       "voice": "de-DE-KatjaNeural",
-      "id": 20748807,
+      "id": 20751690,
       "private": true,
-      "created_for_date": "2026-12-10"
+      "created_for_date": "2026-12-11"
     }
   ],
-  "moderation_duration_seconds": 581,
+  "moderation_duration_seconds": 422,
   "advertising_track": {
     "id": 20714962,
     "duration": 55
   },
-  "advertising_offset_seconds": 1067,
+  "advertising_offset_seconds": 1181,
   "verified_order": [
-    20748772,
-    3933573,
-    20748773,
-    18948931,
-    1941340,
-    20748774,
-    269106,
+    20751660,
+    2610127,
+    20751661,
+    1100761,
+    20751662,
+    101826,
+    20751663,
+    4565146,
+    20751664,
+    34761,
     20714962,
-    8545025,
-    20748775,
-    1548656,
-    20748776,
-    273985,
-    8880860,
-    20748778,
-    7212795,
-    4131427,
-    20748779,
-    4012588,
-    3528033,
-    20748780,
-    6914395,
-    20748783,
-    4902143,
-    5303247,
-    20748784,
-    2545142,
-    1408660,
-    20748785,
-    1487167,
-    4578891,
-    20748786,
-    9776393,
-    20748787,
-    209825,
-    894086,
-    20748788,
-    9624368,
-    2470791,
-    20748789,
-    1359857,
-    421296,
-    20748790,
-    6561418,
-    20748791,
-    12817578,
+    20751665,
+    18921024,
+    20751666,
+    306283,
+    20751667,
     1096397,
-    20748793,
-    10387532,
-    2533496,
-    20748794,
-    4005680,
-    20748795,
-    2523861,
-    9353673,
-    20748796,
-    12822105,
-    5692417,
-    20748797,
-    1476311,
-    11580531,
-    20748799,
-    15902308,
-    20748800,
-    7552654,
-    11772336,
-    20748801,
-    509026,
-    1299895,
-    20748803,
+    20751668,
+    20387928,
+    20751669,
+    34725,
+    20751671,
+    94547,
+    20751672,
+    209817,
+    20751673,
+    6135367,
+    20751674,
+    34349,
+    20751675,
     1222677,
+    20751676,
+    106209,
+    20751677,
+    100050,
+    20751678,
+    195137,
+    20751679,
+    509026,
+    20751680,
+    15841405,
+    20751681,
+    3774867,
+    20751682,
+    34677,
+    20751683,
+    19506336,
+    20751684,
+    87836,
+    20751685,
+    1515744,
+    20751686,
+    16501351,
+    20751687,
+    195219,
+    20751688,
+    766691,
+    20751689,
+    277453,
     100188,
-    20748804,
-    6739845,
-    20748805,
-    14069670,
-    10221269,
-    20748806,
-    9303492,
-    14951747,
-    4902198,
-    20690948,
-    20748807
+    20751690
   ],
   "editorial_file": "radio/vormittag-edition.json",
   "research_sources": [
     {
-      "url": "https://ludwigforum.de/event/wintergluehen-weihnachtsmarkt-im-innenhof/",
-      "checked": "2026-12-10",
+      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/latin-night",
+      "checked": "2026-12-11",
       "moderations": [
         4,
-        14,
-        26
+        18
       ],
-      "facts": "Today Thursday10December2026,16:00–22:00,mini design Christmas market in Ludwig Forum courtyard,JülicherStraße97–109,Aachen. Handmadeitems,food and candle making. Do not promise specific weather or availability."
+      "facts": "Today11December2026,19:30,LatinNight,KOMM–KulturzentrumPleußmühle,August-Klotz-Straße21,Düren.30-minute introductorySalsa workshop; no tickets/availability guarantee."
     },
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/wintersuppen-heigeliebtes-loeffelglueck",
-      "checked": "2026-12-10",
+      "url": "https://www.juelich.de/aktuelles?news=Stadtwerke_J_ue_lich_packen_erneut_Lebensmittelkisten_f_ue_r_Senioren",
+      "published": "2026-12-10",
+      "checked": "2026-12-11",
       "moderations": [
-        6,
-        20
+        6
       ],
-      "facts": "Today10December2026,18:00–21:45,VHSRur-Eifel cooking courseWintersuppen. Refer directly to VHS for participation, registration and availability; do not promise drop-in access."
+      "facts": "City reports employees and trainees of Stadtwerke packing food boxes for seniors in need. Blumen-GärtnereiSchayen contributes40Christmasstars. Do not invent distribution details or eligibility advice."
     },
     {
       "url": "https://www.juelich.de/advent",
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "moderations": [
         8,
-        18
+        14,
+        22,
+        26
       ],
-      "facts": "10th calendar prize: red/gold city-skyline Christmas baubles plus10€shoppingvoucher andsweet. Entries on10December only; city organiser. Not a radio-run giveaway."
+      "facts": "11th prize: skyline ballpointpen andHexenturm magnet plus10€shoppingvoucher; entries11December only, city organiser. Hexenturm art exhibition12/13December12–18."
     },
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/existenzgruendung-selbststaendig-werden-aber-wie",
-      "checked": "2026-12-10",
+      "url": "https://www.aachen.de/in-aachen-leben/kultur/musik-und-tanz/musikschule/newsverzeichnis-musikschule/adventsklaenge-der-musikschule-am-buechel/",
+      "published": "2026-12-09",
+      "checked": "2026-12-11",
       "moderations": [
-        10
+        10,
+        20
       ],
-      "facts": "Today10December2026,18:00–21:30,VHSRur-Eifel public workshop Existenzgründung. Refer provider for participation; no legal/financial advice or availability claim."
+      "facts": "TomorrowSaturday12December2026,14:30,Jugendstreichorchester of city music school atWeihnachtsdorfamBüchel. Do not confuse later20December concerts with tomorrow."
     },
     {
-      "url": "https://www.juelich.de/aktuelles?news=Wintergl_ue_hen_im_Nordviertel",
-      "published": "2026-12-08",
-      "checked": "2026-12-10",
+      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/advent-unterm-kirchturm",
+      "checked": "2026-12-11",
       "moderations": [
         12,
-        22
+        24
       ],
-      "facts": "Upcoming Thursday17December2026,17:00,on meadow atSt.-Franz-Sales-Kirche,JülichNordviertel. Collective Christmas tree decoration; homemade ornaments invited. Not today."
+      "facts": "TomorrowSaturday12December2026,15:00–22:00,Christmasmarket behind church inGürzenich,St.JohannesEvangelist. No invented programme/weather claims."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1977",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1986",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1995",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2005",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2015",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2023",
-      "checked": "2026-12-10",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs. Individual artist/title/year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings and specifically WildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11",
+      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
     },
     {
       "url": "https://www.offiziellecharts.de/charts/single",
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "chart_week": "2026-12-04/2026-12-10",
-      "purpose": "Current nonseasonal candidates rechecked; Thursday not a discovery day. No compulsory current-chart novelty."
+      "purpose": "Latest chart still displayed on original at early11December check; new11–17December chart not yet shown. Suitable nonseasonal candidates rechecked; maximumone occasional current discovery allowedFriday. Do not announce a new chart week's positions."
     },
     {
-      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48241243362",
-      "checked": "2026-12-10",
-      "purpose": "Latest confirmed equal-length complete edition558682,52musictracks,30privateConrad/Katjavoices,14399sec. Seed all permissible verified originals from this four-hour baseline; excludeNinaChubaWildberryLillet. Generate all30newvoices."
+      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019",
+      "checked": "2026-12-11",
+      "purpose": "Latest verified equal-length Friday edition557572 dated4December,30musictracks,30privateConrad/Katjavoices,7198seconds. Original metadata re-extracted from completed successful run. Prefer this2h baseline instead of yesterday's4h edition; protect12–14Countdown."
     }
   ],
-  "audio_generation_run_id": 48453092811,
-  "audio_generation_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48453092811",
-  "library_query_count": 121,
-  "verified_new_library_matches": 119,
-  "eligible_familiar_replacement_pool": 116,
-  "eligible_current_discovery_pool": 0,
+  "audio_generation_run_id": 48696612230,
+  "audio_generation_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48696612230",
+  "library_query_count": 113,
+  "verified_new_library_matches": 112,
+  "eligible_familiar_replacement_pool": 108,
+  "eligible_current_discovery_pool": 1,
   "verification_status": "confirmed",
-  "verified_at": "2026-12-10T02:14:49Z",
-  "verification_run_id": 48453092811,
-  "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48453092811",
-  "verification_commit_sha": "a458c9191909d54efbf0c9d85393cf052d64da58",
+  "verified_at": "2026-12-11T02:25:54Z",
+  "verification_run_id": 48696612230,
+  "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48696612230",
+  "verification_commit_sha": "f936d597a7c82f5558c557a47e2b8b943f28678c",
   "verification": {
     "actual_order_matches": true,
     "unique_track_ids": true,
@@ -971,26 +783,763 @@
     "moderations_created_today": true,
     "retained_song_order_changed": true,
     "no_adjacent_repeated_artists": true,
-    "other_164_hour_slots_unchanged": true,
+    "other_166_hour_slots_unchanged": true,
     "base_playlist_unchanged": true,
     "only_existing_vormittag_slots_used": true,
     "changed_hour_slots": [
-      82,
-      83,
-      84,
-      85
+      106,
+      107
+    ],
+    "friday_countdown_12_14_unchanged": true,
+    "friday_countdown_playlist_ids": [
+      555541,
+      555541
     ],
     "small_refresh_policy_verified": true,
     "exclusions_verified": true,
-    "production_workflow_unchanged": true,
+    "moderation_news_jingles_advertising_logic_unchanged": true,
+    "production_workflow_change": "Friday minimum eligible baseline guard reduced from30 to24; existing fit retains>=75%,30moderations,and3–6new tracks. Four-hour minimum unchanged.",
     "audio_deleted": false
+  },
+  "failed_attempt": {
+    "run_id": 48696095485,
+    "run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48696095485",
+    "reason": "Friday baseline has25eligible songs; unconditional minimum30guard blocked before audio generation. Fixed only Friday music baseline guard.",
+    "audio_created": false,
+    "schedule_changed": false
+  },
+  "other_length_reference": {
+    "date": "2026-12-10",
+    "playlist_id": 558820,
+    "playlist_title": "POWER RADIO – Der Vormittag 2026-12-10 (Redaktion 2)",
+    "duration_seconds": 14399,
+    "song_count": 52,
+    "songs": [
+      {
+        "id": 3933573,
+        "artist": "Queen",
+        "title": "A Kind of Magic",
+        "duration": 283,
+        "retained_from_previous_playlist": false,
+        "album": "Greatest Hits II"
+      },
+      {
+        "id": 18948931,
+        "artist": "Alex Warren",
+        "title": "Ordinary",
+        "duration": 232,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 1941340,
+        "artist": "Chris Norman & Suzi Quatro",
+        "title": "Stumblin' In",
+        "duration": 240,
+        "retained_from_previous_playlist": true,
+        "album": "Charts 1978"
+      },
+      {
+        "id": 269106,
+        "artist": "The Police",
+        "title": "Every Breath You Take",
+        "duration": 256,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 8545025,
+        "artist": "En Vogue",
+        "title": "Dont Let Go (Love)",
+        "duration": 293,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 1548656,
+        "artist": "Jason Derulo",
+        "title": "Want To Want Me",
+        "duration": 227,
+        "retained_from_previous_playlist": false,
+        "album": null
+      },
+      {
+        "id": 273985,
+        "artist": "Tina Turner",
+        "title": "What's Love Got To Do With It",
+        "duration": 230,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 8880860,
+        "artist": "Klaus Lage Band",
+        "title": "1000 Und 1 Nacht (Zoom!)",
+        "duration": 206,
+        "retained_from_previous_playlist": true,
+        "album": "25 Jahre Deutsche Hitparade 1984 (1995) [0036]"
+      },
+      {
+        "id": 7212795,
+        "artist": "Roger Sanchez",
+        "title": "Another Chance",
+        "duration": 298,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 4131427,
+        "artist": "Captain Hollywood Project",
+        "title": "More And More",
+        "duration": 253,
+        "retained_from_previous_playlist": true,
+        "album": "16 Top Hits International 1-1993"
+      },
+      {
+        "id": 4012588,
+        "artist": "Ke$ha",
+        "title": "TiK ToK",
+        "duration": 233,
+        "retained_from_previous_playlist": true,
+        "album": "Dream Dance 55"
+      },
+      {
+        "id": 3528033,
+        "artist": "Culture Club",
+        "title": "Do You Really Want to Hurt Me",
+        "duration": 269,
+        "retained_from_previous_playlist": true,
+        "album": "At Worst...The Best of Boy George and Culture Club"
+      },
+      {
+        "id": 6914395,
+        "artist": "Simple Minds",
+        "title": "Alive And Kicking",
+        "duration": 289,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 4902143,
+        "artist": "Glasperlenspiel",
+        "title": "Geiles Leben",
+        "duration": 321,
+        "retained_from_previous_playlist": false,
+        "album": null
+      },
+      {
+        "id": 5303247,
+        "artist": "Uncle Kracker",
+        "title": "Follow Me",
+        "duration": 230,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 2545142,
+        "artist": "M",
+        "title": "Pop Muzik",
+        "duration": 300,
+        "retained_from_previous_playlist": true,
+        "album": "One Hit Wonder - Volume 07 - CD2"
+      },
+      {
+        "id": 1408660,
+        "artist": "Die Ärzte",
+        "title": "Ein Song Namens Schunder",
+        "duration": 186,
+        "retained_from_previous_playlist": false,
+        "album": null
+      },
+      {
+        "id": 1487167,
+        "artist": "Simon & Garfunkel",
+        "title": "Bridge Over Troubled Water",
+        "duration": 296,
+        "retained_from_previous_playlist": true,
+        "album": "Bridge Over Troubled Water"
+      },
+      {
+        "id": 4578891,
+        "artist": "Oomph!",
+        "title": "Augen auf",
+        "duration": 212,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 9776393,
+        "artist": "K'Naan",
+        "title": "Wavin Flag",
+        "duration": 225,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 209825,
+        "artist": "Murray Head",
+        "title": "One Night In Bangkok",
+        "duration": 300,
+        "retained_from_previous_playlist": true,
+        "album": "Eighties"
+      },
+      {
+        "id": 894086,
+        "artist": "Bon Jovi",
+        "title": "Always",
+        "duration": 313,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 9624368,
+        "artist": "Basement Jaxx",
+        "title": "Red Alert",
+        "duration": 259,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 2470791,
+        "artist": "Nik Kershaw",
+        "title": "Wouldn't It Be Good",
+        "duration": 279,
+        "retained_from_previous_playlist": true,
+        "album": "Human Racing"
+      },
+      {
+        "id": 1359857,
+        "artist": "Kiesza",
+        "title": "Hideaway",
+        "duration": 274,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 421296,
+        "artist": "Depeche Mode",
+        "title": "Shake the Disease",
+        "duration": 291,
+        "retained_from_previous_playlist": true,
+        "album": "The Best of Depeche Mode, Volume 1"
+      },
+      {
+        "id": 6561418,
+        "artist": "Nick Straker Band",
+        "title": "A Walk In The Park",
+        "duration": 302,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 12817578,
+        "artist": "Münchener Freiheit",
+        "title": "Ohne Dich (schlaf' ich heut Nacht nicht ein)",
+        "duration": 308,
+        "retained_from_previous_playlist": false,
+        "album": "Ohne Dich (schlaf' ich heut Nacht nicht ein)"
+      },
+      {
+        "id": 1096397,
+        "artist": "P!nk",
+        "title": "Who knew",
+        "duration": 206,
+        "retained_from_previous_playlist": true,
+        "album": "Who knew"
+      },
+      {
+        "id": 10387532,
+        "artist": "Spice Girls",
+        "title": "Wannabe",
+        "duration": 236,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 2533496,
+        "artist": "Commodores",
+        "title": "Nightshift",
+        "duration": 300,
+        "retained_from_previous_playlist": true,
+        "album": "Heart Rock - Rock fürs Herz - Vol. 3 (CD 1)"
+      },
+      {
+        "id": 4005680,
+        "artist": "Ashford & Simpson",
+        "title": "Solid",
+        "duration": 301,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 2523861,
+        "artist": "Bee Gees",
+        "title": "Tragedy",
+        "duration": 300,
+        "retained_from_previous_playlist": true,
+        "album": "Their Greatest Hits - The Record (CD 2)"
+      },
+      {
+        "id": 9353673,
+        "artist": "Melanie C",
+        "title": "I Turn to You",
+        "duration": 339,
+        "retained_from_previous_playlist": true,
+        "album": "Northern Star [Bonus Tracks]"
+      },
+      {
+        "id": 12822105,
+        "artist": "Anastacia",
+        "title": "Sick and Tired",
+        "duration": 261,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 5692417,
+        "artist": "Cyndi Lauper",
+        "title": "Time After Time",
+        "duration": 296,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 1476311,
+        "artist": "Cro",
+        "title": "Traum",
+        "duration": 258,
+        "retained_from_previous_playlist": true,
+        "album": "Kontor Summer Jam 2014"
+      },
+      {
+        "id": 11580531,
+        "artist": "John Paul Young",
+        "title": "Standing In The Rain",
+        "duration": 263,
+        "retained_from_previous_playlist": false,
+        "album": "RWB"
+      },
+      {
+        "id": 15902308,
+        "artist": "Peter Fox feat. Inéz",
+        "title": "Zukunft Pink",
+        "duration": 279,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 7552654,
+        "artist": "Dua Lipa",
+        "title": "Break My Heart",
+        "duration": 264,
+        "retained_from_previous_playlist": true,
+        "album": "Break My Heart"
+      },
+      {
+        "id": 11772336,
+        "artist": "Alphaville",
+        "title": "Big In Japan",
+        "duration": 308,
+        "retained_from_previous_playlist": true,
+        "album": "Party Kult Hits: 80er Jahre [Disc 1]"
+      },
+      {
+        "id": 509026,
+        "artist": "Lighthouse Family",
+        "title": "Lifted",
+        "duration": 257,
+        "retained_from_previous_playlist": true,
+        "album": "100 Essential Hits - 90s"
+      },
+      {
+        "id": 1299895,
+        "artist": "Chic",
+        "title": "Le Freak",
+        "duration": 306,
+        "retained_from_previous_playlist": true,
+        "album": "The Best Of Dance Classics - V"
+      },
+      {
+        "id": 1222677,
+        "artist": "Wet Wet Wet",
+        "title": "Sweet Little Mystery",
+        "duration": 220,
+        "retained_from_previous_playlist": true,
+        "album": "The Greatest Hits"
+      },
+      {
+        "id": 100188,
+        "artist": "Mr. Big",
+        "title": "To be with you",
+        "duration": 204,
+        "retained_from_previous_playlist": true,
+        "album": "Hit Generation International Vol.2 CD1"
+      },
+      {
+        "id": 6739845,
+        "artist": "The Cure",
+        "title": "Friday I’m in Love",
+        "duration": 228,
+        "retained_from_previous_playlist": true,
+        "album": "Greatest Hits"
+      },
+      {
+        "id": 14069670,
+        "artist": "Lena Meyer Landrut",
+        "title": "Satellite",
+        "duration": 181,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 10221269,
+        "artist": "Torfrock",
+        "title": "Beinhart",
+        "duration": 267,
+        "retained_from_previous_playlist": true,
+        "album": "Beinhart"
+      },
+      {
+        "id": 9303492,
+        "artist": "George Michael",
+        "title": "Father Figure",
+        "duration": 318,
+        "retained_from_previous_playlist": true,
+        "album": ""
+      },
+      {
+        "id": 14951747,
+        "artist": "Harry Styles",
+        "title": "As It Was",
+        "duration": 240,
+        "retained_from_previous_playlist": true,
+        "album": "As It Was"
+      },
+      {
+        "id": 4902198,
+        "artist": "Nena",
+        "title": "99 Luftballons",
+        "duration": 296,
+        "retained_from_previous_playlist": true,
+        "album": null
+      },
+      {
+        "id": 20690948,
+        "artist": "Taylor Swift",
+        "title": "Patient Zero",
+        "duration": 230,
+        "retained_from_previous_playlist": true,
+        "album": "Aktuell [Golden Summer, Funeral]"
+      }
+    ],
+    "verified_order": [
+      20748772,
+      3933573,
+      20748773,
+      18948931,
+      1941340,
+      20748774,
+      269106,
+      20714962,
+      8545025,
+      20748775,
+      1548656,
+      20748776,
+      273985,
+      8880860,
+      20748778,
+      7212795,
+      4131427,
+      20748779,
+      4012588,
+      3528033,
+      20748780,
+      6914395,
+      20748783,
+      4902143,
+      5303247,
+      20748784,
+      2545142,
+      1408660,
+      20748785,
+      1487167,
+      4578891,
+      20748786,
+      9776393,
+      20748787,
+      209825,
+      894086,
+      20748788,
+      9624368,
+      2470791,
+      20748789,
+      1359857,
+      421296,
+      20748790,
+      6561418,
+      20748791,
+      12817578,
+      1096397,
+      20748793,
+      10387532,
+      2533496,
+      20748794,
+      4005680,
+      20748795,
+      2523861,
+      9353673,
+      20748796,
+      12822105,
+      5692417,
+      20748797,
+      1476311,
+      11580531,
+      20748799,
+      15902308,
+      20748800,
+      7552654,
+      11772336,
+      20748801,
+      509026,
+      1299895,
+      20748803,
+      1222677,
+      100188,
+      20748804,
+      6739845,
+      20748805,
+      14069670,
+      10221269,
+      20748806,
+      9303492,
+      14951747,
+      4902198,
+      20690948,
+      20748807
+    ],
+    "moderation_tracks": [
+      {
+        "index": 1,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748772,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 2,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748773,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 3,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748774,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 4,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748775,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 5,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748776,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 6,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748778,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 7,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748779,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 8,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748780,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 9,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748783,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 10,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748784,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 11,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748785,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 12,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748786,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 13,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748787,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 14,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748788,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 15,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748789,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 16,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748790,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 17,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748791,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 18,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748793,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 19,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748794,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 20,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748795,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 21,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748796,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 22,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748797,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 23,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748799,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 24,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748800,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 25,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748801,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 26,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748803,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 27,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748804,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 28,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748805,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 29,
+        "voice": "de-DE-ConradNeural",
+        "id": 20748806,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      },
+      {
+        "index": 30,
+        "voice": "de-DE-KatjaNeural",
+        "id": 20748807,
+        "private": true,
+        "created_for_date": "2026-12-10"
+      }
+    ],
+    "verification_status": "confirmed",
+    "verification_run_id": 48453092811,
+    "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48453092811"
   },
   "one_time_private_status_report": {
     "date": "2026-12-10",
     "new_song_count": 6,
     "moderations_confirmed": true,
-    "reported_in_this_run": true
+    "reported_in_this_run": false,
+    "previously_reported": true
   },
   "audio_deleted": false,
-  "baseline_count_note": "The reference is the last fully verified 14,399-second edition with 52 music titles. Its current API contents had later been edited to 14,180 seconds and 81 entries; the 51 remaining eligible music titles exactly matched the verified reference except for excluded Nina Chuba/Wildberry Lillet. API type=song count includes the preserved advertising entry. Selection retained 46 verified originals and added 6 new titles."
+  "baseline_count_note": "December4historical log confirmed30music originals. Current API 26song identities includes the55second advertising track;25eligible originals remain. Canonical verification uses all30historical originals to avoid falsely counting Strangelove as new."
 }
