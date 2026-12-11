@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T12:41:31+01:00",
+  "updated_at": "2026-12-11T14:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -24,14 +24,6 @@
         "url": "https://kreis-dueren.de/presse/kr-eichel-update_2026-12-08",
         "source": "Kreis Düren",
         "published_at": "2026-12-08T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Dichtungsmittel gelangt in den Wehebach",
-        "summary": "Bei Arbeiten an der Wehebachtalsperre gelangte Dichtungsmittel in den Bach. Der Wasserverband stoppte das Abpumpen, informierte Behörden und Wassernutzer und entnahm Proben. Eine Gefährdung hält der Verband für sehr unwahrscheinlich; Untersuchungen laufen.",
-        "url": "https://dn-news.de/dueren/2026/12/04/wver-dichtungsmittel-gelangte-aus-dem-inneren-der-wehebachtalsperre-in-den-unterlauf-des-wegebachs/?amp=1",
-        "source": "Wasserverband Eifel-Rur / DN-News",
-        "published_at": "2026-12-04T14:15:00+01:00",
         "priority": "normal"
       }
     ],
@@ -313,6 +305,14 @@
         "priority": "normal"
       },
       {
+        "title": "Aachener Wochenmärkte ändern Öffnungszeiten an den Feiertagen",
+        "summary": "Am 24. und 31. Dezember öffnen die Märkte am Elisenbrunnen und in Eilendorf von 7 bis 12 Uhr. Am 25. und 26. Dezember finden keine Wochenmärkte statt.",
+        "url": "https://www.lebendiges-aachen.de/modules.php?file=article&name=News&sid=29753",
+        "source": "Stadt Aachen / Lebendiges Aachen",
+        "published_at": "2026-12-10T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "RWTH erhält rund 22 Millionen Euro für KI-Robotik",
         "summary": "Das Land Nordrhein-Westfalen fördert die Entwicklung lernfähiger Roboter an der RWTH. Im Projekt KIRO.NRW arbeiten sechs Hochschulen und zwei Fraunhofer-Institute zusammen.",
         "url": "https://www.antenneac.de/artikel/ki-roboter-22-millionen-fuer-rwth-2828710",
@@ -406,14 +406,6 @@
         "url": "https://www.antenneac.de/artikel/baesweiler-versuchter-raub-2826689",
         "source": "Antenne AC",
         "published_at": "2026-12-07T14:07:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Busfahrt zwischen Baesweiler und Aachen wird günstiger",
-        "summary": "Ab Januar 2027 kostet ein Einzelticket für Erwachsene zwischen Baesweiler und Aachen 5,50 Euro. Die vergünstigte Regelung gilt bis Ende Juni 2028.",
-        "url": "https://www.antenneac.de/artikel/strecke-zwischen-baesweiler-und-aachen-wird-guenstiger-2826560",
-        "source": "Antenne AC",
-        "published_at": "2026-12-07T12:47:00+01:00",
         "priority": "normal"
       }
     ]
