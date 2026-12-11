@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T09:41:32+01:00",
+  "updated_at": "2026-12-11T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -45,11 +45,27 @@
         "priority": "normal"
       },
       {
+        "title": "Rurtalbahn ändert Liniennummern zum Fahrplanwechsel",
+        "summary": "Ab 13. Dezember fährt die Verbindung Düren–Heimbach als RB 23. Die Linien RB 21 nach Linnich und RB 28 nach Euskirchen behalten ihre Nummern. Der neue Verkehrsvertrag sichert den Betrieb bis 2037.",
+        "url": "https://www.radiorur.de/artikel/fahrplanwechsel-neue-liniennummern-bei-der-rurtalbahn-2830095",
+        "source": "Radio Rur",
+        "published_at": "2026-12-11T06:50:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Zwei Verletzte bei Unfall in Düren-Rölsdorf",
         "summary": "Am Donnerstag kollidierten zwei Autos an der Kreuzung Lendersdorfer Straße/Monschauer Landstraße. Beide Fahrer wurden leicht verletzt; die Feuerwehr befreite einen eingeklemmten Fahrer. Die Polizei ermittelt.",
         "url": "https://www.radiorur.de/artikel/zwei-verletzte-bei-unfall-in-dueren-roelsdorf-2830093",
         "source": "Radio Rur",
         "published_at": "2026-12-11T06:46:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Berufungsurteil nach Körperverletzung in Dürener Gaststätte erwartet",
+        "summary": "Das Landgericht Aachen verhandelt am Freitag über eine gefährliche Körperverletzung aus dem Jahr 2022. Das Amtsgericht hatte den Angeklagten zu zehn Monaten Haft auf Bewährung verurteilt.",
+        "url": "https://www.radiorur.de/artikel/zwei-prozesse-am-landgericht-aachen-2830085",
+        "source": "Radio Rur",
+        "published_at": "2026-12-11T06:44:00+01:00",
         "priority": "normal"
       },
       {
@@ -179,25 +195,17 @@
         "source": "Stadt Düren / DN-News",
         "published_at": "2026-12-07T14:46:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Dürener Schüler entwickeln Dünger aus Kaffeesatz",
-        "summary": "Drei Schüler des Gymnasiums am Wirteltor erreichten mit ihrem Düngerkonzept im Juni den zweiten Platz im Bundesfinale von business@school. Nun tauschten sie sich mit der städtischen Wirtschaftsförderung über Gründungsförderung aus.",
-        "url": "https://dn-news.de/dueren/2026/12/07/vom-kaffeesatz-zur-geschaeftsidee-duerener-schueler-zeigen-wie-gruendergeist-entsteht/",
-        "source": "WIN.DN / DN-News",
-        "published_at": "2026-12-07T14:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach Unfall mit Lieferfahrzeug",
-        "summary": "Ein 16-jähriger Rollerfahrer stürzte am 1. Dezember auf der Straße An Gut Nazareth und verletzte sich leicht. Die Polizei sucht Hinweise zu einem gelben Lieferfahrzeug, das nach dem Unfall weiterfuhr.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405114",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-07T12:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Rurtalbahn über Jülich behält Liniennummer RB 21",
+        "summary": "Zum Fahrplanwechsel am 13. Dezember entfällt der Zusatz Nord bei der Verbindung Düren–Jülich–Linnich. Der neue Verkehrsvertrag sichert den Betrieb bis 2037.",
+        "url": "https://www.radiorur.de/artikel/fahrplanwechsel-neue-liniennummern-bei-der-rurtalbahn-2830095",
+        "source": "Radio Rur",
+        "published_at": "2026-12-11T06:50:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Falscher Handwerker bestiehlt Seniorin",
         "summary": "Ein Unbekannter verschaffte sich am 9. Dezember unter einem Vorwand Zutritt zur Wohnung einer Seniorin in der Nordstraße und entwendete Schmuck und eine Geldbörse. Die Polizei bittet um Hinweise.",
@@ -270,6 +278,14 @@
         "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
         "source": "Antenne AC",
         "published_at": "2026-12-11T06:53:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Jobcenter tritt Netzwerk gegen Gewalt am Arbeitsplatz bei",
+        "summary": "Das Jobcenter der StädteRegion Aachen ist dem Präventionsnetzwerk #sicherimDienst beigetreten, um sein Sicherheitskonzept zum Schutz der Beschäftigten weiterzuentwickeln.",
+        "url": "https://www.antenneac.de/artikel/sicherimdienst-2829639",
+        "source": "Antenne AC",
+        "published_at": "2026-12-10T13:45:00+01:00",
         "priority": "normal"
       },
       {
@@ -406,14 +422,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6405092",
         "source": "Polizei Aachen",
         "published_at": "2026-12-07T11:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alemannia Aachen gewinnt 5:1 gegen Havelse",
-        "summary": "Im letzten Heimspiel des Jahres gewann Alemannia Aachen am Sonntag gegen den TSV Havelse mit 5:1. Mika Schroers erzielte drei Tore.",
-        "url": "https://www.antenneac.de/artikel/alemannia-aachen-ueberrollt-die-gaete-aus-havelse-2826151",
-        "source": "Antenne AC",
-        "published_at": "2026-12-07T06:50:00+01:00",
         "priority": "normal"
       }
     ]
