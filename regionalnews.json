@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T10:41:31+01:00",
+  "updated_at": "2026-12-11T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -37,6 +37,22 @@
     ],
     "Düren": [
       {
+        "title": "Drei Leichtverletzte bei Unfall in Düren-Rölsdorf",
+        "summary": "Bei der Kollision zweier Autos am Donnerstag wurden laut Polizei beide Fahrer und ein Beifahrer leicht verletzt. Die Kreuzung war zeitweise gesperrt. Die Polizei ermittelt zur Unfallursache.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6408222",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-11T09:08:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei zieht alkoholisierte Autofahrerin aus dem Verkehr",
+        "summary": "Eine 65-Jährige streifte am Donnerstag auf der Neuen Jülicher Straße ein geparktes Auto. Die Polizei ordnete eine Blutprobe an und beschlagnahmte den Führerschein. Der Sachschaden wird auf rund 7.000 Euro geschätzt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6408223",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-11T09:08:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Kinofamilie Stürtz übernimmt Lumen zum Jahreswechsel",
         "summary": "Die Betreiberfamilie des Aachener Cineplex übernimmt zum Jahreswechsel das Dürener Kino Lumen.",
         "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
@@ -50,14 +66,6 @@
         "url": "https://www.radiorur.de/artikel/fahrplanwechsel-neue-liniennummern-bei-der-rurtalbahn-2830095",
         "source": "Radio Rur",
         "published_at": "2026-12-11T06:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Verletzte bei Unfall in Düren-Rölsdorf",
-        "summary": "Am Donnerstag kollidierten zwei Autos an der Kreuzung Lendersdorfer Straße/Monschauer Landstraße. Beide Fahrer wurden leicht verletzt; die Feuerwehr befreite einen eingeklemmten Fahrer. Die Polizei ermittelt.",
-        "url": "https://www.radiorur.de/artikel/zwei-verletzte-bei-unfall-in-dueren-roelsdorf-2830093",
-        "source": "Radio Rur",
-        "published_at": "2026-12-11T06:46:00+01:00",
         "priority": "normal"
       },
       {
@@ -187,14 +195,6 @@
         "source": "Stadt Düren / DN-News",
         "published_at": "2026-12-07T16:27:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsmarkt sammelt für Suppenküche und Kinderheim",
-        "summary": "Beim Benefiztag am 5. Dezember traten Musiker ohne Gage auf. Die Erlöse gehen zu gleichen Teilen an die Dürener Suppenküche und das Kinderheim St. Josef.",
-        "url": "https://dn-news.de/dueren/2026/12/07/grosser-spendentag-auf-dem-duerener-weihnachtsmarkt-musik-nikolaeuse-auf-vespas-und-viel-herz-fuer-den-guten-zweck/",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-07T14:46:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -253,17 +253,17 @@
         "source": "Heinsberg Magazin / Feuerwehr Jülich",
         "published_at": "2026-12-06T00:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Einbruch in Jülicher Einfamilienhaus – Polizei sucht Zeugen",
-        "summary": "Am Donnerstag wurde in ein Haus an der Mariengartenstraße eingebrochen. Die Täter entwendeten unter anderem ein Portemonnaie. Die Kriminalpolizei ermittelt und bittet um Hinweise unter 02421 949 0.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6403797",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-04T10:50:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
+        "summary": "In der Nacht zum Freitag wurde ein Zigarettenautomat an der Friedrich-Ebert-Straße durch eine Explosion zerstört. Die Kriminalpolizei ermittelt und sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6408316",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-11T10:06:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Straßensperrungen am Sonntag wegen ATG-Winterlauf",
         "summary": "Rund 2.500 Teilnehmer werden am Sonntag beim Winterlauf erwartet. Die Strecke führt ab 11 Uhr von Venwegen über Kornelimünster und Hitfeld zum ATG-Sportplatz am Chorusberg. Autofahrer müssen mit Sperrungen rechnen.",
@@ -414,14 +414,6 @@
         "url": "https://www.antenneac.de/artikel/strecke-zwischen-baesweiler-und-aachen-wird-guenstiger-2826560",
         "source": "Antenne AC",
         "published_at": "2026-12-07T12:47:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei ermittelt Tatverdächtige nach Tankstellenüberfällen",
-        "summary": "Die Polizei Aachen hat mehrere Jugendliche als Tatverdächtige nach einem Überfall in Alsdorf identifiziert. Beweismittel deuten auf einen Zusammenhang mit einem früheren Überfall in Baesweiler hin. Die Ermittlungen dauern an.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6405092",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-07T11:50:00+01:00",
         "priority": "normal"
       }
     ]
