@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T14:41:32+01:00",
+  "updated_at": "2026-12-11T17:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -69,11 +69,27 @@
         "priority": "normal"
       },
       {
+        "title": "Kreis Düren vergibt vier Meisterstipendien",
+        "summary": "Vier Handwerker erhalten jeweils 6.000 Euro für ihre Meisterausbildung. Die Förderung ist daran geknüpft, nach bestandener Prüfung mindestens fünf Jahre im Kreis Düren zu arbeiten.",
+        "url": "https://www.kreis-dueren.de/presse/meisterstipendium_2026-12-11",
+        "source": "Kreis Düren",
+        "published_at": "2026-12-11T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Polizei zieht positive Bilanz nach Bürgerdialog im Satellitenviertel",
         "summary": "Viele Menschen nutzten am Donnerstag trotz Regen das Gesprächsangebot der Polizei Düren an einer mobilen Kaffeebar. Im Mittelpunkt standen persönliche Anliegen, Polizeiarbeit und Prävention.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6408062",
         "source": "Polizei Düren",
         "published_at": "2026-12-10T18:38:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Gründungsinitiative fördert drei Unternehmen in der Dürener Innenstadt",
+        "summary": "Die ESS:BAR und Textil Hoppe erhalten Renovierungszuschüsse. Ein Juwelier erhält für ein Jahr einen Zuschuss zur Nettokaltmiete. Die Initiative soll Leerstände reduzieren.",
+        "url": "https://dn-news.de/dueren/2026/12/10/gruendungsinitiative-staerkt-duerener-innenstadt-drei-weitere-gruenderinnen-erfolgreich-gefoerdert/?amp=1",
+        "source": "DN-News / WIN.DN",
+        "published_at": "2026-12-10T13:01:00+01:00",
         "priority": "normal"
       },
       {
@@ -170,22 +186,6 @@
         "url": "https://dn-news.de/dueren/2026/12/08/stadtbuecherei-bleibt-zwischen-den-jahren-geschlossen-4/?amp=1",
         "source": "Stadt Düren / DN-News",
         "published_at": "2026-12-08T09:40:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Berufungsverfahren wegen Diebstählen in Düren",
-        "summary": "Am Landgericht Aachen stehen seit Dienstag zwei Berufungsverfahren wegen Diebstählen in Düren an. Es geht um einen mutmaßlichen Einbruch in einen Getränkemarkt und einen Ladendiebstahl in einem Supermarkt. Beide Fälle wurden bereits am Amtsgericht verhandelt.",
-        "url": "https://www.radiorur.de/artikel/zwei-prozesse-wegen-diebstahls-in-dueren-2827176",
-        "source": "Radio Rur",
-        "published_at": "2026-12-08T06:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Stadt warnt vor falschen Spendensammlern; VdK spendet 1.300 Euro",
-        "summary": "Der VdK unterstützt den Dürener Inklusionsbeirat mit 1.300 Euro. Zugleich warnt die Stadt vor einer nicht autorisierten Spendensammlung in Birkesdorf und rät, im Zweifel bei der Verwaltung nachzufragen.",
-        "url": "https://dn-news.de/dueren/2026/12/07/vdk-unterstuetzt-die-arbeit-des-duerener-inklusionsbeirates-mit-1-300-euro/",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-07T16:27:00+01:00",
         "priority": "normal"
       }
     ],
