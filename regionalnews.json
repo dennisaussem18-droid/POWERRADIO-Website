@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-12T16:41:31+01:00",
+  "updated_at": "2026-12-12T18:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Windböenwarnung für den Kreis Düren",
+        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "Deutscher Wetterdienst (via WettWarn)",
+        "published_at": "2026-12-12T17:40:00+01:00",
+        "expires_at": "2026-12-13T15:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
         "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
@@ -28,6 +37,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Windböenwarnung für den Kreis Düren",
+        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "Deutscher Wetterdienst (via WettWarn)",
+        "published_at": "2026-12-12T17:40:00+01:00",
+        "expires_at": "2026-12-13T15:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Fußgänger bei Unfall in Düren lebensgefährlich verletzt",
         "summary": "Am Freitagabend wurde ein 39-Jähriger auf einem Zebrastreifen an der Schoellerstraße nahe dem Friedrich-Ebert-Platz von einem Auto erfasst. Der Mann erlitt lebensgefährliche Verletzungen. Die Polizei ermittelt zur Unfallursache.",
@@ -179,17 +197,18 @@
         "source": "Stadt Düren / DN-News",
         "published_at": "2026-12-08T16:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Düren plant höhere Gebühren für Müllabfuhr und Friedhöfe",
-        "summary": "Der Betriebsausschuss berät am 9. Dezember über höhere Gebühren ab Januar. Die Abfallgebühren sollen um rund 13 Prozent steigen, auch Friedhof und Straßenreinigung werden teurer. Die Entscheidung des Rates steht noch aus.",
-        "url": "https://dn-news.de/dueren/2026/12/08/duerener-service-betrieb-kosten-fuer-beerdigung-fast-verfuenffacht-auch-muellabfuhr-wird-teurer/?amp=1",
-        "source": "DN-News",
-        "published_at": "2026-12-08T13:09:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Windböenwarnung für den Kreis Düren",
+        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "Deutscher Wetterdienst (via WettWarn)",
+        "published_at": "2026-12-12T17:40:00+01:00",
+        "expires_at": "2026-12-13T15:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Dritte Jülicher Weihnachtsparade startet am Samstag",
         "summary": "Am 12. Dezember ziehen ab 17 Uhr geschmückte Festwagen, Vereine und Gruppen durch die Innenstadt bis zum Schlossplatz. Der Eintritt ist kostenlos.",
