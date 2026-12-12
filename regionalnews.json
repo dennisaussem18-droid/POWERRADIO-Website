@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T18:41:31+01:00",
+  "updated_at": "2026-12-12T20:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -276,6 +276,15 @@
     ],
     "Aachen": [
       {
+        "title": "Amtliche Windböenwarnung für Aachen",
+        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://meteozentrale.de/dwarnungen/?warning=2.49.0.0.276.0.DWD.PVW.1797093600000.dad815a7-cff9-4e5d-977b-2a1729d7519c.DEU",
+        "source": "Deutscher Wetterdienst (via Meteozentrale)",
+        "published_at": "2026-12-12T17:40:00+01:00",
+        "expires_at": "2026-12-13T15:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Amtliche Glättewarnung für die StädteRegion Aachen ab 22 Uhr",
         "summary": "Der Deutsche Wetterdienst warnt von Samstag, 22 Uhr, bis Sonntag, 4 Uhr, vor Glätte und Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
         "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
@@ -426,14 +435,6 @@
         "url": "https://www.antenneac.de/artikel/kioske-duerfen-wieder-sonntags-oeffnen-2827191",
         "source": "Antenne AC",
         "published_at": "2026-12-08T06:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor Betrug und Trickdiebstahl in der StädteRegion",
-        "summary": "Nach mehreren Fällen in Stolberg, Eschweiler und Herzogenrath warnt die Polizei vor Personen, die sich als Polizeibeamte, Pflegekräfte oder Mitarbeiter von Versorgungsunternehmen ausgeben. Die Kriminalpolizei ermittelt.",
-        "url": "https://www.antenneac.de/artikel/polizei-warnt-vor-betruegern-und-dieben-2826820",
-        "source": "Antenne AC",
-        "published_at": "2026-12-07T15:12:00+01:00",
         "priority": "normal"
       }
     ]
