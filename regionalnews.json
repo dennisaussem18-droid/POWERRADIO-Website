@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T01:41:32+01:00",
+  "updated_at": "2026-12-12T15:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -257,6 +257,15 @@
     ],
     "Aachen": [
       {
+        "title": "Amtliche Glättewarnung für die StädteRegion Aachen ab 22 Uhr",
+        "summary": "Der Deutsche Wetterdienst warnt von Samstag, 22 Uhr, bis Sonntag, 4 Uhr, vor Glätte und Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-12T12:33:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-13T04:00:00+01:00"
+      },
+      {
         "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
         "summary": "In der Nacht zum Freitag wurde ein Zigarettenautomat an der Friedrich-Ebert-Straße durch eine Explosion zerstört. Die Kriminalpolizei ermittelt und sucht Zeugen.",
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6408316",
@@ -406,14 +415,6 @@
         "url": "https://www.antenneac.de/artikel/polizei-warnt-vor-betruegern-und-dieben-2826820",
         "source": "Antenne AC",
         "published_at": "2026-12-07T15:12:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Versuchter Fahrradraub in Baesweiler – Polizei sucht Zeugen",
-        "summary": "Im Carl-Alexander-Park wurde ein 23-jähriger Radfahrer am Freitag von drei Unbekannten vom Fahrrad gestoßen und leicht verletzt. Die Täter flüchteten ohne das Fahrrad. Die Polizei Aachen bittet um Hinweise.",
-        "url": "https://www.antenneac.de/artikel/baesweiler-versuchter-raub-2826689",
-        "source": "Antenne AC",
-        "published_at": "2026-12-07T14:07:00+01:00",
         "priority": "normal"
       }
     ]
