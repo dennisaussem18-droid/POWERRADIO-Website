@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T17:41:32+01:00",
+  "updated_at": "2026-12-12T01:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -28,6 +28,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Fahrgeschäfte für Annakirmes 2027 ausgewählt",
+        "summary": "Der Haupt- und Finanzausschuss hat die Auswahl der Kirmesgeschäfte beschlossen. Unter anderem sind eine Wilde Maus und eine Wildwasserbahn vorgesehen. Nun folgt die vertragliche Abwicklung mit den Schaustellern.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vorfreude-auf-die-annakirmes-2027",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-11T12:44:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Drei Leichtverletzte bei Unfall in Düren-Rölsdorf",
         "summary": "Bei der Kollision zweier Autos am Donnerstag wurden laut Polizei beide Fahrer und ein Beifahrer leicht verletzt. Die Kreuzung war zeitweise gesperrt. Die Polizei ermittelt zur Unfallursache.",
@@ -72,6 +80,14 @@
         "title": "Kreis Düren vergibt vier Meisterstipendien",
         "summary": "Vier Handwerker erhalten jeweils 6.000 Euro für ihre Meisterausbildung. Die Förderung ist daran geknüpft, nach bestandener Prüfung mindestens fünf Jahre im Kreis Düren zu arbeiten.",
         "url": "https://www.kreis-dueren.de/presse/meisterstipendium_2026-12-11",
+        "source": "Kreis Düren",
+        "published_at": "2026-12-11T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Blutspende im Kreishaus am 15. Dezember",
+        "summary": "Der DRK-Blutspendedienst bietet am 15. Dezember von 9 bis 13 Uhr einen Blutspendetermin in der Kreisverwaltung, Bismarckstraße 16, an. Eine vorherige Terminreservierung ist erforderlich.",
+        "url": "https://kreis-dueren.de/presse/drk-blutspende-im-kreishaus_2026-12-11",
         "source": "Kreis Düren",
         "published_at": "2026-12-11T00:00:00+01:00",
         "priority": "normal"
@@ -171,25 +187,17 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-08T10:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Seniorin in der Wernersstraße beraubt",
-        "summary": "Ein Unbekannter entriss am Montag einer 75-Jährigen ihren Rucksack. Die Frau blieb unverletzt. Der Rucksack wurde ohne Wertgegenstände gefunden. Die Kriminalpolizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405829",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-08T10:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Stadtbücherei schließt über die Feiertage",
-        "summary": "Die Dürener Stadtbücherei bleibt vom 23. Dezember bis einschließlich 2. Januar geschlossen. Am 4. Januar öffnet sie wieder um 12 Uhr. Digitale Angebote bleiben verfügbar.",
-        "url": "https://dn-news.de/dueren/2026/12/08/stadtbuecherei-bleibt-zwischen-den-jahren-geschlossen-4/?amp=1",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-08T09:40:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Dritte Jülicher Weihnachtsparade startet am Samstag",
+        "summary": "Am 12. Dezember ziehen ab 17 Uhr geschmückte Festwagen, Vereine und Gruppen durch die Innenstadt bis zum Schlossplatz. Der Eintritt ist kostenlos.",
+        "url": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-am-samstag-gehts-los-das-bietet-die-weihnachtsparade-in-juelich-100.html",
+        "source": "WDR / tagesschau.de",
+        "published_at": "2026-12-11T20:15:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Rurtalbahn über Jülich behält Liniennummer RB 21",
         "summary": "Zum Fahrplanwechsel am 13. Dezember entfällt der Zusatz Nord bei der Verbindung Düren–Jülich–Linnich. Der neue Verkehrsvertrag sichert den Betrieb bis 2037.",
