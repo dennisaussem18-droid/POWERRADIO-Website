@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-12T15:41:31+01:00",
+  "updated_at": "2026-12-12T16:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -28,6 +28,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Fußgänger bei Unfall in Düren lebensgefährlich verletzt",
+        "summary": "Am Freitagabend wurde ein 39-Jähriger auf einem Zebrastreifen an der Schoellerstraße nahe dem Friedrich-Ebert-Platz von einem Auto erfasst. Der Mann erlitt lebensgefährliche Verletzungen. Die Polizei ermittelt zur Unfallursache.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6408979",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-12T15:43:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Fahrgeschäfte für Annakirmes 2027 ausgewählt",
         "summary": "Der Haupt- und Finanzausschuss hat die Auswahl der Kirmesgeschäfte beschlossen. Unter anderem sind eine Wilde Maus und eine Wildwasserbahn vorgesehen. Nun folgt die vertragliche Abwicklung mit den Schaustellern.",
@@ -178,14 +186,6 @@
         "url": "https://dn-news.de/dueren/2026/12/08/duerener-service-betrieb-kosten-fuer-beerdigung-fast-verfuenffacht-auch-muellabfuhr-wird-teurer/?amp=1",
         "source": "DN-News",
         "published_at": "2026-12-08T13:09:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach Angriff vor der Stadtbücherei",
-        "summary": "Zwei Unbekannte schlugen am Montag vor der Dürener Stadtbücherei auf einen 23-Jährigen ein. Er wurde leicht verletzt ins Krankenhaus gebracht. Die Polizei ermittelt und bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405830",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-08T10:00:00+01:00",
         "priority": "normal"
       }
     ],
