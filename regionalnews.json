@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-13T04:41:32+01:00",
+  "updated_at": "2026-12-13T15:41:31+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Windböenwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst (via WettWarn)",
-        "published_at": "2026-12-12T17:40:00+01:00",
-        "expires_at": "2026-12-13T15:00:00+01:00",
-        "priority": "normal"
-      },
       {
         "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
         "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
@@ -37,15 +28,6 @@
       }
     ],
     "Düren": [
-      {
-        "title": "Amtliche Windböenwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst (via WettWarn)",
-        "published_at": "2026-12-12T17:40:00+01:00",
-        "expires_at": "2026-12-13T15:00:00+01:00",
-        "priority": "normal"
-      },
       {
         "title": "Fußgänger bei Unfall in Düren lebensgefährlich verletzt",
         "summary": "Am Freitagabend wurde ein 39-Jähriger auf einem Zebrastreifen an der Schoellerstraße nahe dem Friedrich-Ebert-Platz von einem Auto erfasst. Der Mann erlitt lebensgefährliche Verletzungen. Die Polizei ermittelt zur Unfallursache.",
@@ -201,15 +183,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Windböenwarnung für den Kreis Düren",
-        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände, Zelte und Abdeckungen sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst (via WettWarn)",
-        "published_at": "2026-12-12T17:40:00+01:00",
-        "expires_at": "2026-12-13T15:00:00+01:00",
-        "priority": "normal"
-      },
-      {
         "title": "Dritte Jülicher Weihnachtsparade startet am Samstag",
         "summary": "Am 12. Dezember ziehen ab 17 Uhr geschmückte Festwagen, Vereine und Gruppen durch die Innenstadt bis zum Schlossplatz. Der Eintritt ist kostenlos.",
         "url": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-am-samstag-gehts-los-das-bietet-die-weihnachtsparade-in-juelich-100.html",
@@ -267,15 +240,6 @@
       }
     ],
     "Aachen": [
-      {
-        "title": "Amtliche Windböenwarnung für Aachen",
-        "summary": "Der DWD warnt am Sonntag von 03 bis 15 Uhr vor südwestlichen Windböen um 55 km/h, in exponierten Lagen bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://meteozentrale.de/dwarnungen/?warning=2.49.0.0.276.0.DWD.PVW.1797093600000.dad815a7-cff9-4e5d-977b-2a1729d7519c.DEU",
-        "source": "Deutscher Wetterdienst (via Meteozentrale)",
-        "published_at": "2026-12-12T17:40:00+01:00",
-        "expires_at": "2026-12-13T15:00:00+01:00",
-        "priority": "normal"
-      },
       {
         "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
         "summary": "In der Nacht zum Freitag wurde ein Zigarettenautomat an der Friedrich-Ebert-Straße durch eine Explosion zerstört. Die Kriminalpolizei ermittelt und sucht Zeugen.",
