@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T01:41:31+01:00",
+  "updated_at": "2026-12-13T04:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -275,15 +275,6 @@
         "published_at": "2026-12-12T17:40:00+01:00",
         "expires_at": "2026-12-13T15:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Glättewarnung für die StädteRegion Aachen ab 22 Uhr",
-        "summary": "Der Deutsche Wetterdienst warnt von Samstag, 22 Uhr, bis Sonntag, 4 Uhr, vor Glätte und Rutschgefahr. Verkehrsteilnehmer sollten ihre Fahrweise anpassen.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-12T12:33:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-13T04:00:00+01:00"
       },
       {
         "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
