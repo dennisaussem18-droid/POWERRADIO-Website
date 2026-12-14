@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T12:41:31+01:00",
+  "updated_at": "2026-12-14T17:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -50,6 +50,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6409700",
         "source": "Polizei Düren",
         "published_at": "2026-12-14T11:14:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Alkoholisierter Autofahrer verursacht Sachschaden in Lendersdorf",
+        "summary": "Ein 23-jähriger Autofahrer beschädigte in einem Kreisverkehr sein Fahrzeug. Laut Polizei ergab ein Atemalkoholtest 1,62 Promille. Der Führerschein wurde beschlagnahmt; niemand wurde verletzt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6409699",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-14T11:13:00+01:00",
         "priority": "normal"
       },
       {
@@ -186,14 +194,6 @@
         "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
         "source": "Antenne AC",
         "published_at": "2026-12-10T06:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "CDU und SPD wollen grüne Welle in Düren testen",
-        "summary": "Der Stadtrat soll am 16. Dezember über einen Antrag für intelligente Ampelsteuerung beraten. Ein Pilotprojekt soll prüfen, ob sich Wartezeiten und Stop-and-go-Verkehr reduzieren lassen.",
-        "url": "https://dn-news.de/dueren/2026/12/09/schwarz-rot-moechte-gruene-welle-in-dueren-testen/",
-        "source": "DN-News",
-        "published_at": "2026-12-09T16:13:00+01:00",
         "priority": "normal"
       }
     ],
