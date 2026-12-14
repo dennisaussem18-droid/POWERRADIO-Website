@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T10:41:31+01:00",
+  "updated_at": "2026-12-14T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -36,6 +36,22 @@
       }
     ],
     "Düren": [
+      {
+        "title": "93 Personen bei Kontrollen am Dürener Bahnhof überprüft",
+        "summary": "Polizei, Bundespolizei und Ordnungsamt kontrollierten am Freitag gemeinsam das Bahnhofsumfeld. Vier Strafanzeigen wurden gefertigt; weitere Einsätze sind geplant.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6409706",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-14T11:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Unfallflucht: Ermittlungen gegen Fahrerin ohne Fahrerlaubnis",
+        "summary": "Nach einem Zusammenstoß an der Aachener Straße ermittelt die Polizei gegen eine 23-Jährige aus Langerwehe wegen des Verdachts der Unfallflucht und des Fahrens ohne Fahrerlaubnis.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6409700",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-14T11:14:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zoll kontrolliert auch Dürener Weihnachtsmarkt",
         "summary": "Bei einer bundesweiten Prüfwoche kontrollierte der Aachener Zoll unter anderem Aussteller auf dem Dürener Weihnachtsmarkt. Bezirksweit werden mögliche Verstöße gegen Mindestlohn und Sozialversicherungspflichten untersucht.",
@@ -179,25 +195,17 @@
         "source": "DN-News",
         "published_at": "2026-12-09T16:13:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren zeichnet Ehrenamtliche und Waldbrandhelfer aus",
-        "summary": "Der Kreis hat in Düren zehn Ehrenpreise für soziales Engagement vergeben. Helfer beim Waldbrand im Hürtgenwald erhielten einen Sonderpreis.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
-        "source": "Radio Rur",
-        "published_at": "2026-12-09T10:49:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Einbruch in Kaufhaus in der Wirtelstraße",
-        "summary": "Unbekannte stahlen am Dienstag Parfüm aus einem Dürener Kaufhaus. Die Kriminalpolizei ermittelt und bittet Zeugen um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6406607",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-09T10:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Polizei sucht E-Scooter-Fahrer nach Unfall mit Fußgängerin",
+        "summary": "Eine Fußgängerin wurde am Samstag auf der Poststraße verletzt und stationär behandelt. Der Scooter-Fahrer entfernte sich; die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6409695",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-14T11:13:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Blutspendetermin im Krankenhaus Jülich",
         "summary": "Am 17. Dezember können Interessierte von 14 bis 18:30 Uhr im Krankenhaus an der Kurfürstenstraße 22 Blut spenden.",
@@ -252,14 +260,6 @@
         "url": "https://dueren-magazin.de/22447-kreis-dueren-22-000-baeume-und-straeucher-fuer-den-klimaschutz-ausgegeben",
         "source": "Düren-Magazin / Kreis Düren",
         "published_at": "2026-12-08T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "E-Scooter-Fahrerin bei Sturz schwer verletzt",
-        "summary": "Eine 25-Jährige stürzte am Freitag auf einem Verbindungsweg zwischen Siemensstraße und Peter-Linnartz-Straße und wurde schwer verletzt ins Krankenhaus gebracht. Die Polizei ermittelt auch wegen eines fehlenden Versicherungskennzeichens.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6405117",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-07T12:00:00+01:00",
         "priority": "normal"
       }
     ],
