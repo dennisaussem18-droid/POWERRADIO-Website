@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T17:41:31+01:00",
+  "updated_at": "2026-12-14T22:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -37,10 +37,34 @@
     ],
     "Düren": [
       {
+        "title": "Düren erweitert barrierefreie Informationen zu Partnerstädten",
+        "summary": "Die Stadt bietet Informationen zu ihren sieben Partnerstädten nun auch als Audiodateien an. Das Angebot entstand gemeinsam mit dem Rheinischen Blindenfürsorgeverein und ergänzt die Informationen in Brailleschrift.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/staedtepartnerschaften-fuer-alle-erlebbar-machen-stadt-dueren-erweitert-barrierefreies-informationsangebot",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-14T16:52:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei kostenlose Weihnachtskonzerte in der Marienkirche",
+        "summary": "Die Musikschule Düren lädt am 16. Dezember zu zwei Konzerten um 17 und 19 Uhr ein. Nachwuchsensembles und Blasorchester treten auf; der Eintritt ist frei.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/weihnachtliche-konzerte-der-musikschule-dueren-am-1612-in-der-marienkirche",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-14T15:49:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "93 Personen bei Kontrollen am Dürener Bahnhof überprüft",
         "summary": "Polizei, Bundespolizei und Ordnungsamt kontrollierten am Freitag gemeinsam das Bahnhofsumfeld. Vier Strafanzeigen wurden gefertigt; weitere Einsätze sind geplant.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6409706",
         "source": "Polizei Düren",
+        "published_at": "2026-12-14T11:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Wege und Wanderparkplatz an Gut Weyern wieder geöffnet",
+        "summary": "Nach Abschluss der Entschlammung der Teiche sind der Wanderparkplatz und die Fuß- und Radwege am Fuchsberg wieder zugänglich. Weitere Arbeiten an den Ufern sind für 2027 vorgesehen.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/wanderparkplatz-und-wege-nach-der-entschlammung-der-teichanlagen-an-gut-weyern-wieder-frei",
+        "source": "Stadt Düren",
         "published_at": "2026-12-14T11:15:00+01:00",
         "priority": "normal"
       },
@@ -58,6 +82,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6409699",
         "source": "Polizei Düren",
         "published_at": "2026-12-14T11:13:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Dürener Stadtverwaltung schließt zwischen den Feiertagen",
+        "summary": "Bürgerbüro, Standesamt und weitere Dienststellen bleiben zwischen Weihnachten und Neujahr geschlossen. Notdienste sind eingerichtet. Die Telefonzentrale ist vom 28. bis 30. Dezember jeweils von 8 bis 12 Uhr erreichbar. Ab 4. Januar gelten die regulären Öffnungszeiten.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/ffnungszeiten-der-stadtverwaltung-dueren-zum-jahreswechsel-20262027",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-14T10:46:00+01:00",
         "priority": "normal"
       },
       {
@@ -162,38 +194,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6408062",
         "source": "Polizei Düren",
         "published_at": "2026-12-10T18:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Gründungsinitiative fördert drei Unternehmen in der Dürener Innenstadt",
-        "summary": "Die ESS:BAR und Textil Hoppe erhalten Renovierungszuschüsse. Ein Juwelier erhält für ein Jahr einen Zuschuss zur Nettokaltmiete. Die Initiative soll Leerstände reduzieren.",
-        "url": "https://dn-news.de/dueren/2026/12/10/gruendungsinitiative-staerkt-duerener-innenstadt-drei-weitere-gruenderinnen-erfolgreich-gefoerdert/?amp=1",
-        "source": "DN-News / WIN.DN",
-        "published_at": "2026-12-10T13:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Erster Seniorennachmittag für Innenstadt und Rölsdorf gut besucht",
-        "summary": "Die Stadt Düren zieht eine positive Bilanz der Premiere im Haus der Stadt. Insgesamt fanden zwischen September und Dezember elf kostenlose Seniorennachmittage im Stadtgebiet statt. Das Angebot richtet sich an Menschen ab 66 Jahren.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/erfolgreiche-premiere-erster-seniorennachmittag-fuer-das-alte-stadtgebiet-und-roelsdorf-begeistert",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-10T09:31:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "17-Jähriger bei E-Scooter-Unfall schwer verletzt",
-        "summary": "Auf der Euskirchener Straße kollidierte ein Jugendlicher am 9. Dezember mit einem abbiegenden Auto. Der Rettungsdienst brachte ihn zur stationären Behandlung ins Krankenhaus.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6407268",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-10T09:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Galeria-Filiale in Düren von Schließung bedroht",
-        "summary": "Laut Medienberichten soll das Dürener Kaufhaus schließen. Der Insolvenzverwalter prüft die Standorte; eine endgültige Entscheidung steht noch aus.",
-        "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
-        "source": "Antenne AC",
-        "published_at": "2026-12-10T06:38:00+01:00",
         "priority": "normal"
       }
     ],
