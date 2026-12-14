@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-14T08:41:35+01:00",
+  "updated_at": "2026-12-14T09:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "DRK ruft zur Blutspende in Langerwehe auf",
+        "summary": "Am 15. Dezember ist die Blutspende von 15 bis 19:30 Uhr im Schulzentrum, Am Stadion 35, möglich. Wegen vieler Erkältungen gehen die Spenden zurück.",
+        "url": "https://www.radiorur.de/artikel/blutspende-termine-im-kreis-2831782",
+        "source": "Radio Rur",
+        "published_at": "2026-12-14T06:34:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
         "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
@@ -28,6 +36,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Neues NRW-Förderprogramm für Gewerbeflächen",
+        "summary": "Auch Kommunen im Kreis Düren können Fördermittel für Gewerbegebiete beantragen. Landesweit stehen rund 100 Millionen Euro bereit; die erste Antragsfrist endet am 10. Februar 2027.",
+        "url": "https://www.radiorur.de/artikel/neues-foerderprogramm-wirtschaftsflaechenplus-2831776",
+        "source": "Radio Rur",
+        "published_at": "2026-12-14T06:20:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Fußgänger bei Unfall in Düren lebensgefährlich verletzt",
         "summary": "Am Freitagabend wurde ein 39-Jähriger auf einem Zebrastreifen an der Schoellerstraße nahe dem Friedrich-Ebert-Platz von einem Auto erfasst. Der Mann erlitt lebensgefährliche Verletzungen. Die Polizei ermittelt zur Unfallursache.",
@@ -183,6 +199,14 @@
     ],
     "Jülich": [
       {
+        "title": "Blutspendetermin im Krankenhaus Jülich",
+        "summary": "Am 17. Dezember können Interessierte von 14 bis 18:30 Uhr im Krankenhaus an der Kurfürstenstraße 22 Blut spenden.",
+        "url": "https://www.radiorur.de/artikel/blutspende-termine-im-kreis-2831782",
+        "source": "Radio Rur",
+        "published_at": "2026-12-14T06:34:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Dritte Jülicher Weihnachtsparade startet am Samstag",
         "summary": "Am 12. Dezember ziehen ab 17 Uhr geschmückte Festwagen, Vereine und Gruppen durch die Innenstadt bis zum Schlossplatz. Der Eintritt ist kostenlos.",
         "url": "https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-am-samstag-gehts-los-das-bietet-die-weihnachtsparade-in-juelich-100.html",
@@ -246,6 +270,22 @@
         "url": "https://www.antenneac.de/artikel/investition-fuer-flughafen-maastricht-aachen-geplatzt-2831849",
         "source": "Antenne AC",
         "published_at": "2026-12-14T07:45:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Erneute Angriffe auf Zigarettenautomaten",
+        "summary": "In Aachen-Richterich und Stolberg wurden erneut Automaten angegriffen. Die Polizei sucht Zeugen und prüft einen Zusammenhang mit früheren Fällen.",
+        "url": "https://www.antenneac.de/artikel/wieder-angriffe-auf-zigarettenautomaten-2831789",
+        "source": "Antenne AC",
+        "published_at": "2026-12-14T06:36:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "DFB-Frauen spielen im März auf dem Tivoli",
+        "summary": "Die deutsche Nationalmannschaft empfängt Schottland am 6. März 2027 um 20:30 Uhr in Aachen.",
+        "url": "https://www.antenneac.de/artikel/dfb-frauen-spielen-im-maerz-2027-auf-dem-tivoli-2831781",
+        "source": "Antenne AC",
+        "published_at": "2026-12-14T06:34:00+01:00",
         "priority": "normal"
       },
       {
@@ -382,14 +422,6 @@
         "url": "https://www.antenneac.de/artikel/licht-an-hass-aus-proteste-und-kundgebungen-2827233",
         "source": "Antenne AC",
         "published_at": "2026-12-08T07:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Kioske dürfen wieder sonntags öffnen",
-        "summary": "Kioske in Aachen dürfen wieder offiziell sonntags öffnen. Die Stadt hat die Betreiber über die je nach Standort unterschiedlichen zulässigen Öffnungszeiten informiert.",
-        "url": "https://www.antenneac.de/artikel/kioske-duerfen-wieder-sonntags-oeffnen-2827191",
-        "source": "Antenne AC",
-        "published_at": "2026-12-08T06:53:00+01:00",
         "priority": "normal"
       }
     ]
