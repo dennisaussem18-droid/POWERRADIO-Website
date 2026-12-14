@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13T15:41:31+01:00",
+  "updated_at": "2026-12-14T08:41:35+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -240,6 +240,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Investitionsplan für Flughafen Maastricht-Aachen abgelehnt",
+        "summary": "Das Parlament der niederländischen Provinz Limburg hat die geplante Beteiligungsaufstockung des Flughafenbetreibers Schiphol abgelehnt. Damit entfällt vorerst eine geplante Investition von rund 33 Millionen Euro.",
+        "url": "https://www.antenneac.de/artikel/investition-fuer-flughafen-maastricht-aachen-geplatzt-2831849",
+        "source": "Antenne AC",
+        "published_at": "2026-12-14T07:45:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
         "summary": "In der Nacht zum Freitag wurde ein Zigarettenautomat an der Friedrich-Ebert-Straße durch eine Explosion zerstört. Die Kriminalpolizei ermittelt und sucht Zeugen.",
