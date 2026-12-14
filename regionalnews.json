@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T22:41:32+01:00",
+  "updated_at": "2026-12-15T00:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -16,22 +16,6 @@
         "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
         "source": "Radio Rur",
         "published_at": "2026-12-09T10:49:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Europaschule beteiligt sich an Klimaschutz-Pflanzaktion",
-        "summary": "Die Europaschule Langerwehe erhielt Pflanzen für ihren Schulgarten. Die Pflanz-AG will sie gemeinsam mit Schülerinnen und Schülern einsetzen.",
-        "url": "https://dueren-magazin.de/22447-kreis-dueren-22-000-baeume-und-straeucher-fuer-den-klimaschutz-ausgegeben",
-        "source": "Düren-Magazin / Kreis Düren",
-        "published_at": "2026-12-08T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Gesammelte Eicheln helfen bei Wiederbewaldung",
-        "summary": "Nach dem Waldbrand im Hürtgenwald sollen Eicheln auf der Brandfläche ausgesät werden. Bürger hatten dafür rund um die Laufenburg in Langerwehe Samen gesammelt.",
-        "url": "https://kreis-dueren.de/presse/kr-eichel-update_2026-12-08",
-        "source": "Kreis Düren",
-        "published_at": "2026-12-08T00:00:00+01:00",
         "priority": "normal"
       }
     ],
@@ -252,14 +236,6 @@
         "url": "https://www.radiorur.de/artikel/ehrenamtlicher-einkaufsdienst-in-juelich-2828711",
         "source": "Radio Rur",
         "published_at": "2026-12-09T13:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "22.000 Bäume und Sträucher für den Klimaschutz ausgegeben",
-        "summary": "Im Brückenkopf-Park wurden am 5. Dezember Pflanzen an Bürger aus dem Kreisgebiet verteilt. Mehr als 1.200 Anträge gingen für die Klimaschutzaktion ein.",
-        "url": "https://dueren-magazin.de/22447-kreis-dueren-22-000-baeume-und-straeucher-fuer-den-klimaschutz-ausgegeben",
-        "source": "Düren-Magazin / Kreis Düren",
-        "published_at": "2026-12-08T00:00:00+01:00",
         "priority": "normal"
       }
     ],
