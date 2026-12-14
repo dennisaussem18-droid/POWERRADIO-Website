@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T09:41:31+01:00",
+  "updated_at": "2026-12-14T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -37,11 +37,27 @@
     ],
     "Düren": [
       {
+        "title": "Zoll kontrolliert auch Dürener Weihnachtsmarkt",
+        "summary": "Bei einer bundesweiten Prüfwoche kontrollierte der Aachener Zoll unter anderem Aussteller auf dem Dürener Weihnachtsmarkt. Bezirksweit werden mögliche Verstöße gegen Mindestlohn und Sozialversicherungspflichten untersucht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/121239/6409444",
+        "source": "Hauptzollamt Aachen",
+        "published_at": "2026-12-14T09:02:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Neues NRW-Förderprogramm für Gewerbeflächen",
         "summary": "Auch Kommunen im Kreis Düren können Fördermittel für Gewerbegebiete beantragen. Landesweit stehen rund 100 Millionen Euro bereit; die erste Antragsfrist endet am 10. Februar 2027.",
         "url": "https://www.radiorur.de/artikel/neues-foerderprogramm-wirtschaftsflaechenplus-2831776",
         "source": "Radio Rur",
         "published_at": "2026-12-14T06:20:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Powervolleys gewinnen in Friedrichshafen",
+        "summary": "Die Dürener Volleyballer gewannen das Bundesligaspiel mit 3:0 und stehen auf Tabellenplatz zwei. Am Mittwoch um 18:30 Uhr folgt das Pokalhalbfinale gegen die Netzhoppers in Düren.",
+        "url": "https://www.radiorur.de/artikel/powervolleys-siegen-in-friedrichshafen-2831774",
+        "source": "Radio Rur",
+        "published_at": "2026-12-14T06:19:00+01:00",
         "priority": "normal"
       },
       {
@@ -179,22 +195,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-09T10:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Neuer Mietspiegel für Düren ab Januar 2027",
-        "summary": "Die durchschnittliche ortsübliche Nettokaltmiete steigt laut Stadt von 7,21 auf 7,49 Euro pro Quadratmeter. Der aktualisierte qualifizierte Mietspiegel gilt ab 1. Januar 2027.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-09T09:02:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Einbürgerung von 33 Menschen im Dürener Rathaus",
-        "summary": "25 Erwachsene und acht Kinder aus insgesamt 16 Herkunftsländern erhielten ihre Einbürgerungsurkunden. Bürgermeister Frank Peter Ullrich begrüßte sie.",
-        "url": "https://dn-news.de/dueren/2026/12/08/einbuergerungsurkunden-fuer-33-menschen-aus-16-nationen/?amp=1",
-        "source": "Stadt Düren / DN-News",
-        "published_at": "2026-12-08T16:00:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -264,6 +264,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Aachener Zoll zieht Bilanz seiner Prüfwoche",
+        "summary": "Bei Kontrollen in der Region standen Gastronomie, Schausteller und Sicherheitsdienste im Fokus. In neun Fällen wird die Einhaltung des Mindestlohns geprüft; die Ermittlungen laufen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/121239/6409444",
+        "source": "Hauptzollamt Aachen",
+        "published_at": "2026-12-14T09:02:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Investitionsplan für Flughafen Maastricht-Aachen abgelehnt",
         "summary": "Das Parlament der niederländischen Provinz Limburg hat die geplante Beteiligungsaufstockung des Flughafenbetreibers Schiphol abgelehnt. Damit entfällt vorerst eine geplante Investition von rund 33 Millionen Euro.",
@@ -414,14 +422,6 @@
         "url": "https://www.antenneac.de/artikel/stawag-wasserpreis-steigt-ab-januar-2827438",
         "source": "Antenne AC",
         "published_at": "2026-12-08T10:52:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kundgebungen für Demokratie in Aachen und Eschweiler",
-        "summary": "Am Dienstag sind eine Menschen- und Lichterkette ab 16:30 Uhr am Eschweiler Rathaus und eine Kundgebung gegen 17 Uhr am Aachener Elisenbrunnen angekündigt. Anlass ist die politische Entwicklung in Sachsen-Anhalt.",
-        "url": "https://www.antenneac.de/artikel/licht-an-hass-aus-proteste-und-kundgebungen-2827233",
-        "source": "Antenne AC",
-        "published_at": "2026-12-08T07:42:00+01:00",
         "priority": "normal"
       }
     ]
