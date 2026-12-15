@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T10:41:32+01:00",
+  "updated_at": "2026-12-15T13:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -390,14 +390,6 @@
         "url": "https://www.antenneac.de/artikel/mehrere-einbrueche-im-aachener-kurhaus-2828374",
         "source": "Antenne AC",
         "published_at": "2026-12-09T08:46:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "34 Container in Eschweiler aufgebrochen",
-        "summary": "Auf einem Garagenhof an der Kölner Straße wurden zwischen Freitag und Montag 34 Container aufgebrochen. Unter anderem fehlen Werkzeuge und Elektrogeräte. Die Polizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6406113",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-08T12:59:00+01:00",
         "priority": "normal"
       }
     ]
