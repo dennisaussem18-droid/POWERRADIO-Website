@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T13:41:32+01:00",
+  "updated_at": "2026-12-15T14:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -240,6 +240,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Fahrzeugbrände in Aachen und Stolberg: Polizei sucht Zeugen",
+        "summary": "In der Nacht zum Dienstag brannten Fahrzeuge in Aachen und Stolberg. Die Kriminalpolizei ermittelt wegen des Verdachts vorsätzlicher Brandstiftung und bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/nr/11559",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-15T13:35:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Bundespolizei vollstreckt 20 Jahre alten Haftbefehl",
         "summary": "Bei einer Kontrolle in Herzogenrath wurde ein 57-Jähriger festgenommen. Gegen ihn bestand seit 2006 ein Untersuchungshaftbefehl des Landgerichts Aachen wegen mutmaßlichen Drogenhandels. Er wurde in Aachen in Polizeigewahrsam gebracht.",
