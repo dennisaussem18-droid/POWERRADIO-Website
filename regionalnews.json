@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T00:41:31+01:00",
+  "updated_at": "2026-12-15T10:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -20,6 +20,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei nimmt mutmaßlichen Ladendieb in der Innenstadt fest",
+        "summary": "Ein 35-Jähriger wurde am Montagabend vorläufig festgenommen. Laut Polizei soll er in einem Kaufhaus an der Wirtelstraße drei Winterjacken im Wert von rund 600 Euro entwendet haben.",
+        "url": "https://www.news.de/lokales/860272762/blaulicht-news-polizei-einsatz-dueren-15-12-26-diebstahl-heute/1/",
+        "source": "Polizei Düren / news.de",
+        "published_at": "2026-12-15T09:07:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Düren erweitert barrierefreie Informationen zu Partnerstädten",
         "summary": "Die Stadt bietet Informationen zu ihren sieben Partnerstädten nun auch als Audiodateien an. Das Angebot entstand gemeinsam mit dem Rheinischen Blindenfürsorgeverein und ergänzt die Informationen in Brailleschrift.",
@@ -171,14 +179,6 @@
         "source": "Kreis Düren",
         "published_at": "2026-12-11T00:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei zieht positive Bilanz nach Bürgerdialog im Satellitenviertel",
-        "summary": "Viele Menschen nutzten am Donnerstag trotz Regen das Gesprächsangebot der Polizei Düren an einer mobilen Kaffeebar. Im Mittelpunkt standen persönliche Anliegen, Polizeiarbeit und Prävention.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6408062",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-10T18:38:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -240,6 +240,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Bundespolizei vollstreckt 20 Jahre alten Haftbefehl",
+        "summary": "Bei einer Kontrolle in Herzogenrath wurde ein 57-Jähriger festgenommen. Gegen ihn bestand seit 2006 ein Untersuchungshaftbefehl des Landgerichts Aachen wegen mutmaßlichen Drogenhandels. Er wurde in Aachen in Polizeigewahrsam gebracht.",
+        "url": "https://aktuell.meinestadt.de/nordrhein-westfalen/polizeimeldungen/854635386",
+        "source": "Bundespolizeidirektion Sankt Augustin / meinestadt.de",
+        "published_at": "2026-12-15T08:38:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Aachener Zoll zieht Bilanz seiner Prüfwoche",
         "summary": "Bei Kontrollen in der Region standen Gastronomie, Schausteller und Sicherheitsdienste im Fokus. In neun Fällen wird die Einhaltung des Mindestlohns geprüft; die Ermittlungen laufen.",
@@ -390,14 +398,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6406113",
         "source": "Polizei Aachen",
         "published_at": "2026-12-08T12:59:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "STAWAG erhöht Wasserpreise ab Januar",
-        "summary": "In Aachen wird Trinkwasser teurer. Die STAWAG erhöht ihre Wasserpreise zum 1. Januar 2027.",
-        "url": "https://www.antenneac.de/artikel/stawag-wasserpreis-steigt-ab-januar-2827438",
-        "source": "Antenne AC",
-        "published_at": "2026-12-08T10:52:00+01:00",
         "priority": "normal"
       }
     ]
