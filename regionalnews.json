@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T11:41:33+01:00",
+  "updated_at": "2026-12-16T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,6 +12,30 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Einbruch in der Paradiesstraße: Polizei sucht Zeugen",
+        "summary": "Unbekannte drangen am Dienstagabend gewaltsam in ein Einfamilienhaus ein. Ob etwas gestohlen wurde, ist noch unklar. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411433",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zimmerbrand in Düren: Ein Bewohner leicht verletzt",
+        "summary": "Bei einem Brand in der Hans-Böckler-Straße erlitt ein Bewohner eine leichte Rauchgasverletzung. Das Feuer wurde gelöscht; die betroffene Wohnung ist unbewohnbar. Die Brandursache wird untersucht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411432",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Unfallflucht bei Merken: Polizei ermittelt",
+        "summary": "Ein Auto kam am Dienstag von der Straße ab und beschädigte mehrere Schilder. Die Polizei ermittelt gegen einen 38-Jährigen auch wegen des Verdachts alkoholbedingter Straßenverkehrsgefährdung. Der Schaden beträgt rund 26.500 Euro.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411431",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei nimmt mutmaßlichen Ladendieb in der Innenstadt fest",
         "summary": "Ein 35-Jähriger wurde am Montagabend vorläufig festgenommen. Laut Polizei soll er in einem Kaufhaus an der Wirtelstraße drei Winterjacken im Wert von rund 600 Euro entwendet haben.",
@@ -146,30 +170,6 @@
         "url": "https://www.radiorur.de/artikel/fahrplanwechsel-neue-liniennummern-bei-der-rurtalbahn-2830095",
         "source": "Radio Rur",
         "published_at": "2026-12-11T06:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Berufungsurteil nach Körperverletzung in Dürener Gaststätte erwartet",
-        "summary": "Das Landgericht Aachen verhandelt am Freitag über eine gefährliche Körperverletzung aus dem Jahr 2022. Das Amtsgericht hatte den Angeklagten zu zehn Monaten Haft auf Bewährung verurteilt.",
-        "url": "https://www.radiorur.de/artikel/zwei-prozesse-am-landgericht-aachen-2830085",
-        "source": "Radio Rur",
-        "published_at": "2026-12-11T06:44:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren vergibt vier Meisterstipendien",
-        "summary": "Vier Handwerker erhalten jeweils 6.000 Euro für ihre Meisterausbildung. Die Förderung ist daran geknüpft, nach bestandener Prüfung mindestens fünf Jahre im Kreis Düren zu arbeiten.",
-        "url": "https://www.kreis-dueren.de/presse/meisterstipendium_2026-12-11",
-        "source": "Kreis Düren",
-        "published_at": "2026-12-11T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Blutspende im Kreishaus am 15. Dezember",
-        "summary": "Der DRK-Blutspendedienst bietet am 15. Dezember von 9 bis 13 Uhr einen Blutspendetermin in der Kreisverwaltung, Bismarckstraße 16, an. Eine vorherige Terminreservierung ist erforderlich.",
-        "url": "https://kreis-dueren.de/presse/drk-blutspende-im-kreishaus_2026-12-11",
-        "source": "Kreis Düren",
-        "published_at": "2026-12-11T00:00:00+01:00",
         "priority": "normal"
       }
     ],
