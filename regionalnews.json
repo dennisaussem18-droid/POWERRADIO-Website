@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-16T13:41:32+01:00",
+  "updated_at": "2026-12-16T14:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Grundsteuer C in Langerwehe wird beraten",
+        "summary": "Der Haupt- und Finanzausschuss berät heute über eine zusätzliche Besteuerung baureifer unbebauter Grundstücke. Vorgesehen ist ein Hebesatz von 4660 Prozent; bei Zustimmung soll morgen der Rat entscheiden.",
+        "url": "https://www.radiorur.de/artikel/diskussion-ueber-einfuehrung-der-grundsteuer-c-in-langerwehe-2833881",
+        "source": "Radio Rur",
+        "published_at": "2026-12-16T06:05:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DRK ruft zur Blutspende in Langerwehe auf",
         "summary": "Am 15. Dezember ist die Blutspende von 15 bis 19:30 Uhr im Schulzentrum, Am Stadion 35, möglich. Wegen vieler Erkältungen gehen die Spenden zurück.",
@@ -34,6 +42,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6411431",
         "source": "Polizei Düren",
         "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Caritas bietet Geschenkverpackung gegen Spende an",
+        "summary": "In der Kölnstraße können Geschenke bis zum 23. Dezember täglich von 14 bis 18 Uhr verpackt werden. Die Spenden unterstützen Menschen in akuten Notlagen.",
+        "url": "https://www.radiorur.de/artikel/caritas-packt-geschenke-in-dueren-ein-2833870",
+        "source": "Radio Rur",
+        "published_at": "2026-12-16T05:54:00+01:00",
         "priority": "normal"
       },
       {
@@ -163,14 +179,6 @@
         "source": "Antenne AC",
         "published_at": "2026-12-11T06:53:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Rurtalbahn ändert Liniennummern zum Fahrplanwechsel",
-        "summary": "Ab 13. Dezember fährt die Verbindung Düren–Heimbach als RB 23. Die Linien RB 21 nach Linnich und RB 28 nach Euskirchen behalten ihre Nummern. Der neue Verkehrsvertrag sichert den Betrieb bis 2037.",
-        "url": "https://www.radiorur.de/artikel/fahrplanwechsel-neue-liniennummern-bei-der-rurtalbahn-2830095",
-        "source": "Radio Rur",
-        "published_at": "2026-12-11T06:50:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -233,11 +241,27 @@
     ],
     "Aachen": [
       {
+        "title": "Urteil im Prozess um mutmaßlich geplanten ICE-Anschlag erwartet",
+        "summary": "Am Landgericht Aachen wird heute ein Urteil gegen einen 20-jährigen Angeklagten erwartet. Ihm wird versuchter Mord vorgeworfen. Ein Urteil ist in der vorliegenden Meldung noch nicht bestätigt.",
+        "url": "https://www.antenneac.de/artikel/urteil-im-prozess-um-mutmasslich-geplanten-ice-anschlag-erwartet-2834264",
+        "source": "Antenne AC",
+        "published_at": "2026-12-16T10:55:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Fahrzeugbrände in Aachen und Stolberg: Polizei sucht Zeugen",
         "summary": "In der Nacht zum Dienstag brannten Fahrzeuge in Aachen und Stolberg. Die Kriminalpolizei ermittelt wegen des Verdachts vorsätzlicher Brandstiftung und bittet um Hinweise.",
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6410890",
         "source": "Polizei Aachen",
         "published_at": "2026-12-15T13:35:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Verletzte bei Verkehrsunfall in Forst",
+        "summary": "Bei einem Zusammenstoß auf der Trierer Straße am Dienstag wurden zwei Autofahrer verletzt, einer davon schwer. Die zeitweilige Sperrung wurde aufgehoben.",
+        "url": "https://www.antenneac.de/artikel/zwei-autofahrer-bei-unfall-in-forst-verletzt-2833289",
+        "source": "Antenne AC",
+        "published_at": "2026-12-15T13:27:00+01:00",
         "priority": "normal"
       },
       {
