@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-16T16:41:32+01:00",
+  "updated_at": "2026-12-16T19:41:32+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Bürgermeister bietet zwei Bürgersprechstunden an",
+        "summary": "Am 21. Dezember von 10 bis 12 Uhr und am 28. Januar von 16 bis 18 Uhr bietet Bürgermeister Moritz Pelzer Gesprächstermine im Rathaus an. Eine Anmeldung beim Bürgermeisterbüro ist erforderlich; auch Videogespräche sind möglich.",
+        "url": "https://rheinticker.de/2026/12/16/langerwehe-buergersprechstunde-dezember-januar/",
+        "source": "Rheinticker",
+        "published_at": "2026-12-16T14:33:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Grundsteuer C in Langerwehe wird beraten",
         "summary": "Der Haupt- und Finanzausschuss berät heute über eine zusätzliche Besteuerung baureifer unbebauter Grundstücke. Vorgesehen ist ein Hebesatz von 4660 Prozent; bei Zustimmung soll morgen der Rat entscheiden.",
@@ -50,6 +58,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6411431",
         "source": "Polizei Düren",
         "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Kreissportbund Düren eröffnet zweites mobiles Schwimmbad in Köln",
+        "summary": "Der Kreissportbund Düren und der Förderverein der Sparkasse KölnBonn eröffnen ein mobiles Schwimmbecken an einer Grundschule in Köln-Porz. In den Weihnachtsferien ist ein kostenloses Angebot für Kinder von vier bis zwölf Jahren vorgesehen.",
+        "url": "https://www.radiorur.de/artikel/kreissportbund-dueren-eroeffnet-mobiles-schwimmbad-in-koeln-2833876",
+        "source": "Radio Rur",
+        "published_at": "2026-12-16T06:01:00+01:00",
         "priority": "normal"
       },
       {
@@ -168,14 +184,6 @@
         "title": "Drei Leichtverletzte bei Unfall in Düren-Rölsdorf",
         "summary": "Bei der Kollision zweier Autos am Donnerstag wurden laut Polizei beide Fahrer und ein Beifahrer leicht verletzt. Die Kreuzung war zeitweise gesperrt. Die Polizei ermittelt zur Unfallursache.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6408222",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-11T09:08:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei zieht alkoholisierte Autofahrerin aus dem Verkehr",
-        "summary": "Eine 65-Jährige streifte am Donnerstag auf der Neuen Jülicher Straße ein geparktes Auto. Die Polizei ordnete eine Blutprobe an und beschlagnahmte den Führerschein. Der Sachschaden wird auf rund 7.000 Euro geschätzt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6408223",
         "source": "Polizei Düren",
         "published_at": "2026-12-11T09:08:00+01:00",
         "priority": "normal"
