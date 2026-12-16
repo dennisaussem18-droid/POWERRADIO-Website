@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T12:41:31+01:00",
+  "updated_at": "2026-12-16T13:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -229,14 +229,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-10T07:07:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Ehrenamtlicher Einkaufsdienst unterstützt Menschen in Jülich",
-        "summary": "Der Seniorenbeirat bietet Menschen, die nicht selbst einkaufen können, Hilfe bei Besorgungen und der Ausleihe von Büchereimedien. Das Angebot ist kostenlos; gegebenenfalls fallen Fahrtkosten an.",
-        "url": "https://www.radiorur.de/artikel/ehrenamtlicher-einkaufsdienst-in-juelich-2828711",
-        "source": "Radio Rur",
-        "published_at": "2026-12-09T13:18:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -350,22 +342,6 @@
         "url": "https://www.lebendiges-aachen.de/modules.php?file=article&name=News&sid=29753",
         "source": "Stadt Aachen / Lebendiges Aachen",
         "published_at": "2026-12-10T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "RWTH erhält rund 22 Millionen Euro für KI-Robotik",
-        "summary": "Das Land Nordrhein-Westfalen fördert die Entwicklung lernfähiger Roboter an der RWTH. Im Projekt KIRO.NRW arbeiten sechs Hochschulen und zwei Fraunhofer-Institute zusammen.",
-        "url": "https://www.antenneac.de/artikel/ki-roboter-22-millionen-fuer-rwth-2828710",
-        "source": "Antenne AC",
-        "published_at": "2026-12-09T13:19:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alemannia Aachen erhält neuen Rasen für Trainingsplatz",
-        "summary": "Der Trainingsplatz Athen erhält vom 10. bis 14. Dezember einen neuen Rasen. Der erst im August verlegte Belag hat nicht ausreichend Wurzeln gebildet und erhöht das Verletzungsrisiko für die Spieler.",
-        "url": "https://www.antenneac.de/artikel/neuer-rasen-fuer-alemannia-trainingsplatz-2828684",
-        "source": "Antenne AC",
-        "published_at": "2026-12-09T12:57:00+01:00",
         "priority": "normal"
       }
     ]
