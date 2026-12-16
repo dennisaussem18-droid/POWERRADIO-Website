@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T19:41:32+01:00",
+  "updated_at": "2026-12-16T20:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -248,6 +248,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Eselsweg soll erhalten bleiben",
+        "summary": "Das Verteidigungsministerium will die Fläche östlich des Eselswegs unbebaut lassen und ökologisch aufwerten. Die grundsätzlichen Erweiterungspläne der Bundeswehr bleiben bestehen.",
+        "url": "https://www.antenneac.de/artikel/wichtiger-schritt-fuer-den-erhalt-des-eselswegs-2834280",
+        "source": "Antenne AC",
+        "published_at": "2026-12-16T10:59:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Urteil im Prozess um mutmaßlich geplanten ICE-Anschlag erwartet",
         "summary": "Am Landgericht Aachen wird heute ein Urteil gegen einen 20-jährigen Angeklagten erwartet. Ihm wird versuchter Mord vorgeworfen. Ein Urteil ist in der vorliegenden Meldung noch nicht bestätigt.",
