@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T10:41:33+01:00",
+  "updated_at": "2026-12-16T11:41:33+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -8,14 +8,6 @@
         "url": "https://www.radiorur.de/artikel/blutspende-termine-im-kreis-2831782",
         "source": "Radio Rur",
         "published_at": "2026-12-14T06:34:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Dienstags-Club von Jugendsport Wenau erhält indeland-Preis",
-        "summary": "Die Ehrenamtlichen wurden für ihren langjährigen Einsatz für den Erhalt und die Modernisierung der Sportanlage ausgezeichnet.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-ehrt-ehrenamtliche-und-waldbrandhelfer-2828520",
-        "source": "Radio Rur",
-        "published_at": "2026-12-09T10:49:00+01:00",
         "priority": "normal"
       }
     ],
@@ -374,14 +366,6 @@
         "url": "https://www.antenneac.de/artikel/neuer-rasen-fuer-alemannia-trainingsplatz-2828684",
         "source": "Antenne AC",
         "published_at": "2026-12-09T12:57:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Verletzte bei Unfall in Eschweiler",
-        "summary": "Auf der Talstraße kollidierten am Dienstag zwei Autos. Zwei Menschen wurden leicht verletzt. Ein Drogenvortest beim mutmaßlichen Verursacher fiel positiv aus; die Polizei stellte seinen Führerschein sicher.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6406698",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-09T10:48:00+01:00",
         "priority": "normal"
       }
     ]
