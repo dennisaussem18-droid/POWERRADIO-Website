@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T20:41:32+01:00",
+  "updated_at": "2026-12-16T22:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -28,6 +28,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Polizeieinsatz im Umfeld der LVR-Klinik Düren",
+        "summary": "Nach gemeldeten Schussgeräuschen auf dem Klinikgelände fahndet die Polizei nach einer verdächtigen Person. Niemand wurde verletzt. Laut Polizei bestehen derzeit keine Hinweise auf eine erhöhte Gefahr für die Bevölkerung.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411903",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-16T21:49:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Pflegepersonal wächst im Kreis Düren besonders stark",
         "summary": "Die Beschäftigung in Pflegeeinrichtungen ist im Kreis Düren besonders stark gestiegen. Landesweit waren Ende 2025 vier Prozent mehr Menschen in Pflegeeinrichtungen beschäftigt als zwei Jahre zuvor.",
@@ -178,14 +186,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vorfreude-auf-die-annakirmes-2027",
         "source": "Stadt Düren",
         "published_at": "2026-12-11T12:44:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Drei Leichtverletzte bei Unfall in Düren-Rölsdorf",
-        "summary": "Bei der Kollision zweier Autos am Donnerstag wurden laut Polizei beide Fahrer und ein Beifahrer leicht verletzt. Die Kreuzung war zeitweise gesperrt. Die Polizei ermittelt zur Unfallursache.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6408222",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-11T09:08:00+01:00",
         "priority": "normal"
       }
     ],
