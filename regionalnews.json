@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T22:41:32+01:00",
+  "updated_at": "2026-12-17T00:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -29,11 +29,11 @@
     ],
     "Düren": [
       {
-        "title": "Polizeieinsatz im Umfeld der LVR-Klinik Düren",
-        "summary": "Nach gemeldeten Schussgeräuschen auf dem Klinikgelände fahndet die Polizei nach einer verdächtigen Person. Niemand wurde verletzt. Laut Polizei bestehen derzeit keine Hinweise auf eine erhöhte Gefahr für die Bevölkerung.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411903",
+        "title": "Polizeieinsatz an der LVR-Klinik beendet: Verdächtiger festgenommen",
+        "summary": "Nach gemeldeten Schüssen im Umfeld der LVR-Klinik Düren hat die Polizei einen Verdächtigen festgenommen. Niemand wurde verletzt. Die Ermittlungen dauern an. Laut Polizei bestand keine erhöhte Gefahr für Unbeteiligte.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411909",
         "source": "Polizei Düren",
-        "published_at": "2026-12-16T21:49:00+01:00",
+        "published_at": "2026-12-16T23:11:00+01:00",
         "priority": "normal"
       },
       {
@@ -374,14 +374,6 @@
         "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
         "source": "Antenne AC",
         "published_at": "2026-12-10T06:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Wochenmärkte ändern Öffnungszeiten an den Feiertagen",
-        "summary": "Am 24. und 31. Dezember öffnen die Märkte am Elisenbrunnen und in Eilendorf von 7 bis 12 Uhr. Am 25. und 26. Dezember finden keine Wochenmärkte statt.",
-        "url": "https://www.lebendiges-aachen.de/modules.php?file=article&name=News&sid=29753",
-        "source": "Stadt Aachen / Lebendiges Aachen",
-        "published_at": "2026-12-10T00:00:00+01:00",
         "priority": "normal"
       }
     ]
