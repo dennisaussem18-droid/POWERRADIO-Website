@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:41:32+01:00",
+  "updated_at": "2026-12-16T05:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -182,6 +182,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "38. Castortransport aus Jülich erreicht Ahaus",
+        "summary": "Der Transport erreichte am Mittwochmorgen das Zwischenlager in Ahaus. Laut Polizei verliefen die Versammlungen in Jülich friedlich. Eine Protestaktion unterwegs führte zu einer vorübergehenden Autobahnsperrung, verzögerte den Transport aber nicht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11187/6411118",
+        "source": "Polizei Münster",
+        "published_at": "2026-12-16T02:15:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei sucht E-Scooter-Fahrer nach Unfall mit Fußgängerin",
         "summary": "Eine Fußgängerin wurde am Samstag auf der Poststraße verletzt und stationär behandelt. Der Scooter-Fahrer entfernte sich; die Polizei bittet um Hinweise.",
