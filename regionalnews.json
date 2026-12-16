@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:41:31+01:00",
+  "updated_at": "2026-12-16T16:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -20,6 +20,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Pflegepersonal wächst im Kreis Düren besonders stark",
+        "summary": "Die Beschäftigung in Pflegeeinrichtungen ist im Kreis Düren besonders stark gestiegen. Landesweit waren Ende 2025 vier Prozent mehr Menschen in Pflegeeinrichtungen beschäftigt als zwei Jahre zuvor.",
+        "url": "https://www.radiorur.de/artikel/pflegepersonal-waechst-im-kreis-dueren-besonders-stark-2834765",
+        "source": "Radio Rur",
+        "published_at": "2026-12-16T16:03:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Einbruch in der Paradiesstraße: Polizei sucht Zeugen",
         "summary": "Unbekannte drangen am Dienstagabend gewaltsam in ein Einfamilienhaus ein. Ob etwas gestohlen wurde, ist noch unklar. Die Polizei bittet um Hinweise.",
@@ -170,14 +178,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6408223",
         "source": "Polizei Düren",
         "published_at": "2026-12-11T09:08:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kinofamilie Stürtz übernimmt Lumen zum Jahreswechsel",
-        "summary": "Die Betreiberfamilie des Aachener Cineplex übernimmt zum Jahreswechsel das Dürener Kino Lumen.",
-        "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
-        "source": "Antenne AC",
-        "published_at": "2026-12-11T06:53:00+01:00",
         "priority": "normal"
       }
     ],
