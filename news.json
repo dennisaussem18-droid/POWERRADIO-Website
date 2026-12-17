@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:03:22.892401+00:00",
+  "updated_at": "2026-12-17T13:17:07.839862+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -21,6 +21,12 @@
         "published_at": "2026-12-14T11:30:00+00:00"
       },
       {
+        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-17T12:37:02+00:00"
+      },
+      {
         "title": "Romantische Weihnachtsmärkte in NRW Diese 6 Burgen und Schlösser leuchten am 3. Advent - Ruhr Nachrichten",
         "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPS0FtNS1VeTdTVHdlMWVGWVE1bU42aHNOTTdSbVNOWnNwazRpS2dRd0psYzFpZVU5eGhKckJwUk1oNWtpT05zT0xrZmY2UlFKWDN3cldPMTZ3R01ScmFlM2Q3S1JxMnM3clhZalc4emp5OVI5RmM1ZUFQdzk5S0UyMXFINkpMeEFNZHUzQi1lcDk5YUdsa3EzLW1zQTBYWGlkRmU1UU5na2xLTnd3VXc4TkpKR0tPTWdLbDUyN1gxSnY5eGo0ZklDUkxTdm5wNnoyMGl3LTRyZ0o2MWdVaHF4MzhDRmhnOUpVdXZoWUFLY3dlc3NC?oc=5",
         "source": "Ruhr Nachrichten",
@@ -31,32 +37,32 @@
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aS1p0X284QXl4UEVON1YwOXM3OGdNTmduT3NsR2NVSXE4aWtxM3YwMEUyQWt3ZGlmSXdQSUdLeGJNcnRRX21vNEN1Q0J4R1FXU2g5MjhMYTJXcjdPMXUxd1VzTHVhZFhNUjlQc1BOSWpTRmhuTUE?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-14T05:34:00+00:00"
-      },
-      {
-        "title": "Der Kreis Düren trauert vielfältiger - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTmUwOEFITGVha19YWVcwTnhwS0ZWcURRc05KSzA2NmpQUjZyMU5sajZVeEluUTEzRGIzenZCX0xRcm5ZQTZtMkt5TVBLWktBcmxQYTdqOTFuX05jcDdPMVZuY2NlX3ZNRTFUYzNpSkR0Rjl1bnRzdDJmbG1TajZVM0dVUFZidzNFa2RXb2xMZjhDVXJBR1dkcWk2ekg0Y3Z4VDhzc094ZEtyejA?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-12T06:00:00+00:00"
       }
     ],
     "Düren": [
       {
-        "title": "Polizeieinsatz: Schussgeräusche an Klinik in Düren - Festnahme - DIE ZEIT",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdFpvQmEydnl0ejRXeC1qRDNycmNJRm9STjdmSXhNNXAwdUNQYU9VdHdoTmhiUDZSaE1sY1FYUXZVRFc2bkkyclRwOWZUQUJkczNQbXYyUFpQNkpTbXBrVzNpUjg1XzNuZTJKOTdVQ0cxOUNDLXlyTXA1U3lqSTllanJ5T1VtM3diSXBr?oc=5",
-        "source": "DIE ZEIT",
-        "published_at": "2026-12-16T22:49:27+00:00"
+        "title": "Schüsse auf LVR-Klinik in Düren - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1PbFRUQzVmZGRpQVdnQUdUaFRsNnFYeFJIcHBhLVZGRTFtUGR5SnJpLS1pSHBTTDNEb0IxQW1CTzNlYmFBX1hwNmRoOEVQV0ZZZ0s2Uzc2dGg0YUpNSUoxam1iUFFGWXZWaW1QWTl5TmFUTUJPdkpVMHBITnp3QQ?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-17T05:17:00+00:00"
       },
       {
-        "title": "Fünf Jahre Haft für Dürener Autohändler - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaWU2VktuV3I0SVhFcm8xZXBhTTNuNllVZmI4eWZ3dS1tWFZPZ09JX3Z5S2l6LVB6ODNueFhoU1JkTVJEUjF1X0tYcF9ZaFJrZmF1TnFyd2pSQmUyU2x6UFNQSjZPcHNEZm5lay1IYTNUM3VfQjQwRU5IdEhZcXpjaG5WRXBlSms2UnVr?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-14T15:20:00+00:00"
+        "title": "Pressemitteilung - Stadt Düren",
+        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNR01uMGhEM2c2RXh2ck9QN3EyT1hYODJjc2hWazNodE8xek1rVGkydjhIWHhhSjg0a0xDTmpTT255LXl3UjRVSXlpbE45R21CaW5wcktsSEFIRVgxSlBHbWozRG1EQzAxYXZWdi1jLVVSRFZCZER6WlFkdzIwalhBcEZhVTBXQ3NBOHBub1lDa2dfSWpZel9wRFlHcFBBUzRuUk51ZTB4Q3g0a0hYRm1ULXZsam9KT0FJcVVUYk1oWm1lZ05sMGduSS14WU1TRENHZWxGdGx4M0F6RFdWYjROUDRSTUZybkxmVDE2OXl3TzZUVGFUNFV2eERZUmQ?oc=5",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-17T11:31:00+00:00"
       },
       {
         "title": "Grauer Donnerstag in Aachen und der Region: Regenjacke besser griffbereit - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOT3Zjc0FzRGdHd0xublR6S1BHRE5MOE5WaERHUUFiSGRnZlhac2t2d2FsZVBsRmJDQS1fdEtzUV9IUlNiTmJ5QmFQN0dYblN2VGpVaTFDdm5BVlpFS1l2eFpZQ0lUTFNRZUhza1JnNmRtd1lqdDZvZ0hGRzg1NE5zV1VHSjExcmZsNEd5ZFR0NDRLT3RnSW1mM180cTI1REdNWVFVakZrR3RVcjEyTi1XQVpaZVRHZnp3MzRWUmxMTll2RDRGcEpEQ3NBdmhidFJCU3ZCWHA3Z3hyNDMzNWJRY0Jn?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-16T06:00:00+00:00"
+        "published_at": "2026-12-17T08:12:41+00:00"
+      },
+      {
+        "title": "News für den Landkreis Düren heute: Die aktuellen Nachrichten aus Ihrer Region im Überblick - News.de",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPS2NTT3hYNGFudUFHWjRlQ05XeU84TFlEVF9hbjdLOFYtSThVem1aM3ZYX293RFNHR3drb2lXOVo4Sml5RDRneUM5QWZCYVZTbE5VODdnbFhja3ZKNGxvamZLQldqU0hYdkNGNDdRcVJSNVhkb0N3aWU0Y21jSFM2R1VlU1BTT1kxNno3UWlIaXExczd3R1lMNlprRFBWSUJqN2xTOG5pS1NNRU5FV2I3a2puQ2lCLXNzQk5jVXZOR2lOYWhmaWhZdks4RVppVWtvSFQzdDFBMHRpUQ?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-16T11:53:00+00:00"
       },
       {
         "title": "Stadt Düren präsentiert neuen Kunstkalender „Düren – Papiergeschichte(n)“ - DN-News",
@@ -65,16 +71,10 @@
         "published_at": "2026-12-15T17:21:51+00:00"
       },
       {
-        "title": "Nordrhein-Westfalen: Schussgeräusche an Klinik - Fahndung in Düren - n-tv.de",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMTJTREZLY2VYR25IaE90d0RUbHBTaGVnRDFhcjdnZzdfc2NBQmV2M2cyU2Z0U0hUUTUwcFd3dlpfc3ZlNndyOXQ2QzcxQmVQb05FOEdYbkNTc2hYTlFSa0ZwSS1YX1pkcUthb3VnOTBESlpvZkI2ZV91VFdmTGRzeDhxRkQ0d3VWUEVQZldzNjB0SGtwVHlkekQ2WU9CNzNiZV9yU0M5YzRFLW5uLWpiZ2t3?oc=5",
+        "title": "Nordrhein-Westfalen: Schussgeräusche an Klinik in Düren - Festnahme - n-tv.de",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNVVpfcEZoY0ZSS3VRS3NZWUxIQ0prTFpVUUdDc2ljRnRLYVV3VlYydzJtRWtNYUs4a3BLdkxGV1lrVmpKYlBua01nRk5zdy1nREp1MHBKTXRaLU9OcVZBOTZEcjhRUmM4NHRUMl95eFFaMjJwSEJxVmVHMzJGOFl3NmpxUlkzdk1jMnd2WndKOHJRQXF2Zk1IbUlzWFhKM3JSZjl6N2JSX3lqNzdBY0d2LV9DWQ?oc=5",
         "source": "n-tv.de",
-        "published_at": "2026-12-16T21:18:00+00:00"
-      },
-      {
-        "title": "Rekorddefizit: Auch der Kreis Düren steht unter Finanzdruck - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVmU2Nmg4VnJSUTZHOTlQdnZhdEpLcGM5eFN2N1BfaVBRVHJ2VzhkNkhSU2liazZGN0NMQ2RkanBmbDZmeVBub3hXVDBLbG9TSm1uVmQ4NGJfSTAtMzc3QzQyclVyQ0JVa25KakJIcjRvWDJlWVVDYnA3OVc4bTdHaFVFS1ZwOEs2Y3FQVUxEZmdTVFhyLTRlQ3J3YnlweDJz?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-15T05:55:00+00:00"
+        "published_at": "2026-12-16T22:51:00+00:00"
       }
     ],
     "Jülich": [
@@ -129,22 +129,22 @@
         "published_at": "2026-12-16T09:27:38+00:00"
       },
       {
-        "title": "Alemannia Aachen: Vorfreude auf MSV-Knaller, Azzouzi nimmt Schroers-Gerüchte mit Humor - RevierSport online",
-        "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPdE1URU1LcFZfZXEwb1dYNmRzWDhNRkdiR21sT2x5YUpraDJXOXZfcU9IMU5WNmNXd3hlNTV6QjhaOTE1NF9ZYVFIZm5MczFQNDRIQWhtdlFhYkRTU2EwdFR5MUg5M083c3FlRDlFZGtjXzdoRUxZNDhLYlFUWWNJalR3RVZ4M0Y1VTd1c1V5TWRma2UtTkowejJ4cG5lcTY5Y3U4YVZFY1lab1VYWHYyMzhnd09SU3VWbXQzeEtPQ3hvTm1VdS0zZmZVcURBU1U?oc=5",
-        "source": "RevierSport online",
-        "published_at": "2026-12-14T11:56:00+00:00"
+        "title": "Lambert Lensing-Wolff verkauft Lensing an Mediahuis - kress.de",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQlBaZ3ZlV2dhdExvYlhGTU9UNmZkOWFiSnlhRm5YNEVxN01HbzRkU29NVXJIYndIejdZRjVxb1cyN0tSUjZpZ3hPN29ITjB2dENYcXVMZU8xVVNFcGEybFJzamYtS1RSOTBESm1nWHQ5SHVCZmhCUUt5QkJhVGRYeFY4OG9adUpaSGp5QUpoSlBMdkFFSXNnRGhFbk5ub0ZwRFZPT1FnRQ?oc=5",
+        "source": "kress.de",
+        "published_at": "2026-12-17T09:17:35+00:00"
+      },
+      {
+        "title": "Alemannia Aachen: So steht Aachen nach dem 17. Spieltag da - News.de",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZkFFZndJcy01YlBVbzNwM3B6UnRseEdYeFdtSzdvR1V5M1kyOFRRNGdxemFjQk5Pa0F3Vk1GSF8tU0R3Tzh1aXF1S0ZkT0pHZlNBb2hXWC1PUVJVMmowNXQ1RjRJb0pHRmtRaUwzTThRaWFZTklMaFpLMVZOOUc0bEhwQURZZGxNTkxqRGpYRjQ2eVE4TUpJRjJjQXlYOHoxU2xBWkRvYjFVb3NlS3dmNFE3dmdERGt0cldydWhKSk5sendVLVA0WA?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-14T08:46:02+00:00"
       },
       {
         "title": "Aachen | Sprengkörper im ICE geworfen: Acht Jahre Jugendhaft - Radio Hochstift",
         "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQNm1KcjlXNFVIYjhGd09rQVNKUXQtZFdzQXgyZWlzWXc3SHFSV2hHUHdFbUhYeW43S05JanFSVk5KMkw0RkJFNlVmMlI3aVJ5Sk50VVZYWUVBYWJWTm9LNjI4RWY3b0NaUzRNQzZDQmpfRUkteDNLc1M0eklUVkVqS0JfVjloUFdMam5GZms1Yy1PbzdiVU56S3hpc3YxZ3BhaG1LVTFLdFJsSWNmYXZ4ZFNvLWdac283T2pCbUVXcw?oc=5",
         "source": "Radio Hochstift",
         "published_at": "2026-12-16T12:43:00+00:00"
-      },
-      {
-        "title": "News aus dem Fußball: SG Sonnenhof Großaspach verliert Wasserschlacht gegen Aachen - Stuttgarter Nachrichten",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVHYxVWhPYjZWZVlHckk4aGhtZVQyWWJhOEZobC04Qk1rQnZqQ2tYQThxenppZGVJM09jYnVpSkpDZjE0RnBocmZnZTR3TDdqelNtSDBDaUxDRU02a0lWNmxSU2hmZHJXRUgwYlFVd2s5cFBXa1Jab0UxS21XMl9LVHN6VFk5NTVoRUkxT0trMHhBVWF6QkVIcnlVWjduSHlGTlppeHNjdVJoclhPSkQ3R2MtVm8yMml1Ul9QZzRFamw0SUdXV3R4YVpDQ2FBaGdLeTlPR3hqQ1d6dw?oc=5",
-        "source": "Stuttgarter Nachrichten",
-        "published_at": "2026-12-13T14:28:27+00:00"
       },
       {
         "title": "Rot-Weiss Essen: Jahreskrone! Kurioses Fernduell mit Aachen – RWE muss ausgerechnet auf Duisburg hoffen - WAZ",
