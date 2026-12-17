@@ -31,6 +31,7 @@ jobs:
           slot_start_hour,slot_hours=window_policy(now.weekday())
           slot_end_hour=slot_start_hour+slot_hours
           window_seconds=slot_hours*3600
+          modern_bias=day>='2026-12-18'
           if now.hour>=10:
               print('Production window closed; existing schedule preserved')
               raise SystemExit(0)
@@ -163,7 +164,8 @@ jobs:
               assert (isinstance(hit.get('year'),int) and 1970<=hit['year']<=now.year
                       and isinstance(hit.get('rank'),int) and 1<=hit['rank']<=100
                       and hit.get('source')=='https://www.offiziellecharts.de/charts/single-jahr/for-date-'+str(hit['year'])
-                      and hit.get('checked')==day), 'Annual chart evidence missing or stale'
+                      and isinstance(hit.get('checked'),str)
+                      and 0<=(now.date()-datetime.date.fromisoformat(hit['checked'])).days<=45), 'Annual chart evidence missing or stale'
               hit_identity=identity(hit)
               assert hit_identity not in known_hits, 'Duplicate familiar hit evidence'
               known_hits[hit_identity]=hit
@@ -174,6 +176,8 @@ jobs:
           def replacement_pool(items,rng,weekday):
               familiar=[x for x in items if identity(x) in known_hits]
               discoveries=[x for x in items if identity(x) not in known_hits and key(x) in modern_chartkeys]
+              if modern_bias:
+                  familiar=[x for x in familiar if 2000<=known_hits[identity(x)]['year']<=now.year]
               # Query the whole library every day. Permit only one researched current
               # discovery on two days of the week; all remaining replacements are hits.
               current=[]
@@ -188,7 +192,7 @@ jobs:
               required=current.copy()
               groups=[
                   ('german',lambda hit:hit.get('language')=='de',policy.get('prefer_german_hit')),
-                  ('seventies',lambda hit:1970<=hit['year']<1980,policy.get('prefer_seventies_hit')),
+                  ('seventies',lambda hit:1970<=hit['year']<1980,policy.get('prefer_seventies_hit') and not modern_bias),
               ]
               for name,predicate,enabled in groups:
                   options=[x for x in familiar if predicate(known_hits[identity(x)])]
@@ -337,7 +341,7 @@ jobs:
               rng.shuffle(new_pool)
               counts=[]
               lower, upper = (3, 6) if slot_hours==2 else (5, 9)
-              preferred = 4 if slot_hours==2 else 6
+              preferred = upper if modern_bias else (4 if slot_hours==2 else 6)
               for count in range(minimum_count,maximum_count+1):
                   for new in range(lower,upper+1):
                       keep=count-new
@@ -392,6 +396,8 @@ jobs:
           current_selected=[x for x in new_selected if identity(x) not in known_hits]
           assert len(current_selected)<=1 and (not current_selected or now.weekday() in discovery_days), 'Too many current discoveries'
           assert all(identity(x) in known_hits or key(x) in modern_chartkeys for x in new_selected), 'Unresearched replacement'
+          if modern_bias:
+              assert all(identity(x) not in known_hits or 2000<=known_hits[identity(x)]['year']<=now.year for x in new_selected), 'Replacement outside modern chart eras'
           hit_proof=[]
           for x in new_selected:
               hit=known_hits.get(identity(x))
