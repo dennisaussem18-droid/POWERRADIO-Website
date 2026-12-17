@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T09:41:40+01:00",
+  "updated_at": "2026-12-17T14:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -342,22 +342,6 @@
         "url": "https://www.antenneac.de/artikel/letztes-kinowochenende-im-aachener-cineplex-2830099",
         "source": "Antenne AC",
         "published_at": "2026-12-11T06:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Jobcenter tritt Netzwerk gegen Gewalt am Arbeitsplatz bei",
-        "summary": "Das Jobcenter der StädteRegion Aachen ist dem Präventionsnetzwerk #sicherimDienst beigetreten, um sein Sicherheitskonzept zum Schutz der Beschäftigten weiterzuentwickeln.",
-        "url": "https://www.antenneac.de/artikel/sicherimdienst-2829639",
-        "source": "Antenne AC",
-        "published_at": "2026-12-10T13:45:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Seniorin verliert Goldschmuck nach Schockanruf",
-        "summary": "Eine 82-Jährige übergab am Dienstag Goldschmuck im unteren sechsstelligen Wert an Betrüger. Die Polizei Aachen warnt vor falschen Kautionsforderungen und rät, verdächtige Anrufe zu beenden und selbst die 110 zu wählen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6407701",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-10T13:12:00+01:00",
         "priority": "normal"
       }
     ]
