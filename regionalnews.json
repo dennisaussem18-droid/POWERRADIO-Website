@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T00:41:30+01:00",
+  "updated_at": "2026-12-17T06:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -249,6 +249,14 @@
     ],
     "Aachen": [
       {
+        "title": "Aachener Haushaltsentwurf sieht knapp 56 Millionen Euro Defizit vor",
+        "summary": "Die Stadtkämmerin hat den Haushaltsentwurf für 2027 vorgestellt. Er sieht ein Defizit von knapp 56 Millionen Euro vor. Erhöhungen der Grundsteuer B und der Gewerbesteuer sowie Einsparungen sind vorgesehen. Zugleich plant die Stadt Investitionsauszahlungen von rund 226 Millionen Euro.",
+        "url": "https://www.antenneac.de/artikel/haushalt-2027-der-abgrund-ist-nahe-2834620",
+        "source": "Antenne AC",
+        "published_at": "2026-12-16T14:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Eselsweg soll erhalten bleiben",
         "summary": "Das Verteidigungsministerium will die Fläche östlich des Eselswegs unbebaut lassen und ökologisch aufwerten. Die grundsätzlichen Erweiterungspläne der Bundeswehr bleiben bestehen.",
         "url": "https://www.antenneac.de/artikel/wichtiger-schritt-fuer-den-erhalt-des-eselswegs-2834280",
@@ -366,14 +374,6 @@
         "url": "https://www.antenneac.de/artikel/neue-verkehrsfuehrung-auf-pontstrasse-2829211",
         "source": "Antenne AC",
         "published_at": "2026-12-10T08:02:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Galeria in Aachen vorerst nicht auf der Schließungsliste",
-        "summary": "Das Aachener Kaufhaus steht laut Medienberichten zunächst nicht auf der Schließungsliste. Die Zukunft des Standorts bleibt wegen eines geplanten Gebäudeverkaufs und der laufenden Prüfung offen.",
-        "url": "https://www.antenneac.de/artikel/galeria-kaufhaeuser-aachen-bleibt-dueren-muss-schliessen-2829142",
-        "source": "Antenne AC",
-        "published_at": "2026-12-10T06:38:00+01:00",
         "priority": "normal"
       }
     ]
