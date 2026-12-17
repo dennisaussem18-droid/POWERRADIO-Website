@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T14:41:31+01:00",
+  "updated_at": "2026-12-17T15:41:47+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -233,6 +233,14 @@
     ],
     "Aachen": [
       {
+        "title": "Landgericht Aachen verhängt acht Jahre Jugendstrafe im ICE-Prozess",
+        "summary": "Das Landgericht Aachen hat den Angeklagten wegen versuchten Mordes und gefährlicher Körperverletzung zu acht Jahren Jugendstrafe verurteilt. Das Gericht behält eine spätere Sicherungsverwahrung vor. Das Urteil ist noch nicht rechtskräftig.",
+        "url": "https://www.ksta.de/region/rhein-sieg-bonn/siegburg/aachen-acht-jahre-jugendhaft-fuer-versuchten-ice-anschlag-1442383",
+        "source": "Kölner Stadt-Anzeiger",
+        "published_at": "2026-12-17T10:48:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Bundespolizei warnt am Aachener Hauptbahnhof vor Taschendieben",
         "summary": "Die Bundespolizei informiert Reisende am Donnerstagvormittag über Taschendiebstahl. Sie empfiehlt, Wertsachen körpernah zu tragen und Gepäck im Blick zu behalten. Verlorene Bankkarten können über 116 116 gesperrt werden.",
         "url": "https://www.presseportal.de/blaulicht/pm/70116/6411975",
@@ -254,14 +262,6 @@
         "url": "https://www.antenneac.de/artikel/wichtiger-schritt-fuer-den-erhalt-des-eselswegs-2834280",
         "source": "Antenne AC",
         "published_at": "2026-12-16T10:59:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Urteil im Prozess um mutmaßlich geplanten ICE-Anschlag erwartet",
-        "summary": "Am Landgericht Aachen wird heute ein Urteil gegen einen 20-jährigen Angeklagten erwartet. Ihm wird versuchter Mord vorgeworfen. Ein Urteil ist in der vorliegenden Meldung noch nicht bestätigt.",
-        "url": "https://www.antenneac.de/artikel/urteil-im-prozess-um-mutmasslich-geplanten-ice-anschlag-erwartet-2834264",
-        "source": "Antenne AC",
-        "published_at": "2026-12-16T10:55:00+01:00",
         "priority": "normal"
       },
       {
