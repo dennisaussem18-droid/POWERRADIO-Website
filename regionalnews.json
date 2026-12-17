@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T06:41:32+01:00",
+  "updated_at": "2026-12-17T08:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -237,14 +237,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-10T09:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Urteil nach mutmaßlichen Bedrohungen und Angriffen in Jülich erwartet",
-        "summary": "Am Landgericht Aachen wird am Donnerstag das Urteil gegen einen 53-jährigen Mann erwartet. Ihm werden Bedrohungen und Angriffe gegen mehrere Menschen in Jülich vorgeworfen.",
-        "url": "https://www.radiorur.de/artikel/urteil-nach-bedrohungen-und-angriffen-in-juelich-erwartet-2829181",
-        "source": "Radio Rur",
-        "published_at": "2026-12-10T07:07:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -366,14 +358,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6407701",
         "source": "Polizei Aachen",
         "published_at": "2026-12-10T13:12:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Neue Verkehrsführung auf der Pontstraße ab Januar",
-        "summary": "Ab Januar wird der Autoverkehr am Ende der Pontstraße über die Saarstraße auf den Alleenring geleitet. Die direkte Verbindung zur Roermonder Straße entfällt vorerst. Der obere Abschnitt ist wieder für Autos geöffnet.",
-        "url": "https://www.antenneac.de/artikel/neue-verkehrsfuehrung-auf-pontstrasse-2829211",
-        "source": "Antenne AC",
-        "published_at": "2026-12-10T08:02:00+01:00",
         "priority": "normal"
       }
     ]
