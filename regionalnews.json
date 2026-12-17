@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T18:41:39+01:00",
+  "updated_at": "2026-12-17T22:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -19,11 +19,27 @@
         "priority": "normal"
       },
       {
+        "title": "Einbruch in der Paradiesstraße: Polizei sucht Zeugen",
+        "summary": "Unbekannte drangen am Dienstagabend gewaltsam in ein Einfamilienhaus ein. Ob etwas gestohlen wurde, ist noch unklar. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6411433",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-16T10:50:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Grundsteuer C in Langerwehe wird beraten",
         "summary": "Der Haupt- und Finanzausschuss berät heute über eine zusätzliche Besteuerung baureifer unbebauter Grundstücke. Vorgesehen ist ein Hebesatz von 4660 Prozent; bei Zustimmung soll morgen der Rat entscheiden.",
         "url": "https://www.radiorur.de/artikel/diskussion-ueber-einfuehrung-der-grundsteuer-c-in-langerwehe-2833881",
         "source": "Radio Rur",
         "published_at": "2026-12-16T06:05:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Feuerwehr löscht Fahrzeugbrand in Heistern",
+        "summary": "Ein Kleintransporter brannte unter einem Carport. Die Feuerwehr verhinderte eine Ausbreitung auf benachbarte Gebäude. Niemand wurde verletzt.",
+        "url": "https://www.heimat-info.de/beitraege/935679d5-a73a-4a08-aeba-f609eb47d334",
+        "source": "Freiwillige Feuerwehr Langerwehe",
+        "published_at": "2026-12-16T05:58:00+01:00",
         "priority": "normal"
       },
       {
@@ -37,6 +53,22 @@
     ],
     "Düren": [
       {
+        "title": "Mofafahrer in Rölsdorf leicht verletzt",
+        "summary": "Ein 73-Jähriger stürzte am Mittwoch nach einer Kollision mit einer Verkehrsinsel auf der Bahnstraße. Er wurde ambulant im Krankenhaus behandelt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412444",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-17T13:05:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei bittet um besonnenen Umgang mit Warnungen über angesprochene Kinder",
+        "summary": "Nach Prüfung der bekannten Hinweise sieht die Polizei derzeit keine konkrete Gefährdung von Kindern im Kreis Düren. Verdächtige Beobachtungen sollen direkt gemeldet und ungeprüfte Nachrichten nicht weitergeleitet werden.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412437",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-17T13:01:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Einbruch in Echtz: Autofelgen gestohlen",
         "summary": "Aus einem Technikraum im Haarweg wurden hochwertige Autofelgen gestohlen. Die Polizei beziffert den Schaden auf einen fünfstelligen Betrag und sucht Zeugen.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6412431",
@@ -47,8 +79,8 @@
       {
         "title": "Seniorin bei Handtaschenraub verletzt",
         "summary": "Eine 80-Jährige wurde am Mittwoch im Bereich Karlstraße und Neue Jülicher Straße zu Boden gestoßen und beraubt. Die Polizei sucht Zeugen.",
-        "url": "https://www.polizeimeldungen24.de/meldung/6412428-geschubst-und-handtasche-geraubt-polizei-sucht-zeugen/",
-        "source": "Polizei Düren / Polizeimeldungen24",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412428",
+        "source": "Polizei Düren",
         "published_at": "2026-12-17T12:58:00+01:00",
         "priority": "normal"
       },
@@ -82,14 +114,6 @@
         "url": "https://www.radiorur.de/artikel/pflegepersonal-waechst-im-kreis-dueren-besonders-stark-2834765",
         "source": "Radio Rur",
         "published_at": "2026-12-16T16:03:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Einbruch in der Paradiesstraße: Polizei sucht Zeugen",
-        "summary": "Unbekannte drangen am Dienstagabend gewaltsam in ein Einfamilienhaus ein. Ob etwas gestohlen wurde, ist noch unklar. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411433",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-16T10:50:00+01:00",
         "priority": "normal"
       },
       {
@@ -186,14 +210,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/ffnungszeiten-der-stadtverwaltung-dueren-zum-jahreswechsel-20262027",
         "source": "Stadt Düren",
         "published_at": "2026-12-14T10:46:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zoll kontrolliert auch Dürener Weihnachtsmarkt",
-        "summary": "Bei einer bundesweiten Prüfwoche kontrollierte der Aachener Zoll unter anderem Aussteller auf dem Dürener Weihnachtsmarkt. Bezirksweit werden mögliche Verstöße gegen Mindestlohn und Sozialversicherungspflichten untersucht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/121239/6409444",
-        "source": "Hauptzollamt Aachen",
-        "published_at": "2026-12-14T09:02:00+01:00",
         "priority": "normal"
       }
     ],
