@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-16T18:00:40.959376+00:00",
+  "updated_at": "2026-12-17T00:13:17.472280+00:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Neues McDonald’s-Restaurant am Indesee in Langerwehe öffnet am 15. Dezember - L’Express Franchise",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeF95eEdaRnd4dHVRUURHZmd2QXNReW9pWWJWbGxfYXVFczF4eUdrRWlwUkpKT1VFWVNBNkg5WGRMck4yWjZOUVhyckl0ZTRKSEUwa2FjSVQtcExyeE9UVUxOd0dXQUdEZ2UxZDNyazhIMkVtVVFfTGl4dGNDNExpU1hvVGp2ZGJVX2s3M1ZKVVRMUQ?oc=5",
-        "source": "L’Express Franchise",
-        "published_at": "2026-12-14T11:07:15+00:00"
-      },
       {
         "title": "Diskussion über Einführung der Grundsteuer C in Langerwehe - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTUk3eG1mY3E2TGZFTzZ5UjlSeFpDaWFkQWFzX0t6blk4Uk1VbFk3T1ZTeUdjaE1qOFBlZWJSdkRjUHB2bWtzY0JheU5DS2Q4OGVOVHpBbTMxOUdXU1NyTmtQVG1nbkFTNUhUZmdSQkR1Ri12cGdzZjg5Yk5HbWdYYzBqYnVOeFZMYUpYdkVhOFhBLTZJOHAyOVhXZ3J0Yi12ZVE?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-16T05:05:00+00:00"
+      },
+      {
+        "title": "Neues McDonald’s-Restaurant am Indesee in Langerwehe öffnet am 15. Dezember - L’Express Franchise",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeF95eEdaRnd4dHVRUURHZmd2QXNReW9pWWJWbGxfYXVFczF4eUdrRWlwUkpKT1VFWVNBNkg5WGRMck4yWjZOUVhyckl0ZTRKSEUwa2FjSVQtcExyeE9UVUxOd0dXQUdEZ2UxZDNyazhIMkVtVVFfTGl4dGNDNExpU1hvVGp2ZGJVX2s3M1ZKVVRMUQ?oc=5",
+        "source": "L’Express Franchise",
+        "published_at": "2026-12-14T11:07:15+00:00"
       },
       {
         "title": "Grundsteuer C: Aus 45 Euro könnten in Langerwehe 1318 Euro werden - Aachener Zeitung",
@@ -27,19 +27,25 @@
         "published_at": "2026-12-13T08:15:00+00:00"
       },
       {
-        "title": "Luchem / Düren: Baustelle auf der A4 noch bis Januar 2027 - News.de",
-        "url": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxOTjkwaExGX2VTTE94LWVZYW8zeElmTXZ4Wko4aWVPU3pzUFZxdzFxeFZ4bmJJbk9LV0doVUNLOTRZeElwdnp2TzZGVFBhQjdBdFRxM0doYm10dVFDN0wyeGhSS0RyWi11TXU0aXRvdEZyeUtDSUgwcjFJelNId3gwb0gyeGhkZUFzaTJLa0lndms4bEllMXJJX2VBZEQ1ai01NHhoZjBNczlnY2Q1MGVCX2k5eml1cUhPZnBvaWp2QmpmVU9nMkRwaFA0MGF4QVBtdFlnSHdKRWJLUTJmWHdRQjN0SnZuS3MtTGlocXNwdnpYdk03TVVxWkJ4UzNRU21TeHBueVltaUR1bzBJM0JmT1R1ajUwMTJfQ1ExRm0xVEtFVkJ3Sl9qNnRXOE9Xa2pYUzZyS2tQMFVkS1k0RDl3Zi1feWVDTFVoMXpaS0ZmTEFtUHR4dWRSRW9OSTh3aTQydXg2Y2l1dGVlY3BZZnFNVVk5ck1QcmRnS2o0OQ?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-10T09:38:00+00:00"
-      },
-      {
         "title": "Blutspende-Termine im Kreis - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aS1p0X284QXl4UEVON1YwOXM3OGdNTmduT3NsR2NVSXE4aWtxM3YwMEUyQWt3ZGlmSXdQSUdLeGJNcnRRX21vNEN1Q0J4R1FXU2g5MjhMYTJXcjdPMXUxd1VzTHVhZFhNUjlQc1BOSWpTRmhuTUE?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-14T05:34:00+00:00"
+      },
+      {
+        "title": "Der Kreis Düren trauert vielfältiger - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPTmUwOEFITGVha19YWVcwTnhwS0ZWcURRc05KSzA2NmpQUjZyMU5sajZVeEluUTEzRGIzenZCX0xRcm5ZQTZtMkt5TVBLWktBcmxQYTdqOTFuX05jcDdPMVZuY2NlX3ZNRTFUYzNpSkR0Rjl1bnRzdDJmbG1TajZVM0dVUFZidzNFa2RXb2xMZjhDVXJBR1dkcWk2ekg0Y3Z4VDhzc094ZEtyejA?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-12T06:00:00+00:00"
       }
     ],
     "Düren": [
+      {
+        "title": "Polizeieinsatz: Schussgeräusche an Klinik in Düren - Festnahme - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdFpvQmEydnl0ejRXeC1qRDNycmNJRm9STjdmSXhNNXAwdUNQYU9VdHdoTmhiUDZSaE1sY1FYUXZVRFc2bkkyclRwOWZUQUJkczNQbXYyUFpQNkpTbXBrVzNpUjg1XzNuZTJKOTdVQ0cxOUNDLXlyTXA1U3lqSTllanJ5T1VtM3diSXBr?oc=5",
+        "source": "DIE ZEIT",
+        "published_at": "2026-12-16T22:49:27+00:00"
+      },
       {
         "title": "Fünf Jahre Haft für Dürener Autohändler - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNaWU2VktuV3I0SVhFcm8xZXBhTTNuNllVZmI4eWZ3dS1tWFZPZ09JX3Z5S2l6LVB6ODNueFhoU1JkTVJEUjF1X0tYcF9ZaFJrZmF1TnFyd2pSQmUyU2x6UFNQSjZPcHNEZm5lay1IYTNUM3VfQjQwRU5IdEhZcXpjaG5WRXBlSms2UnVr?oc=5",
@@ -53,28 +59,22 @@
         "published_at": "2026-12-16T14:00:00+00:00"
       },
       {
+        "title": "News für den Landkreis Düren heute: Die aktuellen Nachrichten aus Ihrer Region im Überblick - News.de",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPS2NTT3hYNGFudUFHWjRlQ05XeU84TFlEVF9hbjdLOFYtSThVem1aM3ZYX293RFNHR3drb2lXOVo4Sml5RDRneUM5QWZCYVZTbE5VODdnbFhja3ZKNGxvamZLQldqU0hYdkNGNDdRcVJSNVhkb0N3aWU0Y21jSFM2R1VlU1BTT1kxNno3UWlIaXExczd3R1lMNlprRFBWSUJqN2xTOG5pS1NNRU5FV2I3a2puQ2lCLXNzQk5jVXZOR2lOYWhmaWhZdks4RVppVWtvSFQzdDFBMHRpUQ?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-16T11:53:00+00:00"
+      },
+      {
         "title": "Jülicher Denkmalkompetenz für den Kreis Düren - HERZOG Kultur",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8zZEdGTmEySkk0Q2NSSTlUYi0xdEJsT1VLNnBtdHdULV9XTk9mZWJrejNPN0FMd3hNdnFNODFGZDBFWXN5dU5HdTJBbHp4ZE9D?oc=5",
         "source": "HERZOG Kultur",
         "published_at": "2026-12-12T07:01:54+00:00"
       },
       {
-        "title": "Kontrollen gegen Schwarzarbeit in Düren - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQazZEVzNkRnBLUjd4T0lReEE4NThKajg4TGZZUUROczZoTzUzQmJVR20zc1JJX3R3TWFHN3VKc3prbG0xRWIyN1BOWmdsaURfRDFPalpsWjRqalliMWdWcl85b0xYTVRid213Uzd0ajVzQmpkbGYtaEdQdFluXzVlMEFfWTlZeE0?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-15T12:01:00+00:00"
-      },
-      {
-        "title": "In Aachen und der Region wird der Dienstag später freundlicher - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU3dfYUtZeGN5MEdWSnRtcUR6NzZ1TU9qZU1ud0VZNGdOTlk5Q2FKOUQyUkxFX3hlVnotNTRuOVdQbHhHZFZ3c1dhT0NwYVFzSHVmODdfM0ItVHo5QkRUSU90RlhmNVFobm1EemRTM3BSaUlyaUhEYkNLUWtEMmc1bUVUWXN0cEFTenRhRVgwMjFwNU56OTJXOFVvMTdYWDZYZzI5cjUySzUtZFRpQklHYnhvcjQ4VXQ1V3o1NTJhX21CT090bTY5d2I4R3BmU0Y2N1pQbFFn?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-15T14:00:00+00:00"
-      },
-      {
-        "title": "Kreis Düren verteilt Kinogutscheine - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBDeDRuQU9SOXhUSHdfVmJLSTUtNmI4aG4wTTdzOENuQTJzTGtGTUg3YnFDbWxVczZaUXB3Z1NKTEl6c2dzMm1SX3liRXFpRHhy?oc=5",
-        "source": "HERZOG Kultur",
-        "published_at": "2026-12-11T15:00:41+00:00"
+        "title": "Stadt Düren präsentiert neuen Kunstkalender „Düren – Papiergeschichte(n)“ - DN-News",
+        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOE9Fd2tRS0c0NzE3ME5qNkFtQ3p0RWNHQ0lsQ1FndFBSNTlfejZpRjRwMzVEcUNteHB1M2MwbzlLbmNSTzIyTUFESkZISE9KY0VzZnh1Rm51UmJma3B2elJwM1hxbDFaOVMtcFdBQU5IN29ya1BDVy1WMGVLSWdDVVNlYWdRcmc4LTdNYzhBY290a1hXN1NtTUtoWm1tWS1HQXZRUXdSby1IOTZ30gG0AUFVX3lxTFB3YmcwWVRlZXlpSVJxdHMxTFljWXZyVzFacnBnRDQydjlZeERQb0E4bEVsb25MNkZINTJpMUk2NVI2YXJGMllHOW4xV3ZNb00tRzBkTGR0aUFHeHhTSE5tdlljZ3htZHdrWG4yampMRXhUVGo5LUpLc05lajUzXzA5blNnNW41YVI5RWR4WnlDWVB6a2YwUkUxQUFSemhzN1RHTkxzU2l0UVFUN2ItWHY1MHMtRQ?oc=5",
+        "source": "DN-News",
+        "published_at": "2026-12-15T17:21:51+00:00"
       }
     ],
     "Jülich": [
@@ -83,12 +83,6 @@
         "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uTkFSNmZ5T3BEWVRsSFdMMGJjZzlfM29ObUh0d25RdXZzb3VJNkNzVF9FZE1UUXZhNzMyNXNQSENnTThrTmJiS256d1d3bWJfWUU4NVBDTnBENjlLVDVJ?oc=5",
         "source": "tagesschau.de",
         "published_at": "2026-12-16T15:38:10+00:00"
-      },
-      {
-        "title": "Polizei-News Jülich, 14.12.26: E-Scooter-Fahrer flüchtet nach Fußgängerkollision - die Polizei sucht Zeugen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQelNJcmRhODRSN3pWMjl1ZUVIc3pyRWVjWDJPSkFUZWNBdFV2WGI4YWtlVWIwallqQ0JvYTBaRzVjMlpPV0NkT2N0N1NLeEtDU2xSRG5hVFExNDYybGZfMkN3QXA4OWNCS1BBc0RQcWJDdnV1SHZ0Sk5ZUjBUZTZVeVlDUVdaVmNERmZ1Z2VhdGxLOUdCY1BqSkxaaXpjbGR4Y1FZMkJoX3Y5SHJYdm00M1MtZ2dSOWQyN0ZHYw?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-14T10:53:02+00:00"
       },
       {
         "title": "Mehr Frauen in Verantwortung - HERZOG Kultur",
@@ -101,6 +95,12 @@
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQdXhKWllOZ1dVVkV1NXdGY3VHQ2s4dDVUWk5CX1pVRVNfZTYzLWc0eDlwVEdhMEl0enVDQi1KSHdGNkxxVkQ3dHhXMThSbWFIMlRQTVhmUmZSVHJFcXZCSUFYbW1Zb1dlV1VOU3VQRWgzdVRmME1RQXVhUDg5U091RlhfV1RqUGZrR1kxNFB3?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-14T05:20:00+00:00"
+      },
+      {
+        "title": "In Aachen und der Region wird der Dienstag später freundlicher - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU3dfYUtZeGN5MEdWSnRtcUR6NzZ1TU9qZU1ud0VZNGdOTlk5Q2FKOUQyUkxFX3hlVnotNTRuOVdQbHhHZFZ3c1dhT0NwYVFzSHVmODdfM0ItVHo5QkRUSU90RlhmNVFobm1EemRTM3BSaUlyaUhEYkNLUWtEMmc1bUVUWXN0cEFTenRhRVgwMjFwNU56OTJXOFVvMTdYWDZYZzI5cjUySzUtZFRpQklHYnhvcjQ4VXQ1V3o1NTJhX21CT090bTY5d2I4R3BmU0Y2N1pQbFFn?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-15T14:00:00+00:00"
       },
       {
         "title": "Fall Frank Jülich: Streit bei der Stadt Nürnberg könnte vor Arbeitsgericht Wende bringen - NN.de",
@@ -121,6 +121,12 @@
         "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNZ0JRQmJRRzJCSDVFS3pocTRrQUU5ZnkySlRzS2pMRDZKcUp3aXJJWnhEckduRWFlZ0FTdVAyU29PWjBxVTZ6alRmT1BWRW5jM2tGd05KQUNPUmt4YmtqaEx4T3h3TUxVUjJWU1diZFJNN2s1WHJXcXFLVU1vT0JEeHZ1cXJTQUl1empwTWd2cHllZTFUM2tpTTRxT3NIYWZaN1Q1RXRxMUxERkZIRWNDWVZPaUV1bmZocHhvdkMtczJXWG5rRVBubHJyUWlENXg5S2NmUkkxVW5HMzVieEVlUThwdEdnUQ?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-11T16:22:00+00:00"
+      },
+      {
+        "title": "Landgericht Aachen: Urteil im Prozess zu geplantem ICE-Anschlag erwartet - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPUVNiSzl4V1M3RkpEWWhUeXE4dWxTRHRraHlnS1B3REpMdTRBNzFWTDBFS2pPTXlPRVZ5cFgxb2F2ZU14X3JYRFZtUHFMMVdKV21IV1VpVktNQV80VWQtaWg1bUk0MUVzLTgzWV9lZS02UzVNcjM3RzZPSjF4Z3RIbUpCVXNwSlBueE1KRnlTeHFCZw?oc=5",
+        "source": "DIE ZEIT",
+        "published_at": "2026-12-16T09:27:38+00:00"
       },
       {
         "title": "Alemannia Aachen: Vorfreude auf MSV-Knaller, Azzouzi nimmt Schroers-Gerüchte mit Humor - RevierSport online",
@@ -145,12 +151,6 @@
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPNTFNeHEydnkxN0pFcUtJMTVuR1ZrX2FZNXNIa3lUb09ZM2t2SGJRTnptVmx6UFJnZVNYem5BMnpiVVZkdFdXcy1abzV5V3RZbHkzbVBGQlNBVElSc18tbmtlWHI3aDZ6dGxPWW1ZTkduUGZZVTlDLWg5OEZQdXdkcGlPanVyV0xQd192dmx1Mkt6ZHdZOVhoZHRVSnNiVlZMRVJVRHpVSkdZQWRaN29FdzJkTHp3QkdYX21mRmNHVkF4VUZWbmlEVUdZOEhPVk0?oc=5",
         "source": "WAZ",
         "published_at": "2026-12-15T15:00:00+00:00"
-      },
-      {
-        "title": "News aus dem Fußball: SG Sonnenhof Großaspach verliert Wasserschlacht gegen Aachen - Stuttgarter Nachrichten",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVHYxVWhPYjZWZVlHckk4aGhtZVQyWWJhOEZobC04Qk1rQnZqQ2tYQThxenppZGVJM09jYnVpSkpDZjE0RnBocmZnZTR3TDdqelNtSDBDaUxDRU02a0lWNmxSU2hmZHJXRUgwYlFVd2s5cFBXa1Jab0UxS21XMl9LVHN6VFk5NTVoRUkxT0trMHhBVWF6QkVIcnlVWjduSHlGTlppeHNjdVJoclhPSkQ3R2MtVm8yMml1Ul9QZzRFamw0SUdXV3R4YVpDQ2FBaGdLeTlPR3hqQ1d6dw?oc=5",
-        "source": "Stuttgarter Nachrichten",
-        "published_at": "2026-12-13T14:28:27+00:00"
       }
     ]
   }
