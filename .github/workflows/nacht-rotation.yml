@@ -8,6 +8,8 @@ permissions:
 concurrency: nacht-rotation
 jobs:
   build:
+    # This targeted cleanup must not regenerate an existing programme.
+    if: github.event_name != 'push' || github.event.head_commit.message != 'Retire WDR2 Weihnachtswunder advertisement'
     runs-on: ubuntu-latest
     steps:
       - env:
@@ -54,7 +56,7 @@ jobs:
               for j in order: ids.append(pools[j][i])
               if order: previous=order[-1]
           print('VERIFIED curated hits',len(ids),flush=True)
-          special=[1,19896219,19893862,19849290,20662554,20551604]
+          special=[1,19896219,19893862,19849290,20551604]
           meta={}
           for i in range(0,len(ids+special),30):
               for x in records(api('/tracks/'+','.join(map(str,(ids+special)[i:i+30])))):
@@ -74,14 +76,14 @@ jobs:
                   if t in seq: continue
                   if any(meta[s].get('artist')==meta[t].get('artist') for s in seq[-5:] if s not in special): continue
                   seq.append(t);seconds+=meta[t]['duration'];count+=1
-                  if count in (4,8,12,16):
-                      j={4:19893862,8:20662554,12:19849290,16:20551604}[count]
+                  if count in (4,12,16):
+                      j={4:19893862,12:19849290,16:20551604}[count]
                       seq.append(j);seconds+=meta[j]['duration']
-              assert 20662554 in seq and len(seq)==len(set(seq))
+              assert len(seq)==len(set(seq))
               title=f'Gemischt in die Nacht – Radiohits Stunde {n+1:02} – {tag}'
               pid=playlists().get(title)
               if not pid:
-                  api('/playlists','POST',dict(title=title,color='#F1C40F',description='Nachrichten und Wetter zum Stundenbeginn, eigene Jingles und Weihnachtswunder, Musikmix 1970–2026',shuffled=False))
+                  api('/playlists','POST',dict(title=title,color='#F1C40F',description='Nachrichten und Wetter zum Stundenbeginn, eigene Jingles, Musikmix 1970–2026',shuffled=False))
                   pid=playlists()[title]
               path='/playlists/'+str(pid)
               old=[x['track_id'] for x in api(path)['entries']]

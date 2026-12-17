@@ -10,6 +10,8 @@ permissions:
 concurrency: saturday-night-mix
 jobs:
   build:
+    # This targeted cleanup must not regenerate an existing programme.
+    if: github.event_name != 'push' || github.event.head_commit.message != 'Retire WDR2 Weihnachtswunder advertisement'
     runs-on: ubuntu-latest
     steps:
       - env:
@@ -33,7 +35,7 @@ jobs:
           day=datetime.datetime.now(ZoneInfo('Europe/Berlin')).date()
           assert day.weekday()==5, 'Saturday only'
           ids=[3703336,2590705,834139,1456949,3328651,3152450,15371808,105289,6452668,5442827,5812409,3843367,10113756,4884531,13458139,1126521,6594463,1767089,15371802,9602612,10481372,10240508,16975191,16975636,14880943,12039525,19140611,7874330,572427,5812268,248951,572392,15476211,15476205,15476210,5812624]
-          special=[1,19896219,19893862,19849290,20662554]
+          special=[1,19896219,19893862,19849290]
           meta={}
           for i in range(0,len(ids+special),25):
               for x in records(api('/tracks/'+','.join(map(str,(ids+special)[i:i+25])))):
@@ -51,8 +53,8 @@ jobs:
                   remaining=3600-seconds
                   t=options[0] if remaining>1500 else min(options,key=lambda t:abs(meta[t]['duration']-remaining))
                   used.add(t);seq.append(t);seconds+=meta[t]['duration']
-                  if len(seq)==4:
-                      j=20662554 if n==0 else 19893862
+                  if n==1 and len(seq)==4:
+                      j=19893862
                       seq.append(j);seconds+=meta[j]['duration']
               title=f'Saturday Night Mix – {day} – Stunde {n+1}'
               pid=playlists().get(title)

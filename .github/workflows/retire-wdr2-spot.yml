@@ -1,0 +1,103 @@
+name: Weihnachtswunder-Werbung aus POWER RADIO entfernen
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/retire-wdr2-spot.yml'
+permissions:
+  contents: read
+concurrency: retire-wdr2-spot
+jobs:
+  detach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - name: Nur den verifizierten WDR2-Spot aus Playlist-Einträgen entfernen
+        run: |
+          python - <<'PY'
+          import json, os, re, time, urllib.error, urllib.parse, urllib.request
+          HOST='https://api.radioadmin.laut.fm/stations/1687'
+          SPOT=20662554
+          def api(path,method='GET'):
+              req=urllib.request.Request(HOST+path,method=method,headers={
+                  'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                  'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'
+              })
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(req,timeout=45) as response:
+                          raw=response.read()
+                          return json.loads(raw) if raw else None
+                  except urllib.error.HTTPError as error:
+                      if method!='GET' or error.code not in {429,500,502,503,504} or attempt==4:
+                          raise
+                      time.sleep(2**attempt)
+          def norm(s):
+              return re.sub(r'[^a-z0-9]','',str(s).lower())
+          def is_spot(track):
+              return (track.get('own') is True and norm(track.get('artist'))=='wdr2'
+                      and norm(track.get('title')) in {'weinachtswunderwerbung','weihnachtswunderwerbung'}
+                      and isinstance(track.get('duration'),int) and 0<track['duration']<=120)
+          def get_track(tid):
+              matches=[t for t in api('/tracks/'+str(tid))['tracks'] if t.get('id')==tid]
+              assert len(matches)==1, ('Track metadata ambiguous',tid)
+              return matches[0]
+          def playlist_ids(track):
+              pids=track.get('playlist_ids')
+              assert isinstance(pids,list) and all(type(pid) is int and pid>0 for pid in pids), 'Missing playlist references'
+              return set(pids)
+          original=get_track(SPOT)
+          assert is_spot(original) and original['duration']==56, 'Unexpected identity, no changes'
+          targets={SPOT}
+          # Also catch an exact renamed spelling of the same campaign, not similarly titled songs.
+          for title in ('Weinachtswunder Werbung','Weihnachtswunder Werbung'):
+              for page in range(1,21):
+                  params=urllib.parse.urlencode(dict(title=title,own='true',page=page))
+                  result=api('/tracks?'+params)
+                  targets.update(t['id'] for t in result['tracks']
+                                 if is_spot(t) and type(t.get('id')) is int)
+                  if not (result.get('_paging') or {}).get('next_page'):
+                      break
+              else:
+                  raise RuntimeError('Spot search pagination unexpectedly large')
+          metadata={tid:get_track(tid) for tid in sorted(targets)}
+          assert all(is_spot(t) for t in metadata.values())
+          wanted={}
+          for tid,track in metadata.items():
+              for pid in playlist_ids(track):
+                  wanted.setdefault(pid,set()).add(tid)
+          schedule=api('/schedule')
+          live={entry['playlist_id'] for entry in schedule['entries']}
+          if type(schedule.get('base_playlist_id')) is int:
+              live.add(schedule['base_playlist_id'])
+          print('VERIFIED WDR2 TRACKS', sorted(targets), 'AFFECTED PLAYLISTS', len(wanted),flush=True)
+          def entries(pid):
+              result=api('/playlists/'+str(pid))
+              assert isinstance(result['entries'],list)
+              return [e['track_id'] for e in result['entries']]
+          # Preflight the complete removal set before any write.
+          before={pid:entries(pid) for pid in sorted(wanted)}
+          for pid,seq in before.items():
+              assert set(seq)&targets==wanted[pid], ('Playlist and track metadata disagree',pid)
+              assert [tid for tid in seq if tid not in targets] or pid not in live, ('Would empty a scheduled playlist',pid)
+          removed=0
+          for pid,initial in before.items():
+              current=entries(pid)
+              assert current==initial, ('Concurrent playlist edit, stopped',pid)
+              for tid in sorted(wanted[pid]):
+                  while tid in current:
+                      api('/playlists/'+str(pid)+'/entries/'+str(tid),'DELETE')
+                      updated=entries(pid)
+                      assert (len(updated)<len(current) and updated.count(tid)<current.count(tid)
+                              and [t for t in updated if t!=tid]==[t for t in current if t!=tid]), ('Unexpected change',pid,tid)
+                      removed+=current.count(tid)-updated.count(tid)
+                      current=updated
+              assert current==[tid for tid in initial if tid not in targets], ('Remaining order changed',pid)
+              print('VERIFIED PLAYLIST',pid,'scheduled' if pid in live else 'inactive',flush=True)
+          assert all(not playlist_ids(get_track(tid)) for tid in targets), 'Some playlist references still exist'
+          after=api('/schedule')
+          assert after['entries']==schedule['entries'] and after.get('base_playlist_id')==schedule.get('base_playlist_id'), 'Schedule changed concurrently'
+          print('VERIFIED REMOVAL',removed,'entries from',len(wanted),'playlists;',len(live & wanted.keys()),'scheduled; no remaining references; schedule unchanged',flush=True)
+          PY
