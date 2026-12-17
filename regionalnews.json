@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-17T16:41:32+01:00",
+  "updated_at": "2026-12-17T18:41:39+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Baumaschinen aus Baustellencontainer gestohlen",
+        "summary": "In der Else-Levy-Straße wurden Baumaschinen aus einem Container entwendet. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412431",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-17T12:59:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Bürgermeister bietet zwei Bürgersprechstunden an",
         "summary": "Am 21. Dezember von 10 bis 12 Uhr und am 28. Januar von 16 bis 18 Uhr bietet Bürgermeister Moritz Pelzer Gesprächstermine im Rathaus an. Eine Anmeldung beim Bürgermeisterbüro ist erforderlich; auch Videogespräche sind möglich.",
@@ -29,11 +37,35 @@
     ],
     "Düren": [
       {
+        "title": "Einbruch in Echtz: Autofelgen gestohlen",
+        "summary": "Aus einem Technikraum im Haarweg wurden hochwertige Autofelgen gestohlen. Die Polizei beziffert den Schaden auf einen fünfstelligen Betrag und sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412431",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-17T12:59:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Seniorin bei Handtaschenraub verletzt",
+        "summary": "Eine 80-Jährige wurde am Mittwoch im Bereich Karlstraße und Neue Jülicher Straße zu Boden gestoßen und beraubt. Die Polizei sucht Zeugen.",
+        "url": "https://www.polizeimeldungen24.de/meldung/6412428-geschubst-und-handtasche-geraubt-polizei-sucht-zeugen/",
+        "source": "Polizei Düren / Polizeimeldungen24",
+        "published_at": "2026-12-17T12:58:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "SWD Powervolleys erreichen das Pokalfinale in Köln",
         "summary": "Die Dürener Volleyballer haben das Halbfinale des Deutschen Volleyball-Pokals gegen die Netzhoppers KW mit 3:1 gewonnen und stehen damit im Finale in Köln.",
         "url": "https://www.radiorur.de/artikel/powervolleys-stehen-im-finale-in-koeln-2835000",
         "source": "Radio Rur",
         "published_at": "2026-12-17T06:13:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Weihnachtsfrieden im Finanzamt",
+        "summary": "Bis zum Jahresende werden neue Vollstreckungen und Betriebsprüfungen ausgesetzt. Steuerbescheide und Erstattungen laufen weiter.",
+        "url": "https://www.radiorur.de/artikel/weihnachtsfrieden-im-duerener-finanzamt-2834992",
+        "source": "Radio Rur",
+        "published_at": "2026-12-17T06:11:00+01:00",
         "priority": "normal"
       },
       {
@@ -163,30 +195,6 @@
         "source": "Hauptzollamt Aachen",
         "published_at": "2026-12-14T09:02:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Neues NRW-Förderprogramm für Gewerbeflächen",
-        "summary": "Auch Kommunen im Kreis Düren können Fördermittel für Gewerbegebiete beantragen. Landesweit stehen rund 100 Millionen Euro bereit; die erste Antragsfrist endet am 10. Februar 2027.",
-        "url": "https://www.radiorur.de/artikel/neues-foerderprogramm-wirtschaftsflaechenplus-2831776",
-        "source": "Radio Rur",
-        "published_at": "2026-12-14T06:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Powervolleys gewinnen in Friedrichshafen",
-        "summary": "Die Dürener Volleyballer gewannen das Bundesligaspiel mit 3:0 und stehen auf Tabellenplatz zwei. Am Mittwoch um 18:30 Uhr folgt das Pokalhalbfinale gegen die Netzhoppers in Düren.",
-        "url": "https://www.radiorur.de/artikel/powervolleys-siegen-in-friedrichshafen-2831774",
-        "source": "Radio Rur",
-        "published_at": "2026-12-14T06:19:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Fußgänger bei Unfall in Düren lebensgefährlich verletzt",
-        "summary": "Am Freitagabend wurde ein 39-Jähriger auf einem Zebrastreifen an der Schoellerstraße nahe dem Friedrich-Ebert-Platz von einem Auto erfasst. Der Mann erlitt lebensgefährliche Verletzungen. Die Polizei ermittelt zur Unfallursache.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6408979",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-12T15:43:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -232,6 +240,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Mieten und Heizkosten deutlich gestiegen",
+        "summary": "Laut Pestel-Institut stiegen Mieten und Heizkosten einfacher Wohnungen in der Städteregion binnen zehn Jahren um gut 38 Prozent.",
+        "url": "https://www.antenneac.de/artikel/heizen-und-mieten-in-aachen-um-38-prozent-gestiegen-2835617",
+        "source": "Antenne AC",
+        "published_at": "2026-12-17T12:21:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Aachener Café Zuflucht durch mögliche Einsparungen gefährdet",
         "summary": "Die Beratungsstelle für Geflüchtete befürchtet Einschnitte. Laut Trägerverein Refugio will die CDU keine neue Leistungsvereinbarung abschließen. Die bestehende Vereinbarung läuft Ende 2027 aus. Der Städteregionstag berät am Donnerstag über Einsparungen.",
