@@ -1,290 +1,38 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-18",
   "moderations": [
-    "Guten Vormittag bei POWER RADIO. Alex begrüßt euch am Freitag, dem elften Dezember. Unsere Moderationen sind KI-generiert. Lisa und ich begleiten euch heute bis zwölf Uhr. Schön, dass ihr dabei seid.",
-    "Hier ist Lisa. Noch ein paar Aufgaben, dann kommt das Wochenende näher. Wir geben eurem Freitag den passenden Rhythmus, ganz gleich, wie lang eure Liste heute noch ist.",
-    "Alex am Mikrofon. Ein vertrautes Intro kann reichen, und schon ist die Stimmung eine andere. Vielleicht erkennt ihr den nächsten Song schneller als die Menschen neben euch.",
-    "Lisa mit einem Abendtipp für Düren: Im KOMM beginnt heute um neunzehn Uhr dreißig die Latin Night. Zum Auftakt ist ein halbstündiger Salsa-Tanzkurs angekündigt. Weitere Informationen gibt es direkt beim Kulturzentrum.",
-    "Alex hier. Ein Gruß an alle, die ausliefern, reparieren, verkaufen oder organisieren. Vielleicht läuft bei euch gerade viel gleichzeitig. Wir kümmern uns zwischen euren Aufgaben um die Musik.",
-    "Hier ist Lisa. Die Stadt Jülich berichtet über Lebensmittelkisten für bedürftige Senioren. Mitarbeiter und Auszubildende der Stadtwerke stellen sie gemeinsam zusammen. Eine Gärtnerei unterstützt die Weihnachtsaktion zusätzlich mit Weihnachtssternen.",
-    "Alex bei POWER RADIO. Manchmal hört man einen Song und weiß wieder, wo man ihn zum ersten Mal mochte. Eine schöne Erinnerung braucht eben nicht immer ein Foto.",
-    "Lisa am Mikrofon. Im heutigen Jülicher Adventskalender werden ein Kugelschreiber mit Stadtmotiv und ein Hexenturm-Magnet verlost, dazu ein Einkaufsgutschein. Die Teilnahmeangaben stehen auf der städtischen Adventsseite.",
-    "Alex hier. Musik macht auch einen gewöhnlichen Weg ein bisschen weniger gewöhnlich. Wenn wir heute mit euch mitfahren dürfen, wünschen wir eine angenehme Strecke und ein gutes Ankommen.",
-    "Hier ist Lisa mit einem Tipp für morgen in Aachen. Das Jugendstreichorchester der städtischen Musikschule spielt am Samstag um vierzehn Uhr dreißig im Weihnachtsdorf am Büchel.",
-    "Alex am Mikrofon. Ein guter Refrain lässt sich manchmal nicht überhören. Selbst wenn das Radio nebenbei läuft, hat der Fuß plötzlich seinen eigenen Takt. Das darf heute gern passieren.",
-    "Lisa bei POWER RADIO. In Gürzenich ist morgen Advent unterm Kirchturm geplant. Der Weihnachtsmarkt auf dem Platz hinter der Kirche läuft am Samstag von fünfzehn bis zweiundzwanzig Uhr.",
-    "Alex hier. Ein kurzes Danke nach einem Telefonat oder ein freundlicher Gruß im Vorbeigehen: Vielleicht bleibt von eurem Freitag gerade so eine kleine Begegnung besonders angenehm hängen.",
-    "Hier ist Lisa. Die Jahresgabenausstellung im Jülicher Hexenturm ist morgen und am Sonntag jeweils von zwölf bis achtzehn Uhr angekündigt. Der Kunstverein zeigt dort kleine Arbeiten aus verschiedenen Bereichen.",
-    "Alex bei POWER RADIO. Hoffentlich bekommt eure nächste Pause heute auch wirklich ihren Platz. Ein bisschen essen, etwas trinken und für einen Moment an etwas anderes denken.",
-    "Lisa am Mikrofon. Vielleicht habt ihr am Wochenende Lust, ein altes Lieblingsalbum wieder aufzulegen. Manchmal wartet zwischen den bekannten Singles noch ein Song, den man fast vergessen hatte.",
-    "Alex hier. Ein musikalisches Hallo nach Langerwehe, Düren, Jülich und Aachen. Wo ihr uns auch hört: Danke fürs Mitnehmen. Wir freuen uns auf die nächste gemeinsame Musikrunde.",
-    "Hier ist Lisa. Noch einmal zur Latin Night heute im Dürener KOMM: Los geht es um neunzehn Uhr dreißig, zunächst mit Salsa-Grundschritten. Die Veranstaltung findet in der Pleußmühle statt.",
-    "Alex am Mikrofon. Wenn unterschiedliche Musikgeschmäcker zusammenkommen, hilft manchmal dieser eine Song, auf den sich plötzlich alle einigen. Vielleicht liefern wir heute euren gemeinsamen Favoriten.",
-    "Lisa hier. Morgen Nachmittag sind am Aachener Büchel junge Musikerinnen und Musiker zu hören. Das Jugendstreichorchester der Musikschule beginnt um vierzehn Uhr dreißig. Ein Tipp für euren Samstagsbummel.",
-    "Alex bei POWER RADIO. Noch ist Freitagvormittag. Der eine freut sich schon auf freie Tage, die andere arbeitet am Wochenende weiter. Wir wünschen euch für beide Pläne gute Gesellschaft.",
-    "Hier ist Lisa. Beim Jülicher Adventskalender zählen für das heutige Türchen die Nachrichten vom elften Dezember. Kugelschreiber, Hexenturm-Magnet und Einkaufsgutschein sind angekündigt. Veranstalter ist die Stadt Jülich.",
-    "Alex hier. Man muss nicht jede Minute verplanen, damit ein Wochenende schön wird. Vielleicht entsteht der beste Moment erst dann, wenn noch ein bisschen Platz für eine spontane Idee bleibt.",
-    "Lisa am Mikrofon. Morgen öffnet der Weihnachtsmarkt hinter der Gürzenicher Kirche um fünfzehn Uhr. Advent unterm Kirchturm ist bis zweiundzwanzig Uhr angekündigt. Die Einzelheiten stehen im Veranstaltungskalender der Stadt Düren.",
-    "Alex bei POWER RADIO. Eine andere Stimme, ein anderer Rhythmus und ein neues Jahrzehnt: Solche Wechsel halten einen Musikmix lebendig. Und vertraute Songs dürfen dabei ihren festen Platz behalten.",
-    "Hier ist Lisa. Im Jülicher Hexenturm könnt ihr am Wochenende Kunst entdecken. Die Ausstellung ist Samstag und Sonntag jeweils von zwölf bis achtzehn Uhr angekündigt. Vielleicht lässt sich ein gemeinsamer Besuch verabreden.",
-    "Alex am Mikrofon. Unser Vormittag geht langsam in seine letzte Runde. Noch bleiben uns ein paar musikalische Minuten, bevor um zwölf Uhr das nächste Programm übernimmt.",
-    "Lisa hier. Wenn heute noch etwas von der Wochenliste offen bleibt, darf es trotzdem ein guter Freitag werden. Hoffentlich habt ihr auch einen kleinen Grund, euch auf den Nachmittag zu freuen.",
-    "Alex bei POWER RADIO. Danke für eure gemeinsame Zeit an diesem elften Dezember. Wir geben euch für die letzten Minuten noch Musik mit und wünschen einen angenehmen weiteren Freitag.",
-    "Hier ist Lisa, mit einem Abschiedsgruß auch von Alex. Ab zwölf Uhr geht es mit dem Freitags-Countdown weiter. Habt einen schönen Nachmittag. POWER RADIO: mehr Musik, mehr Power."
+    "Freitag, zehn Uhr. Hier ist der Vormittag bei POWER RADIO bis zwölf. Heute hört ihr mehr Hits aus den Zweitausendern, den Zehnerjahren und von heute. Unsere Moderationen sind KI-generiert.",
+    "Für alle unterwegs zwischen Aachen und Düren: Fahrt vorsichtig. Die Musik für die Strecke kommt von uns.",
+    "Ein paar Sekunden vom Intro und schon weiß man wieder, wie der ganze Refrain geht. Mal sehen, ob euch das beim nächsten Song auch passiert.",
+    "Schöne Grüße nach Langerwehe. Wenn ihr gerade erst eingeschaltet habt: Das ist POWER RADIO am Freitagvormittag.",
+    "Der erste Kaffee ist schon durch? Dann ist jetzt ein guter Moment für ein bisschen Musik.",
+    "Pop, Rock und Dance aus verschiedenen Jahrzehnten. Im Vormittag darf auf eine Gitarrenplatte auch mal direkt ein Clubhit folgen.",
+    "Wer heute noch einkaufen, ausliefern oder eine Schicht beenden muss: Wir bleiben bei euch am Radio.",
+    "Manche Songs begegnen einem Jahre später noch im Radio und klingen sofort vertraut. Genau solche Titel haben wir heute im Mix.",
+    "Ein Gruß nach Jülich und in die Umgebung. Schön, dass ihr uns heute Morgen mitlaufen lasst.",
+    "Wenn ihr gerade Pause habt, lasst die Liste kurz liegen. Der nächste Song passt auch in eine kleine Auszeit.",
+    "Es ist Freitag. Für manche beginnt bald das Wochenende, für andere erst die Arbeit. Für beides gibt's hier Musik.",
+    "Am Radio kann man sich schön darüber streiten, aus welchem Jahr ein Lied stammt. Oft liegt man ein paar Jahre daneben.",
+    "Hier bleibt ihr bei POWER RADIO. Nach dem nächsten Song machen wir im Vormittag weiter.",
+    "Wer mit Kopfhörern am Schreibtisch sitzt, darf ruhig kurz mit dem Fuß mitwippen. Das zählt noch nicht als Tanzpause.",
+    "Ein bekanntes Lied klingt im Auto manchmal ganz anders als zu Hause. Hauptsache, es kommt gerade im richtigen Moment.",
+    "Viele der Songs aus den Zweitausendern kennt man noch aus dem ersten eigenen MP3-Player. Heute brauchen sie bei uns keinen Speicherplatz.",
+    "Falls ihr gleich weiter müsst, nehmt uns gern mit. POWER RADIO läuft auch unterwegs.",
+    "Zwischen den bekannten Hits ist heute auch Platz für jüngere Titel. Wir bleiben bei Pop, Rock und Dance.",
+    "Ein kleiner Gruß an alle, die gerade in der Küche stehen oder am Tresen arbeiten. Schön, dass wir nebenher laufen dürfen.",
+    "Bei manchen Songs kennt man noch den Clip aus dem Musikfernsehen. Beim nächsten reicht hoffentlich schon der Ton.",
+    "Hier ist der Freitagvormittag bei POWER RADIO. Musik für den letzten Arbeitstag der Woche und für alle, deren Woche anders läuft.",
+    "Falls ihr euch gerade durch den Vormittag telefoniert: Jetzt ist zwischen zwei Gesprächen kurz Platz für Musik.",
+    "Die guten Refrains bleiben hängen. Manche schon seit zwanzig Jahren, andere erst seit ein paar Wochen.",
+    "Schön, dass ihr uns eingeschaltet habt. Wir bleiben bis zwölf bei euch, mit bekannten Songs und ein paar jüngeren Hits.",
+    "Grüße an alle, die heute mit dem Bus, mit der Bahn oder zu Fuß unterwegs sind. Einen guten Weg euch.",
+    "Der nächste Song bekommt die Bühne. Danach geht der Vormittag bei POWER RADIO weiter.",
+    "Ob ihr euch schon auf die Mittagspause freut oder noch mitten in der Arbeit steckt: Hier ist noch ein bisschen Musik für euch.",
+    "Der Vormittag geht langsam Richtung Mittag. Ein paar Songs haben wir noch für euch.",
+    "Nach zwölf ist wie gewohnt der Countdown dran. Bis dahin bleibt ihr im Vormittag bei POWER RADIO.",
+    "Das war der Vormittag. Danke fürs Zuhören, kommt gut durch den Freitag. Gleich geht's bei POWER RADIO mit dem Countdown weiter."
   ],
   "candidates": [
-    [
-      "ABBA",
-      "Fernando"
-    ],
-    [
-      "Sailor",
-      "A Glass Of Champagne"
-    ],
-    [
-      "Sailor",
-      "Girls, Girls, Girls"
-    ],
-    [
-      "Harpo",
-      "Moviestar"
-    ],
-    [
-      "ABBA",
-      "Mamma Mia"
-    ],
-    [
-      "Boney M.",
-      "Daddy Cool"
-    ],
-    [
-      "Brotherhood Of Man",
-      "Save Your Kisses For Me"
-    ],
-    [
-      "Silver Convention",
-      "Fly, Robin, Fly"
-    ],
-    [
-      "Tina Charles",
-      "I Love To Love"
-    ],
-    [
-      "ABBA",
-      "Dancing Queen"
-    ],
-    [
-      "Hot Chocolate",
-      "You Sexy Thing"
-    ],
-    [
-      "Penny McLean",
-      "Lady Bump"
-    ],
-    [
-      "Donna Summer",
-      "Love To Love You Baby"
-    ],
-    [
-      "Hello",
-      "New York Groove"
-    ],
-    [
-      "John Miles",
-      "Music"
-    ],
-    [
-      "Elton John & Kiki Dee",
-      "Don't Go Breaking My Heart"
-    ],
-    [
-      "Andrea True Connection",
-      "More More More"
-    ],
-    [
-      "Queen",
-      "Bohemian Rhapsody"
-    ],
-    [
-      "Desireless",
-      "Voyage voyage"
-    ],
-    [
-      "Madonna",
-      "La isla bonita"
-    ],
-    [
-      "Pet Shop Boys",
-      "It's A Sin"
-    ],
-    [
-      "Whitney Houston",
-      "I Wanna Dance With Somebody (Who Loves Me)"
-    ],
-    [
-      "John Farnham",
-      "You're The Voice"
-    ],
-    [
-      "Richard Sanderson",
-      "Reality"
-    ],
-    [
-      "Jan Hammer",
-      "Crockett's Theme"
-    ],
-    [
-      "Billy Idol",
-      "Sweet Sixteen"
-    ],
-    [
-      "Bee Gees",
-      "You Win Again"
-    ],
-    [
-      "Rick Astley",
-      "Never Gonna Give You Up"
-    ],
-    [
-      "Clowns & Helden",
-      "Ich liebe dich"
-    ],
-    [
-      "Starship",
-      "Nothing's Gonna Stop Us Now"
-    ],
-    [
-      "Madonna",
-      "Who's That Girl"
-    ],
-    [
-      "Bangles",
-      "Walk Like An Egyptian"
-    ],
-    [
-      "Living In A Box",
-      "Living In A Box"
-    ],
-    [
-      "U2",
-      "With Or Without You"
-    ],
-    [
-      "Depeche Mode",
-      "Strangelove"
-    ],
-    [
-      "Aretha Franklin & George Michael",
-      "I Knew You Were Waiting (For Me)"
-    ],
-    [
-      "Depeche Mode",
-      "Never Let Me Down Again"
-    ],
-    [
-      "Genesis",
-      "Land Of Confusion"
-    ],
-    [
-      "Johnny Hates Jazz",
-      "Shattered Dreams"
-    ],
-    [
-      "New Order",
-      "True Faith"
-    ],
-    [
-      "Black",
-      "Wonderful Life"
-    ],
-    [
-      "Michael Jackson",
-      "Bad"
-    ],
-    [
-      "Eiffel 65",
-      "Blue (Da Ba Dee)"
-    ],
-    [
-      "Britney Spears",
-      "...Baby One More Time"
-    ],
-    [
-      "Emilia",
-      "Big Big World"
-    ],
-    [
-      "Whitney Houston",
-      "My Love Is Your Love"
-    ],
-    [
-      "Christina Aguilera",
-      "Genie In A Bottle"
-    ],
-    [
-      "Blondie",
-      "Maria"
-    ],
-    [
-      "Die Fantastischen Vier",
-      "MfG (Mit freundlichen Grüßen)"
-    ],
-    [
-      "Backstreet Boys",
-      "I Want It That Way"
-    ],
-    [
-      "Liquido",
-      "Narcotic"
-    ],
-    [
-      "Cher",
-      "Believe"
-    ],
-    [
-      "TLC",
-      "No Scrubs"
-    ],
-    [
-      "Jennifer Lopez",
-      "If You Had My Love"
-    ],
-    [
-      "Shania Twain",
-      "That Don't Impress Me Much"
-    ],
-    [
-      "Texas",
-      "Summer Son"
-    ],
-    [
-      "Cher",
-      "Strong Enough"
-    ],
-    [
-      "Echt",
-      "Du trägst keine Liebe in dir"
-    ],
-    [
-      "Britney Spears",
-      "(You Drive Me) Crazy"
-    ],
-    [
-      "Ricky Martin",
-      "Livin' la vida loca"
-    ],
-    [
-      "Sixpence None The Richer",
-      "Kiss Me"
-    ],
-    [
-      "Lenny Kravitz",
-      "Fly Away"
-    ],
-    [
-      "Backstreet Boys",
-      "Larger Than Life"
-    ],
     [
       "Lady Gaga",
       "Poker Face"
@@ -470,16 +218,72 @@
       "Musik sein"
     ],
     [
+      "Raye",
+      "Where Is My Husband!"
+    ],
+    [
+      "Tame Impala",
+      "Dracula"
+    ],
+    [
+      "Olivia Dean",
+      "Man I Need"
+    ],
+    [
+      "Temper City",
+      "Self Aware"
+    ],
+    [
+      "Disco Lines & Tinashe",
+      "No Broke Boys"
+    ],
+    [
+      "Ravyn Lenae",
+      "Love Me Not"
+    ],
+    [
+      "Sombr",
+      "12 To 12"
+    ],
+    [
+      "Taylor Swift",
+      "Opalite"
+    ],
+    [
+      "Bruno Mars",
+      "I Just Might"
+    ],
+    [
+      "Harry Styles",
+      "American Girls"
+    ],
+    [
+      "Olivia Rodrigo",
+      "Drop Dead"
+    ],
+    [
+      "PinkPantheress",
+      "Stateside"
+    ],
+    [
       "Teddy Swims",
       "Mr. Know It All"
     ],
     [
-      "Tate McRae",
-      "Housewife"
+      "Ariana Grande",
+      "Hate That I Made You Love Me"
     ],
     [
-      "Alex Warren",
-      "Ordinary"
+      "Sombr",
+      "Homewrecker"
+    ],
+    [
+      "Jamie Miller",
+      "Babydoll"
+    ],
+    [
+      "Tate McRae",
+      "Housewife"
     ],
     [
       "Ashe",
@@ -488,16 +292,12 @@
   ],
   "current_chart_candidates": [
     [
-      "Teddy Swims",
-      "Mr. Know It All"
+      "Jamie Miller",
+      "Babydoll"
     ],
     [
       "Tate McRae",
       "Housewife"
-    ],
-    [
-      "Alex Warren",
-      "Ordinary"
     ],
     [
       "Ashe",
@@ -506,16 +306,12 @@
   ],
   "current_nonseasonal_chart_candidates": [
     [
-      "Teddy Swims",
-      "Mr. Know It All"
+      "Jamie Miller",
+      "Babydoll"
     ],
     [
       "Tate McRae",
       "Housewife"
-    ],
-    [
-      "Alex Warren",
-      "Ordinary"
     ],
     [
       "Ashe",
@@ -4614,9 +4410,81 @@
     [
       "Wincent Weiss",
       "Musik sein"
+    ],
+    [
+      "Raye",
+      "Where Is My Husband!"
+    ],
+    [
+      "Tame Impala",
+      "Dracula"
+    ],
+    [
+      "Olivia Dean",
+      "Man I Need"
+    ],
+    [
+      "Temper City",
+      "Self Aware"
+    ],
+    [
+      "Disco Lines & Tinashe",
+      "No Broke Boys"
+    ],
+    [
+      "Ravyn Lenae",
+      "Love Me Not"
+    ],
+    [
+      "Sombr",
+      "12 To 12"
+    ],
+    [
+      "Taylor Swift",
+      "Opalite"
+    ],
+    [
+      "Bruno Mars",
+      "I Just Might"
+    ],
+    [
+      "Harry Styles",
+      "American Girls"
+    ],
+    [
+      "Olivia Rodrigo",
+      "Drop Dead"
+    ],
+    [
+      "PinkPantheress",
+      "Stateside"
+    ],
+    [
+      "Teddy Swims",
+      "Mr. Know It All"
+    ],
+    [
+      "Ariana Grande",
+      "Hate That I Made You Love Me"
+    ],
+    [
+      "Sombr",
+      "Homewrecker"
+    ],
+    [
+      "Jamie Miller",
+      "Babydoll"
+    ],
+    [
+      "Tate McRae",
+      "Housewife"
+    ],
+    [
+      "Ashe",
+      "Stop The Wedding!"
     ]
   ],
-  "previous_playlist_id": 557572,
+  "previous_playlist_id": 558995,
   "advertising_track_id": 20714962,
   "broadcast_policy": {
     "default": "10-14",
@@ -4624,22 +4492,22 @@
     "friday_protected": "12-14"
   },
   "music_policy": {
-    "description": "Retain most of the latest verified comparable-length edition and reshuffle daily. Prefer6new songs in four hours(allowed5–9),4onFriday two hours(allowed3–6). Familiar original Pop/Rock/Dance hits from1970s onward; occasional single current discovery. NoSchlager,Karneval,live recordings orNinaChubaWildberryLillet.",
+    "description": "Mehr bekannte Originaltitel von 2000 bis zum aktuellen Jahr aus der laut.fm-Musikbibliothek. Ältere Klassiker bleiben aus der bisherigen Rotation erhalten. Bestehende Vorgaben zu Genres und Aufnahmen gelten unverändert.",
     "current_discovery_weekdays": [
       1,
       4
     ],
     "maximum_current_discoveries": 1,
     "prefer_german_hit": true,
-    "prefer_seventies_hit": true,
+    "prefer_seventies_hit": false,
     "refresh_targets": {
       "four_hours": {
-        "preferred": 6,
+        "preferred": 9,
         "minimum": 5,
         "maximum": 9
       },
       "two_hours": {
-        "preferred": 4,
+        "preferred": 6,
         "minimum": 3,
         "maximum": 6
       }
@@ -5632,100 +5500,160 @@
       "rank": 81,
       "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
       "checked": "2026-12-11"
+    },
+    {
+      "artist": "Raye",
+      "title": "Where Is My Husband!",
+      "language": "en",
+      "year": 2026,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Tame Impala",
+      "title": "Dracula",
+      "language": "en",
+      "year": 2026,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Olivia Dean",
+      "title": "Man I Need",
+      "language": "en",
+      "year": 2026,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Temper City",
+      "title": "Self Aware",
+      "language": "en",
+      "year": 2026,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Disco Lines & Tinashe",
+      "title": "No Broke Boys",
+      "language": "en",
+      "year": 2026,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Ravyn Lenae",
+      "title": "Love Me Not",
+      "language": "en",
+      "year": 2026,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Sombr",
+      "title": "12 To 12",
+      "language": "en",
+      "year": 2026,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Opalite",
+      "language": "en",
+      "year": 2026,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Bruno Mars",
+      "title": "I Just Might",
+      "language": "en",
+      "year": 2026,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Harry Styles",
+      "title": "American Girls",
+      "language": "en",
+      "year": 2026,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Olivia Rodrigo",
+      "title": "Drop Dead",
+      "language": "en",
+      "year": 2026,
+      "rank": 60,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "PinkPantheress",
+      "title": "Stateside",
+      "language": "en",
+      "year": 2026,
+      "rank": 63,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "language": "en",
+      "year": 2026,
+      "rank": 67,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Ariana Grande",
+      "title": "Hate That I Made You Love Me",
+      "language": "en",
+      "year": 2026,
+      "rank": 71,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Sombr",
+      "title": "Homewrecker",
+      "language": "en",
+      "year": 2026,
+      "rank": 73,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
     }
   ],
   "sources": [
     {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/latin-night",
-      "checked": "2026-12-11",
-      "moderations": [
-        4,
-        18
-      ],
-      "facts": "Today11December2026,19:30,LatinNight,KOMM–KulturzentrumPleußmühle,August-Klotz-Straße21,Düren.30-minute introductorySalsa workshop; no tickets/availability guarantee."
-    },
-    {
-      "url": "https://www.juelich.de/aktuelles?news=Stadtwerke_J_ue_lich_packen_erneut_Lebensmittelkisten_f_ue_r_Senioren",
-      "published": "2026-12-10",
-      "checked": "2026-12-11",
-      "moderations": [
-        6
-      ],
-      "facts": "City reports employees and trainees of Stadtwerke packing food boxes for seniors in need. Blumen-GärtnereiSchayen contributes40Christmasstars. Do not invent distribution details or eligibility advice."
-    },
-    {
-      "url": "https://www.juelich.de/advent",
-      "checked": "2026-12-11",
-      "moderations": [
-        8,
-        14,
-        22,
-        26
-      ],
-      "facts": "11th prize: skyline ballpointpen andHexenturm magnet plus10€shoppingvoucher; entries11December only, city organiser. Hexenturm art exhibition12/13December12–18."
-    },
-    {
-      "url": "https://www.aachen.de/in-aachen-leben/kultur/musik-und-tanz/musikschule/newsverzeichnis-musikschule/adventsklaenge-der-musikschule-am-buechel/",
-      "published": "2026-12-09",
-      "checked": "2026-12-11",
-      "moderations": [
-        10,
-        20
-      ],
-      "facts": "TomorrowSaturday12December2026,14:30,Jugendstreichorchester of city music school atWeihnachtsdorfamBüchel. Do not confuse later20December concerts with tomorrow."
-    },
-    {
-      "url": "https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/advent-unterm-kirchturm",
-      "checked": "2026-12-11",
-      "moderations": [
-        12,
-        24
-      ],
-      "facts": "TomorrowSaturday12December2026,15:00–22:00,Christmasmarket behind church inGürzenich,St.JohannesEvangelist. No invented programme/weather claims."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
-      "checked": "2026-12-11",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
-      "checked": "2026-12-11",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
-      "checked": "2026-12-11",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
-      "checked": "2026-12-11",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
-    },
-    {
-      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
-      "checked": "2026-12-11",
-      "purpose": "Primary official annual-chart evidence for familiar original replacement songs, individual year/rank in known_hit_catalogue. Curated excludes cover versions,Schlager,Karneval,live recordings andWildberryLillet."
+      "url": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
     },
     {
       "url": "https://www.offiziellecharts.de/charts/single",
-      "checked": "2026-12-11",
-      "chart_week": "2026-12-04/2026-12-10",
-      "purpose": "Latest chart still displayed on original at early11December check; new11–17December chart not yet shown. Suitable nonseasonal candidates rechecked; maximumone occasional current discovery allowedFriday. Do not announce a new chart week's positions."
-    },
-    {
-      "url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019",
-      "checked": "2026-12-11",
-      "purpose": "Latest verified equal-length Friday edition557572 dated4December,30musictracks,30privateConrad/Katjavoices,7198seconds. Original metadata re-extracted from completed successful run. Prefer this2h baseline instead of yesterday's4h edition; protect12–14Countdown."
+      "checked": "2026-12-17",
+      "chart_period": "2026-12-11 bis 2026-12-17"
     }
   ],
   "previous_verified_reference": {
-    "date": "2026-12-04",
-    "playlist_id": 557572,
-    "duration_seconds": 7198,
+    "date": "2026-12-11",
+    "playlist_id": 558995,
+    "duration_seconds": 7199,
     "song_count": 30,
-    "verification_run_id": 47278587019,
-    "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/47278587019"
+    "verification_run_id": 48696612230,
+    "verification_run_url": "https://github.com/dennisaussem18-droid/POWERRADIO-Website/actions/runs/48696612230"
   }
 }
