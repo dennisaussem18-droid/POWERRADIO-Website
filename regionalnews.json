@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T09:41:31+01:00",
+  "updated_at": "2026-12-18T11:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -390,14 +390,6 @@
         "url": "https://www.antenneac.de/artikel/dfb-frauen-spielen-im-maerz-2027-auf-dem-tivoli-2831781",
         "source": "Antenne AC",
         "published_at": "2026-12-14T06:34:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zigarettenautomat in Eschweiler-Dürwiß zerstört",
-        "summary": "In der Nacht zum Freitag wurde ein Zigarettenautomat an der Friedrich-Ebert-Straße durch eine Explosion zerstört. Die Kriminalpolizei ermittelt und sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6408316",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-11T10:06:00+01:00",
         "priority": "normal"
       }
     ]
