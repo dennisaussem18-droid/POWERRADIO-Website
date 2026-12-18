@@ -113,8 +113,8 @@ jobs:
           ]
           songs=[]
           for artist,title,length,album in spec:
-              params=urllib.parse.urlencode({'artist':artist,'title':title,'track_type':'song'})
-              rr=api('/tracks?'+params,'Katalogsuche',search=True)
+              params=urllib.parse.urlencode({'artist':artist,'title':title,'type':'song'})
+              rr=api('/tracks?'+params,'Katalogsuche')
               found=[x for x in records(rr) if type(x.get('id')) is int and norm(x.get('artist'))==norm(artist) and norm(x.get('title'))==norm(title) and x.get('type') in (None,'song') and x.get('private') is not True and abs(seconds(x)-length)<=15]
               ensure(found,'Keine passende Katalogversion: '+artist+' / '+title)
               found.sort(key=lambda t:(abs(seconds(t)-length),not bool(norm(album) and norm(album) in norm(t.get('album'))),t['id']))
@@ -128,6 +128,7 @@ jobs:
               d=when(t.get('created_at'))
               if type(t.get('id')) is int and d is not None and d.date()==DAY and d.hour==19 and 13<=d.minute<=16 and not t.get('artist') and not t.get('title'):
                   candidate.append(info(t['id']))
+          print('QUIZ UPLOAD ABGLEICH',len(candidate), sorted(seconds(x) for x in candidate),flush=True)
           ensure(len(candidate)==7 and all(x.get('private') is True for x in candidate),'Quiz-Dateien nicht eindeutig und privat zugeordnet')
           mod=[]; durations=[18,16,11,17,8,21,15]
           for seconds0 in durations:
