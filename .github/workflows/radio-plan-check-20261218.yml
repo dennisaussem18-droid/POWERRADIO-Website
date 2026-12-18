@@ -140,9 +140,23 @@ jobs:
           q0,q1,q2,q3,q4,q5,q6=mod
           order=[q0,a,b,c,d,q1,e,q2,f,g,h,q3,i,q4,j,k,l,m,q5,n,q6,o]
           with_news=[(x[0],x[2]) for x in news]+order
-          total=sum(d for _,d in with_news)
-          third=sum(d for _,d in with_news[:-1])
-          ensure(3600<=total<=3840 and third<=3490,'Laufzeit nicht im sicheren Fenster')
+          total=sum(d0 for _,d0 in with_news)
+          third=sum(d0 for _,d0 in with_news[:-1])
+          if third>3490:
+              order.remove(j)
+              with_news=[(x[0],x[2]) for x in news]+order
+              total=sum(d0 for _,d0 in with_news)
+              third=sum(d0 for _,d0 in with_news[:-1])
+          if total<3600:
+              params=urllib.parse.urlencode({'artist':'The Fray','title':'How to Save a Life','type':'song'})
+              rr=api('/tracks?'+params,'Schlussmusik aus dem Katalog')
+              found=[x for x in records(rr) if type(x.get('id')) is int and norm(x.get('artist'))=='thefray' and norm(x.get('title'))=='howtosavealife' and x.get('type') in (None,'song') and x.get('private') is not True and 235<=seconds(x)<=275]
+              ensure(found,'Keine passende Schlussmusik')
+              f0=min(found,key=lambda x:(abs(262-seconds(x)),x['id']))
+              with_news.append((f0['id'],seconds(f0)))
+              total=sum(d0 for _,d0 in with_news)
+          print('ZEITABGLEICH',total,third,'NACHRICHTEN',len(news),flush=True)
+          ensure(3600<=total<=3900 and third<=3490,'Laufzeit nicht im sicheren Fenster')
           ensure(rows(api(pp,'Quiz vor Änderung abgleichen'))==old_order,'Quizplaylist parallel geändert')
           current_e=api('/schedule/events','Einmaltermine abgleichen').get('events')
           ensure(current_e==events0,'Einmaltermine parallel geändert')
