@@ -1,0 +1,47 @@
+name: POWER RADIO – Einmaltermin prüfen
+on:
+  push:
+    branches: [radio/plan-check-20261218]
+    paths: [.github/workflows/radio-plan-check-20261218.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Nur lesend prüfen
+        shell: bash
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.error, datetime
+          if datetime.datetime.now(datetime.timezone.utc).date() != datetime.date(2026,12,18):
+              raise SystemExit('Zeitfenster geschlossen')
+          token=os.environ.get('LAUTFM_TOKEN','')
+          if not token:
+              raise SystemExit('Senderverbindung nicht eingerichtet')
+          host='https://api.radioadmin.laut.fm/stations/1687'
+          def get(path,label):
+              req=urllib.request.Request(host+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=18) as res:
+                      return json.load(res)
+              except urllib.error.HTTPError as ex:
+                  print(label,'HTTP',ex.code)
+              except Exception:
+                  print(label,'nicht erreicht')
+          def records(x):
+              if isinstance(x,list): return x
+              if not isinstance(x,dict): return []
+              for key in ('items','data','tracks','events','entries','results'):
+                  if isinstance(x.get(key),list): return x[key]
+              return []
+          incomplete=get('/tracks;incomplete','private_aufnahme')
+          dates=get('/schedule/events','einmal_termine')
+          quiz=get('/playlists/560904','quiz_entwurf')
+          print('INCOMPLETE_READ',incomplete is not None, len(records(incomplete)), 'keys',sorted(incomplete) if isinstance(incomplete,dict) else [])
+          print('EVENTS_READ',dates is not None, len(records(dates)), 'keys',sorted(dates) if isinstance(dates,dict) else [])
+          print('QUIZ_READ',quiz is not None,'keys',sorted(quiz) if isinstance(quiz,dict) else [])
+          raise SystemExit(0 if incomplete is not None and dates is not None and quiz is not None else 1)
+          PY
