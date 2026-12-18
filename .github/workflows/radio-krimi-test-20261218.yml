@@ -27,8 +27,8 @@ jobs:
           ensure(dt.datetime.now(UTC).date()==DAY and dt.datetime.now(UTC)<TARGET-dt.timedelta(minutes=3),'Sendefenster geschlossen')
           token=os.environ.get('LAUTFM_TOKEN')
           ensure(token,'Kein autorisierter Zugriff')
-          base='/stations/1687'; pid=0; pp=f'/playlists/{pid}'
-          PREVIEW=True
+          base='/stations/1687'; pid=560935; pp=f'/playlists/{pid}'
+          PREVIEW=False
           TRACKS=[]
           FALLEN_TITEL=['Krimi-Nacht 18.12.2026 – Katrin Konert','Krimi-Nacht 18.12.2026 – Frederike von Möhlmann']
           PLAYLIST_TITEL='POWER RADIO Krimi-Test 19.12.2026'
@@ -119,6 +119,23 @@ jobs:
           if PREVIEW:
               print('NUR GELESEN; KEINE SENDUNG GEÄNDERT',flush=True)
               raise SystemExit(0)
+          new_uploads=api('/tracks;incomplete','Zwei soeben privat hochgeladene Krimi-Dateien lesen').get('tracks')
+          ensure(isinstance(new_uploads,list),'Fehlende Daten nicht lesbar')
+          low=dt.datetime(2026,12,18,21,31,tzinfo=UTC)
+          high=dt.datetime(2026,12,18,21,36,tzinfo=UTC)
+          candidates=[]
+          for t in new_uploads:
+              created=when(t.get('created_at'))
+              if type(t.get('id')) is int and created and low<=created<high:
+                  candidate=info(t['id'])
+                  if candidate.get('private') is True and not candidate.get('artist') and not candidate.get('title') and seconds(candidate) in (395,469):
+                      candidates.append(candidate)
+          ensure(len(candidates)==2,'Zwei Privat-Uploads nicht eindeutig verifiziert')
+          for duration in (395,469):
+              matches=[c for c in candidates if seconds(c)==duration]
+              ensure(len(matches)==1,'Aufnahme über Laufzeit nicht eindeutig')
+              TRACKS.append((matches[0]['id'],duration))
+          print('BEIDE PRIVATE KRIMI-AUFNAHMEN ZEIT UND LAUFZEIT VERIFIZIERT',flush=True)
           ensure(pid and len(TRACKS)==2 and len({x[0] for x in TRACKS})==2,'Einmalige Aufnahme-IDs fehlen')
           p=api(pp,'Krimi-Entwurf lesen')
           ensure(p.get('id')==pid and p.get('title')==PLAYLIST_TITEL and p.get('shuffled') in (False,0),'Unerwarteter Entwurf')
