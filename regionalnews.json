@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-18T07:41:36+01:00",
+  "updated_at": "2026-12-18T09:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
+        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
+        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:14:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Baumaschinen aus Baustellencontainer gestohlen",
         "summary": "In der Else-Levy-Straße wurden Baumaschinen aus einem Container entwendet. Die Polizei bittet um Hinweise.",
@@ -52,6 +60,30 @@
       }
     ],
     "Düren": [
+      {
+        "title": "37,5 Millionen Euro für Dürener Grundschulen",
+        "summary": "Zwölf Grundschulen erhalten Fördermittel für den Ausbau des offenen Ganztags, darunter Mensen, Küchen und Betreuungsräume.",
+        "url": "https://www.radiorur.de/artikel/375-millionen-euro-fuer-duerens-grundschulen-2836197",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:17:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
+        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
+        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:14:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Bund fördert Sanierung des Weihers am Schloss Burgau",
+        "summary": "Rund 1,2 Millionen Euro Bundesmittel sollen die Entschlammung, naturnahe Ufergestaltung und bessere Belüftung des Gewässers ermöglichen.",
+        "url": "https://www.radiorur.de/artikel/foerderung-fuer-sanierung-des-weihers-am-schloss-burgau-2836189",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:09:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Millionenförderung für regionale Radwegeplanung",
         "summary": "Das Land NRW fördert die Planung eines Radwegenetzes im Rheinischen Revier mit knapp 3,9 Millionen Euro. Vorgesehen sind unter anderem Radschnellverbindungen zwischen Frechen, Düren und Aachen.",
@@ -187,30 +219,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-14T11:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Wege und Wanderparkplatz an Gut Weyern wieder geöffnet",
-        "summary": "Nach Abschluss der Entschlammung der Teiche sind der Wanderparkplatz und die Fuß- und Radwege am Fuchsberg wieder zugänglich. Weitere Arbeiten an den Ufern sind für 2027 vorgesehen.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/wanderparkplatz-und-wege-nach-der-entschlammung-der-teichanlagen-an-gut-weyern-wieder-frei",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-14T11:15:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Unfallflucht: Ermittlungen gegen Fahrerin ohne Fahrerlaubnis",
-        "summary": "Nach einem Zusammenstoß an der Aachener Straße ermittelt die Polizei gegen eine 23-Jährige aus Langerwehe wegen des Verdachts der Unfallflucht und des Fahrens ohne Fahrerlaubnis.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6409700",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-14T11:14:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alkoholisierter Autofahrer verursacht Sachschaden in Lendersdorf",
-        "summary": "Ein 23-jähriger Autofahrer beschädigte in einem Kreisverkehr sein Fahrzeug. Laut Polizei ergab ein Atemalkoholtest 1,62 Promille. Der Führerschein wurde beschlagnahmt; niemand wurde verletzt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6409699",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-14T11:13:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -249,11 +257,27 @@
     ],
     "Aachen": [
       {
+        "title": "Polizei entdeckt Cannabisplantage und Waffen in Rothe Erde",
+        "summary": "Nach einem Streit mit Schüssen aus einer Schreckschusswaffe durchsuchte die Polizei eine Wohnung und nahm einen 21-Jährigen vorläufig fest. Niemand wurde verletzt; die Ermittlungen dauern an.",
+        "url": "https://www.antenneac.de/artikel/einsatz-in-aachen-polizei-entdeckt-cannabisplantage-und-2836346",
+        "source": "Polizei Aachen / Antenne AC",
+        "published_at": "2026-12-18T07:58:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Prozess nach Brand im Alexianer Krankenhaus beginnt",
         "summary": "Ein 22-Jähriger muss sich ab Freitag wegen des Verdachts schwerer Brandstiftung vor Gericht verantworten. Laut Anklage entstand bei dem Brand im April ein Schaden von rund 4,5 Millionen Euro.",
         "url": "https://www.antenneac.de/artikel/prozess-nach-brand-im-aachener-alexianer-krankenhaus-2836258",
         "source": "Antenne AC",
         "published_at": "2026-12-18T06:59:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
+        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
+        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:14:00+01:00",
         "priority": "normal"
       },
       {
