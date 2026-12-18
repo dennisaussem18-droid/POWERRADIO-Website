@@ -1,47 +1,172 @@
-name: POWER RADIO – Einmaltermin prüfen
+name: POWER RADIO – Quiz einmalig vorbereiten
 on:
   push:
     branches: [radio/plan-check-20261218]
     paths: [.github/workflows/radio-plan-check-20261218.yml]
 permissions: {}
+concurrency:
+  group: radio-quiz-20261218
+  cancel-in-progress: false
 jobs:
-  check:
+  verify-and-book:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 10
     steps:
-      - name: Nur lesend prüfen
-        shell: bash
+      - name: Quizplaylist und einmaligen Termin verifizieren
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request, urllib.error, datetime
-          if datetime.datetime.now(datetime.timezone.utc).date() != datetime.date(2026,12,18):
-              raise SystemExit('Zeitfenster geschlossen')
-          token=os.environ.get('LAUTFM_TOKEN','')
-          if not token:
-              raise SystemExit('Senderverbindung nicht eingerichtet')
-          host='https://api.radioadmin.laut.fm/stations/1687'
-          def get(path,label):
-              req=urllib.request.Request(host+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+          import datetime as dt, json, os, re, unicodedata, urllib.request, urllib.parse, urllib.error
+          UTC=dt.timezone.utc
+          DAY=dt.date(2026,12,18)
+          TARGET=dt.datetime(2026,12,18,22,0,tzinfo=UTC)
+          def ensure(ok, why):
+              if not ok: raise SystemExit(why)
+          ensure(dt.datetime.now(UTC).date()==DAY and dt.datetime.now(UTC)<TARGET-dt.timedelta(minutes=3),'Sendefenster geschlossen')
+          token=os.environ.get('LAUTFM_TOKEN')
+          ensure(token,'Kein autorisierter Zugriff')
+          base='/stations/1687'; pid=560904; pp=f'/playlists/{pid}'
+          def api(path, label, method='GET', obj=None, search=False):
+              host='https://search.api.radioadmin.laut.fm' if search else 'https://api.radioadmin.laut.fm'
+              req=urllib.request.Request(host+base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
               try:
-                  with urllib.request.urlopen(req,timeout=18) as res:
-                      return json.load(res)
+                  with urllib.request.urlopen(req,timeout=22) as res:
+                      b=res.read()
+                      return json.loads(b) if b else {}
               except urllib.error.HTTPError as ex:
-                  print(label,'HTTP',ex.code)
+                  raise SystemExit(label+' HTTP '+str(ex.code)) from None
               except Exception:
-                  print(label,'nicht erreicht')
-          def records(x):
-              if isinstance(x,list): return x
-              if not isinstance(x,dict): return []
-              for key in ('items','data','tracks','events','entries','results'):
-                  if isinstance(x.get(key),list): return x[key]
-              return []
-          incomplete=get('/tracks;incomplete','private_aufnahme')
-          dates=get('/schedule/events','einmal_termine')
-          quiz=get('/playlists/560904','quiz_entwurf')
-          print('INCOMPLETE_READ',incomplete is not None, len(records(incomplete)), 'keys',sorted(incomplete) if isinstance(incomplete,dict) else [])
-          print('EVENTS_READ',dates is not None, len(records(dates)), 'keys',sorted(dates) if isinstance(dates,dict) else [])
-          print('QUIZ_READ',quiz is not None,'keys',sorted(quiz) if isinstance(quiz,dict) else [])
-          raise SystemExit(0 if incomplete is not None and dates is not None and quiz is not None else 1)
+                  raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o: yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+          def when(x):
+              try:
+                  k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+                  return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+              except (ValueError,TypeError,AttributeError): return None
+          def complete(o,dur,event):
+              return when(o.get('start_at'))==event and int(o.get('duration') or 0)==dur
+          def rows(o):
+              candidates=[o.get(x) for x in ('entries','tracks') if isinstance(o.get(x),list)]
+              ensure(candidates,'Playlist-Reihenfolge nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in candidates[0]]
+          def info(station_track_id):
+              os=api('/tracks/'+str(station_track_id),'Track lesen')
+              cand=[x for x in records(os) if x.get('id')==station_track_id and 'duration' in x]
+              ensure(cand,'Track nicht verifizierbar')
+              return cand[0]
+          def norm(s):
+              return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def seconds(x):
+              try: return int(float(x.get('duration') or 0))
+              except (TypeError,ValueError): return 0
+          show0=api(pp,'Quiz lesen')
+          ensure(show0.get('id')==pid and show0.get('title')=='Der falsche Fakt – Hits der 2000er – 18.12.2026' and show0.get('shuffled') in (False,0),'Unerwartete Quizplaylist')
+          old_order=rows(show0)
+          events0=api('/schedule/events','Einmaltermine lesen').get('events')
+          ensure(isinstance(events0,list),'Einmaltermine nicht lesbar')
+          existing=[x for x in events0 if complete(x,1,TARGET) and x.get('playlist_id')==pid]
+          if len(existing)==1:
+              print('BEREITS EINMALIG GEPLANT; NICHT VERDOPPELT')
+              raise SystemExit(0)
+          ensure(not existing,'Mehr als ein Quiztermin')
+          for ev in events0:
+              start=when(ev.get('start_at'))
+              end=start+dt.timedelta(hours=int(ev.get('duration') or 0)) if start is not None else None
+              ensure(start is not None and not (start<TARGET+dt.timedelta(hours=1) and TARGET<end),'Anderer Einmaltermin hat Vorrang')
+          weekly=api('/schedule','Wochenplan nur lesen')
+          fri23=4*24+23
+          scheduled=[e['playlist_id'] for e in weekly.get('entries',[]) if e['slot']<=fri23<e['slot']+e['duration']]
+          ensure(len(scheduled)<=1,'Wochenplan nicht eindeutig')
+          source_pid=scheduled[0] if scheduled else weekly.get('base_playlist_id')
+          ensure(source_pid and source_pid!=pid,'Regulären Sendeplatz nicht verifizierbar')
+          orig=api(f'/playlists/{source_pid}','Reguläre Liste nur lesen')
+          news=[]
+          for tid in rows(orig):
+              t=info(tid)
+              if t.get('type') in ('news','ad-trigger','ad_trigger'):
+                  news.append((tid,t.get('type'),seconds(t)))
+          news=[x for x in news if x[1]=='news']
+          ensure(len(news)<=2,'Mehrere Nachrichtenblöcke; nicht unbesehen übernehmen')
+          spec=[
+          ('OutKast','Hey Ya!',235,'Speakerboxxx'),
+          ('Gwen Stefani','Hollaback Girl',199,'Bravo Hits 50'),
+          ('Sophie Ellis-Bextor','Murder On the Dancefloor',229,'Read My Lips'),
+          ('Kylie Minogue',"Can't Get You Out of My Head",231,'Fever'),
+          ('Daft Punk','One More Time',320,'Discovery'),
+          ('Gorillaz','Feel Good Inc.',221,'Demon Days'),
+          ('Nelly Furtado','Maneater',265,'Loose'),
+          ('The Killers','Mr. Brightside',222,'Hot Fuss'),
+          ('Franz Ferdinand','Take Me Out',236,'Franz Ferdinand'),
+          ('Wheatus','Teenage Dirtbag',241,'Wheatus'),
+          ('Amy Winehouse','Rehab',213,'Back to Black'),
+          ('MIKA','Grace Kelly',187,'Life in Cartoon Motion'),
+          ('Coldplay','Viva La Vida',241,'Viva La Vida'),
+          ('Keane','Somewhere Only We Know',237,'Hopes and Fears'),
+          ('Dido','White Flag',242,'Life for Rent'),
+          ]
+          songs=[]
+          for artist,title,length,album in spec:
+              params=urllib.parse.urlencode({'artist':artist,'title':title,'track_type':'song'})
+              rr=api('/tracks?'+params,'Katalogsuche',search=True)
+              found=[x for x in records(rr) if type(x.get('id')) is int and norm(x.get('artist'))==norm(artist) and norm(x.get('title'))==norm(title) and x.get('type') in (None,'song') and x.get('private') is not True and abs(seconds(x)-length)<=15]
+              ensure(found,'Keine passende Katalogversion: '+artist+' / '+title)
+              found.sort(key=lambda t:(abs(seconds(t)-length),not bool(norm(album) and norm(album) in norm(t.get('album'))),t['id']))
+              songs.append((found[0]['id'],seconds(found[0])))
+          ensure(len({t[0] for t in songs})==15,'Doppelte Musik-ID')
+          existing_ok={songs[0][0],songs[1][0]}
+          ensure(not old_order or (len(old_order)<=2 and len(set(old_order))==len(old_order) and set(old_order)<=existing_ok),'Der vorhandene Entwurf wurde verändert; nicht überschreiben')
+          incomplete=api('/tracks;incomplete','Private Quiz-Aufnahmen lesen')
+          candidate=[]
+          for t in incomplete.get('tracks',[]):
+              d=when(t.get('created_at'))
+              if type(t.get('id')) is int and d is not None and d.date()==DAY and d.hour==19 and 13<=d.minute<=16 and not t.get('artist') and not t.get('title'):
+                  candidate.append(info(t['id']))
+          ensure(len(candidate)==7 and all(x.get('private') is True for x in candidate),'Quiz-Dateien nicht eindeutig und privat zugeordnet')
+          mod=[]; durations=[18,16,11,17,8,21,15]
+          for seconds0 in durations:
+              matches=[x for x in candidate if seconds(x)==seconds0]
+              ensure(len(matches)==1,'Quiz-Datei per Länge nicht eindeutig')
+              mod.append((matches[0]['id'],seconds0))
+          ensure(len({x[0] for x in mod})==7,'Doppelte Quiz-ID')
+          a,b,c,d,e,f,g,h,i,j,k,l,m,n,o=songs
+          q0,q1,q2,q3,q4,q5,q6=mod
+          order=[q0,a,b,c,d,q1,e,q2,f,g,h,q3,i,q4,j,k,l,m,q5,n,q6,o]
+          with_news=[(x[0],x[2]) for x in news]+order
+          total=sum(d for _,d in with_news)
+          third=sum(d for _,d in with_news[:-1])
+          ensure(3600<=total<=3840 and third<=3490,'Laufzeit nicht im sicheren Fenster')
+          ensure(rows(api(pp,'Quiz vor Änderung abgleichen'))==old_order,'Quizplaylist parallel geändert')
+          current_e=api('/schedule/events','Einmaltermine abgleichen').get('events')
+          ensure(current_e==events0,'Einmaltermine parallel geändert')
+          for idx,(mid,dur) in enumerate(mod):
+              t=info(mid)
+              ensure(not t.get('artist') and not t.get('title') and t.get('private') is True and seconds(t)==dur,'Quiz-Datei parallel geändert')
+              metadata={'id':mid,'artist':'POWER RADIO','title':f'Der falsche Fakt 18.12.2026 – {idx+1:02d}','type':'moderation','private':True}
+              api('/tracks/'+str(mid),'Private Moderation speichern','PATCH',metadata)
+              got=info(mid)
+              ensure(all(got.get(k)==metadata[k] for k in ('artist','title','type','private')),'Moderation nicht vollständig privat bestätigt')
+          print('7 PRIVATE MODERATIONEN VERIFIZIERT',flush=True)
+          ensure(rows(api(pp,'Quiz vor Reihenfolge abgleichen'))==old_order,'Quizplaylist parallel geändert')
+          ordered=[i for i,_ in with_news]
+          api(pp,'Quiz-Reihenfolge speichern','PATCH',{'entries':ordered})
+          ensure(rows(api(pp,'Quiz-Reihenfolge kontrollieren'))==ordered,'Playlist-Reihenfolge nicht bestätigt')
+          print('QUIZPLAYLIST VERIFIZIERT; LAUFZEIT SEKUNDEN',total,flush=True)
+          ensure(dt.datetime.now(UTC)<TARGET-dt.timedelta(minutes=3),'Start zu nah; Liste bleibt ohne Sendetermin')
+          ensure(api('/schedule/events','Einmaltermine vor Eintragen').get('events')==events0,'Neue Termine vorhanden; kein Eintragen')
+          weekly_now=api('/schedule','Wochenplan vor Eintragen')
+          ensure(weekly_now.get('entries')==weekly.get('entries') and weekly_now.get('base_playlist_id')==weekly.get('base_playlist_id'),'Reguläres Programm parallel geändert')
+          api('/schedule/events','Einmaligen Quiztermin eintragen','POST',{'id':0,'playlist_id':pid,'start_at':'2026-12-18 22:00','duration':1})
+          confirmed=api('/schedule/events','Einmaligen Quiztermin bestätigen').get('events',[])
+          results=[x for x in confirmed if complete(x,1,TARGET) and x.get('playlist_id')==pid and x.get('id')]
+          ensure(len(results)==1,'Quiztermin nicht eindeutig bestätigt. Nicht erneut absenden.')
+          after=api('/schedule','Wochenplan nach Einmaltermin lesen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan-Verifikation fehlgeschlagen')
+          print('BESTAETIGT: EINMALIG 18.12.2026 23:00-00:00 EUROPE/BERLIN; WOCHENPLAN UNVERAENDERT',flush=True)
           PY
