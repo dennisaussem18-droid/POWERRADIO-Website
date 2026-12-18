@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T12:41:31+01:00",
+  "updated_at": "2026-12-18T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -8,6 +8,14 @@
         "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:14:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Eicheln aus Langerwehe helfen bei Wiederbewaldung",
+        "summary": "Nach dem Waldbrand im Hürtgenwald im August sollen Eicheln auf der verbrannten Fläche verteilt werden. Der Kreis Düren hatte sie Anfang November gemeinsam mit Bürgern rund um die Laufenburg in Langerwehe gesammelt.",
+        "url": "https://www.radiorur.de/artikel/wiederbewaldung-im-huertgenwald-nach-waldbrand-2836191",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T06:13:00+01:00",
         "priority": "normal"
       },
       {
