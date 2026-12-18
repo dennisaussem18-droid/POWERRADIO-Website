@@ -1,0 +1,165 @@
+name: POWER RADIO – Krimi-Test vorbereiten
+on:
+  push:
+    branches: [radio/plan-check-20261218]
+    paths: [.github/workflows/radio-krimi-test-20261218.yml]
+permissions: {}
+concurrency:
+  group: radio-krimi-20261218
+  cancel-in-progress: false
+jobs:
+  verify-and-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Krimi-Test für das Einmalfenster verifizieren
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, re, unicodedata, urllib.request, urllib.parse, urllib.error
+          UTC=dt.timezone.utc
+          DAY=dt.date(2026,12,18)
+          TARGET=dt.datetime(2026,12,18,23,0,tzinfo=UTC)
+          def ensure(ok, why):
+              if not ok: raise SystemExit(why)
+          ensure(dt.datetime.now(UTC).date()==DAY and dt.datetime.now(UTC)<TARGET-dt.timedelta(minutes=3),'Sendefenster geschlossen')
+          token=os.environ.get('LAUTFM_TOKEN')
+          ensure(token,'Kein autorisierter Zugriff')
+          base='/stations/1687'; pid=0; pp=f'/playlists/{pid}'
+          PREVIEW=True
+          TRACKS=[]
+          FALLEN_TITEL=['Krimi-Nacht 18.12.2026 – Katrin Konert','Krimi-Nacht 18.12.2026 – Frederike von Möhlmann']
+          PLAYLIST_TITEL='POWER RADIO Krimi-Test 19.12.2026'
+          def api(path, label, method='GET', obj=None, search=False):
+              host='https://search.api.radioadmin.laut.fm' if search else 'https://api.radioadmin.laut.fm'
+              req=urllib.request.Request(host+base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as res:
+                      b=res.read()
+                      return json.loads(b) if b else {}
+              except urllib.error.HTTPError as ex:
+                  raise SystemExit(label+' HTTP '+str(ex.code)) from None
+              except Exception:
+                  raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o: yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+          def when(x):
+              try:
+                  k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+                  return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+              except (ValueError,TypeError,AttributeError): return None
+          def complete(o,dur,event):
+              return when(o.get('start_at'))==event and int(o.get('duration') or 0)==dur
+          def rows(o):
+              candidates=[o.get(x) for x in ('entries','tracks') if isinstance(o.get(x),list)]
+              ensure(candidates,'Playlist-Reihenfolge nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in candidates[0]]
+          def info(station_track_id):
+              os=api('/tracks/'+str(station_track_id),'Track lesen')
+              cand=[x for x in records(os) if x.get('id')==station_track_id and 'duration' in x]
+              ensure(cand,'Track nicht verifizierbar')
+              return cand[0]
+          def norm(s):
+              return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def seconds(x):
+              try: return int(float(x.get('duration') or 0))
+              except (TypeError,ValueError): return 0
+          events0=api('/schedule/events','Einmaltermine lesen').get('events')
+          ensure(isinstance(events0,list),'Einmaltermine nicht lesbar')
+          existing=[x for x in events0 if complete(x,1,TARGET) and x.get('playlist_id')==pid]
+          if len(existing)==1 and pid:
+              print('KRIMI BEREITS EINMALIG GEPLANT; NICHT VERDOPPELT')
+              raise SystemExit(0)
+          ensure(not existing,'Mehr als ein Krimitermin')
+          for ev in events0:
+              start=when(ev.get('start_at'))
+              end=start+dt.timedelta(hours=int(ev.get('duration') or 0)) if start is not None else None
+              ensure(start is not None and not (start<TARGET+dt.timedelta(hours=1) and TARGET<end),'Anderer Einmaltermin hat Vorrang')
+          weekly=api('/schedule','Wochenplan nur lesen')
+          ensure(isinstance(weekly.get('entries'),list),'Wochenplan nicht verifizierbar')
+          sat00=5*24
+          scheduled=[e['playlist_id'] for e in weekly['entries'] if e['slot']<=sat00<e['slot']+e['duration']]
+          ensure(len(scheduled)<=1,'Wochenplan nicht eindeutig')
+          source_pid=scheduled[0] if scheduled else weekly.get('base_playlist_id')
+          ensure(source_pid and source_pid!=pid,'Regulären Sendeplatz nicht verifizierbar')
+          orig=api(f'/playlists/{source_pid}','Reguläre Liste nur lesen')
+          source_rows=list(dict.fromkeys(rows(orig)))
+          news=[]; music=[]; seen=set()
+          for tid in source_rows[:100]:
+              t=info(tid)
+              length=seconds(t)
+              h=(norm(t.get('artist')),norm(t.get('title')))
+              if t.get('type')=='news':
+                  news.append((tid,length))
+              if t.get('type')=='song' and t.get('private') is not True and 100<=length<=420 and all(h) and h not in seen:
+                  music.append((tid,length,h))
+                  seen.add(h)
+              if news and (sum(x[1] for x in music)>=3100 or len(music)>=20):
+                  break
+          ensure(len(news)<=2,'Mehrere Nachrichtenstrecken uneindeutig')
+          ensure(len(source_rows)<=100 or bool(news),'Nachrichtenposition nicht vollständig verifiziert')
+          interlude=None
+          for artist,title,target in [('Massive Attack','Teardrop',331),('Moby','Porcelain',240),('Coldplay','Trouble',270)]:
+              params=urllib.parse.urlencode({'artist':artist,'title':title,'type':'song'})
+              rr=api('/tracks?'+params,'Katalogsuche')
+              exact=[x for x in records(rr) if type(x.get('id')) is int and norm(x.get('artist'))==norm(artist) and norm(x.get('title'))==norm(title) and x.get('type') in (None,'song') and x.get('private') is not True and abs(seconds(x)-target)<=25]
+              if exact:
+                  ch=min(exact,key=lambda t:(abs(seconds(t)-target),t['id']))
+                  interlude=(ch['id'],seconds(ch)); interlude_key=(norm(artist),norm(title)); break
+          ensure(interlude,'Kein passendes Musikstück zwischen den Fällen')
+          music=[(mid,secs) for mid,secs,key in music if key!=interlude_key and mid!=interlude[0]]
+          ensure(sum(x[1] for x in music)>=2650,'Nicht genug reguläre Musik für den Übergang')
+          print('KRIMI FENSTER FREI; QUELLPLAYLIST',source_pid,'NACHRICHTEN',len(news),'MUSIK SEKUNDEN',sum(x[1] for x in music),'ZWISCHENLIED',interlude[1],flush=True)
+          if PREVIEW:
+              print('NUR GELESEN; KEINE SENDUNG GEÄNDERT',flush=True)
+              raise SystemExit(0)
+          ensure(pid and len(TRACKS)==2 and len({x[0] for x in TRACKS})==2,'Einmalige Aufnahme-IDs fehlen')
+          p=api(pp,'Krimi-Entwurf lesen')
+          ensure(p.get('id')==pid and p.get('title')==PLAYLIST_TITEL and p.get('shuffled') in (False,0),'Unerwarteter Entwurf')
+          old_order=rows(p)
+          mods=[]
+          for j,(mid,expected) in enumerate(TRACKS):
+              t=info(mid)
+              all_named=(t.get('artist'),t.get('title'),t.get('type'))==('POWER RADIO',FALLEN_TITEL[j],'moderation')
+              ensure(t.get('private') is True and abs(seconds(t)-expected)<=1 and (all_named or (not t.get('artist') and not t.get('title'))),'Datei nicht eindeutig und privat zugeordnet')
+              ensure(225<=seconds(t)<=700,'Falllänge außerhalb Prüffeld')
+              mods.append((mid,seconds(t),all_named))
+          ordered=news+[(mods[0][0],mods[0][1]),interlude,(mods[1][0],mods[1][1])]
+          narr_end=sum(d for _,d in ordered)
+          for mid,d in music:
+              if sum(dur for _,dur in ordered)>=3600: break
+              ordered.append((mid,d))
+          total=sum(d for _,d in ordered)
+          ensure(3600<=total<=4000 and narr_end<1600,'On-Air-Längen außerhalb des sicheren Fensters')
+          expected_order=[i for i,d in ordered]
+          ensure(len(expected_order)==len(set(expected_order)),'Wiederholung in der fertigen Playlist')
+          ensure(not old_order or old_order==expected_order,'Entwurf ist nicht leer oder unterscheidet sich')
+          ensure(api('/schedule/events','Einmaltermine abgleichen').get('events')==events0,'Einmaltermine parallel geändert')
+          for j,(mid,d,named) in enumerate(mods):
+              metadata={'id':mid,'artist':'POWER RADIO','title':FALLEN_TITEL[j],'type':'moderation','private':True}
+              if not named: api('/tracks/'+str(mid),'Private Krimi-Moderation benennen','PATCH',metadata)
+              got=info(mid)
+              ensure(all(got.get(k)==metadata[k] for k in ('artist','title','type','private')),'Moderation nicht vollständig privat bestätigt')
+          ensure(rows(api(pp,'Entwurf neu abgleichen'))==old_order,'Krimi-Playlist parallel verändert')
+          if not old_order:
+              api(pp,'Krimi-Reihenfolge speichern','PATCH',{'entries':expected_order})
+          ensure(rows(api(pp,'Krimi-Reihenfolge kontrollieren'))==expected_order,'Playlist-Reihenfolge nicht bestätigt')
+          print('KRIMIPLAYLIST GEPRÜFT; SPRECHTEILE VOLLSTÄNDIG BIS SEKUNDE',narr_end,'GESAMT',total,flush=True)
+          ensure(dt.datetime.now(UTC)<TARGET-dt.timedelta(minutes=3),'Start zu nah; Liste bleibt ohne Sendetermin')
+          ensure(api('/schedule/events','Einmaltermine vor Eintragen').get('events')==events0,'Neue Termine vorhanden; kein Eintragen')
+          weekly_now=api('/schedule','Wochenplan vor Eintragen')
+          ensure(weekly_now.get('entries')==weekly.get('entries') and weekly_now.get('base_playlist_id')==weekly.get('base_playlist_id'),'Reguläres Programm parallel geändert')
+          api('/schedule/events','Einmaligen Krimitermin eintragen','POST',{'id':0,'playlist_id':pid,'start_at':'2026-12-18 23:00','duration':1})
+          confirmed=api('/schedule/events','Einmaligen Krimitermin bestätigen').get('events',[])
+          results=[x for x in confirmed if complete(x,1,TARGET) and x.get('playlist_id')==pid and x.get('id')]
+          ensure(len(results)==1,'Krimitermin nicht eindeutig bestätigt. Nicht erneut absenden.')
+          after=api('/schedule','Wochenplan nach Einmaltermin lesen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan-Verifikation fehlgeschlagen')
+          print('BESTAETIGT: KRIMI-TEST EINMALIG 19.12.2026 00:00-01:00 EUROPE/BERLIN; WOCHENPLAN UNVERAENDERT',flush=True)
+          PY
