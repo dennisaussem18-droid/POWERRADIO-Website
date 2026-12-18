@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:41:31+01:00",
+  "updated_at": "2026-12-18T21:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -85,6 +85,14 @@
         "published_at": "2026-12-18T17:37:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-19T20:00:00+01:00"
+      },
+      {
+        "title": "Große Ticketnachfrage für Pokalfinale der Powervolleys",
+        "summary": "Nach dem Finaleinzug der Dürener Volleyballer sind laut Geschäftsstelle bereits 1.200 Karten verkauft. Für das Endspiel gegen Berlin Ende Februar in Köln wird ein zusätzlicher Fanblock angefragt.",
+        "url": "https://www.radiorur.de/artikel/viele-ticketanfragen-nach-duerener-einzug-ins-pokalfinale-2836903",
+        "source": "Radio Rur",
+        "published_at": "2026-12-18T14:59:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Aktion Engel: Polizei erfüllt Weihnachtswünsche",
@@ -228,14 +236,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6411431",
         "source": "Polizei Düren",
         "published_at": "2026-12-16T10:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kreissportbund Düren eröffnet zweites mobiles Schwimmbad in Köln",
-        "summary": "Der Kreissportbund Düren und der Förderverein der Sparkasse KölnBonn eröffnen ein mobiles Schwimmbecken an einer Grundschule in Köln-Porz. In den Weihnachtsferien ist ein kostenloses Angebot für Kinder von vier bis zwölf Jahren vorgesehen.",
-        "url": "https://www.radiorur.de/artikel/kreissportbund-dueren-eroeffnet-mobiles-schwimmbad-in-koeln-2833876",
-        "source": "Radio Rur",
-        "published_at": "2026-12-16T06:01:00+01:00",
         "priority": "normal"
       }
     ],
