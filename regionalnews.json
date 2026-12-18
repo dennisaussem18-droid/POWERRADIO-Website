@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T15:41:32+01:00",
+  "updated_at": "2026-12-18T19:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -272,6 +272,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "DWD warnt am Samstag vor Windböen in der Städteregion Aachen",
+        "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Böen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände und Abdeckungen sollten gesichert werden.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-18T17:37:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-19T20:00:00+01:00"
+      },
       {
         "title": "Aachener Zoll: Haftstrafen in Millionenbetrugsverfahren bestätigt",
         "summary": "Der Bundesgerichtshof hat die Revisionen zweier Verurteilter verworfen. Der Aachener Zoll hatte im Auftrag der Staatsanwaltschaft Köln gegen eine vorwiegend im Raum Köln tätige Gruppe ermittelt. Der Gesamtschaden liegt laut Zoll bei über 9,5 Millionen Euro.",
