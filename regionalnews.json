@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T11:41:31+01:00",
+  "updated_at": "2026-12-18T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -60,6 +60,38 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Aktion Engel: Polizei erfüllt Weihnachtswünsche",
+        "summary": "Die Polizei Düren hat Kindern, die mit ihren Müttern in Frauenhäusern der Region leben, Weihnachtsgeschenke überreicht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412971",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-18T10:31:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Leichtverletzte bei Auffahrunfall auf der B56",
+        "summary": "Am Donnerstagabend wurden nahe der A4-Auffahrt zwei Menschen bei einem Auffahrunfall leicht verletzt. Ein Fahrzeug musste abgeschleppt werden.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412959",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-18T10:28:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei sucht Zeugen nach zwei Raubüberfällen",
+        "summary": "Am Ruruferweg und in der Oberstraße wurden zwei Menschen beraubt. Beide blieben unverletzt. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412958",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-18T10:27:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Sicherheitskonferenz setzt auf Zusammenarbeit",
+        "summary": "Vertreter von Kreis, Kommunen, Justiz und weiteren Behörden kamen am Dienstag in Düren zusammen, um die Zusammenarbeit für die öffentliche Sicherheit zu stärken.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412954",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-18T10:26:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "37,5 Millionen Euro für Dürener Grundschulen",
         "summary": "Zwölf Grundschulen erhalten Fördermittel für den Ausbau des offenen Ganztags, darunter Mensen, Küchen und Betreuungsräume.",
@@ -187,41 +219,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-16T05:54:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei nimmt mutmaßlichen Ladendieb in der Innenstadt fest",
-        "summary": "Ein 35-Jähriger wurde am Montagabend vorläufig festgenommen. Laut Polizei soll er in einem Kaufhaus an der Wirtelstraße drei Winterjacken im Wert von rund 600 Euro entwendet haben.",
-        "url": "https://www.news.de/lokales/860272762/blaulicht-news-polizei-einsatz-dueren-15-12-26-diebstahl-heute/1/",
-        "source": "Polizei Düren / news.de",
-        "published_at": "2026-12-15T09:07:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Düren erweitert barrierefreie Informationen zu Partnerstädten",
-        "summary": "Die Stadt bietet Informationen zu ihren sieben Partnerstädten nun auch als Audiodateien an. Das Angebot entstand gemeinsam mit dem Rheinischen Blindenfürsorgeverein und ergänzt die Informationen in Brailleschrift.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/staedtepartnerschaften-fuer-alle-erlebbar-machen-stadt-dueren-erweitert-barrierefreies-informationsangebot",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-14T16:52:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei kostenlose Weihnachtskonzerte in der Marienkirche",
-        "summary": "Die Musikschule Düren lädt am 16. Dezember zu zwei Konzerten um 17 und 19 Uhr ein. Nachwuchsensembles und Blasorchester treten auf; der Eintritt ist frei.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/weihnachtliche-konzerte-der-musikschule-dueren-am-1612-in-der-marienkirche",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-14T15:49:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "93 Personen bei Kontrollen am Dürener Bahnhof überprüft",
-        "summary": "Polizei, Bundespolizei und Ordnungsamt kontrollierten am Freitag gemeinsam das Bahnhofsumfeld. Vier Strafanzeigen wurden gefertigt; weitere Einsätze sind geplant.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6409706",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-14T11:15:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Räuberischer Diebstahl im Supermarkt: Verdächtiger festgenommen",
+        "summary": "Ein 35-Jähriger soll am Donnerstag in einem Supermarkt an der Römerstraße Waren gestohlen und einen Mitarbeiter geschlagen haben. Die Polizei nahm ihn vorläufig fest.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6412963",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-18T10:29:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "38. Castortransport aus Jülich erreicht Ahaus",
         "summary": "Der Transport erreichte am Mittwochmorgen das Zwischenlager in Ahaus. Laut Polizei verliefen die Versammlungen in Jülich friedlich. Eine Protestaktion unterwegs führte zu einer vorübergehenden Autobahnsperrung, verzögerte den Transport aber nicht.",
