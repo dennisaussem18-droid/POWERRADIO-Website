@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:41:31+01:00",
+  "updated_at": "2026-12-19T08:41:34+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -92,6 +92,14 @@
         "url": "https://www.radiorur.de/artikel/viele-ticketanfragen-nach-duerener-einzug-ins-pokalfinale-2836903",
         "source": "Radio Rur",
         "published_at": "2026-12-18T14:59:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "VHS Rur-Eifel bietet Kurs für autobiografisches Schreiben an",
+        "summary": "Ab 11. Januar 2027 findet in der Violengasse ein Schreibkurs an vier Montagen statt. Vorkenntnisse sind nicht erforderlich. Die Teilnahme kostet 28 Euro.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/mit-der-vhs-rur-eifel-geschichten-aus-dem-leben-erzaehlen",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-18T13:36:00+01:00",
         "priority": "normal"
       },
       {
@@ -226,14 +234,6 @@
         "title": "Zimmerbrand in Düren: Ein Bewohner leicht verletzt",
         "summary": "Bei einem Brand in der Hans-Böckler-Straße erlitt ein Bewohner eine leichte Rauchgasverletzung. Das Feuer wurde gelöscht; die betroffene Wohnung ist unbewohnbar. Die Brandursache wird untersucht.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6411432",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-16T10:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Unfallflucht bei Merken: Polizei ermittelt",
-        "summary": "Ein Auto kam am Dienstag von der Straße ab und beschädigte mehrere Schilder. Die Polizei ermittelt gegen einen 38-Jährigen auch wegen des Verdachts alkoholbedingter Straßenverkehrsgefährdung. Der Schaden beträgt rund 26.500 Euro.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411431",
         "source": "Polizei Düren",
         "published_at": "2026-12-16T10:50:00+01:00",
         "priority": "normal"
