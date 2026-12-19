@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-19T10:41:31+01:00",
+  "updated_at": "2026-12-19T20:41:31+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "DWD warnt am Samstag vor Windböen im Kreis Düren",
-        "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst / WettWarn",
-        "published_at": "2026-12-18T17:37:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-19T20:00:00+01:00"
-      },
       {
         "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
         "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
@@ -84,15 +75,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-19T09:27:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "DWD warnt am Samstag vor Windböen im Kreis Düren",
-        "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst / WettWarn",
-        "published_at": "2026-12-18T17:37:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-19T20:00:00+01:00"
       },
       {
         "title": "Große Ticketnachfrage für Pokalfinale der Powervolleys",
@@ -241,15 +223,6 @@
     ],
     "Jülich": [
       {
-        "title": "DWD warnt am Samstag vor Windböen im Kreis Düren",
-        "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "Deutscher Wetterdienst / WettWarn",
-        "published_at": "2026-12-18T17:37:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-19T20:00:00+01:00"
-      },
-      {
         "title": "Räuberischer Diebstahl im Supermarkt: Verdächtiger festgenommen",
         "summary": "Ein 35-Jähriger soll am Donnerstag in einem Supermarkt an der Römerstraße Waren gestohlen und einen Mitarbeiter geschlagen haben. Die Polizei nahm ihn vorläufig fest.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6412963",
@@ -283,15 +256,6 @@
       }
     ],
     "Aachen": [
-      {
-        "title": "DWD warnt am Samstag vor Windböen in der Städteregion Aachen",
-        "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Böen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände und Abdeckungen sollten gesichert werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/ACX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-18T17:37:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-19T20:00:00+01:00"
-      },
       {
         "title": "Aachener Zoll: Haftstrafen in Millionenbetrugsverfahren bestätigt",
         "summary": "Der Bundesgerichtshof hat die Revisionen zweier Verurteilter verworfen. Der Aachener Zoll hatte im Auftrag der Staatsanwaltschaft Köln gegen eine vorwiegend im Raum Köln tätige Gruppe ermittelt. Der Gesamtschaden liegt laut Zoll bei über 9,5 Millionen Euro.",
