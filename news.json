@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T13:18:16.452649+00:00",
+  "updated_at": "2026-12-19T18:29:40.542480+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -47,10 +47,10 @@
         "published_at": "2026-12-17T05:17:00+00:00"
       },
       {
-        "title": "Pressemitteilung - Stadt Düren",
-        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNR01uMGhEM2c2RXh2ck9QN3EyT1hYODJjc2hWazNodE8xek1rVGkydjhIWHhhSjg0a0xDTmpTT255LXl3UjRVSXlpbE45R21CaW5wcktsSEFIRVgxSlBHbWozRG1EQzAxYXZWdi1jLVVSRFZCZER6WlFkdzIwalhBcEZhVTBXQ3NBOHBub1lDa2dfSWpZel9wRFlHcFBBUzRuUk51ZTB4Q3g0a0hYRm1ULXZsam9KT0FJcVVUYk1oWm1lZ05sMGduSS14WU1TRENHZWxGdGx4M0F6RFdWYjROUDRSTUZybkxmVDE2OXl3TzZUVGFUNFV2eERZUmQ?oc=5",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-17T11:31:00+00:00"
+        "title": "Polizeieinsatz: Fahndung nach Person in Düren - mit Hubschrauber - STERN.de",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNazV2ZC1CQlNwUzBrZlFmOXF2dzFXdm5OTzczanlQaVVEWV9GZ21sNEw1YTlZakR0bnFGYkJlWHd1ZjZGczR0eXdLcTJ6RWxmUm9jWFltdWVheE1KSDRkZVQ0eEY1NUVKU2NVQ0RQNFFwTENPc3huWkd4THM1enpZaVBzNWVHSmsyRXpRZWs5NkppQjQ3QnpjLVhQclREbldHaGkzYTNON2dZaDlsMG9DWVVjR0RtV19lU1BRdXZXNmdoZ2lmTU56bHlpUkk4UG9pajFWWDBuTzFTZw?oc=5",
+        "source": "STERN.de",
+        "published_at": "2026-12-16T19:43:40+00:00"
       },
       {
         "title": "Polizei-News Kreis Düren, 18.12.26: Aktion Engel - Polizei Düren beschenkt Kinder aus Frauenhäuser - News.de",
@@ -62,7 +62,7 @@
         "title": "Grauer Samstag in der Region: Regenjacke statt Sonnenbrille - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQmJGcGFISC1jeUZqUFE0eG15SV9maTJXLW9MRFRCbkFRUFdhMDB6U2dUQ0VsRVIxR3UteVBXaWFQN3ZoeXFhWElYTnlER0UwdVVPRWhJNHM3V3lHVVlVR3RTNzRhMk82eHpLTi1RNlR4YzBTYzdvVmtYcF95cG4wLVNCZl9LdHpYVlJhRzFZNHh3bzUwY1B2RUVuQU1Xay1FWVNpVURydkFMT1FMRXRCN2hhSDVoTTBxNURodjNnVy1peEs5bDBteU9CTkZPWjA?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-19T13:11:31+00:00"
+        "published_at": "2026-12-19T14:00:00+00:00"
       },
       {
         "title": "Spielbericht „Finale Zohuss“ – Düren fährt nach Köln - DN-News",
@@ -78,12 +78,6 @@
       }
     ],
     "Jülich": [
-      {
-        "title": "Forschungszentrum Jülich feiert 70-jähriges Jubiläum - tagesschau.de",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uTkFSNmZ5T3BEWVRsSFdMMGJjZzlfM29ObUh0d25RdXZzb3VJNkNzVF9FZE1UUXZhNzMyNXNQSENnTThrTmJiS256d1d3bWJfWUU4NVBDTnBENjlLVDVJ?oc=5",
-        "source": "tagesschau.de",
-        "published_at": "2026-12-16T15:38:10+00:00"
-      },
       {
         "title": "Jülich bekennt sich zum MGJ - HERZOG Kultur",
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE8yNDJ5ZzlQSU9hekFiSWpNT2ZlM0dGX25GOG92TmVJaUhmTmFLODhObE9jMDI5Z2xwZ29pdXZteng1UDZLcFVJUDVCSGFpbWth?oc=5",
@@ -103,16 +97,22 @@
         "published_at": "2026-12-18T13:51:00+00:00"
       },
       {
+        "title": "In Aachen und der Region wird der Dienstag später freundlicher - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU3dfYUtZeGN5MEdWSnRtcUR6NzZ1TU9qZU1ud0VZNGdOTlk5Q2FKOUQyUkxFX3hlVnotNTRuOVdQbHhHZFZ3c1dhT0NwYVFzSHVmODdfM0ItVHo5QkRUSU90RlhmNVFobm1EemRTM3BSaUlyaUhEYkNLUWtEMmc1bUVUWXN0cEFTenRhRVgwMjFwNU56OTJXOFVvMTdYWDZYZzI5cjUySzUtZFRpQklHYnhvcjQ4VXQ1V3o1NTJhX21CT090bTY5d2I4R3BmU0Y2N1pQbFFn?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-15T14:00:00+00:00"
+      },
+      {
         "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - News.de",
         "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPV1FRZFh1RHRWWnhhN2FtaTJNTXBYNFdZQ0lUU1ZLNWZCc1Q0cUhXdll5MmtmZnJjRF9PSUNRRUdPcDR1VWMza3EzWHVoem9jZDF3c1F6RDJEcU9yN2ptbXdhN1RiVHgwQkhsUi1odXlOdHJfV0U1Mm9BVGNPVEctMWthNGduaWk3STlna3RlUS1RWDNqREU1RlpjRHNjbjVZLWxiNGdDTQ?oc=5",
         "source": "News.de",
         "published_at": "2026-12-18T10:08:02+00:00"
       },
       {
-        "title": "In Aachen und der Region wird der Dienstag später freundlicher - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU3dfYUtZeGN5MEdWSnRtcUR6NzZ1TU9qZU1ud0VZNGdOTlk5Q2FKOUQyUkxFX3hlVnotNTRuOVdQbHhHZFZ3c1dhT0NwYVFzSHVmODdfM0ItVHo5QkRUSU90RlhmNVFobm1EemRTM3BSaUlyaUhEYkNLUWtEMmc1bUVUWXN0cEFTenRhRVgwMjFwNU56OTJXOFVvMTdYWDZYZzI5cjUySzUtZFRpQklHYnhvcjQ4VXQ1V3o1NTJhX21CT090bTY5d2I4R3BmU0Y2N1pQbFFn?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-15T14:00:00+00:00"
+        "title": "Zwischen den Jahren - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9EV0hzeElYZkxsRXM2VVY4SXZZNEJOdGltakdHV2tCTEpiR0dOQXlwa0Nabi1UQW9jT3pkWUJXSDdFa3lGSDhXd3FvMXRtU09GYmRLMVlYb0MxUzNOWFZDOWo5WVVMaHZrV2doNEZZY0tITnFxc0hZVE5n?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-18T15:00:03+00:00"
       }
     ],
     "Aachen": [
@@ -135,16 +135,16 @@
         "published_at": "2026-12-16T09:27:38+00:00"
       },
       {
-        "title": "Sozialethiker Nass übernimmt Militärpfarramt Aachen - domradio.de",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZXdUeWNfbFBHVzlIbGNoandoNUx3NUlyMXFJeWNzWWhRaVZmd0oxTnVnSmNWLWQtWXhKNEptdG85R1BFR3pSS3pWclVQWHAzcWkzeXl0WjBGbFUtZl95c2tDMVFycjMwSGtCRElIWHE0UjNBU0RUWlR1UUxyRmRoc1c3Vno3aS1HU2FaemJR?oc=5",
-        "source": "domradio.de",
-        "published_at": "2026-12-17T16:12:25+00:00"
-      },
-      {
         "title": "Alemannia Aachen: Was Fans vor dem Duell mit MSV Duisburg wissen sollten - News.de",
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZGM3OUg2X2xTODlvT0RaQUpQd1JibnhYcEk3R09QM3Mtd05VWmJqV2dpVW9BVFhyR0NmODkyMXBaY2haSGh5OFRjWnprT3F3WWFlb1RuNGpwY09zRy1zWmZWNTNNQ1Z1SF9KSWM5clYwSndjZWtGb05NNlpFQXMwSm5ESkRmcURqckJnckF2RjRsb0h6b0d6VkxUbHEtbjF3MlIxODN5SVJzbzJkV0UxY04xUGY3bC1ITlJN?oc=5",
         "source": "News.de",
         "published_at": "2026-12-19T08:46:02+00:00"
+      },
+      {
+        "title": "Sozialethiker Nass übernimmt Militärpfarramt Aachen - domradio.de",
+        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNZXdUeWNfbFBHVzlIbGNoandoNUx3NUlyMXFJeWNzWWhRaVZmd0oxTnVnSmNWLWQtWXhKNEptdG85R1BFR3pSS3pWclVQWHAzcWkzeXl0WjBGbFUtZl95c2tDMVFycjMwSGtCRElIWHE0UjNBU0RUWlR1UUxyRmRoc1c3Vno3aS1HU2FaemJR?oc=5",
+        "source": "domradio.de",
+        "published_at": "2026-12-17T16:12:25+00:00"
       },
       {
         "title": "MSV gegen Alemannia Aachen im Free-TV – alle Fan-Infos zum Jahresausklang - NRZ",
