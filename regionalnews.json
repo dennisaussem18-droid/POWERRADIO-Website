@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T08:41:34+01:00",
+  "updated_at": "2026-12-19T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -77,6 +77,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Autofahrer nach Verkehrsunfall durch Pfefferspray verletzt",
+        "summary": "Auf der Neuen Jülicher Straße stürzte ein Radfahrer nach einem Zusammenstoß mit einem Auto. Im anschließenden Streit soll der Radfahrer Pfefferspray eingesetzt und den Autofahrer verletzt haben. Die Polizei ermittelt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6413487",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-19T09:27:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt am Samstag vor Windböen im Kreis Düren",
         "summary": "Am 19. Dezember von 6 bis 20 Uhr sind Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h möglich. Lose Gegenstände sollten gesichert werden.",
@@ -228,14 +236,6 @@
         "url": "https://www.radiorur.de/artikel/pflegepersonal-waechst-im-kreis-dueren-besonders-stark-2834765",
         "source": "Radio Rur",
         "published_at": "2026-12-16T16:03:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zimmerbrand in Düren: Ein Bewohner leicht verletzt",
-        "summary": "Bei einem Brand in der Hans-Böckler-Straße erlitt ein Bewohner eine leichte Rauchgasverletzung. Das Feuer wurde gelöscht; die betroffene Wohnung ist unbewohnbar. Die Brandursache wird untersucht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411432",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-16T10:50:00+01:00",
         "priority": "normal"
       }
     ],
