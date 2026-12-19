@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T00:35:48.402005+00:00",
+  "updated_at": "2026-12-19T06:21:18.176460+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -15,6 +15,12 @@
         "published_at": "2026-12-16T05:05:00+00:00"
       },
       {
+        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-17T12:37:02+00:00"
+      },
+      {
         "title": "Grundsteuer C: Aus 45 Euro könnten in Langerwehe 1318 Euro werden - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNb1JWeGxVYnZnN20tY0RCcW82Q2xQNlRmX2hoek53RUtJYzg5bmJWQzlGYlByc1RzanM5Ukk1TzhmTl9yWFRwc1kzNl93OHAzd2prSVhqU3A0VUswZkFjNDZDR2RzTGdkMzZQbDJaRU5PajMtWHNnaFNBa2Qzd0ZfSmRfbG5fQW5QQ3dUaFpLMm0xM3hRQ2I3ZVAxQUNhVHd4UzUyNU83UEtZNHppN1dmZ2xUTVFkdjBNc1k2RTRzSFR0UjcydHBXaVYwNE1Tc0dZQks1Wnl1eXVydExEWlE?oc=5",
         "source": "Aachener Zeitung",
@@ -25,12 +31,6 @@
         "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNeF95eEdaRnd4dHVRUURHZmd2QXNReW9pWWJWbGxfYXVFczF4eUdrRWlwUkpKT1VFWVNBNkg5WGRMck4yWjZOUVhyckl0ZTRKSEUwa2FjSVQtcExyeE9UVUxOd0dXQUdEZ2UxZDNyazhIMkVtVVFfTGl4dGNDNExpU1hvVGp2ZGJVX2s3M1ZKVVRMUQ?oc=5",
         "source": "L’Express Franchise",
         "published_at": "2026-12-14T11:07:15+00:00"
-      },
-      {
-        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-17T12:37:02+00:00"
       },
       {
         "title": "dueren-magazin.de - Langerwehe / Düren: Einbrüche in Lager und Container - Zeugen gesucht - dueren-magazin.de",
@@ -91,12 +91,6 @@
         "published_at": "2026-12-17T07:00:13+00:00"
       },
       {
-        "title": "Das Forschungszentrum Jülich wird 70 - tagesschau.de",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE40SF94WTJENFFOQ1o4WGZnTGNrTUgzUVA5SVdMZkYzajNhUXRaeXhOTnp4cmhXS1VNZnFCUGVpMWJZcHc0aDRyZzE0eHFOUW9WQllULVdZSHc0QWhaMWZN?oc=5",
-        "source": "tagesschau.de",
-        "published_at": "2026-12-16T19:31:03+00:00"
-      },
-      {
         "title": "Fall Frank Jülich: Streit bei der Stadt Nürnberg könnte vor Arbeitsgericht Wende bringen - NN.de",
         "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPUkhWN245d0JuVzdjakE3MS1rWHg3aHlWa2pJZ25rQThheGhnVFJ6TnBhWG1HSGxhX044dmhLR25VbFI1YnIzMlNXVW03eHdpTVhQTmh4VFdoTU1QVjhqU1VoY2dtNEU5a254RjNJbHBCOWRDeEZVeFJZRXFPLVZkb1llb01YTm9hN2ZzR3VVcExlT2dmZkxmY1RscTNBUXh0ZnI5eVpzSk5wZUZ1anNWQ3Bhc0dsdkZQYWJzUE5QcFF5LTBk?oc=5",
         "source": "NN.de",
@@ -109,10 +103,16 @@
         "published_at": "2026-12-17T05:17:00+00:00"
       },
       {
-        "title": "Polizei-News Jülich, 14.12.26: E-Scooter-Fahrer flüchtet nach Fußgängerkollision - die Polizei sucht Zeugen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQelNJcmRhODRSN3pWMjl1ZUVIc3pyRWVjWDJPSkFUZWNBdFV2WGI4YWtlVWIwallqQ0JvYTBaRzVjMlpPV0NkT2N0N1NLeEtDU2xSRG5hVFExNDYybGZfMkN3QXA4OWNCS1BBc0RQcWJDdnV1SHZ0Sk5ZUjBUZTZVeVlDUVdaVmNERmZ1Z2VhdGxLOUdCY1BqSkxaaXpjbGR4Y1FZMkJoX3Y5SHJYdm00M1MtZ2dSOWQyN0ZHYw?oc=5",
+        "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - News.de",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPV1FRZFh1RHRWWnhhN2FtaTJNTXBYNFdZQ0lUU1ZLNWZCc1Q0cUhXdll5MmtmZnJjRF9PSUNRRUdPcDR1VWMza3EzWHVoem9jZDF3c1F6RDJEcU9yN2ptbXdhN1RiVHgwQkhsUi1odXlOdHJfV0U1Mm9BVGNPVEctMWthNGduaWk3STlna3RlUS1RWDNqREU1RlpjRHNjbjVZLWxiNGdDTQ?oc=5",
         "source": "News.de",
-        "published_at": "2026-12-14T10:53:02+00:00"
+        "published_at": "2026-12-18T10:08:02+00:00"
+      },
+      {
+        "title": "In Aachen und der Region wird der Dienstag später freundlicher - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOU3dfYUtZeGN5MEdWSnRtcUR6NzZ1TU9qZU1ud0VZNGdOTlk5Q2FKOUQyUkxFX3hlVnotNTRuOVdQbHhHZFZ3c1dhT0NwYVFzSHVmODdfM0ItVHo5QkRUSU90RlhmNVFobm1EemRTM3BSaUlyaUhEYkNLUWtEMmc1bUVUWXN0cEFTenRhRVgwMjFwNU56OTJXOFVvMTdYWDZYZzI5cjUySzUtZFRpQklHYnhvcjQ4VXQ1V3o1NTJhX21CT090bTY5d2I4R3BmU0Y2N1pQbFFn?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-15T14:00:00+00:00"
       }
     ],
     "Aachen": [
