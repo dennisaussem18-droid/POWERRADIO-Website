@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T20:41:31+01:00",
+  "updated_at": "2026-12-20T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -256,6 +256,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Mehrere Brände in Aachen: Auch Weihnachtsmarkt betroffen",
+        "summary": "In der Aachener Innenstadt kam es zu mehreren Bränden, darunter an Weihnachtsmarktbuden. Alle Feuer sind gelöscht. Niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen des Verdachts vorsätzlicher Brandstiftung.",
+        "url": "https://www.news.de/lokales/860286169/blaulicht-news-polizei-einsatz-aachen-20-12-26-feuerwehreinsatz-heute/1/",
+        "source": "news.de / Polizei Aachen",
+        "published_at": "2026-12-20T09:58:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Aachener Zoll: Haftstrafen in Millionenbetrugsverfahren bestätigt",
         "summary": "Der Bundesgerichtshof hat die Revisionen zweier Verurteilter verworfen. Der Aachener Zoll hatte im Auftrag der Staatsanwaltschaft Köln gegen eine vorwiegend im Raum Köln tätige Gruppe ermittelt. Der Gesamtschaden liegt laut Zoll bei über 9,5 Millionen Euro.",
