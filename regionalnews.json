@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T14:41:30+01:00",
+  "updated_at": "2026-12-21T15:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -60,6 +60,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Lkw-Fahrer mit 2,26 Promille gestoppt",
+        "summary": "Die Polizei stoppte einen Sattelzugfahrer an der Eiswiese. Bei einem Alkoholtest wurden 2,26 Promille festgestellt. Die Weiterfahrt wurde verhindert; das Verkehrskommissariat ermittelt wegen beschädigter Fahrzeuge.",
+        "url": "https://www.news.de/lokales/860288422/blaulicht-news-polizei-einsatz-dueren-21-12-26-verkehrsunfall-in-dueren-heute/1/",
+        "source": "news.de / Polizei Düren",
+        "published_at": "2026-12-21T11:29:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Tankstelleneinbruch in Norddüren",
         "summary": "Unbekannte stahlen am Samstag Zigaretten aus einer Tankstelle an der Neuen Jülicher Straße. Die Polizei sucht Zeugen.",
@@ -211,14 +219,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-17T06:13:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsfrieden im Finanzamt",
-        "summary": "Bis zum Jahresende werden neue Vollstreckungen und Betriebsprüfungen ausgesetzt. Steuerbescheide und Erstattungen laufen weiter.",
-        "url": "https://www.radiorur.de/artikel/weihnachtsfrieden-im-duerener-finanzamt-2834992",
-        "source": "Radio Rur",
-        "published_at": "2026-12-17T06:11:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -246,6 +246,14 @@
         "url": "https://www.antenneac.de/artikel/nach-braenden-weihnachtsmarkt-verstaerkt-sicherheitsmassnahmen-2838243",
         "source": "Antenne AC",
         "published_at": "2026-12-21T11:40:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Alemannia Aachen holt einen Punkt in Duisburg",
+        "summary": "Alemannia Aachen spielte zum Jahresabschluss 3:3 beim MSV Duisburg und geht auf Tabellenplatz vier in die Winterpause.",
+        "url": "https://www.antenneac.de/artikel/alemannia-aachen-erkaempft-sich-wichtigen-punkt-in-duisburg-2838001",
+        "source": "Antenne AC",
+        "published_at": "2026-12-21T08:48:00+01:00",
         "priority": "normal"
       },
       {
