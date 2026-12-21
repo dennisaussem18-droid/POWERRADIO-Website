@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   pilot:
+    if: github.event_name != 'push' || github.event.head_commit.message != 'Retire RegioSnack advertising from POWER RADIO'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

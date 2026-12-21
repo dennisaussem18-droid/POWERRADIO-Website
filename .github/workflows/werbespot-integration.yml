@@ -1,369 +1,108 @@
-name: POWER RADIO – Werbespot Integration
-
+name: RegioSnack-Werbung aus POWER RADIO entfernen
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '15 * * * *'
   push:
     paths:
       - '.github/workflows/werbespot-integration.yml'
-
 permissions:
   contents: read
-
 concurrency: werbespot-integration
-
 jobs:
-  integration:
+  detach:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-
+    timeout-minutes: 60
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
     steps:
-      - name: Werbespot automatisch integrieren
-        env:
-          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      - name: Nur verifizierte RegioSnack-Werbung aus Playlist-Einträgen entfernen
         run: |
           python - <<'PY'
-          import os,json,urllib.request,re
-
+          import json, os, re, time, urllib.error, urllib.parse, urllib.request
+          HOST='https://api.radioadmin.laut.fm/stations/1687'
           SPOT=20714962
-
-          def api(path,method='GET',body=None):
-              req=urllib.request.Request(
-                  'https://api.radioadmin.laut.fm/stations/1687'+path,
-                  method=method,
-                  data=json.dumps(body).encode()
-                      if body is not None else None,
-                  headers={
-                      'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
-                      'Origin':'LautfmMCP',
-                      'Accept':'application/json',
-                      'Content-Type':'application/json'
-                  })
-
-              with urllib.request.urlopen(req,timeout=60) as r:
-                  raw=r.read()
-                  return json.loads(raw) if raw else None
-
-          def records(o):
-              if isinstance(o,dict):
-                  yield o
-                  for v in o.values():
-                      yield from records(v)
-              elif isinstance(o,list):
-                  for v in o:
-                      yield from records(v)
-
-          def catalog():
-              return {
-                  x['id']:x['title']
-                  for x in records(api('/playlists'))
-                  if isinstance(x.get('id'),int)
-                  and x.get('title')
-              }
-
-          def expand(schedule):
-              slots=[None]*168
-
-              for e in schedule['entries']:
-                  for i in range(
-                      e['slot'],
-                      e['slot']+e['duration']
-                  ):
-                      assert slots[i] is None
-                      slots[i]=e['playlist_id']
-
-              return slots
-
-          # WERBESPOT VERIFIZIEREN
-
-          matches=[
-              x for x in records(
-                  api('/tracks/'+str(SPOT))
-              )
-              if x.get('id')==SPOT
-              and x.get('own')
-              and str(x.get('title','')).lower()
-                  =='werbespot neu'
-              and str(x.get('artist','')).lower()
-                  =='powerradio regiosnack'
-          ]
-
-          assert matches,'Werbespot nicht gefunden'
-
-          spot=matches[0]
-          spot_duration=spot['duration']
-
-          print('WERBESPOT VERIFIZIERT')
-          print('Track-ID:',SPOT)
-          print('Dauer:',spot_duration)
-
-          # AKTIVEN SENDEPLAN LESEN
-
-          names=catalog()
-          schedule=api('/schedule')
-          before=expand(schedule)
-          base=schedule['base_playlist_id']
-
-          active={
-              p for p in before
-              if isinstance(p,int)
-          }
-
-          if isinstance(base,int):
-              active.add(base)
-
-          excluded=(
-              'hörspiel','hoerspiel',
-              'kriminacht','krimi',
-              'livestream','live-stream',
-              'livesendung','live-sendung',
-              '(live)','test',
-              'euro top 40',
-              'top 20 countdown',
-              're!mix'
-          )
-
-          replacements={}
-          unchanged=0
-          skipped=0
-
-          # PLAYLISTS PRUEFEN
-
-          for pid in sorted(active):
-
-              title=names.get(pid,'')
-
-              if not title or any(
-                  w in title.lower()
-                  for w in excluded
-              ):
-                  skipped+=1
-                  continue
-
-              playlist=api(
-                  '/playlists/'+str(pid)
-              )
-
-              tracks=[
-                  x['track_id']
-                  for x in playlist['entries']
-              ]
-
-              if SPOT in tracks:
-                  print(
-                      'BEREITS ENTHALTEN:',title
-                  )
-                  unchanged+=1
-                  continue
-
-              if not tracks:
-                  skipped+=1
-                  continue
-
-              if playlist.get('shuffled') is not False:
-                  print('SHUFFLE AUSGENOMMEN:',title)
-                  skipped+=1
-                  continue
-
-              metadata={}
-              unique=list(dict.fromkeys(tracks))
-
-              for i in range(0,len(unique),30):
-                  data=api('/tracks/'+','.join(
-                      map(str,unique[i:i+30])
-                  ))
-
-                  for x in records(data):
-                      if isinstance(x.get('id'),int):
-                          metadata[x['id']]=x
-
-              if not all(t in metadata for t in tracks):
-                  print('METADATEN FEHLEN:',title)
-                  skipped+=1
-                  continue
-
-              songs=sum(
-                  metadata[t].get('type')=='song'
-                  for t in tracks
-              )
-
-              if songs<5 or songs/len(tracks)<0.5:
-                  skipped+=1
-                  continue
-
-              # WERBESPOT ZWISCHEN MUSIKTITELN
-              # MOEGLICHST NACH 15-25 MINUTEN
-
-              elapsed=0
-              positions=[]
-
-              for i,t in enumerate(tracks):
-
-                  elapsed+=metadata[t]['duration']
-
-                  if i+1>=len(tracks):
-                      continue
-
-                  if (
-                      metadata[t].get('type')=='song'
-                      and metadata[tracks[i+1]].get('type')=='song'
-                      and 300<=elapsed<=1800
-                  ):
-                      positions.append((
-                          abs(elapsed-1200),
-                          i+1,
-                          elapsed
-                      ))
-
-              if not positions:
-                  print(
-                      'KEINE SICHERE POSITION:',title
-                  )
-                  skipped+=1
-                  continue
-
-              _,position,elapsed=min(positions)
-
-              new_tracks=(
-                  tracks[:position]
-                  +[SPOT]
-                  +tracks[position:]
-              )
-
-              if len(new_tracks)!=len(set(new_tracks)):
-                  print(
-                      'DOPPELTE TRACKS AUSGENOMMEN:',
-                      title
-                  )
-                  skipped+=1
-                  continue
-
-              # ORIGINAL ERHALTEN
-              # NEUE PLAYLIST MIT WERBESPOT
-
-              new_title=title+f' – Werbung {pid}'
-
-              current={
-                  name:i
-                  for i,name in catalog().items()
-              }
-
-              new_id=current.get(new_title)
-
-              if not new_id:
-                  api('/playlists','POST',{
-                      'title':new_title,
-                      'color':playlist.get('color')
-                          or '#E53935',
-                      'description':playlist.get('description')
-                          or 'POWER RADIO',
-                      'shuffled':False
-                  })
-
-                  new_id={
-                      name:i
-                      for i,name in catalog().items()
-                  }[new_title]
-
-              path='/playlists/'+str(new_id)
-              actual=api(path)
-
-              existing=[
-                  x['track_id']
-                  for x in actual['entries']
-              ]
-
-              assert existing==new_tracks[:len(existing)], \
-                  'Playlist stimmt nicht ueberein'
-
-              for t in new_tracks[len(existing):]:
-                  api(path,'POST',{
-                      'track_id':t
-                  })
-
-              verified=api(path)
-
-              assert [
-                  x['track_id']
-                  for x in verified['entries']
-              ]==new_tracks
-
-              assert verified['shuffled'] is False
-
-              assert verified['duration']>=playlist['duration']
-
-              replacements[pid]=new_id
-
-              print(
-                  'WERBESPOT EINGEBAUT:',
-                  title,
-                  'Neue ID:',new_id,
-                  'Position:',round(elapsed/60,1),
-                  'Minuten',
-                  flush=True
-              )
-
-          # SENDEPLAN SICHER AKTUALISIEREN
-
-          if not replacements:
-              print('Keine Aktualisierung erforderlich')
-              print('Bereits enthalten:',unchanged)
-              print('Ausgenommen:',skipped)
-              raise SystemExit(0)
-
-          latest=api('/schedule')
-
-          assert expand(latest)==before, \
-              'Sendeplan wurde zwischenzeitlich geaendert'
-
-          assert latest['base_playlist_id']==base
-
-          after=[
-              replacements.get(p,p)
-              for p in before
-          ]
-
-          new_base=replacements.get(base,base)
-
-          entries=[]
-
-          for i,p in enumerate(after):
-
-              if p is None:
-                  continue
-
-              if (
-                  entries
-                  and i%24
-                  and entries[-1]['playlist_id']==p
-                  and entries[-1]['slot']
-                      +entries[-1]['duration']==i
-              ):
-                  entries[-1]['duration']+=1
-
+          def api(path,method='GET'):
+              req=urllib.request.Request(HOST+path,method=method,headers={
+                  'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],
+                  'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'
+              })
+              for attempt in range(5):
+                  try:
+                      with urllib.request.urlopen(req,timeout=45) as response:
+                          raw=response.read()
+                          return json.loads(raw) if raw else None
+                  except urllib.error.HTTPError as error:
+                      if method!='GET' or error.code not in {429,500,502,503,504} or attempt==4:
+                          raise
+                      time.sleep(2**attempt)
+          def norm(s):
+              return re.sub(r'[^a-z0-9]','',str(s).lower())
+          def is_spot(track):
+              a,t=norm(track.get('artist')),norm(track.get('title'))
+              if track.get('own') is not True or type(track.get('duration')) is not int or not 0<track['duration']<=180:
+                  return False
+              brand=('regiosnack' in a or 'regiosnack' in t)
+              promotion=any(x in t for x in ('werbung','werbespot','spot','anzeige','werbeclip','promo'))
+              legacy=(a=='wdr2' and t in {'weinachtswunderwerbung','weihnachtswunderwerbung'})
+              return (brand and promotion) or legacy
+          def get_track(tid):
+              matches=[t for t in api('/tracks/'+str(tid))['tracks'] if t.get('id')==tid]
+              assert len(matches)==1, ('Track metadata ambiguous',tid)
+              return matches[0]
+          def playlist_ids(track):
+              pids=track.get('playlist_ids')
+              assert isinstance(pids,list) and all(type(pid) is int and pid>0 for pid in pids), 'Missing playlist references'
+              return set(pids)
+          original=get_track(SPOT)
+          assert is_spot(original) and norm(original['artist'])=='powerradioregiosnack' and norm(original['title'])=='werbespotneu', 'Unexpected identity, no changes'
+          targets={SPOT}
+          # Search our own uploads by label and title; the strict predicate excludes mentions and music.
+          for query in ({'title':'RegioSnack'},{'artist':'RegioSnack'}, {'artist':'PowerRadio RegioSnack'},
+                        {'title':'Werbespot'}, {'title':'Weinachtswunder Werbung'}, {'title':'Weihnachtswunder Werbung'}):
+              for page in range(1,21):
+                  params=urllib.parse.urlencode(dict(query,own='true',page=page))
+                  result=api('/tracks?'+params)
+                  targets.update(t['id'] for t in result['tracks']
+                                 if is_spot(t) and type(t.get('id')) is int)
+                  if not (result.get('_paging') or {}).get('next_page'):
+                      break
               else:
-                  entries.append({
-                      'playlist_id':p,
-                      'slot':i,
-                      'duration':1
-                  })
-
-          api('/schedule','PATCH',{
-              'base_playlist_id':new_base,
-              'entries':entries
-          })
-
-          verified=api('/schedule')
-
-          assert expand(verified)==after
-          assert verified['base_playlist_id']==new_base
-
-          print('')
-          print('WERBESPOT AKTIVIERUNG ERFOLGREICH')
-          print('Neue Playlists:',len(replacements))
-          print('Bereits enthalten:',unchanged)
-          print('Ausgenommen:',skipped)
-          print('Originale Playlists erhalten')
-          print('Automatische Kontrolle jede Stunde')
+                  raise RuntimeError('Spot search pagination unexpectedly large')
+          metadata={tid:get_track(tid) for tid in sorted(targets)}
+          assert all(is_spot(t) for t in metadata.values())
+          wanted={}
+          for tid,track in metadata.items():
+              for pid in playlist_ids(track):
+                  wanted.setdefault(pid,set()).add(tid)
+          schedule=api('/schedule')
+          live={entry['playlist_id'] for entry in schedule['entries']}
+          if type(schedule.get('base_playlist_id')) is int:
+              live.add(schedule['base_playlist_id'])
+          print('VERIFIED REGIOSNACK AD TRACKS', sorted(targets), 'AFFECTED PLAYLISTS', len(wanted),flush=True)
+          def entries(pid):
+              result=api('/playlists/'+str(pid))
+              assert isinstance(result['entries'],list)
+              return [e['track_id'] for e in result['entries']]
+          # Preflight the complete removal set before any write.
+          before={pid:entries(pid) for pid in sorted(wanted)}
+          for pid,seq in before.items():
+              assert set(seq)&targets==wanted[pid], ('Playlist and track metadata disagree',pid)
+              assert [tid for tid in seq if tid not in targets] or pid not in live, ('Would empty a scheduled playlist',pid)
+          removed=0
+          for pid,initial in before.items():
+              current=entries(pid)
+              assert current==initial, ('Concurrent playlist edit, stopped',pid)
+              for tid in sorted(wanted[pid]):
+                  while tid in current:
+                      api('/playlists/'+str(pid)+'/entries/'+str(tid),'DELETE')
+                      updated=entries(pid)
+                      assert (len(updated)<len(current) and updated.count(tid)<current.count(tid)
+                              and [t for t in updated if t!=tid]==[t for t in current if t!=tid]), ('Unexpected change',pid,tid)
+                      removed+=current.count(tid)-updated.count(tid)
+                      current=updated
+              assert current==[tid for tid in initial if tid not in targets], ('Remaining order changed',pid)
+              print('VERIFIED PLAYLIST',pid,'scheduled' if pid in live else 'inactive',flush=True)
+          assert all(not playlist_ids(get_track(tid)) for tid in targets), 'Some playlist references still exist'
+          after=api('/schedule')
+          assert after['entries']==schedule['entries'] and after.get('base_playlist_id')==schedule.get('base_playlist_id'), 'Schedule changed concurrently'
+          print('VERIFIED REMOVAL',removed,'entries from',len(wanted),'playlists;',len(live & wanted.keys()),'scheduled; no remaining references; schedule unchanged',flush=True)
           PY

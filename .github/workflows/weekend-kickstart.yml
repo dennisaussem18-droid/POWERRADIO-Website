@@ -59,7 +59,7 @@ jobs:
           for pid,title in names.items():
               if re.search(r'karneval|schlager|hörspiel|test|live|krimi|ballermann',title,re.I): continue
               pool.update(tracks(pid))
-          specials=[1,19896219,19893862,19849290,20551604,20714962]
+          specials=[1,19896219,19893862,19849290,20551604]
           pool.update(specials)
           meta={}
           ids=sorted(pool)
@@ -134,7 +134,7 @@ jobs:
                   changed+=t not in previous
                   library_count+=t in library_set
                   n+=1
-                  j={3:19893862,6:20714962,9:19849290,12:20551604}.get(n)
+                  j={3:19893862,9:19849290,12:20551604}.get(n)
                   if j:
                       seq.append(j)
                       seconds+=meta[j]['duration']

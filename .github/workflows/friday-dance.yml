@@ -10,6 +10,7 @@ permissions:
 concurrency: friday-dance
 jobs:
   production:
+    if: github.event_name != 'push' || github.event.head_commit.message != 'Retire RegioSnack advertising from POWER RADIO'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
@@ -86,7 +87,7 @@ jobs:
               songs.append((x,vol,year))
           print('Verifizierte CD-Titel',len(songs),flush=True)
           assert sum(x[0]['duration'] for x in songs)>=32400,'Zu wenig Originalmusik; Sendeplan bleibt unveraendert'
-          specials=[lookup(t) for t in [1,19896219,19893862,19849290,20714962]]
+          specials=[lookup(t) for t in [1,19896219,19893862,19849290]]
           assert specials[0]['type']=='news' and all(x.get('own') for x in specials[1:])
           def expand(s):
               a=[None]*168
@@ -122,8 +123,8 @@ jobs:
               while secs<3600:
                   x,vol,year=next_song()
                   seq.append(x);secs+=x['duration'];count+=1
-                  if count in (4,8,12):
-                      j=specials[{4:2,8:4,12:3}[count]]
+                  if count in (4,12):
+                      j=specials[{4:2,12:3}[count]]
                       seq.append(j);secs+=j['duration']
               title=f'POWER RADIO – Friday Dance Classics {friday} Stunde {h+1} – '+os.environ['GITHUB_RUN_ID']
               pid=catalog().get(title)
