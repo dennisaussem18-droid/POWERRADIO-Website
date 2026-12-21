@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T10:41:31+01:00",
+  "updated_at": "2026-12-21T06:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -56,14 +56,6 @@
         "url": "https://www.heimat-info.de/beitraege/935679d5-a73a-4a08-aeba-f609eb47d334",
         "source": "Freiwillige Feuerwehr Langerwehe",
         "published_at": "2026-12-16T05:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "DRK ruft zur Blutspende in Langerwehe auf",
-        "summary": "Am 15. Dezember ist die Blutspende von 15 bis 19:30 Uhr im Schulzentrum, Am Stadion 35, möglich. Wegen vieler Erkältungen gehen die Spenden zurück.",
-        "url": "https://www.radiorur.de/artikel/blutspende-termine-im-kreis-2831782",
-        "source": "Radio Rur",
-        "published_at": "2026-12-14T06:34:00+01:00",
         "priority": "normal"
       }
     ],
@@ -245,14 +237,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-14T11:13:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Blutspendetermin im Krankenhaus Jülich",
-        "summary": "Am 17. Dezember können Interessierte von 14 bis 18:30 Uhr im Krankenhaus an der Kurfürstenstraße 22 Blut spenden.",
-        "url": "https://www.radiorur.de/artikel/blutspende-termine-im-kreis-2831782",
-        "source": "Radio Rur",
-        "published_at": "2026-12-14T06:34:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
@@ -398,22 +382,6 @@
         "url": "https://www.antenneac.de/artikel/investition-fuer-flughafen-maastricht-aachen-geplatzt-2831849",
         "source": "Antenne AC",
         "published_at": "2026-12-14T07:45:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Erneute Angriffe auf Zigarettenautomaten",
-        "summary": "In Aachen-Richterich und Stolberg wurden erneut Automaten angegriffen. Die Polizei sucht Zeugen und prüft einen Zusammenhang mit früheren Fällen.",
-        "url": "https://www.antenneac.de/artikel/wieder-angriffe-auf-zigarettenautomaten-2831789",
-        "source": "Antenne AC",
-        "published_at": "2026-12-14T06:36:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "DFB-Frauen spielen im März auf dem Tivoli",
-        "summary": "Die deutsche Nationalmannschaft empfängt Schottland am 6. März 2027 um 20:30 Uhr in Aachen.",
-        "url": "https://www.antenneac.de/artikel/dfb-frauen-spielen-im-maerz-2027-auf-dem-tivoli-2831781",
-        "source": "Antenne AC",
-        "published_at": "2026-12-14T06:34:00+01:00",
         "priority": "normal"
       }
     ]
