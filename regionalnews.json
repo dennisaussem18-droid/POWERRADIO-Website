@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T13:41:31+01:00",
+  "updated_at": "2026-12-21T14:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -240,6 +240,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Weihnachtsmarkt verstärkt nach Bränden die Sicherheitsmaßnahmen",
+        "summary": "Der Veranstalter kündigt zusätzliche nächtliche Sicherheitsmaßnahmen an. Der Weihnachtsmarkt bleibt regulär geöffnet; die beschädigten Buden bleiben abgesperrt.",
+        "url": "https://www.antenneac.de/artikel/nach-braenden-weihnachtsmarkt-verstaerkt-sicherheitsmassnahmen-2838243",
+        "source": "Antenne AC",
+        "published_at": "2026-12-21T11:40:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Mehrere Brände in Aachen: Auch Weihnachtsmarkt betroffen",
         "summary": "In der Aachener Innenstadt kam es zu mehreren Bränden, darunter an Weihnachtsmarktbuden. Alle Feuer sind gelöscht. Niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen des Verdachts vorsätzlicher Brandstiftung.",
