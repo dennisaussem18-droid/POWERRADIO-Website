@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T11:41:32+01:00",
+  "updated_at": "2026-12-21T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -60,6 +60,30 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Tankstelleneinbruch in Norddüren",
+        "summary": "Unbekannte stahlen am Samstag Zigaretten aus einer Tankstelle an der Neuen Jülicher Straße. Die Polizei sucht Zeugen.",
+        "url": "https://www.news.de/lokales/860288401/blaulicht-news-polizei-einsatz-dueren-21-12-26-diebstahl-heute/1/",
+        "source": "news.de / Polizei Düren",
+        "published_at": "2026-12-21T11:20:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Grenzüberschreitende Polizeikontrollen: 137 Fahrzeuge überprüft",
+        "summary": "Beim gemeinsamen Einsatz Euregio Protect am 18. Dezember kontrollierten Polizeibehörden aus Deutschland, Belgien und den Niederlanden Fahrzeuge zur Verkehrssicherheit und Kriminalitätsbekämpfung.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6414234",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-21T11:01:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Raubdelikte im Dürener Bahnhofsumfeld",
+        "summary": "Zwei Menschen wurden bei Raubdelikten in der Nacht zum Sonntag leicht verletzt. Die Kriminalpolizei sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6414178",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-21T10:39:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Autofahrer nach Verkehrsunfall durch Pfefferspray verletzt",
         "summary": "Auf der Neuen Jülicher Straße stürzte ein Radfahrer nach einem Zusammenstoß mit einem Auto. Im anschließenden Streit soll der Radfahrer Pfefferspray eingesetzt und den Autofahrer verletzt haben. Die Polizei ermittelt.",
@@ -194,22 +218,6 @@
         "url": "https://www.radiorur.de/artikel/weihnachtsfrieden-im-duerener-finanzamt-2834992",
         "source": "Radio Rur",
         "published_at": "2026-12-17T06:11:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizeieinsatz an der LVR-Klinik beendet: Verdächtiger festgenommen",
-        "summary": "Nach gemeldeten Schüssen im Umfeld der LVR-Klinik Düren hat die Polizei einen Verdächtigen festgenommen. Niemand wurde verletzt. Die Ermittlungen dauern an. Laut Polizei bestand keine erhöhte Gefahr für Unbeteiligte.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411909",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-16T23:11:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Pflegepersonal wächst im Kreis Düren besonders stark",
-        "summary": "Die Beschäftigung in Pflegeeinrichtungen ist im Kreis Düren besonders stark gestiegen. Landesweit waren Ende 2025 vier Prozent mehr Menschen in Pflegeeinrichtungen beschäftigt als zwei Jahre zuvor.",
-        "url": "https://www.radiorur.de/artikel/pflegepersonal-waechst-im-kreis-dueren-besonders-stark-2834765",
-        "source": "Radio Rur",
-        "published_at": "2026-12-16T16:03:00+01:00",
         "priority": "normal"
       }
     ],
