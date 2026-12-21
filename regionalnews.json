@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T15:41:31+01:00",
+  "updated_at": "2026-12-21T16:41:43+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -241,11 +241,27 @@
     ],
     "Aachen": [
       {
+        "title": "StädteRegion vereinheitlicht Bewertung in der Pflegeausbildung",
+        "summary": "Sechs einheitliche Beurteilungsbögen für praktische Einsätze sollen Praxisanleiter entlasten und Bewertungen für Auszubildende transparenter machen.",
+        "url": "https://www.antenneac.de/artikel/staedteregion-vereinfacht-pflegeausbildung-2838513",
+        "source": "Antenne AC",
+        "published_at": "2026-12-21T14:38:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Weihnachtsmarkt verstärkt nach Bränden die Sicherheitsmaßnahmen",
         "summary": "Der Veranstalter kündigt zusätzliche nächtliche Sicherheitsmaßnahmen an. Der Weihnachtsmarkt bleibt regulär geöffnet; die beschädigten Buden bleiben abgesperrt.",
         "url": "https://www.antenneac.de/artikel/nach-braenden-weihnachtsmarkt-verstaerkt-sicherheitsmassnahmen-2838243",
         "source": "Antenne AC",
         "published_at": "2026-12-21T11:40:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Aachen bereitet Start der digitalen Ausweis-App vor",
+        "summary": "Die Stadt gehört zu den Startpartnern der staatlichen Identitäts-App d-you, die am 2. Januar bundesweit starten soll. Digitale Ausweise und Nachweise sollen per Smartphone nutzbar werden.",
+        "url": "https://www.antenneac.de/artikel/aachen-bereitet-start-der-ausweis-app-vor-2838220",
+        "source": "Antenne AC",
+        "published_at": "2026-12-21T11:28:00+01:00",
         "priority": "normal"
       },
       {
