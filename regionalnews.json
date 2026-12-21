@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T10:41:31+01:00",
+  "updated_at": "2026-12-21T11:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -228,14 +228,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11187/6411118",
         "source": "Polizei Münster",
         "published_at": "2026-12-16T02:15:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht E-Scooter-Fahrer nach Unfall mit Fußgängerin",
-        "summary": "Eine Fußgängerin wurde am Samstag auf der Poststraße verletzt und stationär behandelt. Der Scooter-Fahrer entfernte sich; die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6409695",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-14T11:13:00+01:00",
         "priority": "normal"
       }
     ],
