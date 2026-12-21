@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-21T20:41:32+01:00",
+  "updated_at": "2026-12-21T23:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
+        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T14:01:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
         "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
@@ -61,11 +69,27 @@
     ],
     "Düren": [
       {
+        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
+        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T14:01:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Kulturfabrik EndArt öffnet am ersten Weihnachtsfeiertag",
         "summary": "Die Dürener Kulturfabrik EndArt plant am 25. Dezember ab 21 Uhr ein Live-Konzert und eine Party mit vier DJs. Der Online-Kartenverkauf hat begonnen.",
         "url": "https://www.radiorur.de/artikel/duerener-kulturfabrik-endart-oeffnet-am-freitag-2838455",
         "source": "Radio Rur",
         "published_at": "2026-12-21T13:53:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Stadtwerke Düren erhöhen Gaspreise ab Februar",
+        "summary": "Ab 1. Februar 2027 steigt der Arbeitspreis der Gasgrundversorgung auf 13,27 Cent je Kilowattstunde. Bei 10.000 Kilowattstunden Jahresverbrauch sind das rund 8,50 Euro monatlich zusätzlich. Grundpreis und Strompreise bleiben unverändert.",
+        "url": "https://www.radiorur.de/artikel/stadtwerke-dueren-erhoehen-gaspreise-ab-februar-2838437",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T13:49:00+01:00",
         "priority": "normal"
       },
       {
@@ -203,25 +227,17 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-17T13:01:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Einbruch in Echtz: Autofelgen gestohlen",
-        "summary": "Aus einem Technikraum im Haarweg wurden hochwertige Autofelgen gestohlen. Die Polizei beziffert den Schaden auf einen fünfstelligen Betrag und sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412431",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-17T12:59:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Seniorin bei Handtaschenraub verletzt",
-        "summary": "Eine 80-Jährige wurde am Mittwoch im Bereich Karlstraße und Neue Jülicher Straße zu Boden gestoßen und beraubt. Die Polizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412428",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-17T12:58:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
+        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
+        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T14:01:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Räuberischer Diebstahl im Supermarkt: Verdächtiger festgenommen",
         "summary": "Ein 35-Jähriger soll am Donnerstag in einem Supermarkt an der Römerstraße Waren gestohlen und einen Mitarbeiter geschlagen haben. Die Polizei nahm ihn vorläufig fest.",
