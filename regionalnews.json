@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T06:41:32+01:00",
+  "updated_at": "2026-12-21T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -366,22 +366,6 @@
         "url": "https://aktuell.meinestadt.de/nordrhein-westfalen/polizeimeldungen/854635386",
         "source": "Bundespolizeidirektion Sankt Augustin / meinestadt.de",
         "published_at": "2026-12-15T08:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Zoll zieht Bilanz seiner Prüfwoche",
-        "summary": "Bei Kontrollen in der Region standen Gastronomie, Schausteller und Sicherheitsdienste im Fokus. In neun Fällen wird die Einhaltung des Mindestlohns geprüft; die Ermittlungen laufen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/121239/6409444",
-        "source": "Hauptzollamt Aachen",
-        "published_at": "2026-12-14T09:02:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Investitionsplan für Flughafen Maastricht-Aachen abgelehnt",
-        "summary": "Das Parlament der niederländischen Provinz Limburg hat die geplante Beteiligungsaufstockung des Flughafenbetreibers Schiphol abgelehnt. Damit entfällt vorerst eine geplante Investition von rund 33 Millionen Euro.",
-        "url": "https://www.antenneac.de/artikel/investition-fuer-flughafen-maastricht-aachen-geplatzt-2831849",
-        "source": "Antenne AC",
-        "published_at": "2026-12-14T07:45:00+01:00",
         "priority": "normal"
       }
     ]
