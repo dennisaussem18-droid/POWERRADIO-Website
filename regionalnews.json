@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T16:41:43+01:00",
+  "updated_at": "2026-12-21T20:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -60,6 +60,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Kulturfabrik EndArt öffnet am ersten Weihnachtsfeiertag",
+        "summary": "Die Dürener Kulturfabrik EndArt plant am 25. Dezember ab 21 Uhr ein Live-Konzert und eine Party mit vier DJs. Der Online-Kartenverkauf hat begonnen.",
+        "url": "https://www.radiorur.de/artikel/duerener-kulturfabrik-endart-oeffnet-am-freitag-2838455",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T13:53:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Lkw-Fahrer mit 2,26 Promille gestoppt",
         "summary": "Die Polizei stoppte einen Sattelzugfahrer an der Eiswiese. Bei einem Alkoholtest wurden 2,26 Promille festgestellt. Die Weiterfahrt wurde verhindert; das Verkehrskommissariat ermittelt wegen beschädigter Fahrzeuge.",
@@ -210,14 +218,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6412428",
         "source": "Polizei Düren",
         "published_at": "2026-12-17T12:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "SWD Powervolleys erreichen das Pokalfinale in Köln",
-        "summary": "Die Dürener Volleyballer haben das Halbfinale des Deutschen Volleyball-Pokals gegen die Netzhoppers KW mit 3:1 gewonnen und stehen damit im Finale in Köln.",
-        "url": "https://www.radiorur.de/artikel/powervolleys-stehen-im-finale-in-koeln-2835000",
-        "source": "Radio Rur",
-        "published_at": "2026-12-17T06:13:00+01:00",
         "priority": "normal"
       }
     ],
