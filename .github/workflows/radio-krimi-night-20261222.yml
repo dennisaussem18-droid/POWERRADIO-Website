@@ -174,4 +174,4 @@ jobs:
           after=api('/schedule','Wochenplan nach Einmalterminen')
           ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan-Verifikation fehlgeschlagen')
           print('BESTÄTIGT: 22.12. 23:00–23.12. 01:00 MEZ; WOCHENPLAN UNVERÄNDERT',flush=True)
-                    PY
+          PY
