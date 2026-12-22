@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-22T11:41:31+01:00",
+  "updated_at": "2026-12-22T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
+        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
+        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
+        "source": "Radio Rur",
+        "published_at": "2026-12-22T06:58:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
         "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
@@ -68,6 +76,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
+        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
+        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
+        "source": "Radio Rur",
+        "published_at": "2026-12-22T06:58:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Neue Parkregeln in Düren ab Januar",
         "summary": "Ab 1. Januar 2027 ändern sich Parkgebühren und Gebührenzeiten. In der zentralen Tarifzone sind an Straßenparkplätzen bis zu 15 Minuten kostenlos möglich; samstags endet die Gebührenpflicht dort um 13 Uhr. Die allgemeine Gebührenbefreiung für Elektroautos entfällt.",
@@ -219,17 +235,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:09:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Millionenförderung für regionale Radwegeplanung",
-        "summary": "Das Land NRW fördert die Planung eines Radwegenetzes im Rheinischen Revier mit knapp 3,9 Millionen Euro. Vorgesehen sind unter anderem Radschnellverbindungen zwischen Frechen, Düren und Aachen.",
-        "url": "https://www.radiorur.de/artikel/39-millionen-fuer-die-planung-neuer-radwege-in-der-region-2835800",
-        "source": "Radio Rur",
-        "published_at": "2026-12-17T14:42:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
+        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
+        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
+        "source": "Radio Rur",
+        "published_at": "2026-12-22T06:58:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
         "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
