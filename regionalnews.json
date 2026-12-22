@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T23:41:31+01:00",
+  "updated_at": "2026-12-22T01:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -68,6 +68,22 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Neue Parkregeln in Düren ab Januar",
+        "summary": "Ab 1. Januar 2027 ändern sich Parkgebühren und Gebührenzeiten. In der zentralen Tarifzone sind an Straßenparkplätzen bis zu 15 Minuten kostenlos möglich; samstags endet die Gebührenpflicht dort um 13 Uhr. Die allgemeine Gebührenbefreiung für Elektroautos entfällt.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-21T16:09:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Geförderter Glasfaserausbau in Düren kommt voran",
+        "summary": "2.757 Adressen in Düren sind förderfähig. Für sieben Kommunen liegt ein vorläufiger Bundesförderbescheid über bis zu 29,6 Millionen Euro vor. In Düren sind Investitionen von rund 20,7 Millionen Euro vorgesehen; konkrete Bautermine stehen noch nicht fest.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/gefoerderter-glasfaserausbau-in-dueren-nimmt-naechste-huerde",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-21T15:26:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
         "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
@@ -210,22 +226,6 @@
         "url": "https://www.radiorur.de/artikel/39-millionen-fuer-die-planung-neuer-radwege-in-der-region-2835800",
         "source": "Radio Rur",
         "published_at": "2026-12-17T14:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Mofafahrer in Rölsdorf leicht verletzt",
-        "summary": "Ein 73-Jähriger stürzte am Mittwoch nach einer Kollision mit einer Verkehrsinsel auf der Bahnstraße. Er wurde ambulant im Krankenhaus behandelt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412444",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-17T13:05:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei bittet um besonnenen Umgang mit Warnungen über angesprochene Kinder",
-        "summary": "Nach Prüfung der bekannten Hinweise sieht die Polizei derzeit keine konkrete Gefährdung von Kindern im Kreis Düren. Verdächtige Beobachtungen sollen direkt gemeldet und ungeprüfte Nachrichten nicht weitergeleitet werden.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412437",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-17T13:01:00+01:00",
         "priority": "normal"
       }
     ],
