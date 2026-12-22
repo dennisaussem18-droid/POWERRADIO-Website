@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T20:41:32+01:00",
+  "updated_at": "2026-12-22T22:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -82,6 +82,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6415265",
         "source": "Polizei Düren",
         "published_at": "2026-12-22T13:10:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "VHS Rur-Eifel bietet Kurse zur Steuererklärung an",
+        "summary": "Am 7. Januar 2027 findet ein Abendkurs zur Steuererklärung für 6 Euro statt. Ein dreiteiliger Onlinekurs beginnt am 15. Januar und kostet 21 Euro.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vhs-rur-eifel-bietet-kurse-rund-um-die-steuererklaerung-an",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-22T12:45:00+01:00",
         "priority": "normal"
       },
       {
@@ -226,14 +234,6 @@
         "url": "https://www.radiorur.de/artikel/375-millionen-euro-fuer-duerens-grundschulen-2836197",
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:17:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
-        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
-        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:14:00+01:00",
         "priority": "normal"
       }
     ],
