@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T02:41:31+01:00",
+  "updated_at": "2026-12-22T11:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -257,6 +257,14 @@
     ],
     "Aachen": [
       {
+        "title": "Bundespolizei entdeckt selbstgedruckten Schlagring in Aachen",
+        "summary": "Bei einer Kontrolle in Aachen hat die Bundespolizei einen selbstgedruckten Schlagring entdeckt.",
+        "url": "https://www.antenneac.de/artikel/selbstgedruckter-schlagring-bei-kontrolle-in-aachen-entdeckt-2839145",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T11:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "StädteRegion vereinheitlicht Bewertung in der Pflegeausbildung",
         "summary": "Sechs einheitliche Beurteilungsbögen für praktische Einsätze sollen Praxisanleiter entlasten und Bewertungen für Auszubildende transparenter machen.",
         "url": "https://www.antenneac.de/artikel/staedteregion-vereinfacht-pflegeausbildung-2838513",
@@ -406,14 +414,6 @@
         "url": "https://www.antenneac.de/artikel/haushalt-2027-der-abgrund-ist-nahe-2834620",
         "source": "Antenne AC",
         "published_at": "2026-12-16T14:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Eselsweg soll erhalten bleiben",
-        "summary": "Das Verteidigungsministerium will die Fläche östlich des Eselswegs unbebaut lassen und ökologisch aufwerten. Die grundsätzlichen Erweiterungspläne der Bundeswehr bleiben bestehen.",
-        "url": "https://www.antenneac.de/artikel/wichtiger-schritt-fuer-den-erhalt-des-eselswegs-2834280",
-        "source": "Antenne AC",
-        "published_at": "2026-12-16T10:59:00+01:00",
         "priority": "normal"
       }
     ]
