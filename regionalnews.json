@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T13:41:32+01:00",
+  "updated_at": "2026-12-22T17:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -281,6 +281,14 @@
     ],
     "Aachen": [
       {
+        "title": "Wertvolle Geige bei Konzert in Aachen gestohlen",
+        "summary": "Eine rund 150 Jahre alte Geige samt Bogen wurde am Samstagabend aus der Künstlergarderobe der Aula Carolina entwendet. Der Wert des Instruments liegt bei mehreren tausend Euro.",
+        "url": "https://www.antenneac.de/artikel/150-jahre-alt-geigendiebstahl-bei-konzert-2839577",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T16:47:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "StädteRegion und Alemannia verlängern Bildungspartnerschaft",
         "summary": "Die Kooperation wird bis Ende 2031 fortgesetzt. Kinder und Jugendliche sollen weiterhin Bildungs- und Bewegungsangebote erhalten.",
         "url": "https://www.antenneac.de/artikel/staedteregion-und-alemannia-verlaengern-bildungspartnerschaft-2839332",
@@ -430,14 +438,6 @@
         "url": "https://www.antenneac.de/artikel/aachen-cafe-zuflucht-wegen-einsparungen-bedroht-2835597",
         "source": "Antenne AC",
         "published_at": "2026-12-17T12:08:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Landgericht Aachen verhängt acht Jahre Jugendstrafe im ICE-Prozess",
-        "summary": "Das Landgericht Aachen hat den Angeklagten wegen versuchten Mordes und gefährlicher Körperverletzung zu acht Jahren Jugendstrafe verurteilt. Das Gericht behält eine spätere Sicherungsverwahrung vor. Das Urteil ist noch nicht rechtskräftig.",
-        "url": "https://www.ksta.de/region/rhein-sieg-bonn/siegburg/aachen-acht-jahre-jugendhaft-fuer-versuchten-ice-anschlag-1442383",
-        "source": "Kölner Stadt-Anzeiger",
-        "published_at": "2026-12-17T10:48:00+01:00",
         "priority": "normal"
       }
     ]
