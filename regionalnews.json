@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T17:41:31+01:00",
+  "updated_at": "2026-12-22T20:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -76,6 +76,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Einbruchsversuch an Kiosk in Rölsdorf",
+        "summary": "Unbekannte beschädigten in der Nacht zu Montag die Eingangstür eines Kiosks an der Monschauer Straße und flohen. Die Polizei bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6415265",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-22T13:10:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
         "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
@@ -227,17 +235,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:14:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Bund fördert Sanierung des Weihers am Schloss Burgau",
-        "summary": "Rund 1,2 Millionen Euro Bundesmittel sollen die Entschlammung, naturnahe Ufergestaltung und bessere Belüftung des Gewässers ermöglichen.",
-        "url": "https://www.radiorur.de/artikel/foerderung-fuer-sanierung-des-weihers-am-schloss-burgau-2836189",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:09:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Eine Leichtverletzte bei Unfall in Bourheim",
+        "summary": "Zwei Autos stießen am Montag an der B56 und Adenauerstraße zusammen. Eine 76-Jährige wurde leicht verletzt; der Sachschaden beträgt rund 6.000 Euro.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6415263",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-22T13:10:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "56-Jähriger stirbt nach medizinischem Notfall auf der A44",
         "summary": "Ein Autofahrer kam am Dienstagmorgen bei Jülich nach einem medizinischen Notfall von der Fahrbahn ab. Trotz Wiederbelebungsversuchen starb er im Krankenhaus.",
