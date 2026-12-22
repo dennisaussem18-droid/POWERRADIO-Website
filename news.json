@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T19:05:40.357888+00:00",
+  "updated_at": "2026-12-22T01:30:25.325111+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -9,16 +9,16 @@
         "published_at": "2026-12-18T19:09:49+00:00"
       },
       {
-        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-17T12:37:02+00:00"
-      },
-      {
         "title": "Mitspieler für unser Krippenspiel gesucht! - Bistum Aachen",
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3dHbDdhNk5RVUZiWDB3ZEwtMGluSm5pRkNPUTRla1R6aXZtdDlYUGxwTjdiZmw1QU9vaDlZWHNTRV96dU9EVzNqX0cxZjY1eGpxZ25uN2l2MHJLUS1USDQ1XzRGeXZVT2stbUtyXzE5WG01NGxrRkctaFYxd0RuYng1VlN4V3ROMjRSUHFVWG81V3IwZ1RDVE5MVkw5R3hSZlliSg?oc=5",
         "source": "Bistum Aachen",
         "published_at": "2026-12-19T07:34:20+00:00"
+      },
+      {
+        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
+        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-17T12:37:02+00:00"
       },
       {
         "title": "Diskussion über Einführung der Grundsteuer C in Langerwehe - Radio Rur",
@@ -53,10 +53,10 @@
         "published_at": "2026-12-18T10:08:02+00:00"
       },
       {
-        "title": "Geförderter Glasfaserausbau in Düren nimmt nächste Hürde - DN-News",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSEtZQTJqR0RKS2laOUlqUWZiRjZ0LXFKMU1NbTRyOHJyekVmZ0FhMDVlLU92MEJRTk5CUHFRa1FOVmtNN3NwS2hLNTVxcFBWcU0yYlRSMzgxVG53Y0VzLWl6czV3UmVDTlphUkJ6ekluYmNycjA2SHByN2E5VTFPdG0yWk1kamRwa21yejZEMC1SZnp3c0otUmhfTGl1REHSAacBQVVfeXFMTmI3bFRuSlZSY1N4cFlxNDRWQVpkNHFUWHYzcWtYMGJqTXlEdWtWZHk4anJDTThNV19uVnVqdjRKZnlJbi1Ecm43WWdTLU9hM1RhOXZaNnZ0blo2TFQtWExkTFJveG9MbDFqVkoxVDF0QzlzdFhDLWpDNFB5Qm5ybFhWSHZlZldDdDg2LS1RNWZlMTZIYkktV1NSeS1MUE9VRmh1MktHNDQ?oc=5",
-        "source": "DN-News",
-        "published_at": "2026-12-21T16:26:45+00:00"
+        "title": "Kreis Düren beschließt Haushalt - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBVdUdhbG83cGF3WC1iLTlWN096ZUxQT3dKdTBwMXN5cTY2dUJYYjg4Zm9sVE9pOWp6cmFDODhmSHZSejBlREt1d3YwVnl3SVozdGNfYTdPWDJJMGdMZzJLYk9uVTNXRWhMZE8xbTNpT2t3VUpUZGZ2RWVia0Nudw?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-21T13:01:00+00:00"
       },
       {
         "title": "Kommentar: Die Sorgenkinder im Kreis Düren - Aachener Zeitung",
@@ -65,36 +65,24 @@
         "published_at": "2026-12-19T06:00:00+00:00"
       },
       {
+        "title": "Erst kreativ werden, dann austoben – ein neues Workshopkonzept für Düren - DN-News",
+        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPRFJoT0RDdUxySThfSHppZlhnQ1diME5kTUVSUGNkTG84UzdpVmtxUkkwUG5BYTVYbFQ0VVRqaDV5bkFxTG1xWFRpUlpzMmhmZUJaVFFxS05TS25oLWFmV2I0aVNRUEpNU1V1VTJFOTRQckZ6c0lHVkUtNjhjT2FVbFNvR1RNNGpoRUhnY0JzUkdwRm9uTk1RMnFjU0Jael84bU9RaDhfcEQyMXhvTmfSAbYBQVVfeXFMTWRQOXZ5NXJoOW05RkVXUDlmSnAyeTBQZVZsQzV1akt0WGwzSndSM2t2SHpMMGMtQnBGYmU1dnd1NFZrX016RDJyekFwcnZYSGd4SW5iNkNvSjBFVWRHRzB3bDNDY1JLcnBsSnlxZW8wVEZvR3RtOUxJRHVqOTNCZGxqQ1lHVVZVRF9qMEpTR29WTEtEM2JGQW9vZnVXOVgxR3YydlVLazI5Y0NLelhyanh2aDltMVE?oc=5",
+        "source": "DN-News",
+        "published_at": "2026-12-18T15:44:42+00:00"
+      },
+      {
         "title": "News für den Landkreis Düren heute: Die aktuellen Nachrichten aus Ihrer Region im Überblick - News.de",
         "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPS2NTT3hYNGFudUFHWjRlQ05XeU84TFlEVF9hbjdLOFYtSThVem1aM3ZYX293RFNHR3drb2lXOVo4Sml5RDRneUM5QWZCYVZTbE5VODdnbFhja3ZKNGxvamZLQldqU0hYdkNGNDdRcVJSNVhkb0N3aWU0Y21jSFM2R1VlU1BTT1kxNno3UWlIaXExczd3R1lMNlprRFBWSUJqN2xTOG5pS1NNRU5FV2I3a2puQ2lCLXNzQk5jVXZOR2lOYWhmaWhZdks4RVppVWtvSFQzdDFBMHRpUQ?oc=5",
         "source": "News.de",
         "published_at": "2026-12-16T11:53:00+00:00"
-      },
-      {
-        "title": "In Aachen und der Region bleibt der Winter auf Tauchstation - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOb0RzXzFkUDdRSlJ0eUVseXFUWk4xTTBfOGVJSkpwejBEUmYzMFVPNk41NXZSQkpRekgwUnhHZ0ZlTkN3cUIxLVVhQ1JhMjBjVVJvTkZ0WE93bmJUNnVaTlpzT1FsdXJmRDFNLTdqR0pXdkgwbk4xN3VEYm81eFRpV1ZsdGc0Z01PNzhSUEF5ZmdwWHFscFNtRUJfVVVMMEh0eE9TM0F3ajFvX3BCUi1lWUY0OFMyN211NFRsZDJleG90ZzFSVERtNDVrU3JwaUdU?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-19T06:00:00+00:00"
       }
     ],
     "Jülich": [
-      {
-        "title": "Das Forschungszentrum Jülich wird 70 - tagesschau.de",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE40SF94WTJENFFOQ1o4WGZnTGNrTUgzUVA5SVdMZkYzajNhUXRaeXhOTnp4cmhXS1VNZnFCUGVpMWJZcHc0aDRyZzE0eHFOUW9WQllULVdZSHc0QWhaMWZN?oc=5",
-        "source": "tagesschau.de",
-        "published_at": "2026-12-16T19:31:03+00:00"
-      },
       {
         "title": "Bekanntmachung der Stadt Jülich – Neuaufstellung Flächennutzungsplan (Vorentwurf) Kopieren - HERZOG Kultur",
         "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTkhoSzZjTldYeUdxazNtTzVWTkYtUUM1MVA1Vmg3cU0yNXNqU29CdENwRXJzWGJhQzdzd2JMbGIwNlVPSkFQdU96NU1NOW1Rb25zSXJkXzZ6Y0xQR3o1VlpaSkRzb1o0bW5LLVpHN0djczA3YWNMVGtXT21tTV9wZVltNFJVSG40VFRfSGhUakZnUktrWmtrNkN3VjREVW9xbWUyeTF3Vlp1X0ZHc0c4ZV9jcnNjSFFoa05rU1p3eHhLZ2xPRzZMMjF6ZUNqdGRweFlmOWRrbVpmakxvOEtjMHNCZU5qNVFjYzV6TUc4NzVqQQ?oc=5",
         "source": "HERZOG Kultur",
         "published_at": "2026-12-21T10:11:17+00:00"
-      },
-      {
-        "title": "Forschungszentrum Jülich feiert 70-jähriges Jubiläum - tagesschau.de",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uTkFSNmZ5T3BEWVRsSFdMMGJjZzlfM29ObUh0d25RdXZzb3VJNkNzVF9FZE1UUXZhNzMyNXNQSENnTThrTmJiS256d1d3bWJfWUU4NVBDTnBENjlLVDVJ?oc=5",
-        "source": "tagesschau.de",
-        "published_at": "2026-12-16T15:38:10+00:00"
       },
       {
         "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - News.de",
@@ -113,6 +101,18 @@
         "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFB0X0dOajJIUnNfLVBYeWt2SHQxeFBzY09qYVlTSVRDNWVKRmozaElYeFhiNld4ZnB2enM2Q1o0RnE1aXpoMXdxQzBUY1poQXJJ?oc=5",
         "source": "HERZOG Kultur",
         "published_at": "2026-12-20T15:00:21+00:00"
+      },
+      {
+        "title": "Jülich: Tagesbaustelle auf der A44 bei Koslar diese Woche Freitag - News.de",
+        "url": "https://news.google.com/rss/articles/CBMipgJBVV95cUxNVE0yQVJBUVFBS3lsT1FZZEFTNHd1Nm9wU2ZrTTNqTUttekVvc0d3N29DZlVLZldRUl8yU2VXWjFfT2RRa0taS2ZjZUl3SkhwT3pGR3FsM2hOVEZqZndtbW5uc3JQVWYwVVo0ZlR1Q3NmQ2NmcVBDR3hDRnFCOW1TTUlLaHlhTnF5TE9EQ0lreDFVYkxCV1F6TVNJQ0dIcFZNa3RpTGdWMFlxTkdoWFd5UUEwRUFmX1hMdkxHdVVFcWlsbkN0Rkw4bEpOOU5ZakNyeERMeEhOVmdlRFFRYUFQb01jN1BibWE2eGpmY0JrSFAxcWs5dE9wb0NBMjIwWWJ1cGhhTWpuakFmWHZDclBZMk5GYjE2YWRiOHdtZVNtclpHMDBCVnc?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-17T15:38:01+00:00"
+      },
+      {
+        "title": "„Geheimnisvolle Spuren“ in den Grundschulen der Region - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43clhoRmM3cWdnRlpwR0xTNGNGbHRldVFHRWo1SzlxZWhhODNfalAyeW5iU0xkemtQazFwbEgxNG1PRk1qeFo3U1k3bTI3allG?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-20T07:00:17+00:00"
       }
     ],
     "Aachen": [
