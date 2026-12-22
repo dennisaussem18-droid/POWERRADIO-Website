@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:41:31+01:00",
+  "updated_at": "2026-12-22T13:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -239,6 +239,14 @@
     ],
     "Jülich": [
       {
+        "title": "56-Jähriger stirbt nach medizinischem Notfall auf der A44",
+        "summary": "Ein Autofahrer kam am Dienstagmorgen bei Jülich nach einem medizinischen Notfall von der Fahrbahn ab. Trotz Wiederbelebungsversuchen starb er im Krankenhaus.",
+        "url": "https://www.antenneac.de/artikel/56-jaehriger-stirbt-nach-notfall-auf-der-a44-2839325",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T12:58:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
         "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
         "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
@@ -272,6 +280,22 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "StädteRegion und Alemannia verlängern Bildungspartnerschaft",
+        "summary": "Die Kooperation wird bis Ende 2031 fortgesetzt. Kinder und Jugendliche sollen weiterhin Bildungs- und Bewegungsangebote erhalten.",
+        "url": "https://www.antenneac.de/artikel/staedteregion-und-alemannia-verlaengern-bildungspartnerschaft-2839332",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T13:04:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Wunschzettel-Weihnachtsbaum erfüllt 378 Kinderwünsche",
+        "summary": "Menschen aus Aachen haben Weihnachtswünsche von Kindern aus Jugendhilfeeinrichtungen erfüllt. Die Geschenke wurden am Montag an drei Einrichtungen übergeben.",
+        "url": "https://www.antenneac.de/artikel/der-wunschzettel-weihnachtsbaum-erfuellt-378-kinderwuensche-2839320",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T12:51:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Bundespolizei entdeckt selbstgedruckten Schlagring in Aachen",
         "summary": "Bei einer Kontrolle in Aachen hat die Bundespolizei einen selbstgedruckten Schlagring entdeckt.",
@@ -414,22 +438,6 @@
         "url": "https://www.ksta.de/region/rhein-sieg-bonn/siegburg/aachen-acht-jahre-jugendhaft-fuer-versuchten-ice-anschlag-1442383",
         "source": "Kölner Stadt-Anzeiger",
         "published_at": "2026-12-17T10:48:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bundespolizei warnt am Aachener Hauptbahnhof vor Taschendieben",
-        "summary": "Die Bundespolizei informiert Reisende am Donnerstagvormittag über Taschendiebstahl. Sie empfiehlt, Wertsachen körpernah zu tragen und Gepäck im Blick zu behalten. Verlorene Bankkarten können über 116 116 gesperrt werden.",
-        "url": "https://www.presseportal.de/blaulicht/pm/70116/6411975",
-        "source": "Bundespolizeidirektion Sankt Augustin",
-        "published_at": "2026-12-17T08:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Haushaltsentwurf sieht knapp 56 Millionen Euro Defizit vor",
-        "summary": "Die Stadtkämmerin hat den Haushaltsentwurf für 2027 vorgestellt. Er sieht ein Defizit von knapp 56 Millionen Euro vor. Erhöhungen der Grundsteuer B und der Gewerbesteuer sowie Einsparungen sind vorgesehen. Zugleich plant die Stadt Investitionsauszahlungen von rund 226 Millionen Euro.",
-        "url": "https://www.antenneac.de/artikel/haushalt-2027-der-abgrund-ist-nahe-2834620",
-        "source": "Antenne AC",
-        "published_at": "2026-12-16T14:18:00+01:00",
         "priority": "normal"
       }
     ]
