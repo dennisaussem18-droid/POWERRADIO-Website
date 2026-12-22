@@ -1,0 +1,48 @@
+name: POWER RADIO – Krimi-Nacht 22.12.2026 Vorbereitung
+on:
+  push:
+    branches: [radio/plan-check-20261218]
+    paths: [.github/workflows/radio-krimi-night-20261222.yml]
+permissions: {}
+concurrency:
+  group: radio-krimi-20261222
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Gezielte Upload- und Sendeplanprüfung
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, urllib.request, urllib.parse, urllib.error, unicodedata, re
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token: raise SystemExit('Kein autorisierter Zugriff')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as res: return json.load(res)
+              except urllib.error.HTTPError as ex: raise SystemExit('Lesezugriff HTTP '+str(ex.code)) from None
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          targets=[('23 Uhr Intro',43),('01 Frauke Liebs',285),('02 Tristan Brübach',321),('03 Dresdner Grünes Gewölbe',348),('00 Uhr Intro',26),('04 Sonja Engelbrecht',293),('05 Walter Lübcke',369),('06 Jakob von Metzler',300),('01 Uhr Outro',25)]
+          for name,secs in targets:
+              title='Krimi-Nacht 22.12.2026 - '+name
+              results=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))
+              hits=[t for t in records(results) if type(t.get('id')) is int and norm(t.get('title'))==norm(title) and norm(t.get('artist'))=='powerradio']
+              print('TRACK',name,[(t.get('id'),t.get('duration'),t.get('type'),t.get('private')) for t in hits],flush=True)
+          incomplete=api('/tracks;incomplete').get('tracks',[])
+          print('INCOMPLETE_MATCHING_DURATION_AND_DATE',[(t.get('id'),t.get('duration'),t.get('created_at'),t.get('artist'),t.get('title')) for t in incomplete if str(t.get('created_at','')).startswith('2026-12-22') and any(abs(int(t.get('duration') or 0)-s)<=2 for _,s in targets)],flush=True)
+          events=api('/schedule/events').get('events',[])
+          print('TODAY_EVENTS',[(e.get('id'),e.get('playlist_id'),e.get('start_at'),e.get('duration')) for e in events if str(e.get('start_at','')).startswith('2026-12-22') or str(e.get('start_at','')).startswith('2026-12-23')],flush=True)
+          print('NUR GELESEN; KEINE SENDUNG GEÄNDERT')
+          PY
