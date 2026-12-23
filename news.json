@@ -1,13 +1,7 @@
 {
-  "updated_at": "2026-12-23T10:15:02.370622+00:00",
+  "updated_at": "2026-12-23T17:26:35.117261+00:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Nordrhein-Westfalen: Advent in Langerwehe: Schloss Merode lockt mit Weihnachtsmarkt - tagesschau.de",
-        "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQU3BLc0UyX3F2RjB2ZXY2ZTdYMHBpWi1WaDJYRHRma0twa29WcnFfb002UEtSX2dSSHNwaEZUWjdoMnRtV09hRVlGRG81enJZRE9KYW1FQmVETXE0M3ljdnRRWTlndFB5WkE0OWpqZ05GNVpRTHlZc3RHRGRfLV9UMHRaOG1taV9OU24tWlNEb1g0blRwck5tazZkcTVEcVE0a1VUTGFFNlVadEZEdFEwSWY1VjY0NGt4VVlMOTl5c3BwSDRYVjBzV0NxTlBsQU5O?oc=5",
-        "source": "tagesschau.de",
-        "published_at": "2026-12-18T19:09:49+00:00"
-      },
       {
         "title": "Mitspieler für unser Krippenspiel gesucht! - Bistum Aachen",
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3dHbDdhNk5RVUZiWDB3ZEwtMGluSm5pRkNPUTRla1R6aXZtdDlYUGxwTjdiZmw1QU9vaDlZWHNTRV96dU9EVzNqX0cxZjY1eGpxZ25uN2l2MHJLUS1USDQ1XzRGeXZVT2stbUtyXzE5WG01NGxrRkctaFYxd0RuYng1VlN4V3ROMjRSUHFVWG81V3IwZ1RDVE5MVkw5R3hSZlliSg?oc=5",
@@ -37,6 +31,12 @@
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSjNUUVlJRlE0NTJ5QmF1d0xlc3liUzFNV1BxYjA2MUFVT3pDSXgxOU1tS2l6c0MzWGp5ekhlSGlCczRiZXpObUtyU1BZTnlSbjRxOThvdGN4X09BUjkzRGtzRDlxM2YtT3V5eml5dXlZQXd3Y3gtZHBRc0tOMXZBS05sLTctdU50cDhiZWlkU2ZxZG5RdzdSQVZHOGhOQWVhbW9tWklKVlZDbEQx?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-19T06:00:00+00:00"
+      },
+      {
+        "title": "Polizei-News Vettweiß, 17.12.26: Unfall beim Linksabbiegen - News.de",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX0huQ1AtODJ3dmZSazFaY1ZxMG1QRk1GQ3dUc0Vib1YwYnZYUnlxUGVhQzBMY1hHUVNYZG1PcDJwR1FjV1RNMG8xQlVsTkFkMjNEMG5PZ2gycTUxWnJjME55blJoRmx2enBHNHppODRWUkJSZTY5SHFqbUswOXVSeEhNNHA4em9HWDBCMnVsVGVyQmJTUElLVmZ1MF9sUVFEYnRfZDNNVHh1RFpMQ2JNYmhWRUFkeUdQQV9EVEp1clkzdw?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-17T12:47:02+00:00"
       }
     ],
     "Düren": [
@@ -53,18 +53,6 @@
         "published_at": "2026-12-21T06:00:00+00:00"
       },
       {
-        "title": "News für den Landkreis Düren heute: Die aktuellen Nachrichten aus Ihrer Region im Überblick - News.de",
-        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPS2NTT3hYNGFudUFHWjRlQ05XeU84TFlEVF9hbjdLOFYtSThVem1aM3ZYX293RFNHR3drb2lXOVo4Sml5RDRneUM5QWZCYVZTbE5VODdnbFhja3ZKNGxvamZLQldqU0hYdkNGNDdRcVJSNVhkb0N3aWU0Y21jSFM2R1VlU1BTT1kxNno3UWlIaXExczd3R1lMNlprRFBWSUJqN2xTOG5pS1NNRU5FV2I3a2puQ2lCLXNzQk5jVXZOR2lOYWhmaWhZdks4RVppVWtvSFQzdDFBMHRpUQ?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-16T11:53:00+00:00"
-      },
-      {
-        "title": "Kreis Düren beschließt Haushalt - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBVdUdhbG83cGF3WC1iLTlWN096ZUxQT3dKdTBwMXN5cTY2dUJYYjg4Zm9sVE9pOWp6cmFDODhmSHZSejBlREt1d3YwVnl3SVozdGNfYTdPWDJJMGdMZzJLYk9uVTNXRWhMZE8xbTNpT2t3VUpUZGZ2RWVia0Nudw?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T13:01:00+00:00"
-      },
-      {
         "title": "Tödlicher Autounfall bei Jülich - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xeUN2d19lSS1DZDlnOWx6LUpneDItM0IybFVvUnZ0c1FobVNBdmFmRzVwRXUzOGZIaWI5SGdSRG1ITHNTNS1hT0pVWkRlaThoLTlab3I5SktWOTVaZnYwQVhBcDJGRThxaUJtaUtsZ3RPVXpxcWpNTTdQRGROZw?oc=5",
         "source": "Radio Rur",
@@ -75,6 +63,18 @@
         "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQR1o0cUEwSXpEeUpZeFloY0tsT1RmWkRuTk5IUWxwdEZpUmpfOGJGU2hXVXBaYnZlakY4X0V4NWhDSWtoMmxrMVc4OV8zSVppTjhxQmdTM0FyMnZqOE1ObDA5QWZMa3hadk9pbGxDdWlsUmhKN2o4V2N4dDdYVHM1Zl9qX1R2VFNsdHM5Q3ViNTdxZ0p5YXZaQXl1Rjd1NF9RY2o0dGlKREtmNEp1aG03OXJKRUFPRXhZYXlrRjk3SkRRSlR5eGhidkRn?oc=5",
         "source": "News.de",
         "published_at": "2026-12-18T10:08:02+00:00"
+      },
+      {
+        "title": "Neuer Kinder- und Jugendförderplan für den Kreis Düren - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRENENlRLeVdoMXllb2JmX2dabk0yOUpkcmRoZ29hbUFSaHRPMXNUWHJNaFlxNUs0aVdINmdwcVlUYllrMDQxWUNCM0tJT1k0cXMxNWlqU1BOLUZMZ2xtYXZQeXEyQ0NLVFZRUFZhNnl2cHhqUW01NnkwaFhfS3ZOMW9zM01UbTdHcHBWa2l3ZUgyaFdNcVVTcE83eHc?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-22T14:45:00+00:00"
+      },
+      {
+        "title": "Polizei-News Düren, 21.12.26: Zwei Raubdelikte im Bahnhofsumfeld - News.de",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3ItcXBiSW1NaktBNUxDTk4tTkhuMzVadF9IQ2lSUzFiWXR0UmVJTVR6QU5VRkZWdW5VeG1RZXZUWnY0RTVBSVBJTXg5LUxLRWJjdVlXM3lQU3hiSHhuUVZXalZyRXI3Vk5pZDVEVkNZYkRWY3hiRzMwZlgwdm9ENzBXaW5Nb05pcjlEa3NITmlwVUxrZEpHUnRqQ28xT3hGdUxLYWNTMEJqWHc?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-21T10:20:02+00:00"
       }
     ],
     "Jülich": [
@@ -85,10 +85,16 @@
         "published_at": "2026-12-22T11:08:00+00:00"
       },
       {
-        "title": "Bekanntmachung der Stadt Jülich – Neuaufstellung Flächennutzungsplan (Vorentwurf) Kopieren - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTkhoSzZjTldYeUdxazNtTzVWTkYtUUM1MVA1Vmg3cU0yNXNqU29CdENwRXJzWGJhQzdzd2JMbGIwNlVPSkFQdU96NU1NOW1Rb25zSXJkXzZ6Y0xQR3o1VlpaSkRzb1o0bW5LLVpHN0djczA3YWNMVGtXT21tTV9wZVltNFJVSG40VFRfSGhUakZnUktrWmtrNkN3VjREVW9xbWUyeTF3Vlp1X0ZHc0c4ZV9jcnNjSFFoa05rU1p3eHhLZ2xPRzZMMjF6ZUNqdGRweFlmOWRrbVpmakxvOEtjMHNCZU5qNVFjYzV6TUc4NzVqQQ?oc=5",
+        "title": "Über 266.000 Euro für Jülich - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FQi1aenE3WGZaTEZ0dVhrS1pOVXRmdEhQWE1nSVpET0ItQ2pwck5XYmFUSWE2QVlUV09KOXhlVy16ZmpSc3BCbGpudlNac2NJ?oc=5",
         "source": "HERZOG Kultur",
-        "published_at": "2026-12-21T10:11:17+00:00"
+        "published_at": "2026-12-23T07:00:16+00:00"
+      },
+      {
+        "title": "Wie ein mRNA Start-up Biontech mit neuer Technologie herausfordert - FAZ",
+        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVEJmZVRhLVhQOTMzUS1GRElXRWZQMmdhVjNSeGYxSHhDa3Y4X01KWllubUhGallndkFyMmpXNE5lSEJ3LXQ5aFRfWDlMcEJlMktONm5MWEc5a3hhOThzRUFIaDZNQldVOHZOZXB4ZGtLQWFOM2hzWDZIYTg3TDdTOVIza3JPOEZlYy1hUVpVdk5XM1huT0JGVXZ0Y2ktdGJDaHFQRS1UNDRRby11UmttUHdHbGRQZVBRYWFTT0xINE9iM3FsbVl5eXNBVDZCN1g3Qy1n?oc=5",
+        "source": "FAZ",
+        "published_at": "2026-12-22T11:59:55+00:00"
       },
       {
         "title": "Polizei-News Jülich, 22.12.26: Unfall beim Abbiegen - eine Person leichtverletzt - News.de",
@@ -97,25 +103,25 @@
         "published_at": "2026-12-22T12:50:02+00:00"
       },
       {
+        "title": "Bekanntmachung der Stadt Jülich – Neuaufstellung Flächennutzungsplan (Vorentwurf) Kopieren - HERZOG Kultur",
+        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTkhoSzZjTldYeUdxazNtTzVWTkYtUUM1MVA1Vmg3cU0yNXNqU29CdENwRXJzWGJhQzdzd2JMbGIwNlVPSkFQdU96NU1NOW1Rb25zSXJkXzZ6Y0xQR3o1VlpaSkRzb1o0bW5LLVpHN0djczA3YWNMVGtXT21tTV9wZVltNFJVSG40VFRfSGhUakZnUktrWmtrNkN3VjREVW9xbWUyeTF3Vlp1X0ZHc0c4ZV9jcnNjSFFoa05rU1p3eHhLZ2xPRzZMMjF6ZUNqdGRweFlmOWRrbVpmakxvOEtjMHNCZU5qNVFjYzV6TUc4NzVqQQ?oc=5",
+        "source": "HERZOG Kultur",
+        "published_at": "2026-12-21T10:11:17+00:00"
+      },
+      {
         "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - AOL.com",
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSFlVUS1FTkRKd1hlUHRqY1J3dlVCZmJwcVoxZ0JIdlFtSUxRMC1HRzIzZ3RaMl8weW9DZDBpa1lWNW01WWxBNWFSWUlMMFRaaHhBTXhleHdyRXM0RnRTOXVfNzl2WmpheVZ6MGVkRVlvT0JpcUNYSG1oUHBCX0JfNk1COW1TWTg?oc=5",
         "source": "AOL.com",
         "published_at": "2026-12-18T10:36:25+00:00"
-      },
-      {
-        "title": "„Geheimnisvolle Spuren“ in den Grundschulen der Region - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43clhoRmM3cWdnRlpwR0xTNGNGbHRldVFHRWo1SzlxZWhhODNfalAyeW5iU0xkemtQazFwbEgxNG1PRk1qeFo3U1k3bTI3allG?oc=5",
-        "source": "HERZOG Kultur",
-        "published_at": "2026-12-20T07:00:17+00:00"
-      },
-      {
-        "title": "Dürener Polizei warnt vor Verbreitung von Falschmeldungen über Social Media - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOVGh6X0l6aDRuWFlmX3dwQVg2MFBKQ2hLUG1LVjNEOFdESTFOSUxGQmdpS3Rkak81S19oNjVVWVZhVlh6RDVpOXQyMHljYmduUTVwdHczY2tXWTBjWDE2d0poM19oRHB0V2s2dmtFVENoQ3hwamVFendSLVoybkIwUURRb0Jnd2NJNnUtN1FtaHp6VTdIT19aejNudUZUYzA?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T05:58:00+00:00"
       }
     ],
     "Aachen": [
+      {
+        "title": "Blaulicht aktuell: Polizeieinsätze, Unfälle und Feuerwehreinsätze in der Region auf einen Blick - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNZ0JRQmJRRzJCSDVFS3pocTRrQUU5ZnkySlRzS2pMRDZKcUp3aXJJWnhEckduRWFlZ0FTdVAyU29PWjBxVTZ6alRmT1BWRW5jM2tGd05KQUNPUmt4YmtqaEx4T3h3TUxVUjJWU1diZFJNN2s1WHJXcXFLVU1vT0JEeHZ1cXJTQUl1empwTWd2cHllZTFUM2tpTTRxT3NIYWZaN1Q1RXRxMUxERkZIRWNDWVZPaUV1bmZocHhvdkMtczJXWG5rRVBubHJyUWlENXg5S2NmUkkxVW5HMzVieEVlUThwdEdnUQ?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-21T09:00:00+00:00"
+      },
       {
         "title": "Kriminalität: Brandserie in Aachen erfasst auch Weihnachtsmarkt - DIE ZEIT",
         "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaHJGVXI5YWRJdVJxMS15NVRJVzFuOFdrTGVGaFdCSFFSMXdDZGhKTTdoVmM3UmhGM2o0dDdOS1QwVFlMU0FtWHl0eEgxNTRSakZOcXdEYVVNZTFoSlc4dUlXaktMYWt5OEdheDRHU0Vmd3RxTUVuUDRiSExRbU81RDltajlMVEo1U0Z1QlFB?oc=5",
@@ -129,28 +135,22 @@
         "published_at": "2026-12-17T10:00:00+00:00"
       },
       {
-        "title": "Aus dem Abstiegs- wird ein Aufstiegskandidat - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcTJ6SW5mUjJfYkVSZWRDaElvaEViMUZtS253YWF6X29LMnVBSlhIZzAtWmJkcXdaSldmSVJzeWVPRS1scHVNLUpmOVptc25sRGdESG9XVGhPWkFyTXVONWNmdzJnaXlzMl9xRnBSQml5djFnSFUwTjRCU2FvR3pqc2ozcDY5SVpjQW9yUFRUVWZfMWI0WTM2d0Znb21INWVqSW9zZk43Q0NocElhRWNKWE1OcVFFa1B1MnZiXzFfUQ?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-21T09:00:00+00:00"
-      },
-      {
         "title": "Alemannia Aachen: Was Fans vor dem Duell mit MSV Duisburg wissen sollten - News.de",
         "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZGM3OUg2X2xTODlvT0RaQUpQd1JibnhYcEk3R09QM3Mtd05VWmJqV2dpVW9BVFhyR0NmODkyMXBaY2haSGh5OFRjWnprT3F3WWFlb1RuNGpwY09zRy1zWmZWNTNNQ1Z1SF9KSWM5clYwSndjZWtGb05NNlpFQXMwSm5ESkRmcURqckJnckF2RjRsb0h6b0d6VkxUbHEtbjF3MlIxODN5SVJzbzJkV0UxY04xUGY3bC1ITlJN?oc=5",
         "source": "News.de",
         "published_at": "2026-12-19T08:46:02+00:00"
       },
       {
-        "title": "Weihnachtsmarkt brennt: Feuerwehr evakuiert Wohnhäuser – Kripo ermittelt - T-Online",
-        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPX2JpN25sT2ZJV1gyX18zSEVXYUtkc3lCbmJOM0UzaGNzbFp1ckRBSUNVZzJQODREWkhTUnY2NmRsTmxEWHhQR2Z6eE5Da0lvV1hrSTlzLWR6VHlFOFFiQ2Z6THBEX3hERl9WbWdTQXVrVHJHQ28zcWc3cXI0Z2t5Z0lUNzJvQjBYZHEtUllDRWppd3UwOG5KT0tFWVE2MjNhaHZIZkxDMzBwZGkwQnJfWGFqYVhxNEhibnBPV3FlRTQtb3JiYTB1RlZDTnpsMjZmWUMzaW1yTmNWQktqTW55RThB?oc=5",
-        "source": "T-Online",
-        "published_at": "2026-12-20T13:52:44+00:00"
-      },
-      {
         "title": "Brände in Aachen: Was in der Nacht am Weihnachtsmarkt passiert ist und wo es brannte - Nacionale",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaGg4UTEyS2lmeUM0NHMtMnp6WGRaUTdyOWEwTFdEcEQxV19wWEdoUHBVdlRxUlRjYktLUXFZVHdFQkxLVDRoVWFwdlpNVW1GalB2WEVEVlN5WTlOX3ozd2ZKdVEtVUJOZThBdE9NaFRUU3ZnSGRjWXQyQWdWc1YxSk5hb21vNDN1OXdvWG1BcUxnX3BZc1d5bnh3YWlyWEQwbXI1THg5SnhMZXBhbHRqeEVHMjZPWHM?oc=5",
         "source": "Nacionale",
         "published_at": "2026-12-20T12:31:59+00:00"
+      },
+      {
+        "title": "Weihnachtsmarkt brennt: Feuerwehr evakuiert Wohnhäuser – Kripo ermittelt - T-Online",
+        "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPX2JpN25sT2ZJV1gyX18zSEVXYUtkc3lCbmJOM0UzaGNzbFp1ckRBSUNVZzJQODREWkhTUnY2NmRsTmxEWHhQR2Z6eE5Da0lvV1hrSTlzLWR6VHlFOFFiQ2Z6THBEX3hERl9WbWdTQXVrVHJHQ28zcWc3cXI0Z2t5Z0lUNzJvQjBYZHEtUllDRWppd3UwOG5KT0tFWVE2MjNhaHZIZkxDMzBwZGkwQnJfWGFqYVhxNEhibnBPV3FlRTQtb3JiYTB1RlZDTnpsMjZmWUMzaW1yTmNWQktqTW55RThB?oc=5",
+        "source": "T-Online",
+        "published_at": "2026-12-20T13:52:44+00:00"
       }
     ]
   }
