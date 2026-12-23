@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-23T10:41:30+01:00",
+  "updated_at": "2026-12-23T12:41:30+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren und die StädteRegion Aachen",
+        "summary": "Von Mittwoch 18 Uhr bis Donnerstag 12 Uhr werden Windböen von 50 bis 60 km/h erwartet, in exponierten Lagen bis 75 km/h. Lose Gegenstände sollten gesichert werden. Die Warnung entspricht Stufe 1 von 4.",
+        "url": "https://www.tixio.de/1401171-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "Tixio / DWD",
+        "published_at": "2026-12-23T11:17:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-24T12:00:00+01:00"
+      },
       {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
         "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
@@ -57,17 +66,18 @@
         "source": "Rheinticker",
         "published_at": "2026-12-16T14:33:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Einbruch in der Paradiesstraße: Polizei sucht Zeugen",
-        "summary": "Unbekannte drangen am Dienstagabend gewaltsam in ein Einfamilienhaus ein. Ob etwas gestohlen wurde, ist noch unklar. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6411433",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-16T10:50:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren und die StädteRegion Aachen",
+        "summary": "Von Mittwoch 18 Uhr bis Donnerstag 12 Uhr werden Windböen von 50 bis 60 km/h erwartet, in exponierten Lagen bis 75 km/h. Lose Gegenstände sollten gesichert werden. Die Warnung entspricht Stufe 1 von 4.",
+        "url": "https://www.tixio.de/1401171-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "Tixio / DWD",
+        "published_at": "2026-12-23T11:17:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-24T12:00:00+01:00"
+      },
       {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
         "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
@@ -219,17 +229,18 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-18T10:28:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei sucht Zeugen nach zwei Raubüberfällen",
-        "summary": "Am Ruruferweg und in der Oberstraße wurden zwei Menschen beraubt. Beide blieben unverletzt. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412958",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-18T10:27:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren und die StädteRegion Aachen",
+        "summary": "Von Mittwoch 18 Uhr bis Donnerstag 12 Uhr werden Windböen von 50 bis 60 km/h erwartet, in exponierten Lagen bis 75 km/h. Lose Gegenstände sollten gesichert werden. Die Warnung entspricht Stufe 1 von 4.",
+        "url": "https://www.tixio.de/1401171-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "Tixio / DWD",
+        "published_at": "2026-12-23T11:17:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-24T12:00:00+01:00"
+      },
       {
         "title": "Eine Leichtverletzte bei Unfall in Bourheim",
         "summary": "Zwei Autos stießen am Montag an der B56 und Adenauerstraße zusammen. Eine 76-Jährige wurde leicht verletzt; der Sachschaden beträgt rund 6.000 Euro.",
@@ -280,6 +291,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren und die StädteRegion Aachen",
+        "summary": "Von Mittwoch 18 Uhr bis Donnerstag 12 Uhr werden Windböen von 50 bis 60 km/h erwartet, in exponierten Lagen bis 75 km/h. Lose Gegenstände sollten gesichert werden. Die Warnung entspricht Stufe 1 von 4.",
+        "url": "https://www.tixio.de/1401171-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete.html",
+        "source": "Tixio / DWD",
+        "published_at": "2026-12-23T11:17:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-24T12:00:00+01:00"
+      },
       {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
         "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
@@ -430,14 +450,6 @@
         "url": "https://www.radiorur.de/artikel/39-millionen-fuer-die-planung-neuer-radwege-in-der-region-2835800",
         "source": "Radio Rur",
         "published_at": "2026-12-17T14:42:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Mieten und Heizkosten deutlich gestiegen",
-        "summary": "Laut Pestel-Institut stiegen Mieten und Heizkosten einfacher Wohnungen in der Städteregion binnen zehn Jahren um gut 38 Prozent.",
-        "url": "https://www.antenneac.de/artikel/heizen-und-mieten-in-aachen-um-38-prozent-gestiegen-2835617",
-        "source": "Antenne AC",
-        "published_at": "2026-12-17T12:21:00+01:00",
         "priority": "normal"
       }
     ]
