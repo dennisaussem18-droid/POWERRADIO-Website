@@ -1,0 +1,89 @@
+name: RegioSnack - remove confirmed legacy jingle only
+on:
+  push:
+    paths:
+      - '.github/workflows/regiosnack-altspot-bereinigen-20261223.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identify references without printing secrets
+        run: |
+          git grep -il -e '20551604' -e 'Dennis Jingel RegioSnack' -e '20714962' -e 'RegioSnack' -- .github/workflows '*.py' '*.js' | head -100 || true
+      - name: Verify and remove only the confirmed RegioSnack advertising jingle
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error,concurrent.futures as cf,time
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token: raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          tid=20551604
+          track=api('/tracks/'+str(tid))
+          if not any(t.get('id')==tid and t.get('artist')=='Dennis Jingel RegioSnack' and t.get('title')=='RegioSnack' and t.get('type')=='jingle' for t in records(track)):
+              raise SystemExit('Known legacy advertising jingle identity not confirmed')
+          pls={p['id']:p['title'] for p in records(api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str)}
+          if not pls: raise SystemExit('No playlists')
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.update(v['playlist_id'] for v in events.get('events',[]) if v.get('playlist_id'))
+          active.add(weekly.get('base_playlist_id'))
+          protected={562185,562186}
+          def order(o):
+              a=o.get('entries',o.get('tracks'))
+              if not isinstance(a,list):raise RuntimeError('Playlist order unavailable')
+              seq=[int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in a]
+              if any(x<1 for x in seq):raise RuntimeError('Ambiguous track list')
+              return seq
+          def cleanup(pair):
+              pid,title=pair;path='/playlists/'+str(pid)
+              old=order(api(path))
+              if tid not in old:return (pid,0,pid in active)
+              if pid in protected:raise RuntimeError('Protected recap contains unexpected track')
+              new=[x for x in old if x!=tid]
+              # Fresh read immediately before targeted change, if concurrent edits occur skip/retry.
+              current=order(api(path))
+              if current!=old:
+                  old=current;new=[x for x in old if x!=tid]
+                  if tid not in old:return (pid,0,pid in active)
+              removed=len(old)-len(new)
+              api(path,'PATCH',{'entries':new})
+              after=order(api(path))
+              if after!=new:raise RuntimeError('Post-check mismatch '+str(pid))
+              return (pid,removed,pid in active)
+          changed=[]
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              for pid,n,act in pool.map(cleanup,pls.items()):
+                  if n:
+                      changed.append((pid,n,act))
+                      print('REMOVED',pid,n,'ACTIVE',act,flush=True)
+          print('VERIFIED REMOVALS',len(changed),'TRACK ENTRIES',sum(x[1] for x in changed),'ACTIVE',sum(1 for x in changed if x[2]),flush=True)
+          # Full second pass, including newly created playlists, without mutations.
+          fresh={p['id']:p['title'] for p in records(api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str)}
+          def audit(pair):
+              pid,title=pair
+              return (pid,title) if tid in order(api('/playlists/'+str(pid))) else None
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:rest=[x for x in pool.map(audit,fresh.items()) if x]
+          print('FINAL REST',rest,flush=True)
+          w=api('/schedule'); ev=api('/schedule/events')
+          print('WEEKLY UNCHANGED',w.get('entries')==weekly.get('entries') and w.get('base_playlist_id')==weekly.get('base_playlist_id'),'EVENTS UNCHANGED',ev.get('events')==events.get('events'),flush=True)
+          if rest:raise SystemExit('Legacy jingle still present; inspect concurrent generation')
+          PY
