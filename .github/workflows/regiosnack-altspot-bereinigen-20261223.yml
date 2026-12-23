@@ -50,8 +50,7 @@ jobs:
           def order(o):
               a=o.get('entries',o.get('tracks'))
               if not isinstance(a,list):raise RuntimeError('Playlist order unavailable')
-              seq=[int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in a]
-              if any(x<1 for x in seq):raise RuntimeError('Ambiguous track list')
+              seq=[e if isinstance(e,int) else e.get('track_id') if 'track_id' in e else e.get('id') for e in a]
               return seq
           def cleanup(pair):
               pid,title=pair;path='/playlists/'+str(pid)
@@ -64,14 +63,22 @@ jobs:
               if current!=old:
                   old=current;new=[x for x in old if x!=tid]
                   if tid not in old:return (pid,0,pid in active)
-              removed=len(old)-len(new)
-              api(path,'PATCH',{'entries':new})
-              after=order(api(path))
-              if after!=new:raise RuntimeError('Post-check mismatch '+str(pid))
+              if not new and pid in active:raise RuntimeError('Would empty active playlist '+str(pid))
+              removed=0
+              while tid in old:
+                  api(path+'/entries/'+str(tid),'DELETE')
+                  after=order(api(path))
+                  if after.count(tid)>=old.count(tid) or [x for x in after if x!=tid]!=[x for x in old if x!=tid]:raise RuntimeError('Post-check mismatch '+str(pid))
+                  removed+=old.count(tid)-after.count(tid)
+                  old=after
               return (pid,removed,pid in active)
-          changed=[]
+          changed=[];errors=[]
           with cf.ThreadPoolExecutor(max_workers=5) as pool:
-              for pid,n,act in pool.map(cleanup,pls.items()):
+              future={pool.submit(cleanup,x):x[0] for x in pls.items()}
+              for task in cf.as_completed(future):
+                  try:pid,n,act=task.result()
+                  except Exception as e:
+                      errors.append((future[task],str(e)));print('PLAYLIST ERROR',future[task],str(e),flush=True);continue
                   if n:
                       changed.append((pid,n,act))
                       print('REMOVED',pid,n,'ACTIVE',act,flush=True)
@@ -85,5 +92,5 @@ jobs:
           print('FINAL REST',rest,flush=True)
           w=api('/schedule'); ev=api('/schedule/events')
           print('WEEKLY UNCHANGED',w.get('entries')==weekly.get('entries') and w.get('base_playlist_id')==weekly.get('base_playlist_id'),'EVENTS UNCHANGED',ev.get('events')==events.get('events'),flush=True)
-          if rest:raise SystemExit('Legacy jingle still present; inspect concurrent generation')
+          if rest or errors:raise SystemExit('Inspect legacy jingle or playlist errors')
           PY
