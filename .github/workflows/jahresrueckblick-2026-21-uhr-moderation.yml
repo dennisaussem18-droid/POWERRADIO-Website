@@ -1,0 +1,103 @@
+name: Jahresrückblick Alex21 - dichter moderieren
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-2026-21-uhr-moderation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  revise-only-hour-21:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Validate and replace only the 21 hour playlist
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, urllib.request, urllib.error
+          UTC=dt.timezone.utc
+          def ensure(ok,why):
+              if not ok: raise SystemExit(why)
+          cut=dt.datetime(2026,12,23,19,55,tzinfo=UTC)
+          ensure(dt.datetime.now(UTC)<cut,'Zeitfenster abgelaufen; keine Änderung')
+          token=os.environ.get('LAUTFM_TOKEN')
+          ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,label,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex:raise SystemExit(label+' HTTP '+str(ex.code)) from None
+              except Exception:raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o:yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values():yield from records(v)
+          def when(x):
+              k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+              return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+          def info(tid):
+              o=api('/tracks/'+str(tid),'Track lesen')
+              hit=[t for t in records(o) if t.get('id')==tid and 'duration' in t]
+              ensure(hit,'Track nicht verifiziert '+str(tid));return hit[0]
+          def order(o):
+              items=o.get('entries',o.get('tracks'))
+              ensure(isinstance(items,list),'Playlist nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in items]
+          old=[1,20793628,20314141,20793637,20178952,20793638,20352374,20793632,20352365,20431393,20444265,20652977,20481268,20793578,20793635,20500782,20531964,20793640,20548908,20793577,20480473,20662448,20793576,20723608,20793630,20793636,20643174,20661977]
+          mods={"intro":[20795924,11],"shakira":[20795926,13],"snow":[20795928,6],"wm":[20795931,14],"einheit":[20795935,10],"hosen":[20795940,8],"dialog":[20795944,12],"tate":[20795948,8],"charts":[20795952,12],"baeume":[20795955,13],"baeume-fazit":[20795959,10],"olivia":[20795962,10],"outro":[20795966,10]}
+          new=[1,20795924,20314141,20795926,20178952,20795928,20352374,20795931,20352365,20431393,20795952,20444265,20652977,20795935,20481268,20795944,20531964,20795940,20500782,20795948,20548908,20480473,20795955,20723608,20795959,20662448,20795962,20643174,20795966,20661977,20500081]
+          songs=[20314141,20178952,20352374,20352365,20431393,20444265,20652977,20481268,20531964,20500782,20548908,20480473,20723608,20662448,20643174,20661977,20500081]
+          ensure(len(set(new))==len(new),'Duplikate')
+          target='/playlists/562186'
+          title='POWER RADIO Jahresrückblick 23.12.2026 21 Uhr'
+          p=api(target,'Zielplaylist lesen')
+          ensure(p.get('title')==title and p.get('shuffled') in (False,0),'Unerwartete Playlist')
+          prior=order(p)
+          ensure(prior in (old,new),'Liste wurde zwischenzeitlich geändert, keine Änderung')
+          weekly=api('/schedule','Wochenplan lesen')
+          events=api('/schedule/events','Einmaltermine lesen').get('events')
+          ensure(isinstance(events,list),'Termine nicht lesbar')
+          hits=[e for e in events if e.get('playlist_id')==562186]
+          ensure(len(hits)==1 and hits[0].get('id')==33124 and when(hits[0]['start_at'])==dt.datetime(2026,12,23,20,tzinfo=UTC) and int(hits[0]['duration'])==1,'Datierter Zieltermin falsch')
+          ensure(weekly.get('base_playlist_id')!=562186 and all(e.get('playlist_id')!=562186 for e in weekly.get('entries',[])),'Regulärer Plan nutzt Zielliste')
+          first=order(api('/playlists/562185','Erste Stunde lesen'))
+          n=info(1);ensure(n.get('type')=='news','Nachrichten fehlen')
+          lengths={1:int(float(n['duration']))}
+          for tid in songs:
+              t=info(tid)
+              ensure(t.get('type')=='song' and t.get('private') is not True and str(t.get('release_year'))=='2026','Song nicht bestätigt '+str(tid))
+              lengths[tid]=int(float(t['duration']))
+              ensure(100<=lengths[tid]<=420,'Songdauer unerwartet')
+          for key,(tid,dur) in mods.items():
+              t=info(tid)
+              title2='Jahresrückblick 23.12.2026 - Alex21 '+key
+              ensure(t.get('title')==title2 and t.get('artist')=='POWER RADIO' and t.get('private') is True and t.get('type') in ('jingle','moderation') and abs(int(float(t['duration']))-dur)<=1,'Alex Identität nicht bestätigt: '+key)
+              lengths[tid]=int(float(t['duration']))
+          total=sum(lengths[x] for x in new)
+          outro_at=sum(lengths[x] for x in new[:new.index(mods['outro'][0])])
+          ensure(3600<=total<=3900 and 3000<=outro_at<=3450,'Timing unzulässig: '+str(total)+' / '+str(outro_at))
+          print('NEW ORDER',new,'TOTAL',total,'OUTRO',outro_at,flush=True)
+          ensure(dt.datetime.now(UTC)<cut,'Zeitfenster abgelaufen')
+          for key,(tid,dur) in mods.items():
+              t=info(tid)
+              if t['type']!='moderation':
+                  api('/tracks/'+str(tid),'Alex als private Moderation speichern','PATCH',{'id':tid,'artist':'POWER RADIO','title':'Jahresrückblick 23.12.2026 - Alex21 '+key,'type':'moderation','private':True})
+              t=info(tid)
+              ensure(t.get('type')=='moderation' and t.get('private') is True,'Moderation nicht bestätigt')
+          ensure(dt.datetime.now(UTC)<cut,'Zu nah am Start; Playlists unverändert')
+          ensure(order(api(target,'Zielliste vor Änderung'))==prior,'Zielliste parallel geändert')
+          ensure(api('/schedule/events','Einmaltermine vor Änderung').get('events')==events,'Termine parallel geändert')
+          if prior!=new:api(target,'Nur 21-Uhr-Liste ändern','PATCH',{'entries':new})
+          ensure(order(api(target,'Reihenfolge bestätigen'))==new,'Reihenfolge nicht bestätigt')
+          ensure(order(api('/playlists/562185','Erste Stunde bestätigen'))==first,'Erste Liste unerwartet geändert')
+          ensure(api('/schedule/events','Einmaltermine bestätigen').get('events')==events,'Termine unerwartet geändert')
+          after=api('/schedule','Wochenplan bestätigen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan unerwartet geändert')
+          print('VERIFIED 562186: 13 ALEX-ONLY MODERATIONS; 17 music entries incl reserves. FIRST HOUR AND SCHEDULE UNCHANGED',flush=True)
+          PY
