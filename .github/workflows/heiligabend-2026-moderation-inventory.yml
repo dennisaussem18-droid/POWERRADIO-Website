@@ -41,3 +41,5 @@ jobs:
                   details.append([tid,exact.get('artist'),exact.get('title'),exact.get('duration'),exact.get('type'),exact.get('private')])
               print('XMOD',json.dumps([h,details],ensure_ascii=False),flush=True)
           PY
+
+# Verification after all eight uploaded 23 Dec 2026
