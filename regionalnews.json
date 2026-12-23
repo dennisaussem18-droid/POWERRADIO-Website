@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T15:41:30+01:00",
+  "updated_at": "2026-12-23T19:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -293,6 +293,15 @@
         "expires_at": "2026-12-24T12:00:00+01:00"
       },
       {
+        "title": "Kostenlose Weihnachtsbäume am Aachener Katschhof",
+        "summary": "Der Veranstalter des Weihnachtsmarkts verschenkt am Heiligabend die als Dekoration verwendeten Tannenbäume. Die Abholung ist am 24. Dezember von 9 bis 12 Uhr hinter der Rathaustreppe am Katschhof möglich.",
+        "url": "https://www.antenneac.de/artikel/weihnachtsbaum-aktion-nach-dem-weihnachtsmarkt-2839903",
+        "source": "Antenne AC",
+        "published_at": "2026-12-23T08:15:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-24T12:00:00+01:00"
+      },
+      {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
         "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
         "url": "https://www.radiorur.de/artikel/adac-erwartet-heute-viel-stau-auf-der-a4-2839809",
@@ -434,14 +443,6 @@
         "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:14:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Millionenförderung für regionale Radwegeplanung",
-        "summary": "Das Land NRW fördert die Planung eines Radwegenetzes im Rheinischen Revier mit knapp 3,9 Millionen Euro. Vorgesehen sind unter anderem Radschnellverbindungen zwischen Frechen, Düren und Aachen.",
-        "url": "https://www.radiorur.de/artikel/39-millionen-fuer-die-planung-neuer-radwege-in-der-region-2835800",
-        "source": "Radio Rur",
-        "published_at": "2026-12-17T14:42:00+01:00",
         "priority": "normal"
       }
     ]
