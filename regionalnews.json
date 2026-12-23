@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-23T07:41:31+01:00",
+  "updated_at": "2026-12-23T10:41:30+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
+        "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
+        "url": "https://www.radiorur.de/artikel/adac-erwartet-heute-viel-stau-auf-der-a4-2839809",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T06:34:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
         "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
@@ -60,6 +68,22 @@
       }
     ],
     "Düren": [
+      {
+        "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
+        "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
+        "url": "https://www.radiorur.de/artikel/adac-erwartet-heute-viel-stau-auf-der-a4-2839809",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T06:34:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Jahrelange Kanalbaustelle in Düren-Birkesdorf beginnt im Januar",
+        "summary": "Ab 8. Januar wird der alte Abwasserkanal unter Nord- und Zollhausstraße erneuert. Sechs Bauabschnitte mit Vollsperrungen sind bis voraussichtlich 2032 geplant. Zunächst betroffen ist die Nordstraße zwischen Ringstraße und Kopernikusstraße.",
+        "url": "https://www.radiorur.de/artikel/strassenbaustellen-entlastung-in-noervenich-2839806",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T06:29:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Einbruchsversuch an Kiosk in Rölsdorf",
         "summary": "Unbekannte beschädigten in der Nacht zu Montag die Eingangstür eines Kiosks an der Monschauer Straße und flohen. Die Polizei bittet um Hinweise.",
@@ -203,22 +227,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-18T10:27:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Sicherheitskonferenz setzt auf Zusammenarbeit",
-        "summary": "Vertreter von Kreis, Kommunen, Justiz und weiteren Behörden kamen am Dienstag in Düren zusammen, um die Zusammenarbeit für die öffentliche Sicherheit zu stärken.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412954",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-18T10:26:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "37,5 Millionen Euro für Dürener Grundschulen",
-        "summary": "Zwölf Grundschulen erhalten Fördermittel für den Ausbau des offenen Ganztags, darunter Mensen, Küchen und Betreuungsräume.",
-        "url": "https://www.radiorur.de/artikel/375-millionen-euro-fuer-duerens-grundschulen-2836197",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:17:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -272,6 +280,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
+        "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
+        "url": "https://www.radiorur.de/artikel/adac-erwartet-heute-viel-stau-auf-der-a4-2839809",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T06:34:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Wertvolle Geige bei Konzert in Aachen gestohlen",
         "summary": "Eine rund 150 Jahre alte Geige samt Bogen wurde am Samstagabend aus der Künstlergarderobe der Aula Carolina entwendet. Der Wert des Instruments liegt bei mehreren tausend Euro.",
@@ -422,14 +438,6 @@
         "url": "https://www.antenneac.de/artikel/heizen-und-mieten-in-aachen-um-38-prozent-gestiegen-2835617",
         "source": "Antenne AC",
         "published_at": "2026-12-17T12:21:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Café Zuflucht durch mögliche Einsparungen gefährdet",
-        "summary": "Die Beratungsstelle für Geflüchtete befürchtet Einschnitte. Laut Trägerverein Refugio will die CDU keine neue Leistungsvereinbarung abschließen. Die bestehende Vereinbarung läuft Ende 2027 aus. Der Städteregionstag berät am Donnerstag über Einsparungen.",
-        "url": "https://www.antenneac.de/artikel/aachen-cafe-zuflucht-wegen-einsparungen-bedroht-2835597",
-        "source": "Antenne AC",
-        "published_at": "2026-12-17T12:08:00+01:00",
         "priority": "normal"
       }
     ]
