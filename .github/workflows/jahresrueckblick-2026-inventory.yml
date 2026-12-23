@@ -1,0 +1,48 @@
+name: Jahresrueckblick 2026 - Musikpool pruefen
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-2026-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  music-library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read-only track and dated event check
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.parse,urllib.request,unicodedata,re
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token: raise SystemExit('Authorization unavailable')
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=22) as r: return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          candidates=json.loads("[[\"Bruno Mars\",\"I Just Might\",\"2026-01-09\"],[\"Harry Styles\",\"Aperture\",\"2026-01\"],[\"Sonny Fodera & D.O.D & Poppy Baskcomb\",\"Think About Us\",\"2026-01\"],[\"Raye\",\"Nightingale Lane.\",\"2026-02-27\"],[\"Alex Warren\",\"Fever Dream\",\"2026-02-27\"],[\"Ava Max\",\"Kill It Queen\",\"2026-02-27\"],[\"BLACKPINK\",\"GO\",\"2026-02-27\"],[\"Skye Newman\",\"Walk\",\"2026-02\"],[\"Sonny Fodera & Chrystal\",\"My Loving\",\"2026-02\"],[\"Harry Styles\",\"American Girls\",\"2026-03\"],[\"BTS\",\"SWIM\",\"2026-03\"],[\"Olivia Rodrigo\",\"drop dead\",\"2026-04\"],[\"DARA\",\"Bangaranga\",\"2026-05\"],[\"Shakira & Burna Boy\",\"Dai Dai\",\"2026-05-15\"],[\"Kylie Minogue\",\"Light Up\",\"2026-05-22\"],[\"Olivia Rodrigo\",\"the cure\",\"2026-05-22\"],[\"KitschKrieg & Blumengarten & Shirin David\",\"Gut genug\",\"2026-06\"],[\"Ariana Grande\",\"hate that i made you love me\",\"2026-06\"],[\"Taylor Swift\",\"I Knew It, I Knew You\",\"2026-06\"],[\"Olivia Rodrigo\",\"stupid song\",\"2026-06\"],[\"Chrystal\",\"The One\",\"2026-06-12\"],[\"Snow Patrol & Kylie Minogue\",\"These Alarms\",\"2026-07-03\"],[\"Take That\",\"Sweet July\",\"2026-07-03\"],[\"Céline Dion\",\"Bonjour, Pardon, Merci\",\"2026-07-03\"],[\"The Script\",\"The Crowd Was Singing Wonderwall\",\"2026-07-09\"],[\"Tones and I\",\"Home To Me\",\"2026-07-31\"],[\"Ellie Goulding\",\"Ravers\",\"2026-08-07\"],[\"Olivia Rodrigo\",\"serena joy\",\"2026-08-28\"],[\"OneRepublic\",\"Pay That Toll\",\"2026-08-28\"],[\"Cascada\",\"I Feel Alive\",\"2026-08-28\"],[\"Take That & Michael Patrick Kelly\",\"Feel My Love\",\"2026-09-04\"],[\"Teddy Swims\",\"Perfect Man\",\"2026-09-18\"],[\"Robbie Williams & Miss Monique\",\"Beauty In Us\",\"2026-09-18\"],[\"Troye Sivan\",\"Party\",\"2026-09-18\"],[\"Rosé\",\"new trick\",\"2026-09-18\"],[\"U2\",\"Silenco\",\"2026-09-25\"],[\"Sugababes\",\"Ghost\",\"2026-09-25\"],[\"Taylor Swift\",\"Patient Zero\",\"2026-09\"],[\"Taylor Swift\",\"Pink Clouding\",\"2026-09-25\"],[\"Taylor Swift\",\"Babylon\",\"2026-09-25\"],[\"Take That\",\"Dreamers\",\"2026-10-02\"],[\"Tate McRae\",\"Housewife\",\"2026-10\"],[\"Olivia Rodrigo & Chappell Roan\",\"expectations\",\"2026-10-16\"],[\"U2\",\"The Greatest Show On Earth\",\"2026-10-16\"],[\"Gracie Abrams\",\"Here You Come, There You Go\",\"2026-10-30\"],[\"Olivia Rodrigo\",\"Take Me Home (4 Christmas)\",\"2026-11-06\"],[\"James Arthur\",\"Waste My Tears\",\"2026-11-06\"],[\"Jessie Ware\",\"Middle Of The Night\",\"2026-11-13\"],[\"The Kid Laroi\",\"A Place To Go\",\"2026-11-20\"],[\"Macklemore\",\"Where's Our Love\",\"2026-11-20\"],[\"Erasure\",\"Baby on the Forever\",\"2026-12-04\"],[\"Freya Skye\",\"Crushed\",\"2026-12-04\"],[\"Bebe Rexha & Faithless\",\"New Religion\",\"2026-06\"],[\"Nico Santos\",\"Why Don't You Stay\",\"2026-09\"],[\"Die Toten Hosen\",\"Was ist mit uns los?\",\"2026\"],[\"Holly Humberstone\",\"To Love Somebody\",\"2026-04\"]]")
+          for artist,title,date in candidates:
+              try:
+                  result=api('/tracks?'+urllib.parse.urlencode({'title':title,'type':'song'}))
+                  hits=[]
+                  for t in records(result):
+                      try:
+                          dur=int(float(t.get('duration') or 0))
+                          an=norm(t.get('artist')); a=norm(artist)
+                          if type(t.get('id')) is int and norm(t.get('title'))==norm(title) and (an==a or (an and (an in a or a in an))) and t.get('type') in ('song',None) and t.get('private') is not True and 100<=dur<=420:
+                              hits.append([t['id'],t.get('artist'),t.get('title'),dur,t.get('year'),t.get('release_year')])
+                      except (ValueError,TypeError):pass
+                  print('TRACK',json.dumps([artist,title,date,hits[:5]],ensure_ascii=False),flush=True)
+              except Exception as e: print('ERROR',title,type(e).__name__,flush=True)
+          print('EVENTS',json.dumps(api('/schedule/events').get('events'),ensure_ascii=False),flush=True)
+          PY
