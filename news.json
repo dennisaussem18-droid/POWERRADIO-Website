@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T17:26:35.117261+00:00",
+  "updated_at": "2026-12-23T23:05:31.822321+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -33,19 +33,13 @@
         "published_at": "2026-12-19T06:00:00+00:00"
       },
       {
-        "title": "Polizei-News Vettweiß, 17.12.26: Unfall beim Linksabbiegen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPX0huQ1AtODJ3dmZSazFaY1ZxMG1QRk1GQ3dUc0Vib1YwYnZYUnlxUGVhQzBMY1hHUVNYZG1PcDJwR1FjV1RNMG8xQlVsTkFkMjNEMG5PZ2gycTUxWnJjME55blJoRmx2enBHNHppODRWUkJSZTY5SHFqbUswOXVSeEhNNHA4em9HWDBCMnVsVGVyQmJTUElLVmZ1MF9sUVFEYnRfZDNNVHh1RFpMQ2JNYmhWRUFkeUdQQV9EVEp1clkzdw?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-17T12:47:02+00:00"
+        "title": "Neujahrsempfang - Bistum Aachen",
+        "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNmJIVkJpdDFVRmF3Zm91TDE4dU4yelo1cGdjT0VRNl9MLTNGMmFSYkpGY1p0YjdvTEdLMDkzX2hWX3Z4UDROajhtQ1NyVXozWi1sTVVRUFFmUTQ5UXZTaldqYzVfdzY2NEpQWU51R1dLM1Ria0V5N3lWYS1GbklSa3B0a0xxSVow?oc=5",
+        "source": "Bistum Aachen",
+        "published_at": "2026-12-18T22:34:19+00:00"
       }
     ],
     "Düren": [
-      {
-        "title": "Polizeieinsatz: Schussgeräusche an Klinik in Düren - Festnahme - DIE ZEIT",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdFpvQmEydnl0ejRXeC1qRDNycmNJRm9STjdmSXhNNXAwdUNQYU9VdHdoTmhiUDZSaE1sY1FYUXZVRFc2bkkyclRwOWZUQUJkczNQbXYyUFpQNkpTbXBrVzNpUjg1XzNuZTJKOTdVQ0cxOUNDLXlyTXA1U3lqSTllanJ5T1VtM3diSXBr?oc=5",
-        "source": "DIE ZEIT",
-        "published_at": "2026-12-16T22:49:27+00:00"
-      },
       {
         "title": "Grauer Dienstag in der Region – Weihnachten wird ungewöhnlich mild - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQWdiZEoxZm5iSFNJY0xkc2c0d1lRX3ltRVF0eWtSMmhNeDFnUjFjcHpLWlJqTVJncHRxS0M3dFdnR3BHbEhLZGFIWDhNX3hESXlnVmJXS3pzSEliQzhEeE1NaTU0ODNqZktHbVJxUmxvSVFrLWhvSWg2T2VpNDdmQ0ktR2ZnMW5QejVoRVJHWjFObkN5dm9vYnpQX3E5SVltZXRQVnV0ckNZemMzRkVDc19Jc1lTMVFmZnhoT3JRMzZ5VVBwVm95MF81TUk5RXVZajdiMnBXQ18?oc=5",
@@ -75,6 +69,12 @@
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3ItcXBiSW1NaktBNUxDTk4tTkhuMzVadF9IQ2lSUzFiWXR0UmVJTVR6QU5VRkZWdW5VeG1RZXZUWnY0RTVBSVBJTXg5LUxLRWJjdVlXM3lQU3hiSHhuUVZXalZyRXI3Vk5pZDVEVkNZYkRWY3hiRzMwZlgwdm9ENzBXaW5Nb05pcjlEa3NITmlwVUxrZEpHUnRqQ28xT3hGdUxLYWNTMEJqWHc?oc=5",
         "source": "News.de",
         "published_at": "2026-12-21T10:20:02+00:00"
+      },
+      {
+        "title": "Grauer Tag vor Heiligabend: Regen und kräftige Böen ziehen durch die Region - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNFFxNnJ3c2xMZjdLTnNUS0tHVjBKb2FmSmRtVDc0Nnp4ZXBRM3h4UVNXSmRESVVVdnRETmRENXVFUkZKOWdOLTgzM3U4anJULUsyUG1ueElTQjdqTUk2b0JhallfM2xfWlRHamxaTFBIQ2xnVkNGS3JEc0hrN0x2OFd1VWhvSzRXR1hMVm00VWZtbVlacFZhRmdKVWRZRTRhYUtwWUtPcWp0WWxvMjdDWGFqeUdwRldWSUZ0eUJvcXNaRnZsVzlVTFhBUi16NXlGZFZUdjVqTVRaUVhyVk5yNnRGc3QwSEU?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-23T14:00:00+00:00"
       }
     ],
     "Jülich": [
@@ -103,16 +103,16 @@
         "published_at": "2026-12-22T12:50:02+00:00"
       },
       {
-        "title": "Bekanntmachung der Stadt Jülich – Neuaufstellung Flächennutzungsplan (Vorentwurf) Kopieren - HERZOG Kultur",
-        "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNTkhoSzZjTldYeUdxazNtTzVWTkYtUUM1MVA1Vmg3cU0yNXNqU29CdENwRXJzWGJhQzdzd2JMbGIwNlVPSkFQdU96NU1NOW1Rb25zSXJkXzZ6Y0xQR3o1VlpaSkRzb1o0bW5LLVpHN0djczA3YWNMVGtXT21tTV9wZVltNFJVSG40VFRfSGhUakZnUktrWmtrNkN3VjREVW9xbWUyeTF3Vlp1X0ZHc0c4ZV9jcnNjSFFoa05rU1p3eHhLZ2xPRzZMMjF6ZUNqdGRweFlmOWRrbVpmakxvOEtjMHNCZU5qNVFjYzV6TUc4NzVqQQ?oc=5",
-        "source": "HERZOG Kultur",
-        "published_at": "2026-12-21T10:11:17+00:00"
-      },
-      {
         "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - AOL.com",
         "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSFlVUS1FTkRKd1hlUHRqY1J3dlVCZmJwcVoxZ0JIdlFtSUxRMC1HRzIzZ3RaMl8weW9DZDBpa1lWNW01WWxBNWFSWUlMMFRaaHhBTXhleHdyRXM0RnRTOXVfNzl2WmpheVZ6MGVkRVlvT0JpcUNYSG1oUHBCX0JfNk1COW1TWTg?oc=5",
         "source": "AOL.com",
         "published_at": "2026-12-18T10:36:25+00:00"
+      },
+      {
+        "title": "Wunschbaumaktion erfüllt rund 200 Kinderwünsche in Düren und Jülich - Radio Rur",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVFNLUEFlMTNEdUZJc0RRZXQ5Vm5qQlM2UlBJdU1BLXFES2JjbDNRMTZnRVJWLWtrclhqcDQ4dTB3Z0xpS0F6SDc4bk44VHBCWGNXR082bFhzc2JHa040blhkWXc4Rk9JWHFka3VnUGVnQWtlelkwRUxxakFKRzgzY0k0OHdIWWV5azZwN29jNzBaaDEyVW5pdWg5cjFRc0d3eFdTYWVYZWxkVEtxU2lQLQ?oc=5",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T12:02:00+00:00"
       }
     ],
     "Aachen": [
