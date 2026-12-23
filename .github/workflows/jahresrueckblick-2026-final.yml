@@ -1,0 +1,182 @@
+name: Jahresrueckblick 2026 - einmalige Sendung
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-2026-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Validate tracks and book only 23 December 2026
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,re,unicodedata,urllib.request,urllib.parse,urllib.error
+          UTC=dt.timezone.utc
+          targets=[dt.datetime(2026,12,23,19,tzinfo=UTC),dt.datetime(2026,12,23,20,tzinfo=UTC)]
+          titles=['POWER RADIO Jahresrückblick 23.12.2026 20 Uhr','POWER RADIO Jahresrückblick 23.12.2026 21 Uhr']
+          def ensure(ok,why):
+              if not ok: raise SystemExit(why)
+          ensure(dt.datetime.now(UTC)<targets[0]-dt.timedelta(minutes=30),'Sendefenster zu nah; keine Planung')
+          token=os.environ.get('LAUTFM_TOKEN'); ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,label,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as res:
+                      raw=res.read(); return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex: raise SystemExit(label+' HTTP '+str(ex.code)) from None
+              except Exception: raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o:yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+          def when(x):
+              try:
+                  k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+                  return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+              except (ValueError,TypeError,AttributeError):return None
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def seconds(t):
+              try: return int(float(t.get('duration') or 0))
+              except (ValueError,TypeError):return 0
+          def info(tid):
+              o=api('/tracks/'+str(tid),'Track lesen')
+              hit=[t for t in records(o) if t.get('id')==tid and 'duration' in t]
+              ensure(hit,'Track nicht verifizierbar '+str(tid));return hit[0]
+          def order(o):
+              items=o.get('entries',o.get('tracks'))
+              ensure(isinstance(items,list),'Playlist-Reihenfolge nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in items]
+          
+          expected={'artemis':29.70,'baeume':34.96,'bruno':25.07,'bts':20.68,'charts':35.42,'einheit':33.91,'esc':27.63,'hosen':23.08,'intro20':33.83,'intro21':22.79,'oliviachristmas':24.39,'olympia':33.56,'outro':21.60,'shakira':24.13,'snowpatrol':20.49,'tate':17.51,'wm':36.97}
+          mods={}
+          for group,dur in expected.items():
+              title='Jahresrückblick 23.12.2026 - '+group
+              hits={}
+              for typ in ('song','moderation'):
+                  results=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title,'type':typ}),'Moderation suchen')
+                  for t in records(results):
+                      if type(t.get('id')) is int and norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title):
+                          hits[t['id']]=t
+              ensure(len(hits)==1,'Moderation nicht eindeutig: '+group+' Treffer '+str(len(hits)))
+              tid=next(iter(hits));t=info(tid)
+              ensure(norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title) and abs(seconds(t)-dur)<=1.5,'Moderationsdauer/Identität falsch: '+group)
+              mods[group]=(tid,seconds(t))
+          ensure(len({tid for tid,d in mods.values()})==17,'Doppelte Moderations-ID')
+          # All IDs validated before any mutation.
+          for group,(tid,d) in mods.items():
+              title='Jahresrückblick 23.12.2026 - '+group
+              t=info(tid)
+              if t.get('private') is not True or t.get('type')!='moderation':
+                  api('/tracks/'+str(tid),'Moderation privat speichern','PATCH',{'id':tid,'artist':'POWER RADIO','title':title,'type':'moderation','private':True})
+              t=info(tid)
+              ensure(t.get('type')=='moderation' and t.get('private') is True and norm(t.get('title'))==norm(title),'Private Zuordnung nicht bestätigt')
+              print('PRIVAT MODERATION',group,tid,d,flush=True)
+          
+          weekly=api('/schedule','Wochenplan lesen')
+          ensure(isinstance(weekly.get('entries'),list),'Wochenplan nicht verifizierbar')
+          events0=api('/schedule/events','Einmaltermine lesen').get('events')
+          ensure(isinstance(events0,list),'Einmaltermine nicht lesbar')
+          playlists=api('/playlists','Playlistliste lesen')
+          def find_pl(title):
+              hits={t['id']:t for t in records(playlists) if type(t.get('id')) is int and t.get('title')==title}
+              ensure(len(hits)<=1,'Doppelter Entwurf: '+title)
+              return next(iter(hits),None)
+          pids=[find_pl(t) for t in titles]
+          for e in events0:
+              start=when(e.get('start_at'));ensure(start is not None,'Einmaltermin nicht lesbar')
+              dur=int(e.get('duration') or 0);end=start+dt.timedelta(hours=dur)
+              for i,slot in enumerate(targets):
+                  if start<slot+dt.timedelta(hours=1) and slot<end:
+                      ensure(start==slot and dur==1 and pids[i] and e.get('playlist_id')==pids[i],'Anderer Einmaltermin hat Vorrang')
+          def news_for(slot):
+              occurrence=[e['playlist_id'] for e in weekly['entries'] if e['slot']<=slot<e['slot']+e['duration']]
+              ensure(len(occurrence)<=1,'Regulärer Sendeplatz nicht eindeutig')
+              pid=occurrence[0] if occurrence else weekly.get('base_playlist_id')
+              ensure(pid,'Reguläre Playlist nicht vorhanden')
+              source=api('/playlists/'+str(pid),'Reguläre Playlist nur lesen')
+              tracks=[]
+              for mid in list(dict.fromkeys(order(source)))[:28]:
+                  t=info(mid)
+                  if t.get('type') in ('news','weather'):
+                      tracks.append((mid,seconds(t)))
+                      if t.get('type')=='news':break
+              if not tracks:
+                  # Previous successfully aired news-backed special; read-only fallback
+                  source=api('/playlists/560935','Frühere Krimi-Liste nur lesen')
+                  for mid in list(dict.fromkeys(order(source)))[:4]:
+                      t=info(mid)
+                      if t.get('type') in ('news','weather'):tracks.append((mid,seconds(t)))
+              ensure(tracks,'Nachrichten/Wetter nicht verifizierbar')
+              ensure(len(tracks)<=2 and all(0<=d<=600 for _,d in tracks),'Nachrichtenlänge nicht verifizierbar')
+              return tracks
+          
+          news=[news_for(68),news_for(69)]
+          seqs=[
+          ['intro20',19857988,'bruno',19817935,20006543,'olympia',19963612,20010048,19962853,19993544,'bts',20019691,'artemis',20093106,'esc',20186168,20206088,20230487,20224069,20251398,20298374,20268621],
+          ['intro21',20314141,'shakira',20178952,'snowpatrol',20352374,'wm',20352365,20431393,20444265,20652977,20481268,'einheit','hosen',20500782,20531964,'tate',20548908,'charts',20480473,20662448,'baeume',20723608,'outro','oliviachristmas',20643174,20661977]]
+          songd={19857988:307,19817935:213,20006543:231,19963612:302,20010048:153,19962853:168,19993544:172,20019691:159,20093106:225,20186168:176,20206088:294,20230487:188,20224069:197,20251398:178,20298374:141,20268621:209,20314141:143,20178952:223,20352374:201,20352365:240,20431393:167,20444265:163,20652977:211,20481268:172,20500782:238,20531964:230,20548908:208,20480473:179,20662448:237,20723608:187,20643174:177,20661977:212}
+          ensure(set(x for row in seqs for x in row if isinstance(x,str))==set(expected),'Moderationsplan unvollständig')
+          ensure(len([x for row in seqs for x in row if isinstance(x,str)])==17,'Moderationen doppelt')
+          ensure(len([x for row in seqs for x in row if isinstance(x,int)])==len(songd),'Songs doppelt')
+          for tid,d in songd.items():
+              t=info(tid)
+              ensure(t.get('type')=='song' and t.get('private') is not True and str(t.get('release_year'))=='2026' and abs(seconds(t)-d)<=1,'2026 Titel nicht bestätigt '+str(tid))
+              songd[tid]=seconds(t)
+              print('SONG',tid,t.get('artist'),t.get('title'),songd[tid],flush=True)
+          orders=[]
+          for i,row in enumerate(seqs):
+              seq=list(news[i])
+              ensure(seq and all(d>0 for _,d in seq),'Nachrichtenzeit nicht bestätigt')
+              for x in row:seq.append(mods[x] if isinstance(x,str) else (x,songd[x]))
+              main=sum(d for _,d in seq[:-1]);total=sum(d for _,d in seq)
+              ensure(3300<=main<3550 and 3600<=total<=3800,'Stundenlänge unzulässig: '+str(main)+'/'+str(total))
+              ensure(len({tid for tid,_ in seq})==len(seq),'Doppelte Tracks')
+              if i==1:
+                  outro_start=sum(d for _,d in seq[:next(j for j,(tid,d) in enumerate(seq) if tid==mods['outro'][0])])
+                  ensure(3000<=outro_start<=3400,'Outro zu spät')
+                  print('OUTRO START',outro_start,flush=True)
+              print('STUNDE',20+i,'KERN',main,'GESAMT',total,'ORDER',seq,flush=True)
+              orders.append([tid for tid,_ in seq])
+          
+          for i,title in enumerate(titles):
+              pid=pids[i]
+              if pid is None:
+                  ensure(not find_pl(title),'Playlist des Namens existiert bereits')
+                  res=api('/playlists','Neue datierte Jahresrückblick-Playlist anlegen','POST',{'title':title,'color':'#28505e','description':'Einmaliger moderierter Jahresrückblick 2026','shuffled':False})
+                  hits={p['id'] for p in records(res) if type(p.get('id')) is int and p.get('title')==title}
+                  if len(hits)!=1:
+                      fresh=api('/playlists','Neue Playlist bestätigen')
+                      hits={p['id'] for p in records(fresh) if type(p.get('id')) is int and p.get('title')==title}
+                  ensure(len(hits)==1,'Entwurf nicht eindeutig erstellt');pid=hits.pop();pids[i]=pid
+              p=api('/playlists/'+str(pid),'Datierte Playlist prüfen')
+              ensure(p.get('title')==title and p.get('shuffled') in (False,0),'Unerwartete Playlist')
+              old=order(p)
+              ensure(not old or old==orders[i],'Bestehende Liste weicht ab')
+              if not old:api('/playlists/'+str(pid),'Geordnete Liste speichern','PATCH',{'entries':orders[i]})
+              ensure(order(api('/playlists/'+str(pid),'Reihenfolge bestätigen'))==orders[i],'Reihenfolge nicht bestätigt')
+              print('PLAYLIST',pid,title,'GEPRÜFT',flush=True)
+          ensure(dt.datetime.now(UTC)<targets[0]-dt.timedelta(minutes=30),'Zu nah am Start')
+          ensure(api('/schedule/events','Einmaltermine neu lesen').get('events')==events0,'Einmaltermine parallel geändert')
+          current=api('/schedule','Wochenplan abgleichen')
+          ensure(current.get('entries')==weekly.get('entries') and current.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan parallel geändert')
+          for i,slot in enumerate(targets):
+              already=[e for e in events0 if when(e.get('start_at'))==slot and int(e.get('duration') or 0)==1 and e.get('playlist_id')==pids[i]]
+              ensure(len(already)<=1,'Doppelter Einmaltermin')
+              if not already:api('/schedule/events','Datierter Einmaltermin speichern','POST',{'id':0,'playlist_id':pids[i],'start_at':slot.strftime('%Y-%m-%d %H:%M'),'duration':1})
+              c=api('/schedule/events','Einmaltermin bestätigen').get('events',[])
+              hit=[e for e in c if when(e.get('start_at'))==slot and int(e.get('duration') or 0)==1 and e.get('playlist_id')==pids[i] and e.get('id')]
+              ensure(len(hit)==1,'Einmaltermin nicht eindeutig; nicht wiederholen')
+              print('BESTÄTIGT',hit[0]['id'],slot.isoformat(),'Playlist',pids[i],flush=True)
+          after=api('/schedule','Wochenplan nach Einmalterminen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan-Verifikation fehlgeschlagen')
+          print('BESTÄTIGT: 23.12. 20:00–22:00 MEZ; WOCHENPLAN UNVERÄNDERT',flush=True)
+          PY
