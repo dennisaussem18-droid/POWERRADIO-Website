@@ -1,0 +1,37 @@
+name: Jahresrueckblick 2026 - Uploads nur lesen
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-2026-upload-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  uploaded-tracks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only uploaded audio query
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,urllib.request,urllib.parse,urllib.error,json
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as r:return json.load(r)
+              except urllib.error.HTTPError as e: print('HTTP',e.code,flush=True);return {}
+          def rec(x):
+              if isinstance(x,list):
+                  for v in x:yield from rec(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from rec(v)
+          for q in [{'artist':'POWER RADIO','title':'Jahresrückblick'},{'title':'Jahresrückblick 23.12.2026 - artemis'},{'artist':'POWER RADIO','title':'Jahresrückblick 23.12.2026 - artemis'},{'artist':'POWER RADIO','title':'Jahresrückblick','type':'moderation'},{'artist':'POWER RADIO','title':'Jahresrückblick','type':'song'},{'artist':'POWER RADIO','title':'Jahresrückblick','private':'true'},{'artist':'POWER RADIO','title':'Jahresrückblick','type':'all'}]:
+              print('QUERY',q,flush=True)
+              data=api('/tracks?'+urllib.parse.urlencode(q))
+              if isinstance(data,dict):print('KEYS',list(data.keys()),flush=True)
+              hits=[(t.get('id'),t.get('artist'),t.get('title'),t.get('type'),t.get('private'),t.get('duration')) for t in rec(data) if str(t.get('title','')).startswith('Jahresrückblick 23.12.2026')]
+              print('HITS',hits,flush=True)
+          PY
