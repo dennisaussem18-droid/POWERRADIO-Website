@@ -1,0 +1,45 @@
+name: Jahresrückblick Alex21 - Inventar
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-2026-alex21-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  moderation-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only exact Alex moderation check
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.parse,urllib.request,re,unicodedata
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token: raise SystemExit('Authorization unavailable')
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=22) as r: return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          for h in ('intro','shakira','snow','wm','einheit','hosen','dialog','tate','charts','baeume','baeume-fazit','olivia','outro'):
+              title=f'Jahresrückblick 23.12.2026 - Alex21 {h}'
+              o=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))
+              hits={t['id']:t for t in records(o) if type(t.get('id')) is int and norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title)}
+              details=[]
+              for tid in hits:
+                  exact=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+                  if exact is None:raise SystemExit('Track missing '+str(tid))
+                  details.append([tid,exact.get('artist'),exact.get('title'),exact.get('duration'),exact.get('type'),exact.get('private')])
+              print('XMOD',json.dumps([h,details],ensure_ascii=False),flush=True)
+          PY
+
+# Verification after all eight uploaded 23 Dec 2026
