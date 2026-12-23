@@ -61,11 +61,10 @@ jobs:
           for group,dur in expected.items():
               title='Jahresrückblick 23.12.2026 - '+group
               hits={}
-              for typ in ('song','moderation'):
-                  results=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title,'type':typ}),'Moderation suchen')
-                  for t in records(results):
-                      if type(t.get('id')) is int and norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title):
-                          hits[t['id']]=t
+              results=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}),'Moderation suchen')
+              for t in records(results):
+                  if type(t.get('id')) is int and norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title):
+                      hits[t['id']]=t
               ensure(len(hits)==1,'Moderation nicht eindeutig: '+group+' Treffer '+str(len(hits)))
               tid=next(iter(hits));t=info(tid)
               ensure(norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(title) and abs(seconds(t)-dur)<=1.5,'Moderationsdauer/Identität falsch: '+group)
