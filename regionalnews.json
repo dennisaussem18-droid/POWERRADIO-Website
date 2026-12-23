@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T02:41:31+01:00",
+  "updated_at": "2026-12-23T07:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -56,22 +56,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6411433",
         "source": "Polizei Düren",
         "published_at": "2026-12-16T10:50:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Grundsteuer C in Langerwehe wird beraten",
-        "summary": "Der Haupt- und Finanzausschuss berät heute über eine zusätzliche Besteuerung baureifer unbebauter Grundstücke. Vorgesehen ist ein Hebesatz von 4660 Prozent; bei Zustimmung soll morgen der Rat entscheiden.",
-        "url": "https://www.radiorur.de/artikel/diskussion-ueber-einfuehrung-der-grundsteuer-c-in-langerwehe-2833881",
-        "source": "Radio Rur",
-        "published_at": "2026-12-16T06:05:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Feuerwehr löscht Fahrzeugbrand in Heistern",
-        "summary": "Ein Kleintransporter brannte unter einem Carport. Die Feuerwehr verhinderte eine Ausbreitung auf benachbarte Gebäude. Niemand wurde verletzt.",
-        "url": "https://www.heimat-info.de/beitraege/935679d5-a73a-4a08-aeba-f609eb47d334",
-        "source": "Freiwillige Feuerwehr Langerwehe",
-        "published_at": "2026-12-16T05:58:00+01:00",
         "priority": "normal"
       }
     ],
