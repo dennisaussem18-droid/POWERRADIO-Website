@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T19:41:31+01:00",
+  "updated_at": "2026-12-24T00:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -69,6 +69,14 @@
         "published_at": "2026-12-23T11:17:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-24T12:00:00+01:00"
+      },
+      {
+        "title": "Einbruch in Dürener Kindergarten",
+        "summary": "Unbekannte brachen in einen Kindergarten in der Straße Kirchfeld ein und entwendeten Bargeld sowie eine Bankkarte. Die Kriminalpolizei ermittelt und bittet um Hinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6415631",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-23T10:10:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Stadt Düren zieht positives Fazit zum Weihnachtsmarkt",
@@ -212,14 +220,6 @@
         "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/mit-der-vhs-rur-eifel-geschichten-aus-dem-leben-erzaehlen",
         "source": "Stadt Düren",
         "published_at": "2026-12-18T13:36:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aktion Engel: Polizei erfüllt Weihnachtswünsche",
-        "summary": "Die Polizei Düren hat Kindern, die mit ihren Müttern in Frauenhäusern der Region leben, Weihnachtsgeschenke überreicht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412971",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-18T10:31:00+01:00",
         "priority": "normal"
       }
     ],
