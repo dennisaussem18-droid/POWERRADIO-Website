@@ -1,0 +1,60 @@
+name: RegioSnack - read-only Restbestand check
+on:
+  push:
+    paths:
+      - '.github/workflows/regiosnack-restbestand-20261223.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read-only inventory of RegioSnack tracks and playlist entries
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse,urllib.error,concurrent.futures as cf
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token: raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=25) as r: return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          hits={}
+          for query in ({'title':'RegioSnack'},{'artist':'RegioSnack'},{'artist':'Dennis Jingel RegioSnack'}):
+              for t in records(api('/tracks?'+urllib.parse.urlencode(query))):
+                  if type(t.get('id')) is int and 'regiosnack' in (str(t.get('artist',''))+' '+str(t.get('title',''))).casefold():
+                      hits[t['id']]=t
+          print('TRACK CANDIDATES',[(k,v.get('artist'),v.get('title'),v.get('type')) for k,v in hits.items()],flush=True)
+          ids=set(hits)
+          pls={p['id']:p['title'] for p in records(api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str)}
+          if not pls: raise SystemExit('No playlists returned')
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.update(v['playlist_id'] for v in events.get('events',[]) if v.get('playlist_id'))
+          active.add(weekly.get('base_playlist_id'))
+          def read_playlist(pair):
+              pid,title=pair
+              p=api('/playlists/'+str(pid))
+              entries=p.get('entries',p.get('tracks'))
+              if not isinstance(entries,list):raise RuntimeError('No entry list '+str(pid))
+              order=[int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in entries]
+              matched=[x for x in order if x in ids]
+              if '50600568671' in title:print('EXACT MORGEN',pid,title,'ACTIVE',pid in active,'MATCH',matched,flush=True)
+              return (pid,title,pid in active,matched) if matched else None
+          rest=[]
+          with cf.ThreadPoolExecutor(max_workers=5) as pool:
+              for obs in pool.map(read_playlist,pls.items()):
+                  if obs:rest.append(obs)
+          for row in rest:print('REST',row,flush=True)
+          print('VERIFIED PLAYLISTS',len(pls),'REST PLAYLISTS',len(rest),'ACTIVE',sum(1 for x in rest if x[2]),'TRACK ENTRIES',sum(len(x[3]) for x in rest),flush=True)
+          PY
