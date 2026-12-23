@@ -16,7 +16,7 @@ concurrency: der-tag-rotation
 jobs:
   rotation:
     # This targeted cleanup must not regenerate an existing programme.
-    if: github.event_name != 'push' || github.event.head_commit.message != 'Retire WDR2 Weihnachtswunder advertisement'
+    if: github.event_name != 'push' || (github.event.head_commit.message != 'Retire WDR2 Weihnachtswunder advertisement' && github.event.head_commit.message != 'Retire RegioSnack advertising from POWER RADIO')
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -305,7 +305,7 @@ jobs:
 
           specials=[
               1,19896219,19893862,
-              19849290,20551604
+              19849290
           ]
 
           pool.update(specials)
@@ -672,8 +672,7 @@ jobs:
 
                   jingles={
                       3:19893862,
-                      9:19849290,
-                      12:20551604
+                      9:19849290
                   }
 
                   if count in jingles:
