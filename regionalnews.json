@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:41:30+01:00",
+  "updated_at": "2026-12-23T15:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -58,14 +58,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-17T12:59:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Bürgermeister bietet zwei Bürgersprechstunden an",
-        "summary": "Am 21. Dezember von 10 bis 12 Uhr und am 28. Januar von 16 bis 18 Uhr bietet Bürgermeister Moritz Pelzer Gesprächstermine im Rathaus an. Eine Anmeldung beim Bürgermeisterbüro ist erforderlich; auch Videogespräche sind möglich.",
-        "url": "https://rheinticker.de/2026/12/16/langerwehe-buergersprechstunde-dezember-januar/",
-        "source": "Rheinticker",
-        "published_at": "2026-12-16T14:33:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
@@ -77,6 +69,14 @@
         "published_at": "2026-12-23T11:17:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-24T12:00:00+01:00"
+      },
+      {
+        "title": "Stadt Düren zieht positives Fazit zum Weihnachtsmarkt",
+        "summary": "Die Stadt berichtet von positiven Rückmeldungen der Beschicker und teilweise deutlich höheren Umsätzen. Neue Attraktionen und die DJ-Veranstaltungen Beats&Bells hätten viele Besucher angezogen. Am 23. Dezember findet die letzte Ausgabe vor Weihnachten statt.",
+        "url": "https://www.radiorur.de/artikel/positives-fazit-zum-duerener-weihnachtsmarkt-2839973",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T09:27:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
@@ -220,14 +220,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6412971",
         "source": "Polizei Düren",
         "published_at": "2026-12-18T10:31:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Leichtverletzte bei Auffahrunfall auf der B56",
-        "summary": "Am Donnerstagabend wurden nahe der A4-Auffahrt zwei Menschen bei einem Auffahrunfall leicht verletzt. Ein Fahrzeug musste abgeschleppt werden.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412959",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-18T10:28:00+01:00",
         "priority": "normal"
       }
     ],
