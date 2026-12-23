@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:41:30+01:00",
+  "updated_at": "2026-12-23T02:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -263,6 +263,14 @@
         "priority": "normal"
       },
       {
+        "title": "Feuerwehr Jülich löscht brennendes Auto auf der A44",
+        "summary": "Am Dienstag brannte auf der A44 in Richtung Titz ein Auto vollständig. Beim Eintreffen der Feuerwehr befand sich niemand mehr im Fahrzeug. Der Einsatz endete um 13:52 Uhr.",
+        "url": "https://bos-einsatzreporter.de/juelich-pkw-in-vollbrand-auf-der-bab-44/",
+        "source": "BOS-Einsatzreporter / Feuerwehr Jülich",
+        "published_at": "2026-12-22T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
         "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
         "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
@@ -276,14 +284,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6412963",
         "source": "Polizei Düren",
         "published_at": "2026-12-18T10:29:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "38. Castortransport aus Jülich erreicht Ahaus",
-        "summary": "Der Transport erreichte am Mittwochmorgen das Zwischenlager in Ahaus. Laut Polizei verliefen die Versammlungen in Jülich friedlich. Eine Protestaktion unterwegs führte zu einer vorübergehenden Autobahnsperrung, verzögerte den Transport aber nicht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11187/6411118",
-        "source": "Polizei Münster",
-        "published_at": "2026-12-16T02:15:00+01:00",
         "priority": "normal"
       }
     ],
