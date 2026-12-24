@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T12:41:32+01:00",
+  "updated_at": "2026-12-24T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -40,14 +40,6 @@
         "url": "https://www.radiorur.de/artikel/wiederbewaldung-im-huertgenwald-nach-waldbrand-2836191",
         "source": "Radio Rur",
         "published_at": "2026-12-18T06:13:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Baumaschinen aus Baustellencontainer gestohlen",
-        "summary": "In der Else-Levy-Straße wurden Baumaschinen aus einem Container entwendet. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412431",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-17T12:59:00+01:00",
         "priority": "normal"
       }
     ],
@@ -264,6 +256,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Erneut acht Brände in der Aachener Innenstadt",
+        "summary": "In der Nacht auf Heiligabend registrierte die Polizei acht Brandstellen. Mehrere Gebäude wurden beschädigt, niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen vorsätzlicher Brandlegung, prüft Zusammenhänge mit den Bränden vom 20. Dezember und hat die Polizeipräsenz verstärkt. Zeugen werden gesucht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6416116",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-24T12:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Mitarbeiterin verhindert Einbruch in Architekturbüro",
         "summary": "Eine Mitarbeiterin bemerkte in der Nacht zum Mittwoch einen Einbruchsversuch an einem Büro in der Jülicher Straße und verscheuchte den Verdächtigen. Die Polizei nahm ihn später fest.",
