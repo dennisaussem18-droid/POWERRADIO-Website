@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T23:05:31.822321+00:00",
+  "updated_at": "2026-12-24T03:22:16.658410+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -21,12 +21,6 @@
         "published_at": "2026-12-19T11:20:00+00:00"
       },
       {
-        "title": "Einbrüche in Lager und Container - DN-News",
-        "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQNXlZLTNteWh6dGVRTTJ6TGdTcEdUOHB4cnU2VFhxaWItejRNeHdRcUZuM29wb2xTOGtNNGwzb01VSy0yald5dHcybWFuc19TYzc0eXlsSmxjR1lnS2t1d2hueXQ1WHVPMWpZSTYzckViLXFGU3p6NkJfR0xGWS1KNklHendoNzZXRUZvSnNhcWV4U1HSAZsBQVVfeXFMT2JsUHVjZGdRa2lNOV83VWpVYUJRbEJGVTJvSmJScEZsbzF2WlpFM1lTdzVPZ2s5d05pZ2FUNXM2VTU4cXB3ZzFINmhOWEVWMFVBTVZrMzVzU0tWN01LUmtZeFhRRGJNOUpjR1RwYzFOS1BIcmZWTERlNnNrQkFZOHRnMHFwYU1PVm1Va2hlMDFKYWZ3SFZycWtBdms?oc=5",
-        "source": "DN-News",
-        "published_at": "2026-12-17T00:34:48+00:00"
-      },
-      {
         "title": "Kommentar: Die Sorgenkinder im Kreis Düren - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSjNUUVlJRlE0NTJ5QmF1d0xlc3liUzFNV1BxYjA2MUFVT3pDSXgxOU1tS2l6c0MzWGp5ekhlSGlCczRiZXpObUtyU1BZTnlSbjRxOThvdGN4X09BUjkzRGtzRDlxM2YtT3V5eml5dXlZQXd3Y3gtZHBRc0tOMXZBS05sLTctdU50cDhiZWlkU2ZxZG5RdzdSQVZHOGhOQWVhbW9tWklKVlZDbEQx?oc=5",
         "source": "Aachener Zeitung",
@@ -37,6 +31,12 @@
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNmJIVkJpdDFVRmF3Zm91TDE4dU4yelo1cGdjT0VRNl9MLTNGMmFSYkpGY1p0YjdvTEdLMDkzX2hWX3Z4UDROajhtQ1NyVXozWi1sTVVRUFFmUTQ5UXZTaldqYzVfdzY2NEpQWU51R1dLM1Ria0V5N3lWYS1GbklSa3B0a0xxSVow?oc=5",
         "source": "Bistum Aachen",
         "published_at": "2026-12-18T22:34:19+00:00"
+      },
+      {
+        "title": "Einbrüche in Lager und Container - meinestadt.de",
+        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kUFBhZnFrbldiYVl6RDdObmNSenAxaEpuWUw5R3JTV0VTalJGbnd0bjJuV2VsSG1MdXNjd0o0STd2OVpfUWpld1ZjS1pEbFZod3JQWVZiVjNSWHphdVdmUklVbUo3M09RWjc2dGhKZUhkWjRQem5LUQ?oc=5",
+        "source": "meinestadt.de",
+        "published_at": "2026-12-17T11:59:51+00:00"
       }
     ],
     "Düren": [
