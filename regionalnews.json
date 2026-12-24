@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T15:41:31+01:00",
+  "updated_at": "2026-12-24T17:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -198,6 +198,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Explosion und Brand in Jülich: Zwei Menschen vermisst",
+        "summary": "Nach einer Explosion in einem Einfamilienhaus wurde mindestens ein Bewohner verletzt; zwei Menschen werden vermisst. Die Stadt meldete um 16:07 Uhr eine Geruchsbelästigung in Lich-Steinstraß. Laut Warnung besteht keine Gesundheitsgefahr. Betroffenes Gebiet meiden, Fenster und Türen schließen, Lüftungen abschalten und Anweisungen der Einsatzkräfte beachten. Die Ursache ist noch unklar.",
+        "url": "https://www.welt.de/article6b2d43125a25007e0a36a7ac",
+        "source": "dpa / WELT; Stadt Jülich (MoWaS)",
+        "published_at": "2026-12-24T17:06:42+01:00",
+        "priority": "breaking"
+      },
       {
         "title": "Parkverbot am Propst-Bechte-Platz vom 4. bis 6. Januar",
         "summary": "Wegen der Fällung dreier geschädigter Kastanien werden beide Parkstreifen gesperrt. Am 5. und 6. Januar sind kurzzeitige Vollsperrungen möglich.",
