@@ -1,0 +1,41 @@
+name: Weihnachten 25.12.2026 - Bestand prüfen
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtsradio-2026-25-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only dated events and existing Christmas moderation metadata
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse,datetime as dt
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization unavailable')
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=22) as r:return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          print('EVENTS',json.dumps(api('/schedule/events'),ensure_ascii=False),flush=True)
+          print('NEWS',json.dumps([x for x in records(api('/tracks/1')) if x.get('id')==1 and 'duration' in x],ensure_ascii=False),flush=True)
+          for q in ('Weihnacht','Christmas','Alex'):
+              r=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':q}))
+              hits={t['id']:t for t in records(r) if type(t.get('id')) is int and t.get('type') in ('moderation','jingle') and 'duration' in t}
+              print('MODMETA',q,json.dumps([[t['id'],t.get('artist'),t.get('title'),t.get('duration'),t.get('type'),t.get('private')] for t in hits.values()],ensure_ascii=False),flush=True)
+          playlists=api('/playlists')
+          p=[(x['id'],x.get('title')) for x in records(playlists) if type(x.get('id')) is int and 'Weihnacht' in str(x.get('title'))]
+          print('PLAYLISTMETA',json.dumps(p,ensure_ascii=False),flush=True)
+          PY
