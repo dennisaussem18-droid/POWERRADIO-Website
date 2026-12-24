@@ -1,0 +1,171 @@
+name: 1. Weihnachtstag 2026 - einmalige Sendung
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtstag-2026-final.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - name: Validate 135 song metadata, six existing Alex clips and book ten dated hours
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,re,unicodedata,urllib.request,urllib.parse,urllib.error,concurrent.futures
+          UTC=dt.timezone.utc
+          hours=list(range(12,22)); modhours=[12,13,14,16,19,21]
+          slots={h:dt.datetime(2026,12,25,h-1,tzinfo=UTC) for h in hours}
+          titles={h:f'POWER RADIO Weihnachten 25.12.2026 {h} Uhr' for h in hours}
+          def ensure(ok,why):
+              if not ok: raise SystemExit(why)
+          ensure(dt.datetime.now(UTC)<slots[12]-dt.timedelta(minutes=30),'Sendefenster zu nah; keine Planung')
+          token=os.environ.get('LAUTFM_TOKEN'); ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,label,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as res:
+                      raw=res.read(); return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex: raise SystemExit(label+' HTTP '+str(ex.code)) from None
+              except Exception: raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o:yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values():yield from records(v)
+          def when(x):
+              try:
+                  k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+                  return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+              except (ValueError,TypeError,AttributeError):return None
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def seconds(t):
+              try:return int(float(t.get('duration') or 0))
+              except (ValueError,TypeError):return 0
+          def info(tid):
+              o=api('/tracks/'+str(tid),'Track '+str(tid)+' lesen')
+              hit=[t for t in records(o) if t.get('id')==tid and 'duration' in t]
+              ensure(hit,'Track nicht verifizierbar '+str(tid));return hit[0]
+          def order(o):
+              items=o.get('entries',o.get('tracks'))
+              ensure(isinstance(items,list),'Playlist-Reihenfolge nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in items]
+          def eventkey(e):
+              return (e.get('id'),e.get('playlist_id'),when(e.get('start_at')),int(e.get('duration') or 0))
+          def eventset(events):
+              ensure(isinstance(events,list),'Einmaltermine nicht lesbar')
+              ensure(all(when(e.get('start_at')) is not None and e.get('id') for e in events),'Einmaltermin nicht lesbar')
+              return set(eventkey(e) for e in events)
+          plan=json.loads("{\"news_id\":1,\"news_estimated_sec\":164,\"moderations\":{\"12\":{\"id\":20794617,\"title\":\"Heiligabend 24.12.2026 - 14 Uhr\",\"duration\":15,\"before\":156304},\"13\":{\"id\":20794613,\"title\":\"Heiligabend 24.12.2026 - 12 Uhr\",\"duration\":16,\"before\":150494},\"14\":{\"id\":20794618,\"title\":\"Heiligabend 24.12.2026 - 16 Uhr\",\"duration\":16,\"before\":145678},\"16\":{\"id\":20795962,\"title\":\"Jahresrückblick 23.12.2026 - Alex21 olivia\",\"duration\":10,\"before\":20643174},\"19\":{\"id\":20794624,\"title\":\"Heiligabend 24.12.2026 - 22 Uhr\",\"duration\":16,\"before\":281659},\"21\":{\"id\":20794625,\"title\":\"Heiligabend 24.12.2026 - 23 Uhr\",\"duration\":16,\"before\":6516410}},\"hours\":[{\"hour\":12,\"tracks\":[3444139,147859,156304,3489541,4688080,1268110,1201089,145675,4801192,920397,16844420,476884,929734,14702864,9345868,2472414,6409428,3503477],\"estimated_total\":3660,\"estimated_main\":3393},{\"hour\":13,\"tracks\":[284765,6591949,150494,147848,4663298,1280946,159417,3477420,479249,145677,6554901,4800529,483353,1268613,5902944,1551824,1922250],\"estimated_total\":3688,\"estimated_main\":3435},{\"hour\":14,\"tracks\":[12133113,145676,145678,16958171,16873743,155900,168123,1201366,9044489,143043,273483,909458,1268117,4681143,306429,150459,920397,4556897],\"estimated_total\":3613,\"estimated_main\":3436},{\"hour\":15,\"tracks\":[143291,11979437,120387,9330364,16873757,143292,148702,8754785,148656,16789203,6409428,161897,2511754,3489541,479319,145682,4800833],\"estimated_total\":3655,\"estimated_main\":3395},{\"hour\":16,\"tracks\":[156299,16945531,143754,20643174,145675,1414216,150459,909458,145677,19705456,476657,3451636,159417,148631,307934,143741,284771],\"estimated_total\":3660,\"estimated_main\":3484},{\"hour\":17,\"tracks\":[920557,3477531,284664,1189543,14945,148656,20565398,3516092,4800833,4794360,2510051,1514394,4757344,9044813,476727,143739,16924274],\"estimated_total\":3666,\"estimated_main\":3513},{\"hour\":18,\"tracks\":[480257,920455,1558551,14555984,12997,4691709,6609326,2488572,1928650,3506095,11403674,11759815,148200,2485734,3203194,1178297,1206777,3551346],\"estimated_total\":3666,\"estimated_main\":3458},{\"hour\":19,\"tracks\":[94026,9830576,281659,9879425,14880648,6519463,9877288,148662,1541077,3451435,8564552,5893279,1893885,1186247,148685,14543938,920398],\"estimated_total\":3660,\"estimated_main\":3486},{\"hour\":20,\"tracks\":[1201089,1280946,145678,6591949,16844420,12133113,1201366,145676,155900,168123,4688080,6409428,161897,1922262,20643174,9247087,3444139],\"estimated_total\":3627,\"estimated_main\":3394},{\"hour\":21,\"tracks\":[156304,150494,143291,2500072,16873743,3477420,6409382,150459,143292,6554901,4681143,1268110,150463,9330364,1551824,6516410,1922250],\"estimated_total\":3640,\"estimated_main\":3387}],\"verified_tracks\":{\"12997\":{\"i\":286,\"artist\":\"Rolf Zuckowski\",\"title\":\"Dezemberträume\",\"duration\":262,\"mood\":\"G\"},\"14945\":{\"i\":296,\"artist\":\"Nena\",\"title\":\"Stille Nacht\",\"duration\":106,\"mood\":\"G\"},\"94026\":{\"i\":51,\"artist\":\"Queen\",\"title\":\"Thank God It's Christmas\",\"duration\":256,\"mood\":\"S\"},\"120387\":{\"i\":17,\"artist\":\"Slade\",\"title\":\"Merry Xmas Everybody\",\"duration\":206,\"mood\":\"U\"},\"143043\":{\"i\":7,\"artist\":\"Bing Crosby\",\"title\":\"White Christmas\",\"duration\":183,\"mood\":\"S\"},\"143291\":{\"i\":4,\"artist\":\"Shakin' Stevens\",\"title\":\"Merry Christmas Everyone\",\"duration\":220,\"mood\":\"U\"},\"143292\":{\"i\":19,\"artist\":\"Jose Feliciano\",\"title\":\"Feliz Navidad\",\"duration\":184,\"mood\":\"U\"},\"143739\":{\"i\":240,\"artist\":\"James Brown\",\"title\":\"Please Come Home For Christmas\",\"duration\":202,\"mood\":\"S\"},\"143741\":{\"i\":15,\"artist\":\"Chuck Berry\",\"title\":\"Run Rudolph Run\",\"duration\":165,\"mood\":\"U\"},\"143754\":{\"i\":94,\"artist\":\"Stevie Wonder\",\"title\":\"What Christmas Means To Me\",\"duration\":150,\"mood\":\"U\"},\"145675\":{\"i\":20,\"artist\":\"Boney M.\",\"title\":\"Mary's Boy Child / Oh My Lord\",\"duration\":243,\"mood\":\"M\"},\"145676\":{\"i\":8,\"artist\":\"Brenda Lee\",\"title\":\"Rockin' Around The Christmas Tree\",\"duration\":125,\"mood\":\"U\"},\"145677\":{\"i\":109,\"artist\":\"Britney Spears\",\"title\":\"My Only Wish (This Year)\",\"duration\":256,\"mood\":\"M\"},\"145678\":{\"i\":2,\"artist\":\"Chris Rea\",\"title\":\"Driving Home For Christmas\",\"duration\":241,\"mood\":\"U\"},\"145682\":{\"i\":259,\"artist\":\"Dido\",\"title\":\"Christmas Day\",\"duration\":244,\"mood\":\"M\"},\"147848\":{\"i\":237,\"artist\":\"Eartha Kitt\",\"title\":\"Santa Baby\",\"duration\":206,\"mood\":\"M\"},\"147859\":{\"i\":64,\"artist\":\"Dean Martin\",\"title\":\"Let It Snow! Let It Snow! Let It Snow!\",\"duration\":117,\"mood\":\"M\"},\"148200\":{\"i\":72,\"artist\":\"Frank Sinatra\",\"title\":\"Silent Night\",\"duration\":149,\"mood\":\"S\"},\"148631\":{\"i\":53,\"artist\":\"002 Bruce Springsteen\",\"title\":\"Merry Christmas Baby\",\"duration\":285,\"mood\":\"U\"},\"148656\":{\"i\":69,\"artist\":\"Frank Sinatra\",\"title\":\"Have Yourself A Merry Little Christmas\",\"duration\":211,\"mood\":\"S\"},\"148662\":{\"i\":76,\"artist\":\"Nat King Cole\",\"title\":\"O holy night\",\"duration\":177,\"mood\":\"S\"},\"148685\":{\"i\":120,\"artist\":\"Whitney Houston\",\"title\":\"Do You Hear What I Hear?\",\"duration\":212,\"mood\":\"S\"},\"148702\":{\"i\":104,\"artist\":\"The Pointer Sisters\",\"title\":\"Santa Claus Is Coming To Town\",\"duration\":202,\"mood\":\"U\"},\"150459\":{\"i\":230,\"artist\":\"Donny Hathaway\",\"title\":\"This Christmas\",\"duration\":194,\"mood\":\"M\"},\"150463\":{\"i\":56,\"artist\":\"Eagles\",\"title\":\"please come home for christmas\",\"duration\":179,\"mood\":\"M\"},\"150494\":{\"i\":1,\"artist\":\"Mariah Carey\",\"title\":\"All I Want For Christmas Is You\",\"duration\":241,\"mood\":\"U\"},\"155900\":{\"i\":16,\"artist\":\"Elton John\",\"title\":\"Step into Christmas\",\"duration\":252,\"mood\":\"U\"},\"156299\":{\"i\":3,\"artist\":\"Band Aid\",\"title\":\"Do they know it's Christmas?\",\"duration\":235,\"mood\":\"U\"},\"156304\":{\"i\":0,\"artist\":\"Wham!\",\"title\":\"Last Christmas\",\"duration\":265,\"mood\":\"U\"},\"159417\":{\"i\":48,\"artist\":\"Bryan Adams\",\"title\":\"Christmas Time\",\"duration\":245,\"mood\":\"M\"},\"161897\":{\"i\":18,\"artist\":\"Wizzard\",\"title\":\"I Wish It Could Be Christmas Everyday\",\"duration\":278,\"mood\":\"U\"},\"168123\":{\"i\":107,\"artist\":\"Destiny's Child\",\"title\":\"8 Days Of Christmas\",\"duration\":213,\"mood\":\"M\"},\"273483\":{\"i\":285,\"artist\":\"Rolf Zuckowski\",\"title\":\"Winterkinder\",\"duration\":167,\"mood\":\"G\"},\"281659\":{\"i\":119,\"artist\":\"Celine Dion\",\"title\":\"Don't Save It All for Christmas Day\",\"duration\":277,\"mood\":\"S\"},\"284664\":{\"i\":216,\"artist\":\"Johnny Mathis\",\"title\":\"When a Child Is Born\",\"duration\":224,\"mood\":\"S\"},\"284765\":{\"i\":79,\"artist\":\"Andy Williams\",\"title\":\"It's The Most Wonderful Time Of The Year\",\"duration\":152,\"mood\":\"M\"},\"284771\":{\"i\":23,\"artist\":\"Boney M.\",\"title\":\"Jingle Bells\",\"duration\":176,\"mood\":\"M\"},\"306429\":{\"i\":203,\"artist\":\"Sarah Connor\",\"title\":\"The Best Side Of Life\",\"duration\":229,\"mood\":\"M\"},\"307934\":{\"i\":202,\"artist\":\"Sarah Connor\",\"title\":\"Christmas In My Heart\",\"duration\":285,\"mood\":\"M\"},\"476657\":{\"i\":124,\"artist\":\"Michael Bublé\",\"title\":\"Holly Jolly Christmas\",\"duration\":120,\"mood\":\"U\"},\"476727\":{\"i\":133,\"artist\":\"Michael Bublé\",\"title\":\"All I Want For Christmas Is You\",\"duration\":172,\"mood\":\"S\"},\"476884\":{\"i\":123,\"artist\":\"Michael Bublé\",\"title\":\"It`s Beginning To Look A Lot Like Christmas\",\"duration\":207,\"mood\":\"M\"},\"479249\":{\"i\":10,\"artist\":\"Jackson 5\",\"title\":\"Santa Claus Is Coming To Town\",\"duration\":142,\"mood\":\"U\"},\"479319\":{\"i\":105,\"artist\":\"S Club 7\",\"title\":\"Perfect Christmas\",\"duration\":275,\"mood\":\"M\"},\"480257\":{\"i\":134,\"artist\":\"Michael Bublé\",\"title\":\"Blue Christmas\",\"duration\":223,\"mood\":\"S\"},\"483353\":{\"i\":210,\"artist\":\"Coldplay\",\"title\":\"Christmas Lights\",\"duration\":242,\"mood\":\"M\"},\"909458\":{\"i\":34,\"artist\":\"Justin Bieber\",\"title\":\"Mistletoe\",\"duration\":183,\"mood\":\"U\"},\"920397\":{\"i\":61,\"artist\":\"The Beach Boys\",\"title\":\"Little Saint Nick\",\"duration\":121,\"mood\":\"M\"},\"920398\":{\"i\":92,\"artist\":\"Elvis Presley\",\"title\":\"If Every Day Was Like Christmas\",\"duration\":174,\"mood\":\"S\"},\"920455\":{\"i\":6,\"artist\":\"John Lennon\",\"title\":\"Happy Xmas (War is Over)\",\"duration\":215,\"mood\":\"S\"},\"920557\":{\"i\":75,\"artist\":\"Nat King Cole\",\"title\":\"The Christmas Song\",\"duration\":192,\"mood\":\"S\"},\"929734\":{\"i\":5,\"artist\":\"Paul McCartney\",\"title\":\"Wonderful Christmastime\",\"duration\":226,\"mood\":\"U\"},\"1178297\":{\"i\":91,\"artist\":\"Elvis Presley\",\"title\":\"Here Comes Santa Claus\",\"duration\":115,\"mood\":\"S\"},\"1186247\":{\"i\":242,\"artist\":\"Diana Krall\",\"title\":\"Have Yourself A Merry Little Christmas\",\"duration\":259,\"mood\":\"S\"},\"1189543\":{\"i\":90,\"artist\":\"Elvis Presley\",\"title\":\"I'll Be Home For Christmas\",\"duration\":114,\"mood\":\"S\"},\"1201089\":{\"i\":39,\"artist\":\"Leona Lewis\",\"title\":\"One More Sleep\",\"duration\":239,\"mood\":\"U\"},\"1201366\":{\"i\":9,\"artist\":\"Bobby Helms\",\"title\":\"Jingle Bell Rock\",\"duration\":134,\"mood\":\"U\"},\"1206777\":{\"i\":95,\"artist\":\"Stevie Wonder\",\"title\":\"Someday at christmas\",\"duration\":167,\"mood\":\"S\"},\"1268110\":{\"i\":14,\"artist\":\"Darlene Love\",\"title\":\"Christmas (Baby Please Come Home)\",\"duration\":169,\"mood\":\"U\"},\"1268117\":{\"i\":11,\"artist\":\"The Ronettes\",\"title\":\"Sleigh Ride\",\"duration\":184,\"mood\":\"U\"},\"1268613\":{\"i\":214,\"artist\":\"Jethro Tull\",\"title\":\"Ring Out Solstice Bells\",\"duration\":243,\"mood\":\"S\"},\"1280946\":{\"i\":25,\"artist\":\"Kelly Clarkson\",\"title\":\"Underneath The Tree\",\"duration\":246,\"mood\":\"U\"},\"1414216\":{\"i\":292,\"artist\":\"Rolf Zuckowski\",\"title\":\"Wann Kommst Du, Weihnachtsmann\",\"duration\":210,\"mood\":\"G\"},\"1514394\":{\"i\":116,\"artist\":\"Celine Dion\",\"title\":\"O Holy Night\",\"duration\":320,\"mood\":\"S\"},\"1541077\":{\"i\":45,\"artist\":\"Taylor Swift\",\"title\":\"Christmases When You Were Mine\",\"duration\":179,\"mood\":\"S\"},\"1551824\":{\"i\":207,\"artist\":\"Melanie Thornton\",\"title\":\"Wonderful Dream (Holidays Are Coming)\",\"duration\":231,\"mood\":\"M\"},\"1558551\":{\"i\":40,\"artist\":\"Leona Lewis\",\"title\":\"Winter Wonderland\",\"duration\":144,\"mood\":\"S\"},\"1893885\":{\"i\":261,\"artist\":\"Enya\",\"title\":\"White Is In The Winter Night\",\"duration\":172,\"mood\":\"S\"},\"1922250\":{\"i\":166,\"artist\":\"Kylie Minogue\",\"title\":\"Every Day's Like Christmas\",\"duration\":253,\"mood\":\"M\"},\"1922262\":{\"i\":167,\"artist\":\"Kylie Minogue\",\"title\":\"Christmas Isn't Christmas 'Til You Get Here\",\"duration\":183,\"mood\":\"M\"},\"1928650\":{\"i\":33,\"artist\":\"Ariana Grande\",\"title\":\"Snow In California\",\"duration\":205,\"mood\":\"S\"},\"2472414\":{\"i\":86,\"artist\":\"Bing Crosby\",\"title\":\"I'll Be Home For Christmas\",\"duration\":173,\"mood\":\"S\"},\"2485734\":{\"i\":267,\"artist\":\"Rod Stewart\",\"title\":\"Merry Christmas, Baby\",\"duration\":229,\"mood\":\"S\"},\"2488572\":{\"i\":87,\"artist\":\"Bing Crosby\",\"title\":\"Silver Bells\",\"duration\":188,\"mood\":\"S\"},\"2500072\":{\"i\":35,\"artist\":\"Justin Bieber\",\"title\":\"Santa Claus Is Coming To Town\",\"duration\":216,\"mood\":\"U\"},\"2510051\":{\"i\":303,\"artist\":\"Annett Louisan\",\"title\":\"leise rieselt der schnee\",\"duration\":200,\"mood\":\"G\"},\"2511754\":{\"i\":55,\"artist\":\"Jon Bon Jovi\",\"title\":\"Please Come Home For Christmas\",\"duration\":139,\"mood\":\"M\"},\"3203194\":{\"i\":122,\"artist\":\"Whitney Houston\",\"title\":\"One Wish (For Christmas)\",\"duration\":253,\"mood\":\"S\"},\"3444139\":{\"i\":38,\"artist\":\"Train\",\"title\":\"Shake Up Christmas\",\"duration\":233,\"mood\":\"U\"},\"3451435\":{\"i\":293,\"artist\":\"Rolf Zuckowski\",\"title\":\"Silber und Gold\",\"duration\":137,\"mood\":\"G\"},\"3451636\":{\"i\":288,\"artist\":\"Rolf Zuckowski\",\"title\":\"Wenn ich an Weihnachten denk'\",\"duration\":141,\"mood\":\"G\"},\"3477420\":{\"i\":31,\"artist\":\"Ariana Grande\",\"title\":\"Santa Tell Me\",\"duration\":202,\"mood\":\"U\"},\"3477531\":{\"i\":147,\"artist\":\"Sia\",\"title\":\"Snowman\",\"duration\":163,\"mood\":\"S\"},\"3489541\":{\"i\":146,\"artist\":\"Sia\",\"title\":\"Santa's Coming For Us\",\"duration\":204,\"mood\":\"U\"},\"3503477\":{\"i\":54,\"artist\":\"Bon Jovi\",\"title\":\"I Wish Everyday Could Be Like Christmas\",\"duration\":267,\"mood\":\"M\"},\"3506095\":{\"i\":138,\"artist\":\"Josh Groban\",\"title\":\"Believe\",\"duration\":258,\"mood\":\"S\"},\"3516092\":{\"i\":264,\"artist\":\"George Michael\",\"title\":\"December Song (I Dreamed Of Christmas)\",\"duration\":215,\"mood\":\"S\"},\"3551346\":{\"i\":212,\"artist\":\"U2\",\"title\":\"I Believe In Father Christmas\",\"duration\":208,\"mood\":\"S\"},\"4556897\":{\"i\":163,\"artist\":\"Gwen Stefani\",\"title\":\"Jingle Bells\",\"duration\":177,\"mood\":\"U\"},\"4663298\":{\"i\":284,\"artist\":\"Rolf Zuckowski\",\"title\":\"Es schneit\",\"duration\":136,\"mood\":\"G\"},\"4681143\":{\"i\":106,\"artist\":\"Spice Girls\",\"title\":\"Christmas Wrapping\",\"duration\":256,\"mood\":\"M\"},\"4688080\":{\"i\":283,\"artist\":\"Rolf Zuckowski\",\"title\":\"In der Weihnachtsbäckerei\",\"duration\":178,\"mood\":\"G\"},\"4691709\":{\"i\":232,\"artist\":\"Otis Redding\",\"title\":\"White Christmas\",\"duration\":183,\"mood\":\"S\"},\"4757344\":{\"i\":140,\"artist\":\"Josh Groban\",\"title\":\"Thankful\",\"duration\":288,\"mood\":\"S\"},\"4794360\":{\"i\":47,\"artist\":\"The Pretenders\",\"title\":\"2000 Miles\",\"duration\":217,\"mood\":\"S\"},\"4800529\":{\"i\":42,\"artist\":\"Katy Perry\",\"title\":\"Cozy Little Christmas\",\"duration\":182,\"mood\":\"U\"},\"4800833\":{\"i\":271,\"artist\":\"Kenny Rogers & Dolly Parton\",\"title\":\"Once upon a Christmas\",\"duration\":260,\"mood\":\"S\"},\"4801192\":{\"i\":161,\"artist\":\"Gwen Stefani, Blake Shelton\",\"title\":\"You Make It Feel Like Christmas\",\"duration\":156,\"mood\":\"U\"},\"5893279\":{\"i\":265,\"artist\":\"Seal\",\"title\":\"This Christmas\",\"duration\":208,\"mood\":\"S\"},\"5902944\":{\"i\":102,\"artist\":\"The Jackson 5\",\"title\":\"Give Love On Christmas Day\",\"duration\":175,\"mood\":\"M\"},\"6409382\":{\"i\":187,\"artist\":\"Alessia Cara\",\"title\":\"Make It to Christmas\",\"duration\":209,\"mood\":\"M\"},\"6409428\":{\"i\":181,\"artist\":\"Jonas Brothers\",\"title\":\"Like It's Christmas\",\"duration\":200,\"mood\":\"U\"},\"6516410\":{\"i\":174,\"artist\":\"Robbie Williams\",\"title\":\"Winter Wonderland\",\"duration\":138,\"mood\":\"M\"},\"6519463\":{\"i\":150,\"artist\":\"Sia\",\"title\":\"Everyday Is Christmas\",\"duration\":203,\"mood\":\"S\"},\"6554901\":{\"i\":299,\"artist\":\"Nena\",\"title\":\"Schneeflöckchen Weißröckchen\",\"duration\":130,\"mood\":\"G\"},\"6591949\":{\"i\":43,\"artist\":\"Taylor Swift\",\"title\":\"Christmas Tree Farm\",\"duration\":226,\"mood\":\"U\"},\"6609326\":{\"i\":275,\"artist\":\"Kacey Musgraves feat. Leon Bridges\",\"title\":\"Present Without A Bow\",\"duration\":230,\"mood\":\"S\"},\"8564552\":{\"i\":141,\"artist\":\"Josh Groban\",\"title\":\"I'll Be Home For Christmas\",\"duration\":254,\"mood\":\"S\"},\"8754785\":{\"i\":185,\"artist\":\"Ava Max\",\"title\":\"Christmas Without You\",\"duration\":169,\"mood\":\"M\"},\"9044489\":{\"i\":170,\"artist\":\"Robbie Williams\",\"title\":\"Can't Stop Christmas\",\"duration\":203,\"mood\":\"M\"},\"9044813\":{\"i\":154,\"artist\":\"Sam Smith\",\"title\":\"The Lighthouse Keeper\",\"duration\":247,\"mood\":\"S\"},\"9247087\":{\"i\":178,\"artist\":\"Meghan Trainor\",\"title\":\"Christmas Party\",\"duration\":175,\"mood\":\"M\"},\"9330364\":{\"i\":85,\"artist\":\"Bing Crosby / Bing Crosby And Danny Kaye With Orchestra And Chorus\",\"title\":\"It's Beginning To Look A Lot Like Christmas\",\"duration\":164,\"mood\":\"M\"},\"9345868\":{\"i\":177,\"artist\":\"Meghan Trainor\",\"title\":\"Holidays\",\"duration\":164,\"mood\":\"U\"},\"9830576\":{\"i\":44,\"artist\":\"Taylor Swift\",\"title\":\"Christmas Must Be Something More\",\"duration\":231,\"mood\":\"S\"},\"9877288\":{\"i\":84,\"artist\":\"Perry Como\",\"title\":\"God Rest Ye Merry, Gentlemen\",\"duration\":219,\"mood\":\"S\"},\"9879425\":{\"i\":315,\"artist\":\"Cassandra Steen\",\"title\":\"Stille Nacht\",\"duration\":195,\"mood\":\"G\"},\"11403674\":{\"i\":298,\"artist\":\"Nena\",\"title\":\"Ihr Kinderlein kommet\",\"duration\":113,\"mood\":\"G\"},\"11759815\":{\"i\":189,\"artist\":\"Norah Jones\",\"title\":\"Christmas Calling (Jolly Jones)\",\"duration\":199,\"mood\":\"S\"},\"11979437\":{\"i\":29,\"artist\":\"Kelly Clarkson & Ariana Grande\",\"title\":\"Santa, Can't You Hear Me\",\"duration\":242,\"mood\":\"U\"},\"12133113\":{\"i\":144,\"artist\":\"Ed Sheeran & Elton John\",\"title\":\"Merry Christmas\",\"duration\":209,\"mood\":\"U\"},\"14543938\":{\"i\":190,\"artist\":\"Norah Jones\",\"title\":\"Christmas Don't Be Late\",\"duration\":160,\"mood\":\"S\"},\"14555984\":{\"i\":195,\"artist\":\"Alicia Keys\",\"title\":\"December Back 2 June\",\"duration\":161,\"mood\":\"S\"},\"14702864\":{\"i\":205,\"artist\":\"Sarah Connor\",\"title\":\"Not So Silent Night\",\"duration\":165,\"mood\":\"M\"},\"14880648\":{\"i\":199,\"artist\":\"Laufey\",\"title\":\"The Christmas Waltz\",\"duration\":167,\"mood\":\"S\"},\"16789203\":{\"i\":297,\"artist\":\"Nena\",\"title\":\"Kling Glöckchen\",\"duration\":114,\"mood\":\"G\"},\"16844420\":{\"i\":300,\"artist\":\"Wincent Weiss\",\"title\":\"Beste Zeit im Jahr\",\"duration\":154,\"mood\":\"G\"},\"16873743\":{\"i\":302,\"artist\":\"Wincent Weiss\",\"title\":\"Das alles ist Weihnachten\",\"duration\":209,\"mood\":\"G\"},\"16873757\":{\"i\":301,\"artist\":\"Wincent Weiss\",\"title\":\"Weihnachten allein\",\"duration\":179,\"mood\":\"G\"},\"16924274\":{\"i\":200,\"artist\":\"Laufey\",\"title\":\"Christmas Dreaming\",\"duration\":153,\"mood\":\"S\"},\"16945531\":{\"i\":26,\"artist\":\"Kelly Clarkson\",\"title\":\"Christmas Isn't Canceled (Just You)\",\"duration\":231,\"mood\":\"U\"},\"16958171\":{\"i\":183,\"artist\":\"Sabrina Carpenter\",\"title\":\"A Nonsense Christmas\",\"duration\":153,\"mood\":\"U\"},\"19705456\":{\"i\":197,\"artist\":\"Laufey\",\"title\":\"Christmas Magic\",\"duration\":190,\"mood\":\"S\"},\"20565398\":{\"i\":262,\"artist\":\"Enya\",\"title\":\"Amid the Falling Snow\",\"duration\":218,\"mood\":\"S\"},\"20643174\":{\"i\":201,\"artist\":\"Olivia Rodrigo\",\"title\":\"take me home (4 christmas)\",\"duration\":177,\"mood\":\"M\"}}}")
+          expected=plan['moderations']
+          ensure(set(map(int,expected))==set(modhours),'Moderationsstunden unvollständig')
+          songmeta={int(k):v for k,v in plan['verified_tracks'].items()}
+          seqs={r['hour']:r['tracks'] for r in plan['hours']}
+          ensure(list(seqs)==hours,'Datierte Stunden unvollständig')
+          ensure([expected[str(h)]['before'] for h in (12,13,14,16)]==[156304,150494,145678,20643174],'Songstory Reihenfolge falsch')
+          ensure(set(x for row in seqs.values() for x in row)==set(songmeta),'Song IDs stimmen nicht')
+          ensure(sum(len(row) for row in seqs.values())==173,'Musikslots nicht exakt 173')
+          ensure(all(len(set(row))==len(row) for row in seqs.values()),'Doppelte Tracks innerhalb Stunde')
+          ensure(all(not set(seqs[h]).intersection(seqs[h-1]) for h in hours[1:]),'Wiederholung in Nachbarstunden')
+          ensure(all(sum(songmeta[x]['mood']=='G' for x in seqs[h])==2 for h in hours),'Deutsch-Anteil nicht wie geplant')
+          ensure(all(all(songmeta[x]['mood'] in ('S','G') for x in seqs[h]) for h in (17,18,19)),'Ruhige Essensstunden nicht korrekt')
+          # All exact songs and locally verified upload tracks checked before any mutation.
+          def validate_song(tid):
+              t=info(tid);e=songmeta[tid];d=seconds(t)
+              ensure(t.get('type')=='song' and t.get('private') is not True and norm(t.get('artist'))==norm(e['artist']) and norm(t.get('title'))==norm(e['title']) and abs(d-int(e['duration']))<=1,'Musiktitel nicht unverändert '+str(tid))
+              ensure('regiosnack' not in norm(t.get('artist'))+norm(t.get('title')),'Verbotene RegioSnack-Werbung')
+              print('SONG BESTÄTIGT',tid,t.get('artist'),t.get('title'),d,flush=True)
+              return tid,d
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as worker:
+              songd=dict(worker.map(validate_song,sorted(songmeta)))
+          mods={}
+          for h in modhours:
+              ed=expected[str(h)];tid=ed['id'];t=info(tid)
+              ensure(t.get('private') is True and t.get('type')=='moderation' and norm(t.get('artist'))=='powerradio' and norm(t.get('title'))==norm(ed['title']) and seconds(t)==ed['duration'],'Moderation nicht aktuell bestätigt '+str(h))
+              ensure(ed['before'] in seqs[h],'Moderationsziel fehlt '+str(h))
+              mods[h]=(tid,seconds(t))
+              print('PRIVAT MODERATION',h,tid,seconds(t),flush=True)
+          ensure(len({tid for tid,d in mods.values()})==6,'Doppelte Moderations-ID')
+          ensure(not set(tid for tid,d in mods.values()).intersection(songd),'Moderation ist kein Musiktitel')
+          news=info(1);newstime=seconds(news)
+          ensure(news.get('type')=='news' and 60<=newstime<=320,'Nachrichten nicht bestätigt')
+          orders={}
+          for h in hours:
+              seq=[(1,newstime)]
+              for x in seqs[h]:
+                  if h in mods and x==expected[str(h)]['before']:seq.append(mods[h])
+                  seq.append((x,songd[x]))
+              main=sum(d for _,d in seq[:-1]);total=sum(d for _,d in seq)
+              ensure(3300<=main<3560 and 3600<=total<=3800,'Stundenlänge unzulässig '+str(h)+' '+str(main)+'/'+str(total))
+              ensure(len({tid for tid,_ in seq})==len(seq),'Doppelte Track IDs')
+              orders[h]=[tid for tid,_ in seq]
+              print('STUNDE',h,'KERN',main,'GESAMT',total,'ORDER',seq,flush=True)
+          weekly=api('/schedule','Wochenplan lesen')
+          ensure(isinstance(weekly.get('entries'),list),'Wochenplan nicht verifizierbar')
+          events0=api('/schedule/events','Einmaltermine lesen').get('events')
+          es0=eventset(events0)
+          playlists=api('/playlists','Playlistliste lesen')
+          def find_pl(title,lists):
+              hits={t['id']:t for t in records(lists) if type(t.get('id')) is int and t.get('title')==title}
+              ensure(len(hits)<=1,'Doppelter Entwurf: '+title)
+              return next(iter(hits),None)
+          pids={h:find_pl(titles[h],playlists) for h in hours}
+          # Validate every overlapping old event and existing playlist order before writing anything.
+          for e in events0:
+              start=when(e.get('start_at'));dur=int(e.get('duration') or 0);end=start+dt.timedelta(hours=dur)
+              for h,slot in slots.items():
+                  if start<slot+dt.timedelta(hours=1) and slot<end:
+                      ensure(start==slot and dur==1 and pids[h] and e.get('playlist_id')==pids[h],'Anderer Einmaltermin hat Vorrang '+str(h))
+          for h,pid in pids.items():
+              if pid:
+                  p=api('/playlists/'+str(pid),'Existierende datierte Playlist prüfen')
+                  ensure(p.get('title')==titles[h] and p.get('shuffled') in (False,0),'Unerwartete Playlist')
+                  ensure(not order(p) or order(p)==orders[h],'Bestehende Liste weicht ab')
+          for h in hours:
+              title=titles[h];pid=pids[h]
+              if pid is None:
+                  fresh=api('/playlists','Playlist-Doppelprüfung')
+                  ensure(not find_pl(title,fresh),'Playlist existiert bereits')
+                  mood='Ruhige Weihnachtsmusik zum Essen' if 17<=h<20 else ('Weihnachts-Pop am Abend' if h>=20 else 'Internationale Weihnachtsklassiker und Pop')
+                  res=api('/playlists','Neue datierte Weihnachtsplaylist anlegen','POST',{'title':title,'color':'#8c3342' if 17<=h<20 else '#28505e','description':'Einmaliger erster Weihnachtstag 2026 – '+mood,'shuffled':False})
+                  hits={p['id'] for p in records(res) if type(p.get('id')) is int and p.get('title')==title}
+                  if len(hits)!=1:
+                      fresh=api('/playlists','Neue Liste bestätigen');hits={p['id'] for p in records(fresh) if type(p.get('id')) is int and p.get('title')==title}
+                  ensure(len(hits)==1,'Entwurf nicht eindeutig erstellt');pid=hits.pop();pids[h]=pid
+              p=api('/playlists/'+str(pid),'Datierte Playlist prüfen')
+              ensure(p.get('title')==title and p.get('shuffled') in (False,0),'Unerwartete Playlist')
+              old=order(p);ensure(not old or old==orders[h],'Bestehende Liste weicht ab')
+              if not old:api('/playlists/'+str(pid),'Geordnete Liste speichern','PATCH',{'entries':orders[h]})
+              ensure(order(api('/playlists/'+str(pid),'Reihenfolge bestätigen'))==orders[h],'Reihenfolge nicht bestätigt')
+              print('PLAYLIST',pid,title,'GEPRÜFT',flush=True)
+          ensure(dt.datetime.now(UTC)<slots[12]-dt.timedelta(minutes=30),'Zu nah am Start')
+          ensure(eventset(api('/schedule/events','Einmaltermine neu lesen').get('events'))==es0,'Einmaltermine parallel geändert')
+          current=api('/schedule','Wochenplan abgleichen')
+          ensure(current.get('entries')==weekly.get('entries') and current.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan parallel geändert')
+          es=es0.copy(); confirmed=[]
+          for h,slot in slots.items():
+              before=api('/schedule/events','Vor Einmaltermin erneut prüfen').get('events')
+              ensure(eventset(before)==es,'Konkurrierende Änderung an Einmalterminen')
+              already=[e for e in before if when(e.get('start_at'))==slot and int(e.get('duration') or 0)==1 and e.get('playlist_id')==pids[h]]
+              ensure(len(already)<=1,'Doppelter Einmaltermin')
+              if not already:api('/schedule/events','Datierter Einmaltermin speichern','POST',{'id':0,'playlist_id':pids[h],'start_at':slot.strftime('%Y-%m-%d %H:%M'),'duration':1})
+              after=api('/schedule/events','Einmaltermin bestätigen').get('events')
+              hit=[e for e in after if when(e.get('start_at'))==slot and int(e.get('duration') or 0)==1 and e.get('playlist_id')==pids[h] and e.get('id')]
+              ensure(len(hit)==1,'Einmaltermin nicht eindeutig; nicht wiederholen')
+              es.add(eventkey(hit[0]))
+              ensure(eventset(after)==es,'Unvermutete Eventänderung')
+              confirmed.append((h,hit[0]['id'],pids[h]))
+              print('BESTÄTIGT',hit[0]['id'],slot.isoformat(),'Playlist',pids[h],flush=True)
+          after=api('/schedule','Wochenplan nach Einmalterminen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan-Verifikation fehlgeschlagen')
+          finalevents=api('/schedule/events','Abschließende Einmaltermin-Prüfung').get('events')
+          ensure(eventset(finalevents)==es and len(confirmed)==10,'Endergebnis unvollständig')
+          print('VERIFIED CHRISTMAS DAY',json.dumps(confirmed),flush=True)
+          print('BESTÄTIGT: 25.12. 12:00–22:00 MEZ; 17–20 UHR RUHIG; 20–22 UHR POP; WOCHENPLAN UNVERÄNDERT',flush=True)
+          PY
