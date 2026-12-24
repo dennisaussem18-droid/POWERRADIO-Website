@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T20:41:30+01:00",
+  "updated_at": "2026-12-24T21:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -199,12 +199,12 @@
     ],
     "Jülich": [
       {
-        "title": "Explosion in Jülich: Eine Person weiterhin vermisst",
-        "summary": "Eine Bewohnerin wurde verletzt. Eine zunächst vermisste Person wurde von der Polizei angetroffen, eine weitere wird noch gesucht. Das Haus ist einsturzgefährdet; das THW bewertet die Lage. Die amtliche Warnung vor Geruchsbelästigung in Lich-Steinstraß besteht weiterhin, ohne bestätigte Gesundheitsgefahr. Gebiet meiden, Fenster und Türen schließen, Lüftungen abschalten und Anweisungen der Einsatzkräfte beachten.",
-        "url": "https://www.n-tv.de/panorama/Explosion-zerstoert-Einfamilienhaus-an-Heiligabend-id31678081.html",
-        "source": "dpa / n-tv; Kreis Düren (KATWARN)",
+        "title": "Explosion in Jülich: Entwarnung für Lich-Steinstraß",
+        "summary": "Eine Bewohnerin wurde verletzt, eine Person wird weiterhin vermisst. Das Gebäude ist einsturzgefährdet. Die Leitstelle hat am 24. Dezember um 20:41 Uhr die Warnung vor Geruchsbelästigung in Lich-Steinstraß aufgehoben.",
+        "url": "https://www.news.de/lokales/860295883/brandgase-stadt-juelich-am-24-12-2026-entwarnung-zum-feuer-dueren-via-mowas-heute/1/",
+        "source": "Kreis Düren (MoWaS) / news.de; dpa",
         "published_at": "2026-12-24T17:06:42+01:00",
-        "priority": "breaking"
+        "priority": "normal"
       },
       {
         "title": "Parkverbot am Propst-Bechte-Platz vom 4. bis 6. Januar",
