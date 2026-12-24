@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T01:41:30+01:00",
+  "updated_at": "2026-12-24T03:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -318,6 +318,14 @@
         "priority": "normal"
       },
       {
+        "title": "Bundespolizei nimmt gesuchten Mann nach Flucht fest",
+        "summary": "Bundespolizisten nahmen in Übach-Palenberg einen 28-Jährigen fest, gegen den drei Haftbefehle vorlagen. Da er die Geldstrafen von insgesamt 1.900 Euro nicht zahlen konnte, wurde er dem Polizeigewahrsam in Aachen zugeführt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/70116/6415471",
+        "source": "Bundespolizeidirektion Sankt Augustin",
+        "published_at": "2026-12-23T06:03:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Wertvolle Geige bei Konzert in Aachen gestohlen",
         "summary": "Eine rund 150 Jahre alte Geige samt Bogen wurde am Samstagabend aus der Künstlergarderobe der Aula Carolina entwendet. Der Wert des Instruments liegt bei mehreren tausend Euro.",
         "url": "https://www.antenneac.de/artikel/150-jahre-alt-geigendiebstahl-bei-konzert-2839577",
@@ -443,14 +451,6 @@
         "url": "https://www.antenneac.de/artikel/prozess-nach-brand-im-aachener-alexianer-krankenhaus-2836258",
         "source": "Antenne AC",
         "published_at": "2026-12-18T06:59:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
-        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
-        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:14:00+01:00",
         "priority": "normal"
       }
     ]
