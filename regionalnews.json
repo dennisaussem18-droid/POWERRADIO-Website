@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T06:41:32+01:00",
+  "updated_at": "2026-12-24T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -61,6 +61,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Erster Generationentag im Kreis Düren bringt rund 70 Menschen zusammen",
+        "summary": "Im Kreishaus diskutierten rund 70 Teilnehmende in Vorträgen und Workshops über Begegnungen zwischen Jung und Alt, gesellschaftliche Teilhabe und Möglichkeiten gegen Einsamkeit. Organisiert wurde der Generationentag vom Kreis Düren.",
+        "url": "https://rheinticker.de/2026/12/23/kreis-dueren-erster-generationentag/",
+        "source": "Rheinticker / Kreis Düren",
+        "published_at": "2026-12-23T14:38:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Windwarnung für den Kreis Düren und die StädteRegion Aachen",
         "summary": "Von Mittwoch 18 Uhr bis Donnerstag 12 Uhr werden Windböen von 50 bis 60 km/h erwartet, in exponierten Lagen bis 75 km/h. Lose Gegenstände sollten gesichert werden. Die Warnung entspricht Stufe 1 von 4.",
@@ -212,14 +220,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6413487",
         "source": "Polizei Düren",
         "published_at": "2026-12-19T09:27:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Große Ticketnachfrage für Pokalfinale der Powervolleys",
-        "summary": "Nach dem Finaleinzug der Dürener Volleyballer sind laut Geschäftsstelle bereits 1.200 Karten verkauft. Für das Endspiel gegen Berlin Ende Februar in Köln wird ein zusätzlicher Fanblock angefragt.",
-        "url": "https://www.radiorur.de/artikel/viele-ticketanfragen-nach-duerener-einzug-ins-pokalfinale-2836903",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T14:59:00+01:00",
         "priority": "normal"
       }
     ],
