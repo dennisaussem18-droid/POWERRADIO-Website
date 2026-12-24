@@ -30,7 +30,7 @@ jobs:
                   yield x
                   for y in x.values():yield from records(y)
           print('EVENTS',json.dumps(api('/schedule/events'),ensure_ascii=False),flush=True)
-          print('NEWS',json.dumps([x for x in records(api('/tracks/1')) if x.get('id')==1 and 'duration' in x],ensure_ascii=False),flush=True)
+          print('NEWS',json.dumps([[x.get('id'),x.get('duration'),x.get('type')] for x in records(api('/tracks/1')) if x.get('id')==1 and 'duration' in x],ensure_ascii=False),flush=True)
           for q in ('Weihnacht','Christmas','Alex'):
               r=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':q}))
               hits={t['id']:t for t in records(r) if type(t.get('id')) is int and t.get('type') in ('moderation','jingle') and 'duration' in t}
@@ -38,4 +38,18 @@ jobs:
           playlists=api('/playlists')
           p=[(x['id'],x.get('title')) for x in records(playlists) if type(x.get('id')) is int and 'Weihnacht' in str(x.get('title'))]
           print('PLAYLISTMETA',json.dumps(p,ensure_ascii=False),flush=True)
+          for pid,title in p:
+              if not title.endswith('V1'):continue
+              data=api('/playlists/'+str(pid)); entries=data.get('entries',data.get('tracks',[]))
+              possible=[]
+              for e in entries:
+                  if not isinstance(e,dict):continue
+                  t=e.get('track',e)
+                  if not isinstance(t,dict):continue
+                  typ=t.get('type')
+                  if typ in ('moderation','jingle') or (typ not in ('song','news','weather') and 'power' in str(t.get('artist')).lower()):
+                      possible.append([t.get('track_id',t.get('id')),t.get('artist'),t.get('title'),typ,t.get('duration')])
+              print('OLDMOD',pid,len(entries),json.dumps(possible,ensure_ascii=False),flush=True)
+              if pid==557000 and entries:
+                  print('ENTRY_FIELDS',json.dumps([list(e.keys()) if isinstance(e,dict) else type(e).__name__ for e in entries[:2]]),flush=True)
           PY
