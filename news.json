@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T03:22:16.658410+00:00",
+  "updated_at": "2026-12-24T11:36:04.535345+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -27,25 +27,19 @@
         "published_at": "2026-12-19T06:00:00+00:00"
       },
       {
+        "title": "DSB und Stadtentwässerung starten mit neuer Internetseite durch - DN-News",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjFUZmRNY1liWkZnNTRjWEtqZnFPRERsMGRiNUxTRDRyTy15Ny1sS2FqZE9fbVRRNXdOU1J0NGo3UV9wNklWWG5wZUVqbWJPVDRvWHp2VVJEZWtyV1h1d2NYeTFLQkRZc0FwYmtWNHBOUUNCeFU1c09YRXpqRTlhMWNIYmRnb2k0ZjdwVEVpUTFpdE9neklPUkVhaGVIS0FOY2RYatIBrAFBVV95cUxOTkRST3c0NVlDM3BONlpsNXM5UWcyd2lJaGo2WVdjU2djRWhsNl9KWjRlT05VMXlJWHBQOWtFc0hmeEFpOC1ncWhqMldwWm5sSmpvLUNhSW8zeUttbktKd19wUlM3UmppbEQ5cVZfZl93T1VvVm5NQ3ViM2J3QTdpcnJ2bG9PS1A2bVRQbzhKc25Vb2ZHbmJEY3V1NW9hYlB4YkEwRkR4UG5xQVgx?oc=5",
+        "source": "DN-News",
+        "published_at": "2026-12-17T16:34:54+00:00"
+      },
+      {
         "title": "Neujahrsempfang - Bistum Aachen",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNmJIVkJpdDFVRmF3Zm91TDE4dU4yelo1cGdjT0VRNl9MLTNGMmFSYkpGY1p0YjdvTEdLMDkzX2hWX3Z4UDROajhtQ1NyVXozWi1sTVVRUFFmUTQ5UXZTaldqYzVfdzY2NEpQWU51R1dLM1Ria0V5N3lWYS1GbklSa3B0a0xxSVow?oc=5",
         "source": "Bistum Aachen",
         "published_at": "2026-12-18T22:34:19+00:00"
-      },
-      {
-        "title": "Einbrüche in Lager und Container - meinestadt.de",
-        "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kUFBhZnFrbldiYVl6RDdObmNSenAxaEpuWUw5R3JTV0VTalJGbnd0bjJuV2VsSG1MdXNjd0o0STd2OVpfUWpld1ZjS1pEbFZod3JQWVZiVjNSWHphdVdmUklVbUo3M09RWjc2dGhKZUhkWjRQem5LUQ?oc=5",
-        "source": "meinestadt.de",
-        "published_at": "2026-12-17T11:59:51+00:00"
       }
     ],
     "Düren": [
-      {
-        "title": "Grauer Dienstag in der Region – Weihnachten wird ungewöhnlich mild - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQWdiZEoxZm5iSFNJY0xkc2c0d1lRX3ltRVF0eWtSMmhNeDFnUjFjcHpLWlJqTVJncHRxS0M3dFdnR3BHbEhLZGFIWDhNX3hESXlnVmJXS3pzSEliQzhEeE1NaTU0ODNqZktHbVJxUmxvSVFrLWhvSWg2T2VpNDdmQ0ktR2ZnMW5QejVoRVJHWjFObkN5dm9vYnpQX3E5SVltZXRQVnV0ckNZemMzRkVDc19Jc1lTMVFmZnhoT3JRMzZ5VVBwVm95MF81TUk5RXVZajdiMnBXQ18?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-21T06:00:00+00:00"
-      },
       {
         "title": "Tödlicher Autounfall bei Jülich - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xeUN2d19lSS1DZDlnOWx6LUpneDItM0IybFVvUnZ0c1FobVNBdmFmRzVwRXUzOGZIaWI5SGdSRG1ITHNTNS1hT0pVWkRlaThoLTlab3I5SktWOTVaZnYwQVhBcDJGRThxaUJtaUtsZ3RPVXpxcWpNTTdQRGROZw?oc=5",
@@ -53,10 +47,22 @@
         "published_at": "2026-12-22T11:08:00+00:00"
       },
       {
-        "title": "Polizei-News Kreis Düren, 18.12.26: Aktion Engel - Polizei Düren beschenkt Kinder aus Frauenhäuser - News.de",
-        "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQR1o0cUEwSXpEeUpZeFloY0tsT1RmWkRuTk5IUWxwdEZpUmpfOGJGU2hXVXBaYnZlakY4X0V4NWhDSWtoMmxrMVc4OV8zSVppTjhxQmdTM0FyMnZqOE1ObDA5QWZMa3hadk9pbGxDdWlsUmhKN2o4V2N4dDdYVHM1Zl9qX1R2VFNsdHM5Q3ViNTdxZ0p5YXZaQXl1Rjd1NF9RY2o0dGlKREtmNEp1aG03OXJKRUFPRXhZYXlrRjk3SkRRSlR5eGhidkRn?oc=5",
+        "title": "Grauer Dienstag in der Region – Weihnachten wird ungewöhnlich mild - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNQWdiZEoxZm5iSFNJY0xkc2c0d1lRX3ltRVF0eWtSMmhNeDFnUjFjcHpLWlJqTVJncHRxS0M3dFdnR3BHbEhLZGFIWDhNX3hESXlnVmJXS3pzSEliQzhEeE1NaTU0ODNqZktHbVJxUmxvSVFrLWhvSWg2T2VpNDdmQ0ktR2ZnMW5QejVoRVJHWjFObkN5dm9vYnpQX3E5SVltZXRQVnV0ckNZemMzRkVDc19Jc1lTMVFmZnhoT3JRMzZ5VVBwVm95MF81TUk5RXVZajdiMnBXQ18?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-21T06:00:00+00:00"
+      },
+      {
+        "title": "Polizei-News Kreis Düren, 23.12.26: Weihnachten auf Streife - Gewinner des Malwettbewerbs freuen sich über ihre Preise - News.de",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMzNiRXFEN280dm9ndEE4X3F1RVZwcXhwNHlrSGlLYVBVT1hEV0JSUXJEeXEyVFN3dk8zQi1LOGgyRUhQaGFWR0lvdm5wcmQxMjN3Zzh3QVYzQUZJQWFqRmR5Zm5pclZ5TElwREhvTmRpcmZCX0dkS2MzODh3akowcG1lVkQxZUtKaUdVSlNLSVNIVVBYQWZUNlRjbno2d3RX?oc=5",
         "source": "News.de",
-        "published_at": "2026-12-18T10:08:02+00:00"
+        "published_at": "2026-12-23T09:51:02+00:00"
+      },
+      {
+        "title": "Weihnachten 2026 im Kreis Düren: Gottesdienste für Kinder und mit Musik - DN-News",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMjR4WDhPb1V0aDNuNDByOHdueEJ4dkUxU2FMb0JpUUFDLTM2U3FKVHQwLUN2RmtLLXNKbkxiSnlfRFBzYnJKa0xPd25FZ0tIaDJRSDlOOGFRZHVKZW5VdHpYeE4wMU1XTGNBZWxkQVZQalNRTklPalFOaXIycWtlY1VubnBNX3hCdU56cmlPMjFvNjVVTnp5SHU2YzEzeGFmMkJmOTVNMXZMdmhqUEdESG5TOFFfc21ETmZlOEFKbnlaNVdC0gHMAUFVX3lxTE5xNTVTdHdSazZpSFJnMGVKcXY1dHE1bUpvREpxUjgySmhsOUJQT0VqSVkzOTkwYzdOWl85X2ctSmJDZWt4QVE0VFBwSjlSYl9aakdPVGwxUWw4STQxZmdab01VZmlSWl9lZTFBTXE0bzZHSEY5UnB0dHBCMEE5WEdnLVB6ZEY5RnVsdDdLWGpWRUxKQzktZ21lUlJvdWFrMTBmVlpmSzdtRi1tMGVYY3lOSDBuNkwwTHhvM3ljWXJKNmNoUGJjR3Y4RTFDbA?oc=5",
+        "source": "DN-News",
+        "published_at": "2026-12-22T12:48:09+00:00"
       },
       {
         "title": "Neuer Kinder- und Jugendförderplan für den Kreis Düren - Radio Rur",
@@ -69,12 +75,6 @@
         "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3ItcXBiSW1NaktBNUxDTk4tTkhuMzVadF9IQ2lSUzFiWXR0UmVJTVR6QU5VRkZWdW5VeG1RZXZUWnY0RTVBSVBJTXg5LUxLRWJjdVlXM3lQU3hiSHhuUVZXalZyRXI3Vk5pZDVEVkNZYkRWY3hiRzMwZlgwdm9ENzBXaW5Nb05pcjlEa3NITmlwVUxrZEpHUnRqQ28xT3hGdUxLYWNTMEJqWHc?oc=5",
         "source": "News.de",
         "published_at": "2026-12-21T10:20:02+00:00"
-      },
-      {
-        "title": "Grauer Tag vor Heiligabend: Regen und kräftige Böen ziehen durch die Region - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNFFxNnJ3c2xMZjdLTnNUS0tHVjBKb2FmSmRtVDc0Nnp4ZXBRM3h4UVNXSmRESVVVdnRETmRENXVFUkZKOWdOLTgzM3U4anJULUsyUG1ueElTQjdqTUk2b0JhallfM2xfWlRHamxaTFBIQ2xnVkNGS3JEc0hrN0x2OFd1VWhvSzRXR1hMVm00VWZtbVlacFZhRmdKVWRZRTRhYUtwWUtPcWp0WWxvMjdDWGFqeUdwRldWSUZ0eUJvcXNaRnZsVzlVTFhBUi16NXlGZFZUdjVqTVRaUVhyVk5yNnRGc3QwSEU?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-23T14:00:00+00:00"
       }
     ],
     "Jülich": [
@@ -129,22 +129,22 @@
         "published_at": "2026-12-20T09:11:36+00:00"
       },
       {
-        "title": "Lambert Lensing-Wolff verkauft Lensing an Mediahuis - kress.de",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPQlBaZ3ZlV2dhdExvYlhGTU9UNmZkOWFiSnlhRm5YNEVxN01HbzRkU29NVXJIYndIejdZRjVxb1cyN0tSUjZpZ3hPN29ITjB2dENYcXVMZU8xVVNFcGEybFJzamYtS1RSOTBESm1nWHQ5SHVCZmhCUUt5QkJhVGRYeFY4OG9adUpaSGp5QUpoSlBMdkFFSXNnRGhFbk5ub0ZwRFZPT1FnRQ?oc=5",
-        "source": "kress.de",
-        "published_at": "2026-12-17T10:00:00+00:00"
-      },
-      {
-        "title": "Alemannia Aachen: Was Fans vor dem Duell mit MSV Duisburg wissen sollten - News.de",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQZGM3OUg2X2xTODlvT0RaQUpQd1JibnhYcEk3R09QM3Mtd05VWmJqV2dpVW9BVFhyR0NmODkyMXBaY2haSGh5OFRjWnprT3F3WWFlb1RuNGpwY09zRy1zWmZWNTNNQ1Z1SF9KSWM5clYwSndjZWtGb05NNlpFQXMwSm5ESkRmcURqckJnckF2RjRsb0h6b0d6VkxUbHEtbjF3MlIxODN5SVJzbzJkV0UxY04xUGY3bC1ITlJN?oc=5",
+        "title": "Alemannia Aachen: So steht Aachen nach dem 3:3 gegen MSV Duisburg da - News.de",
+        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOU3c1Zm9HczNhcTB2dWpIS3RaNnFyMW1YYVdXMERJYm56QzZFT3EwdGN0Mmh3RzJ3X1AyaEVLT0ZYUUFzQklDckVqbHFEQ3VZOHJHb0J6Z0pRcE5rWU5kZ0JPeXBDOVVzSXFZekVIc09RbC10S2oybnpmVzJVWFU1QWd0X3lGRDNfZEZGaW5hbFN5ODNIdHdtRENsRC15OE1La3JFbEQ5ZDRlTTVXbTFUVHcyd3ExSEVI?oc=5",
         "source": "News.de",
-        "published_at": "2026-12-19T08:46:02+00:00"
+        "published_at": "2026-12-20T08:46:02+00:00"
       },
       {
         "title": "Brände in Aachen: Was in der Nacht am Weihnachtsmarkt passiert ist und wo es brannte - Nacionale",
         "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaGg4UTEyS2lmeUM0NHMtMnp6WGRaUTdyOWEwTFdEcEQxV19wWEdoUHBVdlRxUlRjYktLUXFZVHdFQkxLVDRoVWFwdlpNVW1GalB2WEVEVlN5WTlOX3ozd2ZKdVEtVUJOZThBdE9NaFRUU3ZnSGRjWXQyQWdWc1YxSk5hb21vNDN1OXdvWG1BcUxnX3BZc1d5bnh3YWlyWEQwbXI1THg5SnhMZXBhbHRqeEVHMjZPWHM?oc=5",
         "source": "Nacionale",
         "published_at": "2026-12-20T12:31:59+00:00"
+      },
+      {
+        "title": "Selbstgedruckter Schlagring bei Kontrolle in Aachen entdeckt - Antenne AC",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTUcwdFl3cEdQVDBtZmJRSHNhLTZYR3hjdVUxdDdJY0JpTExNT3c2S01rMWRjNmtVLTV1cWptOWRjVHlmb0hJQ0pjakpualRtdk9pOFBKN0pnU0dLWElPQmtrR3RIczBMSVdrNHJydEhWNWN3aVpmMWllQkZDczZyNmN1SmJOX0RWWWd1YlFHX2xVX3ktLWY3cVhHVU1yZjQ3Y3dj?oc=5",
+        "source": "Antenne AC",
+        "published_at": "2026-12-22T10:00:00+00:00"
       },
       {
         "title": "Weihnachtsmarkt brennt: Feuerwehr evakuiert Wohnhäuser – Kripo ermittelt - T-Online",
