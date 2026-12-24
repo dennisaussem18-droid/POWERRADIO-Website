@@ -1,0 +1,100 @@
+name: Heiligabend 2026 - Olivia Moderation 20 Uhr
+on:
+  push:
+    paths:
+      - '.github/workflows/heiligabend-2026-olivia-addendum.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-and-adjust:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Insert only one confirmed Alex clip before existing Olivia song
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,re,unicodedata,urllib.request,urllib.parse,urllib.error,concurrent.futures
+          UTC=dt.timezone.utc
+          slot=dt.datetime(2026,12,24,19,tzinfo=UTC)
+          def ensure(ok,why):
+              if not ok: raise SystemExit(why)
+          ensure(dt.datetime.now(UTC)<slot-dt.timedelta(minutes=20),'Sendefenster zu nah; keine Planung')
+          token=os.environ.get('LAUTFM_TOKEN'); ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,label,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as res:
+                      raw=res.read(); return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex: raise SystemExit(label+' HTTP '+str(ex.code)) from None
+              except Exception: raise SystemExit(label+' ohne bestätigte Antwort') from None
+          def records(o):
+              if isinstance(o,list):
+                  for x in o:yield from records(x)
+              elif isinstance(o,dict):
+                  yield o
+                  for v in o.values():yield from records(v)
+          def when(x):
+              try:
+                  k=dt.datetime.fromisoformat(x.replace('Z','+00:00'))
+                  return k.replace(tzinfo=UTC) if k.tzinfo is None else k.astimezone(UTC)
+              except (ValueError,TypeError,AttributeError):return None
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def seconds(t):
+              try:return int(float(t.get('duration') or 0))
+              except (ValueError,TypeError):return 0
+          def info(tid):
+              o=api('/tracks/'+str(tid),'Track '+str(tid)+' lesen')
+              hit=[t for t in records(o) if t.get('id')==tid and 'duration' in t]
+              ensure(hit,'Track nicht verifizierbar '+str(tid));return hit[0]
+          def order(o):
+              items=o.get('entries',o.get('tracks'))
+              ensure(isinstance(items,list),'Playlist-Reihenfolge nicht lesbar')
+              return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in items]
+          def eventkey(e):
+              return (e.get('id'),e.get('playlist_id'),when(e.get('start_at')),int(e.get('duration') or 0))
+          def eventset(events):
+              ensure(isinstance(events,list),'Einmaltermine nicht lesbar')
+              ensure(all(when(e.get('start_at')) is not None and e.get('id') for e in events),'Einmaltermin nicht lesbar')
+              return set(eventkey(e) for e in events)
+          pid=562288
+          eventid=33138
+          prior=[1,20794621,3477420,1280946,307934,4681143,16844420,8754785,20643174,6409428,9044489,3444139,273483,6409382,145677,3489540,14702864,9061555,5902944]
+          intended=[1,20794621,3477420,1280946,307934,4681143,16844420,8754785,20795962,20643174,6409428,9044489,3444139,273483,6409382,145677,3489540,14702864,9061555,5902944]
+          clip=20795962
+          music=20643174
+          ensure(prior.count(music)==1 and clip not in prior and intended.count(clip)==1 and intended[intended.index(clip)+1]==music,'Einfüge-Reihenfolge fehlerhaft')
+          c=info(clip);m=info(music)
+          ensure(c.get('type')=='moderation' and c.get('private') is True and norm(c.get('title'))==norm('Jahresrückblick 23.12.2026 - Alex21 olivia') and norm(c.get('artist'))=='powerradio' and seconds(c)==10,'Alex-Olivia nicht bestätigt')
+          ensure(m.get('type')=='song' and m.get('private') is not True and norm(m.get('artist'))=='oliviarodrigo' and norm(m.get('title'))==norm('take me home (4 christmas)'),'Olivia-Titel nicht bestätigt')
+          weekly=api('/schedule','Wochenplan lesen')
+          ensure(not any(t.get('playlist_id')==pid for t in records(weekly)),'Playlist ist im Wochenplan verwendet')
+          events=api('/schedule/events','Einmaltermine lesen').get('events')
+          es=eventset(events)
+          refs=[e for e in events if e.get('playlist_id')==pid]
+          ensure(len(refs)==1 and refs[0]['id']==eventid and when(refs[0]['start_at'])==slot and int(refs[0]['duration'])==1,'Sondertermin nicht eindeutig')
+          snap={}
+          for p in range(562278,562292):
+              x=api('/playlists/'+str(p),'Datierten Einmalplan lesen')
+              ensure(str(x.get('title')).startswith('POWER RADIO Heiligabend 24.12.2026 '),'Unerwartete Heiligabend-Liste '+str(p))
+              snap[p]=(x.get('title'),order(x),x.get('shuffled'))
+          ensure(snap[pid][0]=='POWER RADIO Heiligabend 24.12.2026 20 Uhr' and snap[pid][2] in (False,0),'Unerwartete Zielplaylist')
+          ensure(snap[pid][1] in (prior,intended),'Zielplaylist wurde anderweitig geändert')
+          times=[seconds(info(t)) for t in intended]
+          ensure(all(x>0 for x in times) and 3300<=sum(times[:-1])<3560 and 3600<=sum(times)<=3800,'Stundenlänge nicht sicher')
+          print('STUNDE 20 KERN',sum(times[:-1]),'GESAMT',sum(times),'ORDER',intended,flush=True)
+          ensure(dt.datetime.now(UTC)<slot-dt.timedelta(minutes=20),'Start zu nah')
+          ensure(eventset(api('/schedule/events','Einmaltermine nochmals prüfen').get('events'))==es,'Termin parallel geändert')
+          ensure(order(api('/playlists/'+str(pid),'Zielplaylist nochmals prüfen'))==snap[pid][1],'Zielplaylist parallel geändert')
+          if snap[pid][1]==prior:api('/playlists/'+str(pid),'Nur einen vorhandenen Alex-Clip einfügen','PATCH',{'entries':intended})
+          for p in range(562278,562292):
+              x=api('/playlists/'+str(p),'Datierten Einmalplan verifizieren')
+              ensure(x.get('title')==snap[p][0] and x.get('shuffled')==snap[p][2] and order(x)==(intended if p==pid else snap[p][1]),'Unerwartete Playliständerung '+str(p))
+          after=api('/schedule','Wochenplan nochmals prüfen')
+          ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Regelplan parallel geändert')
+          ensure(eventset(api('/schedule/events','Alle Einmaltermine verifizieren').get('events'))==es,'Einmaltermin geändert')
+          print('VERIFIED OLIVIA ADDENDUM',eventid,pid,clip,music,'alle anderen 13 Heiligabend-Playlists, Einmaltermine und Wochenplan unverändert',flush=True)
+          PY
