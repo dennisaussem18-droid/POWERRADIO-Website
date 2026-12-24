@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T11:36:04.535345+00:00",
+  "updated_at": "2026-12-24T18:50:11.008449+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -7,12 +7,6 @@
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ3dHbDdhNk5RVUZiWDB3ZEwtMGluSm5pRkNPUTRla1R6aXZtdDlYUGxwTjdiZmw1QU9vaDlZWHNTRV96dU9EVzNqX0cxZjY1eGpxZ25uN2l2MHJLUS1USDQ1XzRGeXZVT2stbUtyXzE5WG01NGxrRkctaFYxd0RuYng1VlN4V3ROMjRSUHFVWG81V3IwZ1RDVE5MVkw5R3hSZlliSg?oc=5",
         "source": "Bistum Aachen",
         "published_at": "2026-12-19T07:34:20+00:00"
-      },
-      {
-        "title": "Polizei-News Langerwehe / Düren, 17.12.26: Einbrüche in Lager und Container - News.de",
-        "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOVnVuSm5maENXX2RmbmtpRndBNGhfblR5UVRPbkx3b0lBQmdTdk0wSlNkNmRuZjhZZHBqeDUtTzJHRnp2VURsYnJSdmc1eFhpTHZXTGhScGQtYV9PNmtXLUJ3ZllaV2ctSUVRNERBRmpnc1pmWGgxMnNJRGFZX2c3QW5qZ3RXc1N2WFRMMURWcklwSGZQOC1MUllXeWJGcF9SOTNXUVZDTlJKdlFVNUZHQzVVTVg?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-17T12:37:02+00:00"
       },
       {
         "title": "Romantische Weihnachtsmärkte in NRW Diese 6 Burgen und Schlösser sind einen Besuch wert - Ruhr Nachrichten",
@@ -27,19 +21,31 @@
         "published_at": "2026-12-19T06:00:00+00:00"
       },
       {
-        "title": "DSB und Stadtentwässerung starten mit neuer Internetseite durch - DN-News",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNYjFUZmRNY1liWkZnNTRjWEtqZnFPRERsMGRiNUxTRDRyTy15Ny1sS2FqZE9fbVRRNXdOU1J0NGo3UV9wNklWWG5wZUVqbWJPVDRvWHp2VVJEZWtyV1h1d2NYeTFLQkRZc0FwYmtWNHBOUUNCeFU1c09YRXpqRTlhMWNIYmRnb2k0ZjdwVEVpUTFpdE9neklPUkVhaGVIS0FOY2RYatIBrAFBVV95cUxOTkRST3c0NVlDM3BONlpsNXM5UWcyd2lJaGo2WVdjU2djRWhsNl9KWjRlT05VMXlJWHBQOWtFc0hmeEFpOC1ncWhqMldwWm5sSmpvLUNhSW8zeUttbktKd19wUlM3UmppbEQ5cVZfZl93T1VvVm5NQ3ViM2J3QTdpcnJ2bG9PS1A2bVRQbzhKc25Vb2ZHbmJEY3V1NW9hYlB4YkEwRkR4UG5xQVgx?oc=5",
-        "source": "DN-News",
-        "published_at": "2026-12-17T16:34:54+00:00"
+        "title": "Polizei-News Kreis Düren, 18.12.26: Sicherheitskonferenz 2026 der Kreispolizeibehörde Düren - News.de",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOOGFsTm9nOHEyWE5mLW5ISWNGb3p5NGtWRmhvQkpDeGJBOC1hNkFmaFlqTWkxYWVIaWFpUFRxdjNEeTc0ZW9aVXR6MlBVWmJzSmN3QmhnbWh2Y0k2M1FNamZ4UFY5Rno1LUtjQThJS0NJa3pYZHRfemxCTlpVbG5adUhjQXNidWRybVR0UFBnOV9ETkR0eW1peC1NOXcwTjJHQzhUOVE2Yk1rTllyOWJB?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-18T09:57:02+00:00"
       },
       {
         "title": "Neujahrsempfang - Bistum Aachen",
         "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQNmJIVkJpdDFVRmF3Zm91TDE4dU4yelo1cGdjT0VRNl9MLTNGMmFSYkpGY1p0YjdvTEdLMDkzX2hWX3Z4UDROajhtQ1NyVXozWi1sTVVRUFFmUTQ5UXZTaldqYzVfdzY2NEpQWU51R1dLM1Ria0V5N3lWYS1GbklSa3B0a0xxSVow?oc=5",
         "source": "Bistum Aachen",
         "published_at": "2026-12-18T22:34:19+00:00"
+      },
+      {
+        "title": "Weihnachten 2026 im Kreis Düren: Gottesdienste für Kinder und mit Musik - DN-News",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPMjR4WDhPb1V0aDNuNDByOHdueEJ4dkUxU2FMb0JpUUFDLTM2U3FKVHQwLUN2RmtLLXNKbkxiSnlfRFBzYnJKa0xPd25FZ0tIaDJRSDlOOGFRZHVKZW5VdHpYeE4wMU1XTGNBZWxkQVZQalNRTklPalFOaXIycWtlY1VubnBNX3hCdU56cmlPMjFvNjVVTnp5SHU2YzEzeGFmMkJmOTVNMXZMdmhqUEdESG5TOFFfc21ETmZlOEFKbnlaNVdC0gHMAUFVX3lxTE5xNTVTdHdSazZpSFJnMGVKcXY1dHE1bUpvREpxUjgySmhsOUJQT0VqSVkzOTkwYzdOWl85X2ctSmJDZWt4QVE0VFBwSjlSYl9aakdPVGwxUWw4STQxZmdab01VZmlSWl9lZTFBTXE0bzZHSEY5UnB0dHBCMEE5WEdnLVB6ZEY5RnVsdDdLWGpWRUxKQzktZ21lUlJvdWFrMTBmVlpmSzdtRi1tMGVYY3lOSDBuNkwwTHhvM3ljWXJKNmNoUGJjR3Y4RTFDbA?oc=5",
+        "source": "DN-News",
+        "published_at": "2026-12-22T12:48:09+00:00"
       }
     ],
     "Düren": [
+      {
+        "title": "Düren: Explosion in Einfamilienhaus – zwei Menschen noch vermisst - RTL.de",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPc0ZKUnZVYmVzUFZnWTZxcXliWGV3b3p3LTRsbndfTjRhTUw3Um5OZVFBejMybHlza3l3Nm1mdmU4UWdsRktidUppRDFyMDRPQ2wwSE12cHBpMVhldmNRQlBOS3FaMmJTY2pjX0tfb2NPWjA2cno5a0FYb0hSdTBrV0xtb08xYTZQd01nWFBoZTlyN0FhYU5lNVBMN21JRTAzNjZESzRB?oc=5",
+        "source": "RTL.de",
+        "published_at": "2026-12-24T17:06:56+00:00"
+      },
       {
         "title": "Tödlicher Autounfall bei Jülich - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xeUN2d19lSS1DZDlnOWx6LUpneDItM0IybFVvUnZ0c1FobVNBdmFmRzVwRXUzOGZIaWI5SGdSRG1ITHNTNS1hT0pVWkRlaThoLTlab3I5SktWOTVaZnYwQVhBcDJGRThxaUJtaUtsZ3RPVXpxcWpNTTdQRGROZw?oc=5",
@@ -65,24 +71,36 @@
         "published_at": "2026-12-22T12:48:09+00:00"
       },
       {
-        "title": "Neuer Kinder- und Jugendförderplan für den Kreis Düren - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPRENENlRLeVdoMXllb2JmX2dabk0yOUpkcmRoZ29hbUFSaHRPMXNUWHJNaFlxNUs0aVdINmdwcVlUYllrMDQxWUNCM0tJT1k0cXMxNWlqU1BOLUZMZ2xtYXZQeXEyQ0NLVFZRUFZhNnl2cHhqUW01NnkwaFhfS3ZOMW9zM01UbTdHcHBWa2l3ZUgyaFdNcVVTcE83eHc?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T14:45:00+00:00"
-      },
-      {
-        "title": "Polizei-News Düren, 21.12.26: Zwei Raubdelikte im Bahnhofsumfeld - News.de",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPU3ItcXBiSW1NaktBNUxDTk4tTkhuMzVadF9IQ2lSUzFiWXR0UmVJTVR6QU5VRkZWdW5VeG1RZXZUWnY0RTVBSVBJTXg5LUxLRWJjdVlXM3lQU3hiSHhuUVZXalZyRXI3Vk5pZDVEVkNZYkRWY3hiRzMwZlgwdm9ENzBXaW5Nb05pcjlEa3NITmlwVUxrZEpHUnRqQ28xT3hGdUxLYWNTMEJqWHc?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-21T10:20:02+00:00"
+        "title": "Unglück in Jülich: Frau verletzt bei Explosion an Heiligabend - Person vermisst - STERN.de",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSGM5aHJ3eWhqUF96cVlXV3VIRzYzVW9ZbjYwZDNKZXZkRU5qMjF5Y1EwUjVoeVN1c09yTHhkU0N4OG5wLTFmTXdSRENmbHdydXFsaW5oWWxiYnFfVTFaM3YzY2FJMk0wRUtaN1k4cTFuT2wwNnpkaFhlMWlXMU9uaFN6MWp2bmZPaG82Rk1DMHF6VFJEWElPdDFVdzF6a08yY1g5c19NZllvRHdtLWkzU2RLRFlUNDN6eGJ3WjIyeFBYOFE?oc=5",
+        "source": "STERN.de",
+        "published_at": "2026-12-24T17:35:42+00:00"
       }
     ],
     "Jülich": [
+      {
+        "title": "Unglück in Jülich: Mindestens ein Verletzter bei Explosion an Heiligabend - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ2M0NlZyYkFadEw1c2RFd21Qc3lTYmUycmMwaWJidm0zTTM0NG9pclFhNDJUQ2pWb3V0OGpZcFdnRDNZdkJ4aUJCZ3Z3VnFhVWtVeWE4WGhoNk11czNSS1ZzV0tCMzNmVWluT29CXzQ3UjBUNE8tYTNFR3BlTVJfYU9JUHJUdV9CM3BvVlI1RQ?oc=5",
+        "source": "DIE ZEIT",
+        "published_at": "2026-12-24T16:27:07+00:00"
+      },
       {
         "title": "Tödlicher Autounfall bei Jülich - Radio Rur",
         "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xeUN2d19lSS1DZDlnOWx6LUpneDItM0IybFVvUnZ0c1FobVNBdmFmRzVwRXUzOGZIaWI5SGdSRG1ITHNTNS1hT0pVWkRlaThoLTlab3I5SktWOTVaZnYwQVhBcDJGRThxaUJtaUtsZ3RPVXpxcWpNTTdQRGROZw?oc=5",
         "source": "Radio Rur",
         "published_at": "2026-12-22T11:08:00+00:00"
+      },
+      {
+        "title": "Unglück in Jülich: Frau verletzt bei Explosion an Heiligabend - Person vermisst - STERN.de",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSGM5aHJ3eWhqUF96cVlXV3VIRzYzVW9ZbjYwZDNKZXZkRU5qMjF5Y1EwUjVoeVN1c09yTHhkU0N4OG5wLTFmTXdSRENmbHdydXFsaW5oWWxiYnFfVTFaM3YzY2FJMk0wRUtaN1k4cTFuT2wwNnpkaFhlMWlXMU9uaFN6MWp2bmZPaG82Rk1DMHF6VFJEWElPdDFVdzF6a08yY1g5c19NZllvRHdtLWkzU2RLRFlUNDN6eGJ3WjIyeFBYOFE?oc=5",
+        "source": "STERN.de",
+        "published_at": "2026-12-24T17:35:42+00:00"
+      },
+      {
+        "title": "Brandgase Stadt Jülich heute: Geruchsbelästigung in Stadt Jülich / Lich-Steinstraß - News.de",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQNlVCYmpYazRsa2p4Y3FjR0hzcmlMVk9jT2s0VjZGMndNRVB1ZmdHczdXWnJwMWJlTDNkZ3BWRk1oZUJUNjlyRmdMNTNSUXRCSDFWU1JTdUVseFB1ZGxUcnNjWnRibEpHWWtZenRLZl9KVlE1MUQwOU04emZfaVZkbnFSX25pcFZnVFNrSEs2U2ItZGh4RzRtMWVLc0VOX3hINFJpMGJzQUhmY3lSc0F2UU10RQ?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-24T15:18:02+00:00"
       },
       {
         "title": "Über 266.000 Euro für Jülich - HERZOG Kultur",
@@ -91,28 +109,10 @@
         "published_at": "2026-12-23T07:00:16+00:00"
       },
       {
-        "title": "Wie ein mRNA Start-up Biontech mit neuer Technologie herausfordert - FAZ",
-        "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOVEJmZVRhLVhQOTMzUS1GRElXRWZQMmdhVjNSeGYxSHhDa3Y4X01KWllubUhGallndkFyMmpXNE5lSEJ3LXQ5aFRfWDlMcEJlMktONm5MWEc5a3hhOThzRUFIaDZNQldVOHZOZXB4ZGtLQWFOM2hzWDZIYTg3TDdTOVIza3JPOEZlYy1hUVpVdk5XM1huT0JGVXZ0Y2ktdGJDaHFQRS1UNDRRby11UmttUHdHbGRQZVBRYWFTT0xINE9iM3FsbVl5eXNBVDZCN1g3Qy1n?oc=5",
-        "source": "FAZ",
-        "published_at": "2026-12-22T11:59:55+00:00"
-      },
-      {
         "title": "Polizei-News Jülich, 22.12.26: Unfall beim Abbiegen - eine Person leichtverletzt - News.de",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPVHE0RUJXcXRuTnhobEo4T3F2YzU0QUY0UU9xeC1yV3A5eE92d0x2VlcwckFBQnBJcmJWdzlPdzBjN1oxbDZ5Q2RXTDRWbHVJLXlleE5hWURFYll5OVJZQjZoZTFGSkhCXzhNR0JWak1NbkN4ZWNyY3JVbVhvNUJuTEdFQV9fdlZKTTNpcmktRVJUNG1zN0NlSFJoQW9zdWdYMjFhN2xKVndVMjR3S21RbTlDQUpRLU1vTnd5Yw?oc=5",
         "source": "News.de",
         "published_at": "2026-12-22T12:50:02+00:00"
-      },
-      {
-        "title": "Polizeifahndung Jülich, 18.12.26: Räuberischer Diebstahl in Supermarkt - 35-Jähriger vorläufig festgenommen - AOL.com",
-        "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSFlVUS1FTkRKd1hlUHRqY1J3dlVCZmJwcVoxZ0JIdlFtSUxRMC1HRzIzZ3RaMl8weW9DZDBpa1lWNW01WWxBNWFSWUlMMFRaaHhBTXhleHdyRXM0RnRTOXVfNzl2WmpheVZ6MGVkRVlvT0JpcUNYSG1oUHBCX0JfNk1COW1TWTg?oc=5",
-        "source": "AOL.com",
-        "published_at": "2026-12-18T10:36:25+00:00"
-      },
-      {
-        "title": "Wunschbaumaktion erfüllt rund 200 Kinderwünsche in Düren und Jülich - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVFNLUEFlMTNEdUZJc0RRZXQ5Vm5qQlM2UlBJdU1BLXFES2JjbDNRMTZnRVJWLWtrclhqcDQ4dTB3Z0xpS0F6SDc4bk44VHBCWGNXR082bFhzc2JHa040blhkWXc4Rk9JWHFka3VnUGVnQWtlelkwRUxxakFKRzgzY0k0OHdIWWV5azZwN29jNzBaaDEyVW5pdWg5cjFRc0d3eFdTYWVYZWxkVEtxU2lQLQ?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-23T12:02:00+00:00"
       }
     ],
     "Aachen": [
@@ -135,16 +135,16 @@
         "published_at": "2026-12-20T08:46:02+00:00"
       },
       {
-        "title": "Brände in Aachen: Was in der Nacht am Weihnachtsmarkt passiert ist und wo es brannte - Nacionale",
-        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaGg4UTEyS2lmeUM0NHMtMnp6WGRaUTdyOWEwTFdEcEQxV19wWEdoUHBVdlRxUlRjYktLUXFZVHdFQkxLVDRoVWFwdlpNVW1GalB2WEVEVlN5WTlOX3ozd2ZKdVEtVUJOZThBdE9NaFRUU3ZnSGRjWXQyQWdWc1YxSk5hb21vNDN1OXdvWG1BcUxnX3BZc1d5bnh3YWlyWEQwbXI1THg5SnhMZXBhbHRqeEVHMjZPWHM?oc=5",
-        "source": "Nacionale",
-        "published_at": "2026-12-20T12:31:59+00:00"
-      },
-      {
         "title": "Selbstgedruckter Schlagring bei Kontrolle in Aachen entdeckt - Antenne AC",
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTUcwdFl3cEdQVDBtZmJRSHNhLTZYR3hjdVUxdDdJY0JpTExNT3c2S01rMWRjNmtVLTV1cWptOWRjVHlmb0hJQ0pjakpualRtdk9pOFBKN0pnU0dLWElPQmtrR3RIczBMSVdrNHJydEhWNWN3aVpmMWllQkZDczZyNmN1SmJOX0RWWWd1YlFHX2xVX3ktLWY3cVhHVU1yZjQ3Y3dj?oc=5",
         "source": "Antenne AC",
         "published_at": "2026-12-22T10:00:00+00:00"
+      },
+      {
+        "title": "Brände in Aachen: Was in der Nacht am Weihnachtsmarkt passiert ist und wo es brannte - Nacionale",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaGg4UTEyS2lmeUM0NHMtMnp6WGRaUTdyOWEwTFdEcEQxV19wWEdoUHBVdlRxUlRjYktLUXFZVHdFQkxLVDRoVWFwdlpNVW1GalB2WEVEVlN5WTlOX3ozd2ZKdVEtVUJOZThBdE9NaFRUU3ZnSGRjWXQyQWdWc1YxSk5hb21vNDN1OXdvWG1BcUxnX3BZc1d5bnh3YWlyWEQwbXI1THg5SnhMZXBhbHRqeEVHMjZPWHM?oc=5",
+        "source": "Nacionale",
+        "published_at": "2026-12-20T12:31:59+00:00"
       },
       {
         "title": "Weihnachtsmarkt brennt: Feuerwehr evakuiert Wohnhäuser – Kripo ermittelt - T-Online",
