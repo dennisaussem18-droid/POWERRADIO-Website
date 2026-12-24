@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T13:41:31+01:00",
+  "updated_at": "2026-12-24T15:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -262,6 +262,14 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6416116",
         "source": "Polizei Aachen",
         "published_at": "2026-12-24T12:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Feuerwehr rettet eingeklemmte Katze in Aachen",
+        "summary": "Nahe dem Bushof befreite die Feuerwehr eine unter einem Rolltor eingeklemmte Katze. Das Tier wurde in einer Tierklinik behandelt und anschließend ins Tierheim gebracht. Es überstand den Einsatz wohlbehalten.",
+        "url": "https://www.antenneac.de/artikel/feuerwehr-rettet-katze-aus-lebensgefaehrlicher-lage-2840101",
+        "source": "Antenne AC",
+        "published_at": "2026-12-23T11:16:00+01:00",
         "priority": "normal"
       },
       {
