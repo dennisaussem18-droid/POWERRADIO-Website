@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T17:41:32+01:00",
+  "updated_at": "2026-12-24T20:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -199,10 +199,10 @@
     ],
     "Jülich": [
       {
-        "title": "Explosion und Brand in Jülich: Zwei Menschen vermisst",
-        "summary": "Nach einer Explosion in einem Einfamilienhaus wurde mindestens ein Bewohner verletzt; zwei Menschen werden vermisst. Die Stadt meldete um 16:07 Uhr eine Geruchsbelästigung in Lich-Steinstraß. Laut Warnung besteht keine Gesundheitsgefahr. Betroffenes Gebiet meiden, Fenster und Türen schließen, Lüftungen abschalten und Anweisungen der Einsatzkräfte beachten. Die Ursache ist noch unklar.",
-        "url": "https://www.welt.de/article6b2d43125a25007e0a36a7ac",
-        "source": "dpa / WELT; Stadt Jülich (MoWaS)",
+        "title": "Explosion in Jülich: Eine Person weiterhin vermisst",
+        "summary": "Eine Bewohnerin wurde verletzt. Eine zunächst vermisste Person wurde von der Polizei angetroffen, eine weitere wird noch gesucht. Das Haus ist einsturzgefährdet; das THW bewertet die Lage. Die amtliche Warnung vor Geruchsbelästigung in Lich-Steinstraß besteht weiterhin, ohne bestätigte Gesundheitsgefahr. Gebiet meiden, Fenster und Türen schließen, Lüftungen abschalten und Anweisungen der Einsatzkräfte beachten.",
+        "url": "https://www.n-tv.de/panorama/Explosion-zerstoert-Einfamilienhaus-an-Heiligabend-id31678081.html",
+        "source": "dpa / n-tv; Kreis Düren (KATWARN)",
         "published_at": "2026-12-24T17:06:42+01:00",
         "priority": "breaking"
       },
