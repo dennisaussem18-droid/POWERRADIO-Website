@@ -38,18 +38,19 @@ jobs:
           playlists=api('/playlists')
           p=[(x['id'],x.get('title')) for x in records(playlists) if type(x.get('id')) is int and 'Weihnacht' in str(x.get('title'))]
           print('PLAYLISTMETA',json.dumps(p,ensure_ascii=False),flush=True)
+          import concurrent.futures
+          legacyids=set()
           for pid,title in p:
               if not title.endswith('V1'):continue
               data=api('/playlists/'+str(pid)); entries=data.get('entries',data.get('tracks',[]))
-              possible=[]
-              for e in entries:
-                  if not isinstance(e,dict):continue
-                  t=e.get('track',e)
-                  if not isinstance(t,dict):continue
-                  typ=t.get('type')
-                  if typ in ('moderation','jingle') or (typ not in ('song','news','weather') and 'power' in str(t.get('artist')).lower()):
-                      possible.append([t.get('track_id',t.get('id')),t.get('artist'),t.get('title'),typ,t.get('duration')])
-              print('OLDMOD',pid,len(entries),json.dumps(possible,ensure_ascii=False),flush=True)
-              if pid==557000 and entries:
-                  print('ENTRY_FIELDS',json.dumps([list(e.keys()) if isinstance(e,dict) else type(e).__name__ for e in entries[:2]]),flush=True)
+              legacyids.update(int(e.get('track_id')) for e in entries if isinstance(e,dict) and e.get('track_id'))
+          print('LEGACY_UNIQUE',len(legacyids),flush=True)
+          def check(tid):
+              x=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+              if not x:return [tid,'unavailable']
+              if x.get('type') not in ('song','news','weather'):
+                  return [tid,x.get('artist'),x.get('title'),x.get('type'),x.get('duration'),x.get('private')]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as worker:
+              for x in worker.map(check,sorted(legacyids)):
+                  if x:print('LEGACY_TRACK',json.dumps(x,ensure_ascii=False),flush=True)
           PY
