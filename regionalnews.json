@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T03:41:31+01:00",
+  "updated_at": "2026-12-24T06:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -74,6 +74,14 @@
         "title": "Einbruch in Dürener Kindergarten",
         "summary": "Unbekannte brachen in einen Kindergarten in der Straße Kirchfeld ein und entwendeten Bargeld sowie eine Bankkarte. Die Kriminalpolizei ermittelt und bittet um Hinweise.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6415631",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-23T10:10:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Polizei stoppt alkoholisierten E-Scooter-Fahrer",
+        "summary": "In der Cyriakusstraße stoppte die Polizei einen 36-Jährigen auf einem E-Scooter ohne Versicherungskennzeichen. Ein Atemalkoholtest ergab 1,72 Promille. Die Weiterfahrt wurde untersagt und ein Strafverfahren eingeleitet.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6415633",
         "source": "Polizei Düren",
         "published_at": "2026-12-23T10:10:00+01:00",
         "priority": "normal"
@@ -213,14 +221,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-18T14:59:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "VHS Rur-Eifel bietet Kurs für autobiografisches Schreiben an",
-        "summary": "Ab 11. Januar 2027 findet in der Violengasse ein Schreibkurs an vier Montagen statt. Vorkenntnisse sind nicht erforderlich. Die Teilnahme kostet 28 Euro.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/mit-der-vhs-rur-eifel-geschichten-aus-dem-leben-erzaehlen",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-18T13:36:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -299,6 +299,14 @@
         "published_at": "2026-12-23T11:17:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-24T12:00:00+01:00"
+      },
+      {
+        "title": "Mitarbeiterin verhindert Einbruch in Architekturbüro",
+        "summary": "Eine Mitarbeiterin bemerkte in der Nacht zum Mittwoch einen Einbruchsversuch an einem Büro in der Jülicher Straße und verscheuchte den Verdächtigen. Die Polizei nahm ihn später fest.",
+        "url": "https://www.antenneac.de/artikel/einbrecher-von-mitarbeiterin-verschreckt-2839934",
+        "source": "Antenne AC",
+        "published_at": "2026-12-23T08:24:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Kostenlose Weihnachtsbäume am Aachener Katschhof",
@@ -443,14 +451,6 @@
         "url": "https://www.antenneac.de/artikel/alemannias-punktejagd-beim-msv-duisburg-2836294",
         "source": "Antenne AC",
         "published_at": "2026-12-18T07:02:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Prozess nach Brand im Alexianer Krankenhaus beginnt",
-        "summary": "Ein 22-Jähriger muss sich ab Freitag wegen des Verdachts schwerer Brandstiftung vor Gericht verantworten. Laut Anklage entstand bei dem Brand im April ein Schaden von rund 4,5 Millionen Euro.",
-        "url": "https://www.antenneac.de/artikel/prozess-nach-brand-im-aachener-alexianer-krankenhaus-2836258",
-        "source": "Antenne AC",
-        "published_at": "2026-12-18T06:59:00+01:00",
         "priority": "normal"
       }
     ]
