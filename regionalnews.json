@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T00:41:31+01:00",
+  "updated_at": "2026-12-24T01:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -232,6 +232,14 @@
         "published_at": "2026-12-23T11:17:00+01:00",
         "priority": "normal",
         "expires_at": "2026-12-24T12:00:00+01:00"
+      },
+      {
+        "title": "Parkverbot am Propst-Bechte-Platz vom 4. bis 6. Januar",
+        "summary": "Wegen der Fällung dreier geschädigter Kastanien werden beide Parkstreifen gesperrt. Am 5. und 6. Januar sind kurzzeitige Vollsperrungen möglich.",
+        "url": "https://rheinticker.de/2026/12/23/juelich-parkverbot-am-propst-bechte-platz-vom-4-bis-6-januar/",
+        "source": "Rheinticker",
+        "published_at": "2026-12-23T08:37:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Eine Leichtverletzte bei Unfall in Bourheim",
