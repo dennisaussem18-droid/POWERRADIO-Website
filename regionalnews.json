@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-24T21:41:31+01:00",
+  "updated_at": "2026-12-25T00:41:32+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
+        "summary": "Während viele Arztpraxen geschlossen sind, stehen Notdienstapotheken zur Verfügung. Die nächstgelegene dienstbereite Apotheke lässt sich über aponet.de/notdienstsuche finden.",
+        "url": "https://www.radiorur.de/artikel/apotheken-notdienst-im-kreis-dueren-2840129",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T11:56:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "ADAC erwartet Höhepunkt des Weihnachtsreiseverkehrs auf der A4",
         "summary": "Am 23. Dezember rechnet der ADAC mit erheblichen Staus zwischen Aachen und Köln. Abends dürfte sich die Lage entspannen. Am Sonntag, 27. Dezember, wird erneut stärkerer Verkehr erwartet.",
@@ -50,6 +58,14 @@
         "url": "https://rheinticker.de/2026/12/23/kreis-dueren-erster-generationentag/",
         "source": "Rheinticker / Kreis Düren",
         "published_at": "2026-12-23T14:38:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
+        "summary": "Während viele Arztpraxen geschlossen sind, stehen Notdienstapotheken zur Verfügung. Die nächstgelegene dienstbereite Apotheke lässt sich über aponet.de/notdienstsuche finden.",
+        "url": "https://www.radiorur.de/artikel/apotheken-notdienst-im-kreis-dueren-2840129",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T11:56:00+01:00",
         "priority": "normal"
       },
       {
@@ -200,10 +216,18 @@
     "Jülich": [
       {
         "title": "Explosion in Jülich: Entwarnung für Lich-Steinstraß",
-        "summary": "Eine Bewohnerin wurde verletzt, eine Person wird weiterhin vermisst. Das Gebäude ist einsturzgefährdet. Die Leitstelle hat am 24. Dezember um 20:41 Uhr die Warnung vor Geruchsbelästigung in Lich-Steinstraß aufgehoben.",
-        "url": "https://www.news.de/lokales/860295883/brandgase-stadt-juelich-am-24-12-2026-entwarnung-zum-feuer-dueren-via-mowas-heute/1/",
-        "source": "Kreis Düren (MoWaS) / news.de; dpa",
+        "summary": "Eine Bewohnerin wurde verletzt, eine Person wird weiterhin vermisst. Wegen Einsturzgefahr wurde der Feuerwehreinsatz unterbrochen und soll voraussichtlich am ersten Weihnachtsfeiertag fortgesetzt werden. Die Leitstelle hob die Warnung vor Geruchsbelästigung am 24. Dezember um 20:41 Uhr auf.",
+        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/explosion-wohnhaus-juelich-100.amp",
+        "source": "WDR / Kreis Düren (MoWaS)",
         "published_at": "2026-12-24T17:06:42+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
+        "summary": "Während viele Arztpraxen geschlossen sind, stehen Notdienstapotheken zur Verfügung. Die nächstgelegene dienstbereite Apotheke lässt sich über aponet.de/notdienstsuche finden.",
+        "url": "https://www.radiorur.de/artikel/apotheken-notdienst-im-kreis-dueren-2840129",
+        "source": "Radio Rur",
+        "published_at": "2026-12-23T11:56:00+01:00",
         "priority": "normal"
       },
       {
