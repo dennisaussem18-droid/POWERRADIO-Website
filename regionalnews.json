@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T07:41:31+01:00",
+  "updated_at": "2026-12-25T08:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -414,14 +414,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/121239/6413021",
         "source": "Hauptzollamt Aachen",
         "published_at": "2026-12-18T11:04:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei entdeckt Cannabisplantage und Waffen in Rothe Erde",
-        "summary": "Nach einem Streit mit Schüssen aus einer Schreckschusswaffe durchsuchte die Polizei eine Wohnung und nahm einen 21-Jährigen vorläufig fest. Niemand wurde verletzt; die Ermittlungen dauern an.",
-        "url": "https://www.antenneac.de/artikel/einsatz-in-aachen-polizei-entdeckt-cannabisplantage-und-2836346",
-        "source": "Polizei Aachen / Antenne AC",
-        "published_at": "2026-12-18T07:58:00+01:00",
         "priority": "normal"
       }
     ]
