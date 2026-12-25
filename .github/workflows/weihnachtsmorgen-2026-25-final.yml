@@ -1,0 +1,127 @@
+name: Weihnachtsmorgen 25.12.2026 - einmalige Stunde
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtsmorgen-2026-25-final.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-weihnachtsmorgen-20261225
+  cancel-in-progress: false
+jobs:
+  verify-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify the original Alex audio and existing library entries; book only 9 CET
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,re,unicodedata,urllib.request,urllib.parse,urllib.error,concurrent.futures
+          UTC=dt.timezone.utc
+          slot=dt.datetime(2026,12,25,8,tzinfo=UTC)
+          title='POWER RADIO Weihnachtsmorgen 25.12.2026 9 Uhr'
+          def ensure(ok,msg):
+              if not ok: raise SystemExit(msg)
+          ensure(dt.datetime.now(UTC)<slot-dt.timedelta(minutes=4),'Zu nah am Start')
+          token=os.environ.get('LAUTFM_TOKEN');ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex:raise SystemExit(method+' '+path+' HTTP '+str(ex.code)) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          def info(tid):
+              a=api('/tracks/'+str(tid));h=[t for t in records(a) if t.get('id')==tid and 'duration' in t];ensure(h,'Track fehlt '+str(tid));return h[0]
+          def seconds(t):return int(float(t.get('duration') or 0))
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def order(o):
+              a=o.get('entries',o.get('tracks'));ensure(isinstance(a,list),'Playlist unlesbar');return [int(e if isinstance(e,int) else e.get('track_id') or e.get('id') or 0) for e in a]
+          def when(s):
+              x=dt.datetime.fromisoformat(s.replace('Z','+00:00'));return x.replace(tzinfo=UTC) if x.tzinfo is None else x.astimezone(UTC)
+          def events():
+              a=api('/schedule/events').get('events');ensure(isinstance(a,list),'Termine fehlen');return a
+          def ek(e):return (e['id'],e['playlist_id'],when(e['start_at']),int(e['duration']))
+          # Only IDs from already verified, licensed station-library metadata. No stream/audio fetch.
+          pool=json.loads("[{\"id\":284765,\"artist\":\"Andy Williams\",\"title\":\"It's The Most Wonderful Time Of The Year\",\"duration\":152},{\"id\":306429,\"artist\":\"Sarah Connor\",\"title\":\"The Best Side Of Life\",\"duration\":229},{\"id\":145675,\"artist\":\"Boney M.\",\"title\":\"Mary's Boy Child / Oh My Lord\",\"duration\":243},{\"id\":94026,\"artist\":\"Queen\",\"title\":\"Thank God It's Christmas\",\"duration\":256},{\"id\":483353,\"artist\":\"Coldplay\",\"title\":\"Christmas Lights\",\"duration\":242},{\"id\":1551824,\"artist\":\"Melanie Thornton\",\"title\":\"Wonderful Dream (Holidays Are Coming)\",\"duration\":231},{\"id\":145677,\"artist\":\"Britney Spears\",\"title\":\"My Only Wish (This Year)\",\"duration\":256},{\"id\":3477531,\"artist\":\"Sia\",\"title\":\"Snowman\",\"duration\":163},{\"id\":159417,\"artist\":\"Bryan Adams\",\"title\":\"Christmas Time\",\"duration\":245},{\"id\":3503477,\"artist\":\"Bon Jovi\",\"title\":\"I Wish Everyday Could Be Like Christmas\",\"duration\":267},{\"id\":920455,\"artist\":\"John Lennon\",\"title\":\"Happy Xmas (War is Over)\",\"duration\":215},{\"id\":476884,\"artist\":\"Michael Bublé\",\"title\":\"It`s Beginning To Look A Lot Like Christmas\",\"duration\":207},{\"id\":4681143,\"artist\":\"Spice Girls\",\"title\":\"Christmas Wrapping\",\"duration\":256},{\"id\":145682,\"artist\":\"Dido\",\"title\":\"Christmas Day\",\"duration\":244},{\"id\":1922250,\"artist\":\"Kylie Minogue\",\"title\":\"Every Day's Like Christmas\",\"duration\":253},{\"id\":273483,\"artist\":\"Rolf Zuckowski\",\"title\":\"Winterkinder\",\"duration\":167},{\"id\":1280946,\"artist\":\"Kelly Clarkson\",\"title\":\"Underneath The Tree\",\"duration\":246},{\"id\":143291,\"artist\":\"Shakin' Stevens\",\"title\":\"Merry Christmas Everyone\",\"duration\":220},{\"id\":2485734,\"artist\":\"Rod Stewart\",\"title\":\"Merry Christmas, Baby\",\"duration\":229},{\"id\":8754785,\"artist\":\"Ava Max\",\"title\":\"Christmas Without You\",\"duration\":169},{\"id\":1201089,\"artist\":\"Leona Lewis\",\"title\":\"One More Sleep\",\"duration\":239},{\"id\":143043,\"artist\":\"Bing Crosby\",\"title\":\"White Christmas\",\"duration\":183},{\"id\":147859,\"artist\":\"Dean Martin\",\"title\":\"Let It Snow! Let It Snow! Let It Snow!\",\"duration\":117},{\"id\":150494,\"artist\":\"Mariah Carey\",\"title\":\"All I Want For Christmas Is You\",\"duration\":241},{\"id\":929734,\"artist\":\"Paul McCartney\",\"title\":\"Wonderful Christmastime\",\"duration\":226},{\"id\":307934,\"artist\":\"Sarah Connor\",\"title\":\"Christmas In My Heart\",\"duration\":285}]")
+          manifest=json.loads("[{\"slot\":1,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 01\",\"duration\":12.734717},{\"slot\":7,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 07\",\"duration\":13.959184},{\"slot\":2,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 02\",\"duration\":16.251338},{\"slot\":3,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 03\",\"duration\":15.346961},{\"slot\":4,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 04\",\"duration\":13.551088},{\"slot\":5,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 05\",\"duration\":13.14288},{\"slot\":6,\"title\":\"Weihnachtsmorgen 25.12.2026 - Alex 06\",\"duration\":13.959184}]")
+          ensure(sorted(m['slot'] for m in manifest)==[1,2,3,4,5,6,7],'Erwartete sieben Alex-Beiträge nicht vollständig')
+          weekly=api('/schedule');ensure(isinstance(weekly.get('entries'),list),'Wochenplan fehlt')
+          es=events()
+          keep={(562185,dt.datetime(2026,12,25,9,tzinfo=UTC),1),(562186,dt.datetime(2026,12,25,10,tzinfo=UTC),1)}|{(562599+h,dt.datetime(2026,12,25,11+h,tzinfo=UTC),1) for h in range(10)}
+          actual={(e['playlist_id'],when(e['start_at']),int(e['duration'])) for e in es if when(e['start_at']).date()==dt.date(2026,12,25) and 9<=when(e['start_at']).hour<=20}
+          ensure(actual==keep,'Jahresrückblick oder Weihnachtsprogramm nicht exakt bestätigt')
+          ps=api('/playlists');matches={p['id']:p for p in records(ps) if type(p.get('id')) is int and p.get('title')==title}
+          ensure(len(matches)<=1,'Doppelter Playlistname');pid=next(iter(matches),None)
+          collisions=[e for e in es if when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          ensure(len(collisions)<=1 and all(e['playlist_id']==pid and when(e['start_at'])==slot and int(e['duration'])==1 for e in collisions),'Anderer Einmaltermin hat Vorrang')
+          def get_mod(m):
+              s=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':m['title']}))
+              hits={t['id'] for t in records(s) if type(t.get('id')) is int and norm(t.get('artist'))=='powerradio' and t.get('title')==m['title']}
+              ensure(len(hits)==1,'Moderation nicht eindeutig hochgeladen '+m['title'])
+              tid=next(iter(hits));t=info(tid)
+              ensure(t.get('private') is True and t.get('type') in ('jingle','moderation') and abs(seconds(t)-m['duration'])<=2,'Ungeprüfte Moderation '+m['title'])
+              return (m['slot'],tid,seconds(t))
+          def get_song(m):
+              t=info(m['id'])
+              ensure(t.get('type')=='song' and t.get('private') is not True and norm(t.get('artist'))==norm(m['artist']) and norm(t.get('title'))==norm(m['title']) and abs(seconds(t)-m['duration'])<=1,'Musikpool-ID abweichend '+str(m['id']))
+              return (m['id'],seconds(t))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              mods={s:(tid,d) for s,tid,d in ex.map(get_mod,manifest)}
+              songs=list(ex.map(get_song,pool))
+          ensure(len({tid for tid,d in mods.values()})==7,'Moderationen doppelt')
+          news=info(1);ensure(news.get('type')=='news','Standardnachrichten nicht verifiziert')
+          nd=seconds(news) or 164
+          ensure(0<nd<=300,'Nachrichtenlänge nicht plausibel')
+          closing=songs[-1];options=songs[:-1]
+          # Choose a 15-song ordered subset around 57 minutes before the final reserve song.
+          target=3365-nd-sum(d for _,d in mods.values())
+          dp={(0,0):[]}
+          for tid,d in options:
+              new=dict(dp)
+              for (n,t),a in dp.items():
+                  if n<15 and (n+1,t+d) not in new:new[(n+1,t+d)]=a+[(tid,d)]
+              dp=new
+          eligible=[(abs(t-target),t,a) for (n,t),a in dp.items() if n==15 and 3340<=nd+sum(d for _,d in mods.values())+t<=3445 and nd+sum(d for _,d in mods.values())+t+closing[1]>=3600]
+          ensure(eligible,'Stundenlänge konnte nicht sicher geplant werden')
+          _,_,chosen=min(eligible,key=lambda v:v[0])
+          seq=[(1,nd),mods[1]];k=0
+          for i,n in enumerate([2,3,2,3,2,3],2):
+              seq+=chosen[k:k+n];k+=n;seq.append(mods[i])
+          seq.append(closing)
+          total=sum(d for _,d in seq);outro=sum(d for _,d in seq[:-2])
+          ensure(len({tid for tid,d in seq})==len(seq) and 3200<=outro<3490 and 3600<=total<=3800,'Prüfung Ende und Dauer fehlgeschlagen')
+          desired=[tid for tid,d in seq];print('GEPLANT',desired,'ABSCHLUSS SEK',outro,'GESAMT SEK',total,flush=True)
+          # Only new, uniquely identified private speech tracks may be relabelled; never alter other recordings.
+          for m in manifest:
+              tid,d=mods[m['slot']];t=info(tid)
+              if t.get('type')!='moderation':
+                  api('/tracks/'+str(tid),'PATCH',{'id':tid,'artist':'POWER RADIO','title':m['title'],'type':'moderation','private':True})
+              t=info(tid);ensure(t.get('private') is True and t.get('type')=='moderation' and t.get('title')==m['title'],'Moderationsstatus unbestätigt')
+              print('ALEX',m['slot'],tid,d,flush=True)
+          if pid is None:
+              response=api('/playlists','POST',{'title':title,'color':'#28505e','description':'Einmalig am ersten Weihnachtstag: Weihnachtsfrühstück mit Alex, Regionalmeldungen und Ausblick auf 10 Uhr','shuffled':False})
+              hits={p['id'] for p in records(response) if type(p.get('id')) is int and p.get('title')==title}
+              if len(hits)!=1:hits={p['id'] for p in records(api('/playlists')) if type(p.get('id')) is int and p.get('title')==title}
+              ensure(len(hits)==1,'Playlist nicht eindeutig erstellt');pid=hits.pop()
+          p=api('/playlists/'+str(pid));ensure(p.get('title')==title and p.get('shuffled') in (False,0),'Unerwartete Playlist')
+          old=order(p);ensure(not old or old==desired,'Vorhandene Playlist abweichend')
+          if not old:api('/playlists/'+str(pid),'PATCH',{'entries':desired})
+          ensure(order(api('/playlists/'+str(pid)))==desired,'Reihenfolge nicht bestätigt')
+          ensure(dt.datetime.now(UTC)<slot-dt.timedelta(minutes=2),'Zu spät für Einmaltermin')
+          ensure(set(map(ek,events()))==set(map(ek,es)),'Einmaltermine parallel geändert')
+          current=api('/schedule');ensure(current.get('entries')==weekly.get('entries') and current.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan parallel geändert')
+          if not collisions:api('/schedule/events','POST',{'id':0,'playlist_id':pid,'start_at':slot.strftime('%Y-%m-%d %H:%M'),'duration':1})
+          fresh=events();hit=[e for e in fresh if e['playlist_id']==pid and when(e['start_at'])==slot and int(e['duration'])==1]
+          ensure(len(hit)==1 and set(map(ek,fresh))==set(map(ek,es))|set(map(ek,hit)),'Termin nicht eindeutig bestätigt')
+          current=api('/schedule');ensure(current.get('entries')==weekly.get('entries') and current.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan nicht bestätigt')
+          print('BESTÄTIGT WEIHNACHTSMORGEN',hit[0]['id'],pid,'9–10 CET',len(mods),'Alex Moderationen',len(chosen)+1,'Songs; Stundenplan unverändert',flush=True)
+          PY
