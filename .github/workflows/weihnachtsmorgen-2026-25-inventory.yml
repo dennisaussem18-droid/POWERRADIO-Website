@@ -1,0 +1,35 @@
+name: Weihnachtsmorgen Bestand
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtsmorgen-2026-25-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only existing clips metadata
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse
+          base='https://api.radioadmin.laut.fm/stations/1687';token=os.environ['LAUTFM_TOKEN']
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=22) as r:return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          for q in ('Regionalnachrichten','Regionalnews','Regional','Nachrichten','Alex','Weihnacht'):
+              r=api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':q}))
+              hits={t['id']:t for t in records(r) if type(t.get('id')) is int and t.get('type') in ('moderation','jingle','news') and 'duration' in t and t.get('private') is True}
+              print('CLIPS',q,json.dumps([[t['id'],t.get('title'),t.get('duration'),t.get('type')] for t in hits.values()],ensure_ascii=False),flush=True)
+          print('CURRENT_EVENTS',[(e['id'],e['playlist_id'],e['start_at'],e['duration']) for e in api('/schedule/events').get('events',[]) if '2026-12-25' in e['start_at']],flush=True)
+          p=api('/playlists/556355');print('REGIONAL_PLAYLIST',p.get('title'),p.get('entries',p.get('tracks',[])),flush=True)
+          PY
