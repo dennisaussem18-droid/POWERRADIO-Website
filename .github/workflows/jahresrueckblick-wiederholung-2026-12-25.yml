@@ -1,0 +1,64 @@
+name: Jahresrückblick Wiederholung 25.12.2026
+on:
+  push:
+    paths:
+      - '.github/workflows/jahresrueckblick-wiederholung-2026-12-25.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-jahresrueckblick-replay-20261225
+  cancel-in-progress: false
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verify and schedule original two playlists for 10–12 CET
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os,urllib.request,urllib.error
+          UTC=dt.timezone.utc
+          target=[(562185,'POWER RADIO Jahresrückblick 23.12.2026 20 Uhr',dt.datetime(2026,12,25,9,tzinfo=UTC)),(562186,'POWER RADIO Jahresrückblick 23.12.2026 21 Uhr',dt.datetime(2026,12,25,10,tzinfo=UTC))]
+          def ensure(ok,msg):
+              if not ok: raise SystemExit(msg)
+          ensure(dt.datetime.now(UTC)<target[0][2]-dt.timedelta(minutes=15),'Zu nah am Start')
+          token=os.environ.get('LAUTFM_TOKEN');ensure(token,'Autorisierung fehlt')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=22) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as ex:raise SystemExit(method+' '+path+' HTTP '+str(ex.code)) from None
+          def when(s):
+              x=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+              return x.replace(tzinfo=UTC) if x.tzinfo is None else x.astimezone(UTC)
+          def events():
+              es=api('/schedule/events').get('events')
+              ensure(isinstance(es,list),'Einmaltermine fehlen')
+              return es
+          def key(e):
+              return (e['id'],e['playlist_id'],when(e['start_at']),int(e['duration']))
+          weekly=api('/schedule')
+          ensure(isinstance(weekly.get('entries'),list),'Wochenplan fehlt')
+          es=events()
+          christmas=[(e['playlist_id'],when(e['start_at']),int(e['duration'])) for e in es if when(e['start_at']).date()==dt.date(2026,12,25) and 11<=when(e['start_at']).hour<=20]
+          ensure(set(christmas)=={(562599+h,dt.datetime(2026,12,25,11+h,tzinfo=UTC),1) for h in range(10)},'Weihnachtstermine nicht exakt bestätigt; keine Änderung')
+          for pid,title,start in target:
+              p=api('/playlists/'+str(pid));ensure(p.get('title')==title and p.get('shuffled') in (False,0) and len(p.get('entries',p.get('tracks',[])))>=15,'Originalplaylist fehlt oder abweichend: '+str(pid))
+              collisions=[e for e in es if when(e['start_at'])<start+dt.timedelta(hours=1) and start<when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+              ensure(len(collisions)<=1 and all(e['playlist_id']==pid and when(e['start_at'])==start and int(e['duration'])==1 for e in collisions),'Anderer Einmaltermin hat Vorrang')
+          ensure(set(map(key,events()))==set(map(key,es)),'Einmaltermine parallel geändert')
+          created=[]
+          for pid,title,start in target:
+              hit=[e for e in events() if e['playlist_id']==pid and when(e['start_at'])==start and int(e['duration'])==1]
+              if not hit:api('/schedule/events','POST',{'id':0,'playlist_id':pid,'start_at':start.strftime('%Y-%m-%d %H:%M'),'duration':1})
+              hit=[e for e in events() if e['playlist_id']==pid and when(e['start_at'])==start and int(e['duration'])==1]
+              ensure(len(hit)==1,'Wiederholung nicht bestätigt')
+              created.append(key(hit[0]));print('BESTÄTIGT',hit[0]['id'],start.isoformat(),pid,flush=True)
+          actual=events();ensure(set(map(key,actual))==set(map(key,es))|set(created),'Andere Termine verändert')
+          after=api('/schedule');ensure(after.get('entries')==weekly.get('entries') and after.get('base_playlist_id')==weekly.get('base_playlist_id'),'Wochenplan abweichend')
+          print('WIEDERHOLUNG 25.12. 10–12 CET VERIFIZIERT; Weihnachtsprogramm und Wochenplan unverändert')
+          PY
