@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T00:41:32+01:00",
+  "updated_at": "2026-12-25T06:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -32,22 +32,6 @@
         "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
         "source": "Radio Rur",
         "published_at": "2026-12-21T14:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsreiseverkehr: Staus auf der A4 erwartet",
-        "summary": "ADAC und Autobahn GmbH rechnen am Freitag mit starkem Reiseverkehr. Besonders zwischen 14 und 18 Uhr ist auf der A4 zwischen Aachen und Köln mit Verzögerungen zu rechnen.",
-        "url": "https://www.radiorur.de/artikel/volle-autobahnen-durch-weihnachtsreiseverkehr-2836195",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:14:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Eicheln aus Langerwehe helfen bei Wiederbewaldung",
-        "summary": "Nach dem Waldbrand im Hürtgenwald im August sollen Eicheln auf der verbrannten Fläche verteilt werden. Der Kreis Düren hatte sie Anfang November gemeinsam mit Bürgern rund um die Laufenburg in Langerwehe gesammelt.",
-        "url": "https://www.radiorur.de/artikel/wiederbewaldung-im-huertgenwald-nach-waldbrand-2836191",
-        "source": "Radio Rur",
-        "published_at": "2026-12-18T06:13:00+01:00",
         "priority": "normal"
       }
     ],
