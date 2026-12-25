@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T08:41:31+01:00",
+  "updated_at": "2026-12-25T11:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -200,8 +200,8 @@
     "Jülich": [
       {
         "title": "Explosion in Jülich: Entwarnung für Lich-Steinstraß",
-        "summary": "Eine Bewohnerin wurde verletzt, eine Person wird weiterhin vermisst. Wegen Einsturzgefahr wurde der Feuerwehreinsatz unterbrochen und soll voraussichtlich am ersten Weihnachtsfeiertag fortgesetzt werden. Die Leitstelle hob die Warnung vor Geruchsbelästigung am 24. Dezember um 20:41 Uhr auf.",
-        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/explosion-wohnhaus-juelich-100.amp",
+        "summary": "Eine Bewohnerin wurde verletzt, eine Person wird weiterhin vermisst. Die Polizei bewacht das einsturzgefährdete Gebäude. Experten sollen es am ersten Weihnachtsfeiertag untersuchen; möglicherweise ist ein vollständiger Abriss nötig. Die Warnung vor Geruchsbelästigung wurde am 24. Dezember um 20:41 Uhr aufgehoben.",
+        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/explosion-wohnhaus-juelich-100.html",
         "source": "WDR / Kreis Düren (MoWaS)",
         "published_at": "2026-12-24T17:06:42+01:00",
         "priority": "normal"
@@ -260,14 +260,6 @@
         "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
         "source": "Radio Rur",
         "published_at": "2026-12-21T14:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Räuberischer Diebstahl im Supermarkt: Verdächtiger festgenommen",
-        "summary": "Ein 35-Jähriger soll am Donnerstag in einem Supermarkt an der Römerstraße Waren gestohlen und einen Mitarbeiter geschlagen haben. Die Polizei nahm ihn vorläufig fest.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6412963",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-18T10:29:00+01:00",
         "priority": "normal"
       }
     ],
@@ -406,14 +398,6 @@
         "url": "https://www.news.de/lokales/860286169/blaulicht-news-polizei-einsatz-aachen-20-12-26-feuerwehreinsatz-heute/1/",
         "source": "news.de / Polizei Aachen",
         "published_at": "2026-12-20T09:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Zoll: Haftstrafen in Millionenbetrugsverfahren bestätigt",
-        "summary": "Der Bundesgerichtshof hat die Revisionen zweier Verurteilter verworfen. Der Aachener Zoll hatte im Auftrag der Staatsanwaltschaft Köln gegen eine vorwiegend im Raum Köln tätige Gruppe ermittelt. Der Gesamtschaden liegt laut Zoll bei über 9,5 Millionen Euro.",
-        "url": "https://www.presseportal.de/blaulicht/pm/121239/6413021",
-        "source": "Hauptzollamt Aachen",
-        "published_at": "2026-12-18T11:04:00+01:00",
         "priority": "normal"
       }
     ]
