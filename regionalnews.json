@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T06:41:31+01:00",
+  "updated_at": "2026-12-25T07:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -422,14 +422,6 @@
         "url": "https://www.antenneac.de/artikel/einsatz-in-aachen-polizei-entdeckt-cannabisplantage-und-2836346",
         "source": "Polizei Aachen / Antenne AC",
         "published_at": "2026-12-18T07:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Alemannia Aachen tritt zum Jahresabschluss in Duisburg an",
-        "summary": "Am Samstag bestreitet Alemannia Aachen ihr letztes Drittligaspiel des Jahres beim MSV Duisburg.",
-        "url": "https://www.antenneac.de/artikel/alemannias-punktejagd-beim-msv-duisburg-2836294",
-        "source": "Antenne AC",
-        "published_at": "2026-12-18T07:02:00+01:00",
         "priority": "normal"
       }
     ]
