@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T09:41:31+01:00",
+  "updated_at": "2026-12-26T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -191,12 +191,13 @@
     ],
     "Jülich": [
       {
-        "title": "Hausexplosion in Jülich: Abrissarbeiten begonnen",
-        "summary": "Am ersten Weihnachtsfeiertag haben am Abend die Abrissarbeiten am einsturzgefährdeten Wohnhaus begonnen. Eine lebende Rettung des Vermissten gilt als unwahrscheinlich; sein Tod ist noch nicht bestätigt. Die Explosionsursache ist ungeklärt. Die Warnung vor Geruchsbelästigung wurde am 24. Dezember aufgehoben.",
+        "title": "Hausexplosion in Jülich: Große Spendenbereitschaft und laufende Abrissarbeiten",
+        "summary": "Die Abrissarbeiten dauern am zweiten Weihnachtsfeiertag an. Der Keller, in dem der Vermisste vermutet wird, war am Vormittag noch nicht erreicht. Die verletzte Frau hat das Krankenhaus verlassen. Eine Spendenaktion für die Familie überschritt laut WDR das ursprüngliche Ziel von 30.000 Euro. Die Explosionsursache ist ungeklärt; der Tod des Vermissten ist nicht bestätigt. Die Geruchswarnung wurde am 24. Dezember aufgehoben.",
         "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/explosion-wohnhaus-juelich-100.html",
         "source": "WDR",
         "published_at": "2026-12-25T17:11:00+01:00",
-        "priority": "normal"
+        "priority": "normal",
+        "updated_at": "2026-12-26T10:56:00+01:00"
       },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
