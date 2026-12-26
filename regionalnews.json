@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T21:41:31+01:00",
+  "updated_at": "2026-12-26T09:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -186,14 +186,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6414178",
         "source": "Polizei Düren",
         "published_at": "2026-12-21T10:39:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Autofahrer nach Verkehrsunfall durch Pfefferspray verletzt",
-        "summary": "Auf der Neuen Jülicher Straße stürzte ein Radfahrer nach einem Zusammenstoß mit einem Auto. Im anschließenden Streit soll der Radfahrer Pfefferspray eingesetzt und den Autofahrer verletzt haben. Die Polizei ermittelt.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6413487",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-19T09:27:00+01:00",
         "priority": "normal"
       }
     ],
