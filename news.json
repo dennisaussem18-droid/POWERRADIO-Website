@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T00:08:03.102224+00:00",
+  "updated_at": "2026-12-26T06:01:47.729290+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -13,12 +13,6 @@
         "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxOaEdqSmwyT1h4dVc2UlNLR3ZMaGNVOXNZRnYxVmVDWEowbVJhemU4a2hEbGZaeGI5cTUyTkhVUmlWT2stM1hERUFHcUhCTzVjVVBOREprZlhOdmVHR25RbFNvZFV3V3N3enFjRFdodUlxMUN6YWlrMEVMMkM1MEt0b3VkQ2dkNkN6ZTBkUTVyZDMzdkZoWHU1RnQ2SDhoNUh4bllNLXdvQ0UtV2NDdmo3aWdPU3VnM3BfSmxmSFdwQmNpN2lFVmRZY21maDlITXJXZGZLT196Z0ZFOVd4aExaWV9LeGJxWXVJcGNBWEF4VkhFbkM1?oc=5",
         "source": "Ruhr Nachrichten",
         "published_at": "2026-12-19T11:20:00+00:00"
-      },
-      {
-        "title": "Kommentar: Die Sorgenkinder im Kreis Düren - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOSjNUUVlJRlE0NTJ5QmF1d0xlc3liUzFNV1BxYjA2MUFVT3pDSXgxOU1tS2l6c0MzWGp5ekhlSGlCczRiZXpObUtyU1BZTnlSbjRxOThvdGN4X09BUjkzRGtzRDlxM2YtT3V5eml5dXlZQXd3Y3gtZHBRc0tOMXZBS05sLTctdU50cDhiZWlkU2ZxZG5RdzdSQVZHOGhOQWVhbW9tWklKVlZDbEQx?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-19T06:00:00+00:00"
       },
       {
         "title": "Sommertransfer-Update: Die Zu- und Abgänge der Bezirksliga Staffel 4 - FuPa ⚽️",
@@ -79,6 +73,12 @@
         "published_at": "2026-12-24T17:06:56+00:00"
       },
       {
+        "title": "Unglück in Jülich: Explosion an Heiligabend: Vermisster vermutlich tot - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOR0FzSzFCanB5UDNDTFhsUGRXM013VFRYc0R1WHQydk5EYkx0Rm1nbW12eDFEMExVXzg2RFVWa1VyMm1rQ3lJZFJXbU9ha3Q5Nm5lQW04dlgxNFZGZS1DeUJNdHRBdXZGcURVbGYwdV9hMzdET3pJWHFjRkd0cVF6WFZvQjhoUlotVl9r?oc=5",
+        "source": "DIE ZEIT",
+        "published_at": "2026-12-25T16:51:01+00:00"
+      },
+      {
         "title": "Unglück in Jülich: Frau verletzt bei Explosion an Heiligabend - Person vermisst - STERN.de",
         "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPSGM5aHJ3eWhqUF96cVlXV3VIRzYzVW9ZbjYwZDNKZXZkRU5qMjF5Y1EwUjVoeVN1c09yTHhkU0N4OG5wLTFmTXdSRENmbHdydXFsaW5oWWxiYnFfVTFaM3YzY2FJMk0wRUtaN1k4cTFuT2wwNnpkaFhlMWlXMU9uaFN6MWp2bmZPaG82Rk1DMHF6VFJEWElPdDFVdzF6a08yY1g5c19NZllvRHdtLWkzU2RLRFlUNDN6eGJ3WjIyeFBYOFE?oc=5",
         "source": "STERN.de",
@@ -95,12 +95,6 @@
         "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNeVZFa3ZVaDFsUkw0MExiQ0dUb09UYzJlV1RLLUNZSVgxdDloZFdxMXItajZKM1U3VnVaNDdVR0JZSE5ZYzVnczEzMHJNdU9SRjlVVi1mYTlQWFNCOFYxYnVfT0M2NkZ3djlZQmJZOVBQRGpONlJ5elJmekVzUnAxTkc0ZDdoWWt3SUt5R3QxQ1MwQ3c?oc=5",
         "source": "Hit Radio FFH",
         "published_at": "2026-12-25T12:48:01+00:00"
-      },
-      {
-        "title": "Tödlicher Autounfall bei Jülich - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xeUN2d19lSS1DZDlnOWx6LUpneDItM0IybFVvUnZ0c1FobVNBdmFmRzVwRXUzOGZIaWI5SGdSRG1ITHNTNS1hT0pVWkRlaThoLTlab3I5SktWOTVaZnYwQVhBcDJGRThxaUJtaUtsZ3RPVXpxcWpNTTdQRGROZw?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T11:08:00+00:00"
       },
       {
         "title": "Mindestens ein Verletzter bei Explosion in Jülich - T-Online",
@@ -141,10 +135,10 @@
         "published_at": "2026-12-20T13:52:44+00:00"
       },
       {
-        "title": "Regen und kräftige Böen: Heiligabend wird in Aachen und der Region ungemütlich - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPamQ2VkVBaGxQTFVzTmVIbHduQUNvb0FTRGlzd0dWMUVNTHp2aWNSOUx1aEc0SGczc05DTC0yRU43eTN3UnFsNjFoYzZZTmFmQlE5MWc5Yzh5b3dmelVaYWpyU2ZIV0NzRVhFeVg4aGhpd3RNYTMtTFlnZTNtYWFGRlRsSm5xbVQyOVFLX0tNUzFIZ016VlphdjhWTDdwclpVUlpCTHhCWUdjZlE2TmxlNE85d0JQZHJWLVFScVg5Z2FvdmZfR09PVElLTk1mN1VUQ1d0SGJncXlHWlNicVZ3SVM4QWVxZ3oxWVF6Qw?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-24T06:00:00+00:00"
+        "title": "Brände in Aachen: Was in der Nacht am Weihnachtsmarkt passiert ist und wo es brannte - Nacionale",
+        "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOaGg4UTEyS2lmeUM0NHMtMnp6WGRaUTdyOWEwTFdEcEQxV19wWEdoUHBVdlRxUlRjYktLUXFZVHdFQkxLVDRoVWFwdlpNVW1GalB2WEVEVlN5WTlOX3ozd2ZKdVEtVUJOZThBdE9NaFRUU3ZnSGRjWXQyQWdWc1YxSk5hb21vNDN1OXdvWG1BcUxnX3BZc1d5bnh3YWlyWEQwbXI1THg5SnhMZXBhbHRqeEVHMjZPWHM?oc=5",
+        "source": "Nacionale",
+        "published_at": "2026-12-20T12:31:59+00:00"
       }
     ]
   }
