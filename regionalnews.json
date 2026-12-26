@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-26T13:41:31+01:00",
+  "updated_at": "2026-12-26T23:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Warnung vor Windböen bis Sonntagmorgen",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag, 27. Dezember, 4 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1403321-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete-2.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-12-26T14:29:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-27T04:00:00+01:00"
+      },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
         "summary": "Während viele Arztpraxen geschlossen sind, stehen Notdienstapotheken zur Verfügung. Die nächstgelegene dienstbereite Apotheke lässt sich über aponet.de/notdienstsuche finden.",
@@ -36,6 +45,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Warnung vor Windböen bis Sonntagmorgen",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag, 27. Dezember, 4 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1403321-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete-2.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-12-26T14:29:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-27T04:00:00+01:00"
+      },
       {
         "title": "Erster Generationentag im Kreis Düren bringt rund 70 Menschen zusammen",
         "summary": "Im Kreishaus diskutierten rund 70 Teilnehmende in Vorträgen und Workshops über Begegnungen zwischen Jung und Alt, gesellschaftliche Teilhabe und Möglichkeiten gegen Einsamkeit. Organisiert wurde der Generationentag vom Kreis Düren.",
@@ -191,13 +209,22 @@
     ],
     "Jülich": [
       {
+        "title": "Amtliche Warnung vor Windböen bis Sonntagmorgen",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag, 27. Dezember, 4 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1403321-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete-2.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-12-26T14:29:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-27T04:00:00+01:00"
+      },
+      {
         "title": "Hausexplosion in Jülich: Große Spendenbereitschaft und laufende Abrissarbeiten",
-        "summary": "Die Abrissarbeiten dauern am zweiten Weihnachtsfeiertag an. Der Keller, in dem der Vermisste vermutet wird, war am Vormittag noch nicht erreicht. Die verletzte Frau hat das Krankenhaus verlassen. Eine Spendenaktion für die Familie überschritt laut WDR das ursprüngliche Ziel von 30.000 Euro. Die Explosionsursache ist ungeklärt; der Tod des Vermissten ist nicht bestätigt. Die Geruchswarnung wurde am 24. Dezember aufgehoben.",
+        "summary": "Die Abrissarbeiten dauern am zweiten Weihnachtsfeiertag an. Der Keller, in dem der Vermisste vermutet wird, war am Vormittag noch nicht erreicht. Die verletzte Frau hat das Krankenhaus verlassen. Eine Spendenaktion für die Familie überschritt laut WDR das ursprüngliche Ziel von 30.000 Euro. Die Explosionsursache ist ungeklärt; der Tod des Vermissten ist nicht bestätigt. Die Geruchswarnung wurde am 24. Dezember aufgehoben. Die Polizei hat den Bereich beschlagnahmt und ermittelt zur Ursache; Spezialisten des Landeskriminalamtes waren beteiligt. Vermisst wird der 18-jährige Sohn der Familie.",
         "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/explosion-wohnhaus-juelich-100.html",
         "source": "WDR",
         "published_at": "2026-12-25T17:11:00+01:00",
         "priority": "normal",
-        "updated_at": "2026-12-26T10:56:00+01:00"
+        "updated_at": "2026-12-26T17:53:00+01:00"
       },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
@@ -257,6 +284,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Amtliche Warnung vor Windböen bis Sonntagmorgen",
+        "summary": "Der Deutsche Wetterdienst warnt bis Sonntag, 27. Dezember, 4 Uhr vor Windböen bis 60 km/h, in exponierten Lagen bis 70 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://www.tixio.de/1403321-warnung-vor-windboeen-fuer-staedteregion-aachen-den-kreis-dueren-und-weitere-gebiete-2.html",
+        "source": "DWD / Tixio",
+        "published_at": "2026-12-26T14:29:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-27T04:00:00+01:00"
+      },
       {
         "title": "Erneut acht Brände in der Aachener Innenstadt",
         "summary": "In der Nacht auf Heiligabend registrierte die Polizei acht Brandstellen. Mehrere Gebäude wurden beschädigt, niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen vorsätzlicher Brandlegung, prüft Zusammenhänge mit den Bränden vom 20. Dezember und hat die Polizeipräsenz verstärkt. Zeugen werden gesucht.",
