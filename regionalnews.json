@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-27T04:41:32+01:00",
+  "updated_at": "2026-12-27T10:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Standesamt bietet Notdienst am 28. und 31. Dezember",
+        "summary": "Für die Beurkundung von Sterbefällen ist das Standesamt an beiden Tagen von 10:30 bis 12 Uhr telefonisch unter 02423 409-135 erreichbar. Der reguläre Verwaltungsbetrieb beginnt am 4. Januar.",
+        "url": "https://rheinticker.de/2026/12/26/langerwehe-standesamt-notdienst-28-31-dezember/",
+        "source": "Rheinticker / Gemeinde Langerwehe",
+        "published_at": "2026-12-26T23:37:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
         "summary": "Während viele Arztpraxen geschlossen sind, stehen Notdienstapotheken zur Verfügung. Die nächstgelegene dienstbereite Apotheke lässt sich über aponet.de/notdienstsuche finden.",
@@ -258,6 +266,14 @@
     ],
     "Aachen": [
       {
+        "title": "Tödlicher Verkehrsunfall auf dem Adalbertsteinweg",
+        "summary": "Bei einem Autounfall starb der Fahrer, drei Mitfahrer wurden teilweise schwer verletzt. Laut Polizei war der Adalbertsteinweg zwischen Stolberger Straße und Oranienstraße zur Unfallaufnahme gesperrt. Die Polizei ermittelt und sucht Zeugen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6416529",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-27T09:18:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Erneut acht Brände in der Aachener Innenstadt",
         "summary": "In der Nacht auf Heiligabend registrierte die Polizei acht Brandstellen. Mehrere Gebäude wurden beschädigt, niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen vorsätzlicher Brandlegung, prüft Zusammenhänge mit den Bränden vom 20. Dezember und hat die Polizeipräsenz verstärkt. Zeugen werden gesucht.",
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6416116",
@@ -383,14 +399,6 @@
         "url": "https://www.aachen.de/in-aachen-leben/gesellschaft-soziales-wohnen/engagement-ehrenamt/artikeluebersicht/aze2027/",
         "source": "Stadt Aachen",
         "published_at": "2026-12-21T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Mehrere Brände in Aachen: Auch Weihnachtsmarkt betroffen",
-        "summary": "In der Aachener Innenstadt kam es zu mehreren Bränden, darunter an Weihnachtsmarktbuden. Alle Feuer sind gelöscht. Niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen des Verdachts vorsätzlicher Brandstiftung.",
-        "url": "https://www.news.de/lokales/860286169/blaulicht-news-polizei-einsatz-aachen-20-12-26-feuerwehreinsatz-heute/1/",
-        "source": "news.de / Polizei Aachen",
-        "published_at": "2026-12-20T09:58:00+01:00",
         "priority": "normal"
       }
     ]
