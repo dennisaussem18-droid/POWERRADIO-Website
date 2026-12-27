@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T08:56:10.907280+00:00",
+  "updated_at": "2026-12-27T16:17:15.825943+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -35,12 +35,6 @@
         "published_at": "2026-12-24T19:15:51+00:00"
       },
       {
-        "title": "Grauer Tag vor Heiligabend: Regen und kräftige Böen ziehen durch die Region - Aachener Zeitung",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNFFxNnJ3c2xMZjdLTnNUS0tHVjBKb2FmSmRtVDc0Nnp4ZXBRM3h4UVNXSmRESVVVdnRETmRENXVFUkZKOWdOLTgzM3U4anJULUsyUG1ueElTQjdqTUk2b0JhallfM2xfWlRHamxaTFBIQ2xnVkNGS3JEc0hrN0x2OFd1VWhvSzRXR1hMVm00VWZtbVlacFZhRmdKVWRZRTRhYUtwWUtPcWp0WWxvMjdDWGFqeUdwRldWSUZ0eUJvcXNaRnZsVzlVTFhBUi16NXlGZFZUdjVqTVRaUVhyVk5yNnRGc3QwSEU?oc=5",
-        "source": "Aachener Zeitung",
-        "published_at": "2026-12-23T14:00:00+00:00"
-      },
-      {
         "title": "Geförderter Glasfaserausbau in Düren nimmt nächste Hürde - DN-News",
         "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSEtZQTJqR0RKS2laOUlqUWZiRjZ0LXFKMU1NbTRyOHJyekVmZ0FhMDVlLU92MEJRTk5CUHFRa1FOVmtNN3NwS2hLNTVxcFBWcU0yYlRSMzgxVG53Y0VzLWl6czV3UmVDTlphUkJ6ekluYmNycjA2SHByN2E5VTFPdG0yWk1kamRwa21yejZEMC1SZnp3c0otUmhfTGl1REHSAacBQVVfeXFMTmI3bFRuSlZSY1N4cFlxNDRWQVpkNHFUWHYzcWtYMGJqTXlEdWtWZHk4anJDTThNV19uVnVqdjRKZnlJbi1Ecm43WWdTLU9hM1RhOXZaNnZ0blo2TFQtWExkTFJveG9MbDFqVkoxVDF0QzlzdFhDLWpDNFB5Qm5ybFhWSHZlZldDdDg2LS1RNWZlMTZIYkktV1NSeS1MUE9VRmh1MktHNDQ?oc=5",
         "source": "DN-News",
@@ -51,6 +45,12 @@
         "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMHdJZGlKVzhpVDhSdHBJdHloMndvcDAtWUFydS1rRThiMEVCY3kwQ0NaMkFHa1dDSXNaYVVZRDJldjNMWnc4SzhKNTloLXNacU5RYVh1UTlocVozSEoyS3dNNHFUZ1ptSlFST0NlV2xZaTRPRFNpd1R6TzNIUjFFZGVGVjMzOHdYdlVBQmNpREo2RFNlOEpoQkRhZmpRVnRTdHRad0NtQWJmdFpNR2l2cG5KSXdCdmg4Smk5OEtlMVNuUQ?oc=5",
         "source": "Neue Westfälische",
         "published_at": "2026-12-25T12:57:00+00:00"
+      },
+      {
+        "title": "Was heute wichtig war - Aachener Zeitung",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fY2NNak5jTGhCaEJpX1JhaFNxbFY2ei1WWTFSVmg2eDQyZmpDQUQ3OXRjTGYtT3Y1VkFGZGwzYldZMHlkMTFiZzBYaFo3TWlsLTBCUG5tNXlVNDFNeFdLUHNJYTdpVk9JX1MwZnUzOVpKcDdvZ01JYmpZNHp4SEU?oc=5",
+        "source": "Aachener Zeitung",
+        "published_at": "2026-12-23T19:00:00+00:00"
       }
     ],
     "Jülich": [
@@ -73,22 +73,22 @@
         "published_at": "2026-12-25T12:48:01+00:00"
       },
       {
+        "title": "Jülich: Eine Person wird nach Explosion in Haus vermisst - FAZ",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQanpaTjNEUy1sTHotSXNLemYxMUg5T01oSzFaSUFwMEFFWXJSRU5CZTgwRXVmM1J3VXJLcnZlbTMxNDVrbVZ0a09VZW1IeGd1TFdkTm9RZ0xxRDBMUVBGZVZGSV9CbjVBTU1XcUNzS2c5V1ZObmR4ZHV4Zlg3d2E3eXZScFRFSk5wTDhtQzFOLTNrY2dLMzhjZ0RrZnNtVFVrME9SSHJwdlVhLWMzcF9GZXFkR3NWbTRKU1MtNURoZWRsZi1zeFE?oc=5",
+        "source": "FAZ",
+        "published_at": "2026-12-25T17:01:31+00:00"
+      },
+      {
+        "title": "Jugendlicher nach Hausexplosion in Jülich vermisst: Polizei bestätigt Sprengstoff - Yahoo Nachrichten",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZTI5TzhQZkNLdEZ2QS1nbXJ4NlNlSURpdUJScnJuNjhOWV9ZTWExdGZXLTdONE5Kdmx3S1lHQS05aVJTcG13bjRKYXExMlhkamFidFdDMVZpeXgxX1JEYkpxUkxDLVhFdS1wR2pfeWVwcmlmOV9IamFpc3p5RVlQSjRJMVo0UmxKU0xpLW5iTTlSX2ZJQjRaRGE4ZXRpeWxaZ0Rr?oc=5",
+        "source": "Yahoo Nachrichten",
+        "published_at": "2026-12-27T12:53:27+00:00"
+      },
+      {
         "title": "Explosion in Jülich: Gibt es eine tote Person? Vermisster 18-Jähriger vermutlich tot, Haus wird abgetragen - Nacionale",
         "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZnpEZE4xd25UZHQ2cnYwWEJjeW5Cb2xzU1RfVUYtclRPSFdsd1NWRUxXY0N1MFRVMDhOTXVTdjhfRXAxOUo2Vnl1b0ZfWjRBaU1zM1FMbEZfMlZ4Qk4tTXVMTUNuZURLNXNMY3hFOFBmSGY2TlVzWHA5Z01PSHJTZXhJVUNCeFYwN0RJNHhZMkk0eTFqYXEyY19QdTVULWJGei1WX19hdXEzX2xQeVE?oc=5",
         "source": "Nacionale",
         "published_at": "2026-12-24T21:22:42+00:00"
-      },
-      {
-        "title": "Explosion zerstört Haus in Jülich an Heiligabend – eine Person vermisst - Neue Westfälische",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMHdJZGlKVzhpVDhSdHBJdHloMndvcDAtWUFydS1rRThiMEVCY3kwQ0NaMkFHa1dDSXNaYVVZRDJldjNMWnc4SzhKNTloLXNacU5RYVh1UTlocVozSEoyS3dNNHFUZ1ptSlFST0NlV2xZaTRPRFNpd1R6TzNIUjFFZGVGVjMzOHdYdlVBQmNpREo2RFNlOEpoQkRhZmpRVnRTdHRad0NtQWJmdFpNR2l2cG5KSXdCdmg4Smk5OEtlMVNuUQ?oc=5",
-        "source": "Neue Westfälische",
-        "published_at": "2026-12-25T12:57:00+00:00"
-      },
-      {
-        "title": "Haus wird abgetragen: Landrat hat wenig Hoffnung für verschüttete Person in Jülich - n-tv.de",
-        "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPN0VuRTNSUHZJZXBBNmxhcC1BbExiaDVTaHB5a0RLZ1BaS21DUEV6QmFuSG1nRXRPWnQ0ckFmaFlxVW5uYVdFejVjTkJxd0VWV3lEQWZxb04ySFJRelBNQ2NSdHM2Z3hCZHdzQ2hudjZjVHZiMkgwT0pycUdQS1lYbzhKcUxCcEwwcHpJbk11cVJQdE9qSlZyeFhWZzRmdHhTQjNVVmZubHNScm1h?oc=5",
-        "source": "n-tv.de",
-        "published_at": "2026-12-26T07:38:23+00:00"
       }
     ],
     "Aachen": [
@@ -99,22 +99,22 @@
         "published_at": "2026-12-21T09:00:00+00:00"
       },
       {
-        "title": "Kriminalität: Brandserie in Aachen erfasst auch Weihnachtsmarkt - DIE ZEIT",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNaHJGVXI5YWRJdVJxMS15NVRJVzFuOFdrTGVGaFdCSFFSMXdDZGhKTTdoVmM3UmhGM2o0dDdOS1QwVFlMU0FtWHl0eEgxNTRSakZOcXdEYVVNZTFoSlc4dUlXaktMYWt5OEdheDRHU0Vmd3RxTUVuUDRiSExRbU81RDltajlMVEo1U0Z1QlFB?oc=5",
+        "title": "Kriminalität: Polizei ermittelt nach weiteren Bränden in Aachen - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQZy1EYXk1eUNjdS1zdWg2VnpncDlUWERWLVJNOVJ3MlFMbnFROUhBaTB5bFJDTjJWUGVkOVBQZS1Zem9jSEp0eGlHYzIzQ0V1TGZIRFhQNWZIcjRzelVIMDhfZm5pWFo4YjV3UkdzWEFIRlhSRXU3VjluQ05nVDhYMkFnYzBSRFRhZ3BFa0FvOA?oc=5",
         "source": "DIE ZEIT",
-        "published_at": "2026-12-20T09:11:36+00:00"
+        "published_at": "2026-12-24T11:42:55+00:00"
       },
       {
-        "title": "Nordrhein-Westfalen: Polizei ermittelt nach weiteren Bränden in Aachen - n-tv.de",
-        "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOdm1Sdk5VYzVmRFhvWDBkNWZBU0ZjSGtRUlh2c1BmM2xuQmtWaVJ1SkVvZmJ6TTN0amNvZU5aNW5MVXNYT2g5b0djenBWYUVCLUczTDFKblE0azI3aENONWF3cGZPZWxuT0xwZEF4NmVCbm1BbEdHS3BiMUNNMlJDVC15Vk5UVklOUXJ3ZTFqWFM0cVBnVE9IMDgzV3pBQWpwOWQ0VkdyY3dDcFJHR0RGa1RFeU1MNUk3?oc=5",
+        "title": "Unfall-Tragödie in NRW: Junge Männer frühmorgens in einem Audi unterwegs - es endet tödlich - DerWesten",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY1ZIWGU5a2poV1dFWkwtN3JhQU1keW1YaVYyOGhSN09TeFNOQWNtckZZa3BIMlo4YnVaYWRJR0FXMXNfbDJwdjBfRUYwX3ZFbzM1Z056bkk2dU51SVFKR0huUHVmT3N4ZHlmckRubTk4UmoxMzdod20wT0tkTDFFQ1d6aTU4aUd2ZEdDS3U2eXU?oc=5",
+        "source": "DerWesten",
+        "published_at": "2026-12-27T08:45:29+00:00"
+      },
+      {
+        "title": "Nordrhein-Westfalen: 22-Jähriger aus Aachen stirbt bei Autounfall - n-tv.de",
+        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPcE85aF9NZkJDQmhfRFZRY3N4N0ZDVWJ3NlZMdThjTnJxMzlaZVNxWHVzUmlxTmZ2cGVxaTZFTUsyVTZ2STNKOE1hZmdOVWdmbENmX1k0cGNBYVNOS1dSXzJENmt4X2FrWnFQR2ZuUnlRVEh1Qk1wUFFSNmlSTTJCZURKUHhCUTZjY2hmT3VGVlcyOFBJQ3Y4LUg5WE1fOVlvN19nb09MLWFxMGhzTmQ0RzRR?oc=5",
         "source": "n-tv.de",
-        "published_at": "2026-12-24T11:43:59+00:00"
-      },
-      {
-        "title": "Aachen | Erholsam und kreativ? So gelingt der Einstieg ins Stricken - Radio Hochstift",
-        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNmNFbE5xcWdVdklCYVR2cXY3X2lucVpQbjQ1RXBuTy1KV0JwZlc3Y2NoNTVhVmhISWc0VGx3LVJzbkNsOUFzQTh5b21LZGpyMGRpUEc2WUtPT29fb1RNSGdoZXFhbERLNmZWbTg1ZGxvaXFkeWxrbnVfX3RqTjdTLXAyZzlWNDh0ZndaRzBGeXFDX2xDeXRPcktTSFVaalVUVk5Sa18yVUttWmhraU9uTkNPdlRDRTF6bTFCVkpEbVRTaVJR?oc=5",
-        "source": "Radio Hochstift",
-        "published_at": "2026-12-25T07:01:00+00:00"
+        "published_at": "2026-12-27T09:30:27+00:00"
       },
       {
         "title": "Polizei-News Aachen, 24.12.26: Erneut mehrere Brände in der Innenstadt - Kriminalpolizei ermittelt - News.de",
@@ -123,10 +123,10 @@
         "published_at": "2026-12-24T11:38:02+00:00"
       },
       {
-        "title": "Fußball im Schlamm und 100.000 Euro Schaden: War diese Regen-Partie noch zu verantworten? - SWR",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOOXN0NEwtWWxYenVoUVRra3EwSVExMkJaM2ZyWk03OGZoRVJPSnhNM1ZodENsUklhVlVvWEFrS3dkdWFscUstMF9Mb2YzZHEtOFd5QjY4WnJyV1BrTUVsWmRXSVJ4TDZ5MVE1ZHRFcGozYVJBZlhNcmwtQno3bG1BV0laNjA4LXJGOERHR3ZNTmdWWThJd1FMRWFWNUd5S21kQ2c1d25obVJqdzROWkZfQw?oc=5",
-        "source": "SWR",
-        "published_at": "2026-12-24T23:00:00+00:00"
+        "title": "Aachen | Erholsam und kreativ? So gelingt der Einstieg ins Stricken - Radio WAF",
+        "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNTXhuSzN6ODliODV4NzBBQlM0Qk1GTlRrby1iNi1yaGJpX3k3aTRGZlVXS2ZXUHd2RzRHLUZfYmJJU3ZWREVsWVFMbDV4Q3dqMkMtblJ3SzFEVFFsQUR4bGh4UGI2SHg4cGlQTnlUbTdHd3d3STBYSlBWM3paWWx5eHR3SDZ0TG90c01NSWI5X00zMHJRaUIyS0l5TDg2TXp0MzN3N2lMREVQanlTaTFHXzdoUy1WNzB6dmhDLQ?oc=5",
+        "source": "Radio WAF",
+        "published_at": "2026-12-25T07:01:00+00:00"
       }
     ]
   }
