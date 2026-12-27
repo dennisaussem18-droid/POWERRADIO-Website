@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-27T16:41:31+01:00",
+  "updated_at": "2026-12-27T23:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
+        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "DWD / WettWarn",
+        "published_at": "2026-12-27T15:53:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-28T15:00:00+01:00"
+      },
       {
         "title": "Standesamt bietet Notdienst am 28. und 31. Dezember",
         "summary": "Für die Beurkundung von Sterbefällen ist das Standesamt an beiden Tagen von 10:30 bis 12 Uhr telefonisch unter 02423 409-135 erreichbar. Der reguläre Verwaltungsbetrieb beginnt am 4. Januar.",
@@ -44,6 +53,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
+        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "DWD / WettWarn",
+        "published_at": "2026-12-27T15:53:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-28T15:00:00+01:00"
+      },
       {
         "title": "Erster Generationentag im Kreis Düren bringt rund 70 Menschen zusammen",
         "summary": "Im Kreishaus diskutierten rund 70 Teilnehmende in Vorträgen und Workshops über Begegnungen zwischen Jung und Alt, gesellschaftliche Teilhabe und Möglichkeiten gegen Einsamkeit. Organisiert wurde der Generationentag vom Kreis Düren.",
@@ -198,6 +216,15 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
+        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
+        "url": "https://wettwarn.de/txt/DNX.html",
+        "source": "DWD / WettWarn",
+        "published_at": "2026-12-27T15:53:00+01:00",
+        "priority": "normal",
+        "expires_at": "2026-12-28T15:00:00+01:00"
+      },
       {
         "title": "Hausexplosion in Jülich: Polizei bestätigt Sprengstofffund",
         "summary": "Die Polizei bestätigt den Fund von Sprengstoff in der Ruine. Spezialisten machten den Fund unschädlich. Ein Strafverfahren wurde eingeleitet; die genaue Explosionsursache bleibt offen. Der 18-jährige Bewohner wird weiterhin vermisst. Die Rückbauarbeiten und Ermittlungen dauern an. Die frühere Geruchswarnung wurde aufgehoben.",
