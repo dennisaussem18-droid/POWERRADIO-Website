@@ -34,13 +34,16 @@ jobs:
                   yield x
                   for v in x.values():yield from records(v)
           import urllib.parse,concurrent.futures,ast,pathlib
-          from scripts.gradual_chart_rotation import POLICY,HITS,key,candidates_from_metadata,plan,eligible_show
+          from scripts.gradual_chart_rotation import POLICY,HITS,key,candidates_from_metadata,plan,eligible_show,eligible_old
           source=pathlib.Path('scripts/gradual_chart_rotation.py').read_text()
           compile(source,'gradual_chart_rotation.py','exec')
           # Verify pure planner contains neither network nor write API dependency.
           assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id in ('api','urlopen') for n in ast.walk(ast.parse(source)))
           for t in ('POWER RADIO – Der Vormittag 2026-12-11','POWER RADIO – Friday Dance Classics','Saturday Night Mix','Krimi Nacht','Der Tag – Lokalnachrichten 28.12.2026 16 Uhr','Euro Top 40'):
               assert eligible_show(t) is None
+          assert not eligible_old(dict(type='song',private=False,own=False,duration=240,artist='James Blunt',title="You're Beautiful"))
+          assert not eligible_old(dict(type='song',private=False,own=True,duration=180,artist='POWER RADIO',title='Interview'))
+          assert not eligible_old(dict(type='song',private=False,own=False,duration=240,artist='Backstreet Boys',title='I Want It That Way'))
           original_api=api
           def api(path,method='GET'):
               assert method=='GET'
