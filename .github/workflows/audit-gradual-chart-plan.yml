@@ -44,6 +44,8 @@ jobs:
           assert not eligible_old(dict(type='song',private=False,own=False,duration=240,artist='James Blunt',title="You're Beautiful"))
           assert not eligible_old(dict(type='song',private=False,own=True,duration=180,artist='POWER RADIO',title='Interview'))
           assert not eligible_old(dict(type='song',private=False,own=False,duration=240,artist='Backstreet Boys',title='I Want It That Way'))
+          assert not eligible_old(dict(type='song',private=False,own=False,duration=230,artist='Ed Sheeran',title='Shape of You'))
+          assert not eligible_old(dict(type='song',private=False,own=False,duration=230,artist='Unknown Example',title='Unknown Song'))
           original_api=api
           def api(path,method='GET'):
               assert method=='GET'
@@ -95,7 +97,7 @@ jobs:
               assert p['title']==names[pid]
               ids=[x['track_id'] for x in p['entries']]
               meta=tracks(sorted(set(ids)))
-              out=plan(p,meta,pool,limit=4)
+              out=plan(p,meta,pool,limit=3)
               if not out:
                   print('NO_PLAN',g,pid,'retained unchanged; no safe candidate set',flush=True)
                   continue
