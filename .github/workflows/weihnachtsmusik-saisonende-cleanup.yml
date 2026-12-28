@@ -111,3 +111,4 @@ jobs:
           remain=[pid for pid in deferred if phase==1]
           print('VERIFIED SEASON CLEANUP',phase,'changed',len(changed),'protected_remaining',sorted(remain),'no other playlists or scheduled events modified',flush=True)
           PY
+# Phase 2 scheduled follow-up, 28 December 2026 after 19:10 CET; existing guarded plan unchanged.
