@@ -1,0 +1,56 @@
+name: POWER RADIO - verify exact Albatross exclusion
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-albatross-611662.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  read-only-verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact track zero references and compile exclusion predicates
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          import ast,pathlib
+          tid=611662
+          t=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+          assert t and t.get('artist')=='Fleetwood Mac' and t.get('title')=='Albatross' and t.get('type')=='song'
+          assert t.get('playlist_ids')==[], 'Remaining references'
+          print('VERIFIED',tid,'ZERO REFERENCES',flush=True)
+          names=["morgen-rotation.yml","der-tag-rotation.yml","vormittag-full.yml","weekend-kickstart.yml","sunday-feeling.yml","friday-dance.yml"]
+          for name in names:
+              src=(pathlib.Path('.github/workflows')/name).read_text()
+              code=src.split("          python - <<'PY'\n",1)[1].split("\n          PY",1)[0]
+              code='\n'.join(line[10:] for line in code.splitlines())
+              compile(code,name,'exec')
+              tree=ast.parse(code)
+              candidates=[n for n in ast.walk(tree) if isinstance(n,ast.Compare) and isinstance(n.ops[0],ast.NotIn) and isinstance(n.comparators[0],ast.Set) and tid in {e.value for e in n.comparators[0].elts if isinstance(e,ast.Constant)}]
+              assert len(candidates)==1, name
+              expr=compile(ast.Expression(candidates[0]),name,'eval')
+              for candidate,expected in [(tid,False),(3546162,False),(tid+1,True)]:
+                  assert eval(expr,{'__builtins__':{}},{'t':candidate,'x':{'id':candidate}})==expected
+              print('GUARD VERIFIED',name,flush=True)
+          PY
