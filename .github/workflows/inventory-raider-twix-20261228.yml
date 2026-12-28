@@ -1,0 +1,67 @@
+name: POWER RADIO - identify Raider Twix interview
+on:
+  push:
+    paths:
+      - '.github/workflows/inventory-raider-twix-20261228.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Confirm public play history and own station catalogue metadata only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          import urllib.parse,concurrent.futures,re
+          def public(path):
+              req=urllib.request.Request('https://api.laut.fm/station/powerradio/'+path,headers={'Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=25) as r:return json.load(r)
+          for route in ('current_song','last_songs'):
+              p=public(route)
+              print('PUBLIC',route,json.dumps(p,ensure_ascii=False),flush=True)
+          variants=['Von Rider zu Twix','Von Raider zu Twix','Raider zu Twix','Rider zu Twix']
+          hits={}
+          for a in variants:
+              for x in records(api('/tracks?'+urllib.parse.urlencode(dict(artist=a)))):
+                  if isinstance(x.get('id'),int) and re.search(r'(rider|raider).*twix',str(x.get('artist',''))+' '+str(x.get('title','')),re.I):
+                      hits[x['id']]=x
+          for title in variants:
+              for x in records(api('/tracks?'+urllib.parse.urlencode(dict(title=title)))):
+                  if isinstance(x.get('id'),int) and re.search(r'(rider|raider).*twix',str(x.get('artist',''))+' '+str(x.get('title','')),re.I):
+                      hits[x['id']]=x
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.update(v['playlist_id'] for v in events.get('events',[]) if v.get('playlist_id'))
+          active.add(weekly.get('base_playlist_id'))
+          for tid in sorted(hits):
+              t=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+              assert t
+              print('TARGET',json.dumps({k:t.get(k) for k in ('id','artist','title','type','duration','own','private','playlist_ids')}),flush=True)
+              for pid in t.get('playlist_ids') or []:
+                  p=api('/playlists/'+str(pid)); ids=[e['track_id'] for e in p['entries']]
+                  print('REFERENCE',json.dumps(dict(tid=tid,id=pid,title=p.get('title'),shuffled=p.get('shuffled'),count=ids.count(tid),entries=len(ids),active=pid in active,duration=p.get('duration'),news16=20816181 in ids)),flush=True)
+          event=next((x for x in events.get('events',[]) if x.get('id')==33251),None)
+          print('LOCALNEWS_EVENT',json.dumps(event),flush=True)
+          p=api('/playlists/563952')
+          print('LOCALNEWS_PLAYLIST',json.dumps(dict(id=563952,title=p.get('title'),has_news=20816181 in [e['track_id'] for e in p['entries']],duration=p.get('duration'))),flush=True)
+          PY
