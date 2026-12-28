@@ -11,12 +11,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - uses: actions/checkout@v4
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
           EVENT: ${{ github.event_name }}
           RUN_ID: ${{ github.run_id }}
         run: |
           python - <<'PY'
+          from scripts.christmas_music_filter import is_christmas_track
           import os,json,urllib.request,urllib.parse,re,random,unicodedata
           from datetime import date,datetime,timedelta
           from zoneinfo import ZoneInfo
@@ -74,7 +76,7 @@ jobs:
               g=str(x.get('genre',''))
               a=str(x.get('artist',''))
               title=str(x.get('title',''))
-              return t!=3546162 and x.get('type')=='song' and 120<=x.get('duration',0)<=420 and not x.get('private') and (t==3635754 or not re.search(r'schlager|karneval|volksmusik|ballermann|fasching|apres|après|party|hardstyle|hardcore|techno',g,re.I)) and not re.search(r'brings|höhner|cat ballou|kasalla|klüngelköpp|paveier|bläck fööss|helene fischer|mickie krause|jürgen drews|querbeat|domstürmer|buddy|loona|scooter',a,re.I) and not re.search(r'\(live|\bunplugged\b|\blive at\b|ballermann|partymix|party mix',title,re.I)
+              return t!=3546162 and not is_christmas_track(x) and x.get('type')=='song' and 120<=x.get('duration',0)<=420 and not x.get('private') and (t==3635754 or not re.search(r'schlager|karneval|volksmusik|ballermann|fasching|apres|après|party|hardstyle|hardcore|techno',g,re.I)) and not re.search(r'brings|höhner|cat ballou|kasalla|klüngelköpp|paveier|bläck fööss|helene fischer|mickie krause|jürgen drews|querbeat|domstürmer|buddy|loona|scooter',a,re.I) and not re.search(r'\(live|\bunplugged\b|\blive at\b|ballermann|partymix|party mix',title,re.I)
           def key(t): return (norm(meta[t].get('artist')),norm(meta[t].get('title')))
           old=[t for t in previous if allowed(t)]
           fresh=[t for t in ids if t not in previous and allowed(t) and re.search(r'pop|rock|dance|disco|soul|funk|rnb|80|90|70',str(meta[t].get('genre','')),re.I)]
