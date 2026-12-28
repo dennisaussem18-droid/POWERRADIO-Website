@@ -1,0 +1,95 @@
+name: POWER RADIO - read-only familiar hit mix audit
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-normal-hit-mix-20261228.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory scheduled own playlists and catalog song metadata only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          import collections,re,unicodedata,urllib.parse,concurrent.futures
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode())
+          def key(x):return norm(x.get('artist','')),norm(x.get('title',''))
+          names={x['id']:x['title'] for x in records(api('/playlists')) if isinstance(x.get('id'),int) and x.get('title')}
+          weekly=api('/schedule'); events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.add(weekly.get('base_playlist_id'))
+          active.discard(None)
+          def group(title):
+              if title.startswith('Der Morgen bei PowerRadio'):return 'Morgen'
+              if re.match(r'^Der Tag [–-] Stunde ',title):return 'Der Tag'
+              if title.startswith('POWER RADIO – Der Vormittag'):return 'Vormittag editorial'
+              if title.startswith('POWER RADIO – Weekend Kickstart'):return 'Weekend Kickstart'
+              if title.startswith('POWER RADIO – Sunday Feeling'):return 'Sunday Feeling'
+              if re.search(r'nacht|nachtrotation',title,re.I) and not re.search(r'krimi|hörspiel|quiz',title,re.I):return 'Nacht (check title)'
+              return 'other'
+          by=collections.defaultdict(list)
+          for pid in sorted(active):by[group(names.get(pid,''))].append(pid)
+          for g,pids in by.items():
+              print('SCHEDULE_GROUP',json.dumps({'group':g,'count':len(pids),'playlists':[[p,names.get(p)] for p in pids]},ensure_ascii=False),flush=True)
+          ids_by={}
+          selected=[p for g,ps in by.items() if g!='other' for p in ps]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for p,playlist in zip(selected,ex.map(lambda p:api('/playlists/'+str(p)),selected)):
+                  ids_by[p]=[x['track_id'] for x in playlist['entries']]
+          ids=sorted({x for v in ids_by.values() for x in v})
+          meta={}
+          chunks=[ids[i:i+30] for i in range(0,len(ids),30)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for batch,result in zip(chunks,ex.map(lambda b:api('/tracks/'+','.join(map(str,b))),chunks)):
+                  for x in records(result):
+                      if x.get('id') in batch and 'type' in x:meta[x['id']]=x
+          edition=json.load(open('radio/vormittag-edition.json'))
+          hits={key(x):x for x in edition['known_hit_catalogue']}
+          def yr(x):
+              for k in ('release_year','releaseyear','year','release_date','releaseDate','released_at'):
+                  m=re.search(r'(19\d{2}|20\d{2})',str(x.get(k,'')))
+                  if m:return int(m.group())
+              return hits.get(key(x),{}).get('year')
+          for g,ps in by.items():
+              if g=='other':continue
+              missing=sum(t not in meta for p in ps for t in ids_by[p])
+              songs=[meta[t] for p in ps for t in ids_by[p] if t in meta and meta[t].get('type')=='song']
+              hist=collections.Counter(str((yr(x)//10)*10) if yr(x) else 'unknown' for x in songs)
+              examples=collections.defaultdict(list)
+              for x in songs:
+                  d=str((yr(x)//10)*10) if yr(x) else 'unknown'
+                  pair=[x.get('artist'),x.get('title'),yr(x)]
+                  if len(examples[d])<8 and pair not in examples[d]:examples[d].append(pair)
+              print('AUDIT',json.dumps(dict(group=g,lists=len(ps),songs=len(songs),missing=missing,decades=hist,chart_catalog_matches=sum(key(x) in hits for x in songs),examples=examples),ensure_ascii=False),flush=True)
+          choices=[('Backstreet Boys','I Want It That Way',1999),('Britney Spears','...Baby One More Time',1999),('Christina Aguilera','Genie In A Bottle',1999),('Lady Gaga','Poker Face',2009),('Mando Diao','Dance With Somebody',2009),('The Black Eyed Peas','I Gotta Feeling',2009),('Alan Walker','Faded',2016),('Rag\'n\'Bone Man','Human',2016),('Justin Timberlake',"Can't Stop The Feeling!",2016),('Raye','Where Is My Husband!',2026),('Olivia Dean','Man I Need',2026),('Taylor Swift','Opalite',2026),('Tame Impala','Dracula',2026),('Ravyn Lenae','Love Me Not',2026),('Sombr','12 To 12',2026),('Disco Lines & Tinashe','No Broke Boys',2026)]
+          def search(c):
+              a,t,y=c
+              q=urllib.parse.urlencode(dict(artist=a,title=t,type='song'))
+              matches=[x for x in records(api('/tracks?'+q)) if isinstance(x.get('id'),int) and key(x)==(norm(a),norm(t)) and x.get('type')=='song' and not x.get('private') and 100<=x.get('duration',0)<=600 and x['id'] not in (611662,3546162) and not re.search(r'karaoke|tribute|cover|live recording|live at|sped up|slowed',str(x.get('album','')),re.I)]
+              versions=[{k:x.get(k) for k in ('id','artist','title','album','duration','genre','release_year','releaseyear')} for x in sorted(matches,key=lambda x:x['id'])[:3]]
+              return dict(artist=a,title=t,chart_year=y,match_count=len(matches),versions=versions,active_occurrences=sum(key(x)==(norm(a),norm(t)) for x in meta.values()))
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              for result in ex.map(search,choices):print('CANDIDATE',json.dumps(result,ensure_ascii=False),flush=True)
+          PY
