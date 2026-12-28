@@ -1,0 +1,56 @@
+name: Lokalnachrichten Pilot 28.12. – Nur Lesekontrolle
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-pilot-20261228-inventory.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read schedule and upcoming track metadata
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,datetime as dt
+          def api(path):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          def records(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from records(v)
+              elif isinstance(x,list):
+                  for v in x: yield from records(v)
+          utc=dt.timezone.utc
+          slot=dt.datetime(2026,12,28,15,tzinfo=utc)
+          def when(s):
+              x=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+              return x.replace(tzinfo=utc) if not x.tzinfo else x.astimezone(utc)
+          weekly=api('/schedule')
+          events=api('/schedule/events')['events']
+          print('OVERLAPPING EVENTS',json.dumps([e for e in events if when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]))
+          for h in range(13,19):
+              hit=[e for e in weekly['entries'] if e['slot']<=h<e['slot']+e['duration']]
+              pid=hit[0]['playlist_id'] if hit else weekly['base_playlist_id']
+              p=api('/playlists/'+str(pid))
+              print('WEEKLY SLOT',h,pid,p.get('title'),p.get('shuffled'),p.get('duration'))
+              if h not in [15,16]: continue
+              seq=[e['track_id'] for e in p['entries']]
+              tracks={}
+              for j in range(0,len(seq),30):
+                  ids=set(seq[j:j+30])
+                  for t in records(api('/tracks/'+','.join(map(str,seq[j:j+30])))):
+                      if t.get('id') in ids and 'duration' in t: tracks[t['id']]=t
+              total=0
+              for i,tid in enumerate(seq):
+                  t=tracks[tid]
+                  d=float(t['duration'])
+                  print('TRACK',h,i,tid,d,round(total,1),t.get('type'),t.get('artist'),t.get('title'))
+                  total+=d
+              print('TOTAL',h,total)
+          PY
