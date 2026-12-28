@@ -10,10 +10,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
+          from scripts.christmas_music_filter import is_christmas_track
           import os,json,urllib.request,urllib.parse,re,random,unicodedata
           def api(path,method='GET',body=None):
               req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
@@ -46,7 +48,7 @@ jobs:
                   for x in records(api('/tracks?'+urllib.parse.urlencode({'artist':artist,'title':term,'type':'song'}))):
                       title=str(x.get('title',''))
                       genre=str(x.get('genre','')).lower()
-                      if norm(x.get('artist',''))!=norm(artist) or x.get('type')!='song' or x.get('private') or not isinstance(x.get('id'),int) or not 90<=x.get('duration',0)<=1800: continue
+                      if is_christmas_track(x) or norm(x.get('artist',''))!=norm(artist) or x.get('type')!='song' or x.get('private') or not isinstance(x.get('id'),int) or not 90<=x.get('duration',0)<=1800: continue
                       if 'schlager' in genre or re.search(r'\b(remix|studio|demo|karaoke|tribute|cover|radio edit|live lounge)\b',title,re.I): continue
                       if not re.search(r'\b(live (?:at|in|from|on)|in concert)\b',title,re.I): continue
                       if x['id'] not in ids and key(x) not in keys: pool[x['id']]=x
