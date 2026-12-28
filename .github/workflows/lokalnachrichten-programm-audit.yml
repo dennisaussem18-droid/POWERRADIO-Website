@@ -1,0 +1,62 @@
+name: Lokalnachrichten – Programmbestandsaudit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-programm-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Read current weekly schedule and dated programs
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,datetime as dt
+          from zoneinfo import ZoneInfo
+          def api(path):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r: return json.load(r)
+          def records(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from records(v)
+              elif isinstance(x,list):
+                  for v in x: yield from records(v)
+          schedule=api('/schedule')
+          events=api('/schedule/events')['events']
+          now=dt.datetime.now(dt.timezone.utc)
+          def when(s):
+              x=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+              return x.replace(tzinfo=dt.timezone.utc) if x.tzinfo is None else x.astimezone(dt.timezone.utc)
+          future=[e for e in events if when(e['start_at'])+dt.timedelta(hours=int(e['duration']))>now]
+          print('BASE',schedule['base_playlist_id'])
+          print('WEEKLY',json.dumps(schedule['entries'],ensure_ascii=False))
+          print('FUTURE EVENTS',json.dumps(future,ensure_ascii=False))
+          ids={e['playlist_id'] for e in schedule['entries']}|{schedule['base_playlist_id']}|{e['playlist_id'] for e in future}
+          all_seq={}; songs=set(); metadata={}
+          for pid in sorted(ids):
+              p=api('/playlists/'+str(pid)); seq=[e['track_id'] for e in p['entries']]
+              all_seq[pid]=(p,seq)
+              songs.update(seq)
+          for i in range(0,len(songs),50):
+              batch=sorted(songs)[i:i+50]; b=set(batch)
+              for x in records(api('/tracks/'+','.join(map(str,batch)))):
+                  if x.get('id') in b and 'duration' in x: metadata[x['id']]=x
+          for pid,(p,seq) in all_seq.items():
+              positions=[]; boundaries=[]; t=0; types={}; invalid=False
+              for x in seq:
+                  m=metadata.get(x)
+                  if not m or not m.get('duration'): invalid=True; break
+                  if m.get('type')=='news': positions.append(round(t,1))
+                  k=m.get('type');types[k]=types.get(k,0)+1
+                  t+=float(m['duration'])
+                  if k=='song': boundaries.append(round(t,1))
+              near=min(boundaries,key=lambda v:abs(v-1800)) if boundaries else None
+              print('PLAYLIST',json.dumps({'id':pid,'title':p.get('title'),'shuffled':p.get('shuffled'),'duration':round(t,1),'tracks':len(seq),'news_offsets':positions,'nearest_30':near,'first':seq[0] if seq else None,'types':types,'invalid_metadata':invalid},ensure_ascii=False),flush=True)
+          print('AUDIT COMPLETE',len(ids),'no station writes',flush=True)
+          PY
