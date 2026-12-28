@@ -29,13 +29,14 @@ jobs:
                   for y in x.values():yield from records(y)
           title='Lokalnachrichten aus der Region'
           album='Lokalnachrichten · 29.12.2026'
-          rows={x['id']:x for x in records(api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))) if x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('album')==album and 'duration' in x}
+          observed='Lokalnachrichten 29.12.2026 Alex'
+          rows={x['id']:x for x in records(api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':'Lokalnachrichten'}))) if x.get('artist')=='POWER RADIO' and 'duration' in x and ((x.get('title')==title and x.get('album')==album) or (x.get('title')==observed and not x.get('album')))}
           print('EXACT MATCHES',len(rows),flush=True)
           assert len(rows)==1,'Expected exactly one authorized upload'
           tid,x=next(iter(rows.items()))
           print('MATCH',json.dumps({k:x.get(k) for k in ('id','title','artist','album','duration','type','private')},ensure_ascii=False),flush=True)
           assert 126<=x['duration']<=129 and x.get('type') in ('moderation','jingle','song')
-          if x.get('type')!='moderation' or x.get('private') is not True:
+          if x.get('title')!=title or x.get('album')!=album or x.get('type')!='moderation' or x.get('private') is not True:
               api('/tracks/'+str(tid),'PATCH',{'id':tid,'artist':'POWER RADIO','title':title,'album':album,'type':'moderation','private':True})
           z=next(x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x)
           assert z['title']==title and z['artist']=='POWER RADIO' and z['album']==album and z.get('type')=='moderation' and z.get('private') is True and 126<=z['duration']<=129
