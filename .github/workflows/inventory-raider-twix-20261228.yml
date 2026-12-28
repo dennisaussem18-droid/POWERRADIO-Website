@@ -37,8 +37,10 @@ jobs:
               req=urllib.request.Request('https://api.laut.fm/station/powerradio/'+path,headers={'Accept':'application/json'})
               with urllib.request.urlopen(req,timeout=25) as r:return json.load(r)
           for route in ('current_song','last_songs'):
-              p=public(route)
-              print('PUBLIC',route,json.dumps(p,ensure_ascii=False),flush=True)
+              try:
+                  p=public(route)
+                  print('PUBLIC',route,json.dumps(p,ensure_ascii=False),flush=True)
+              except urllib.error.HTTPError as e: print('PUBLIC_UNAVAILABLE',route,e.code,flush=True)
           variants=['Von Rider zu Twix','Von Raider zu Twix','Raider zu Twix','Rider zu Twix']
           hits={}
           for a in variants:
