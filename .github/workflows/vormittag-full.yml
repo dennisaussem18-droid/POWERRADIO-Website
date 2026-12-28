@@ -100,7 +100,7 @@ jobs:
                   return 'darksideofthemoon' in norm(album)
               return True
           def valid(x):
-              return not is_christmas_track(x) and recording_version_verified(x) and not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann','karneval','fasching','fastnacht')) and x['id'] not in {14243294,15341324,3546162} and key(x)!=(norm('Nina Chuba'),norm('Wildberry Lillet')) and not re.search(r'karneval der stars',str(x.get('album','')),re.I) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
+              return not is_christmas_track(x) and recording_version_verified(x) and not live_recording(x) and isinstance(x.get('id'),int) and x['id']>1 and x.get('type')=='song' and 100<=x.get('duration',0)<=480 and all(key(x)) and not any(g in str(x.get('genre','')).lower() for g in ('schlager','volksmusik','ballermann','karneval','fasching','fastnacht')) and x['id'] not in {14243294,15341324,3546162,611662} and key(x)!=(norm('Nina Chuba'),norm('Wildberry Lillet')) and not re.search(r'karneval der stars',str(x.get('album','')),re.I) and not any(v in str(x.get('title','')).lower() for v in ('karaoke','tribute','cover version','live version','sped up','slowed'))
           all_lists=list(records(api(base+'/playlists')))
           names={x['id']:x['title'] for x in all_lists if isinstance(x.get('id'),int) and x.get('title')}
           owned={556384}|{pid for pid,name in names.items() if name.startswith('POWER RADIO – Der Vormittag ')}
