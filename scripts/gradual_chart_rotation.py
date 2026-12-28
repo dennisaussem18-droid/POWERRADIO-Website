@@ -6,6 +6,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from datetime import date
 from pathlib import Path
 
 from scripts.christmas_music_filter import is_christmas_track
@@ -25,7 +26,7 @@ def key(x):
 def evidence():
     index = {}
     for h in POLICY["knownHits"] + POLICY["currentWeekly"]:
-        assert isinstance(h["year"], int) and 1970 <= h["year"] <= 2026
+        assert isinstance(h["year"], int) and 1970 <= h["year"] <= date.today().year
         assert isinstance(h["rank"], int) and 1 <= h["rank"] <= 100
         assert h["source"] in ("https://www.offiziellecharts.de/charts/single-jahr/for-date-"+str(h["year"]), "https://www.offiziellecharts.de/charts/single")
         index.setdefault(key(h), h)
@@ -132,7 +133,7 @@ def plan(playlist, meta, pool, limit=4, used_keys=None):
             h=HITS[key(y)]
             d=(h["year"]//10)*10
             # Diversify chart decades, with current non-seasonal chart priority.
-            weekly=any(key(q)==key(y) for q in POLICY["currentWeekly"])
+            weekly=any(key(q)==key(y) and 0 <= (date.today()-date.fromisoformat(q['checked'])).days <= 14 for q in POLICY["currentWeekly"])
             opts.append(((decades[d],abs(net+delta),not weekly,abs(delta),h["rank"],y["id"]),y,delta,h))
         if not opts:continue
         _,y,delta,h=min(opts,key=lambda o:o[0])
