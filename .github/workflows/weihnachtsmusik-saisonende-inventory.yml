@@ -1,0 +1,63 @@
+name: Weihnachtsmusik Saisonende - read-only inventory
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtsmusik-saisonende-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Current scheduled playlist metadata, exact Christmas candidates
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,re,unicodedata,concurrent.futures,datetime as dt
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization unavailable')
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=40) as r:return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          def order(o):
+              a=o.get('entries',o.get('tracks'))
+              assert isinstance(a,list)
+              return [e['track_id'] if isinstance(e,dict) else e for e in a]
+          weekly=api('/schedule');events=api('/schedule/events').get('events')
+          print('WEEKLY',json.dumps({'base':weekly['base_playlist_id'],'entries':[[e['slot'],e['duration'],e['playlist_id']] for e in weekly['entries']]}),flush=True)
+          print('EVENTS',json.dumps([[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in events]),flush=True)
+          ids={e['playlist_id'] for e in weekly['entries']};ids.add(weekly['base_playlist_id'])
+          # Include only future dated playlists; existing archive events are not targets.
+          now=dt.datetime.now(dt.timezone.utc)
+          future={e['playlist_id'] for e in events if dt.datetime.fromisoformat(e['start_at'].replace('Z','+00:00'))>=now}
+          ids.update(future)
+          def read(pid):
+              o=api('/playlists/'+str(pid));return pid,o.get('title'),o.get('duration'),o.get('shuffled'),order(o)
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:pls=list(w.map(read,sorted(x for x in ids if x)))
+          tids=set(t for p in pls for t in p[4]); print('INVENTORY_COUNTS',len(pls),len(tids),flush=True)
+          meta={}
+          chunks=[sorted(tids)[i:i+30] for i in range(0,len(tids),30)]
+          def batch(c):
+              return {x['id']:x for x in records(api('/tracks/'+','.join(map(str,c)))) if x.get('id') in c and 'duration' in x}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              for x in w.map(batch,chunks):meta.update(x)
+          assert set(meta)==tids,(len(meta),len(tids))
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).lower().encode('ascii','ignore').decode())
+          words=('christmas','xmas','weihnacht','feliznavidad','jinglebell','mistletoe','santaclaus','santatellme','underneaththetree','onemoresleep','snowman','marysboychild','fairytaleofnewyork','santascomingforus','santababy','sleighride','letitsnow','win­terwonderland','winterwonderland','st illenacht','stillenacht','leiserieselt','schneeflockchen','klingglockchen','otannenbaum','silentnight','oholynight','odufrohliche','little drummer boy','littledrummerboy','frostythesnowman','r udolphtherednosedreindeer','rudolphtherednosedreindeer','thefirstnoel','silver bells','silverbells','peaceonearth','holidays','timeforchange','advent','es schneit','esschneit','winterkinder','dezembertraume','silberundgold','2000miles','decembersong','aspacemancametravelling','ringoutsolsticebells','joytotheworld','itschristmas','itsbeginningtolookalotlike','little saint nick','littlesaintnick','chin­stmas','seasonsgreetings')
+          candidates={t for t,x in meta.items() if x.get('type')=='song' and (any(w in norm(x.get('title')) for w in words) or 'christmas' in norm(x.get('album')) or 'weihnacht' in norm(x.get('album')) or 'christmas' in norm(x.get('genre')) or 'weihnacht' in norm(x.get('genre')))}
+          for t in sorted(candidates):
+              x=meta[t];print('CANDIDATE',json.dumps([t,x.get('artist'),x.get('title'),x.get('duration'),x.get('album'),x.get('genre')],ensure_ascii=False),flush=True)
+          for pid,title,dur,shuffle,seq in pls:
+              hit=[t for t in seq if t in candidates]
+              if hit:print('AFFECTED',json.dumps([pid,title,dur,shuffle,hit,seq],ensure_ascii=False),flush=True)
+          PY
