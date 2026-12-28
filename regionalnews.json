@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T11:41:47+01:00",
+  "updated_at": "2026-12-28T14:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -42,17 +42,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-22T06:58:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
-        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T14:01:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Zwei Leichtverletzte bei Unfall auf der Langerweher Straße",
+        "summary": "Am 23. Dezember kollidierten zwei Autos an der Kreuzung zur Dampfmühlenstraße. Beide Fahrer wurden leicht verletzt; der Sachschaden beträgt rund 8.000 Euro.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6417258",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-28T13:30:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
         "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -157,33 +157,17 @@
         "source": "Stadt Düren",
         "published_at": "2026-12-21T15:26:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
-        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T14:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Kulturfabrik EndArt öffnet am ersten Weihnachtsfeiertag",
-        "summary": "Die Dürener Kulturfabrik EndArt plant am 25. Dezember ab 21 Uhr ein Live-Konzert und eine Party mit vier DJs. Der Online-Kartenverkauf hat begonnen.",
-        "url": "https://www.radiorur.de/artikel/duerener-kulturfabrik-endart-oeffnet-am-freitag-2838455",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T13:53:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Stadtwerke Düren erhöhen Gaspreise ab Februar",
-        "summary": "Ab 1. Februar 2027 steigt der Arbeitspreis der Gasgrundversorgung auf 13,27 Cent je Kilowattstunde. Bei 10.000 Kilowattstunden Jahresverbrauch sind das rund 8,50 Euro monatlich zusätzlich. Grundpreis und Strompreise bleiben unverändert.",
-        "url": "https://www.radiorur.de/artikel/stadtwerke-dueren-erhoehen-gaspreise-ab-februar-2838437",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T13:49:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Wohnungsbrand an Weihnachten: Polizei ermittelt",
+        "summary": "Bei einem Wohnungsbrand am 25. Dezember in der Straße Am Aachener Tor erlitt ein Bewohner eine Rauchgasvergiftung. Die Feuerwehr löschte den Brand; die Ursache wird untersucht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6417253",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-28T13:29:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
         "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -249,17 +233,17 @@
         "source": "BOS-Einsatzreporter / Feuerwehr Jülich",
         "published_at": "2026-12-22T00:00:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Kreis Düren beschließt Haushalt für 2027 und 2028",
-        "summary": "Der Kreis setzt seinen Sparkurs fort und erhöht schrittweise die Kreisumlage. Sinkende Jugendamtsumlagen sollen sieben Kommunen insgesamt entlasten. Die Förderung des Vereins Goldrute endet Mitte 2027.",
-        "url": "https://www.radiorur.de/artikel/kreis-dueren-beschliesst-haushalt-2838461",
-        "source": "Radio Rur",
-        "published_at": "2026-12-21T14:01:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Zigarettenautomat in der Altstraße gesprengt",
+        "summary": "Die Kriminalpolizei ermittelt nach der Beschädigung eines Zigarettenautomaten am ersten Weihnachtstag und bittet um Zeugenhinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6416950",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-28T10:18:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Tödlicher Verkehrsunfall auf dem Adalbertsteinweg",
         "summary": "Bei einem Autounfall starb der Fahrer, drei Mitfahrer wurden teilweise schwer verletzt. Laut Polizei war der Adalbertsteinweg zwischen Stolberger Straße und Oranienstraße zur Unfallaufnahme gesperrt. Die Polizei ermittelt und sucht Zeugen.",
@@ -338,14 +322,6 @@
         "url": "https://www.antenneac.de/artikel/selbstgedruckter-schlagring-bei-kontrolle-in-aachen-entdeckt-2839145",
         "source": "Antenne AC",
         "published_at": "2026-12-22T11:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "StädteRegion vereinheitlicht Bewertung in der Pflegeausbildung",
-        "summary": "Sechs einheitliche Beurteilungsbögen für praktische Einsätze sollen Praxisanleiter entlasten und Bewertungen für Auszubildende transparenter machen.",
-        "url": "https://www.antenneac.de/artikel/staedteregion-vereinfacht-pflegeausbildung-2838513",
-        "source": "Antenne AC",
-        "published_at": "2026-12-21T14:38:00+01:00",
         "priority": "normal"
       }
     ]
