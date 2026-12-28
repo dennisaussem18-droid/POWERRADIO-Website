@@ -36,6 +36,8 @@ def evidence():
 
 HITS = evidence()
 MELLOW = {norm(x) for x in POLICY["mellowAllowArtists"]}
+PROTECTED = {(norm(a),norm(t)) for a,t in POLICY["protectedFamiliar"]}
+WEAK_VERSION = re.compile(r"\bremix\b|\(live|\[live|\blive at\b|\blive version\b|karaoke|tribute|cover version|sped up|slowed|schnappi|crazy frog|schlager|karneval|christmas|weihnacht",re.I)
 
 def clean_new(x, mood):
     description = " ".join(str(x.get(k) or "") for k in ("artist","title","album","genre"))
@@ -69,7 +71,7 @@ def certified_modern(x):
 def eligible_old(x):
     # A track labelled song can still be an owned interview, jingle, or news item.
     return (x.get("type")=="song" and x.get("private") is False and x.get("own") is not True
-            and isinstance(x.get("duration"),(int,float)) and not certified_modern(x))
+            and isinstance(x.get("duration"),(int,float)) and key(x) not in HITS and key(x) not in PROTECTED)
 
 def eligible_show(title):
     if title == "Rotation": return "general"
@@ -100,8 +102,8 @@ def plan(playlist, meta, pool, limit=4, used_keys=None):
         x=old[i]
         m=re.search(r"(19\d{2}|20\d{2})",str(x.get("release_year") or x.get("year") or ""))
         year=int(m.group()) if m else 0
-        return (0 if BAD.search(" ".join(str(x.get(k) or "") for k in ("artist","title","genre"))) else 1,
-                0 if 1970<=year<1990 else 1, i)
+        return (0 if WEAK_VERSION.search(" ".join(str(x.get(k) or "") for k in ("artist","title","genre"))) else 1,
+                1 if 1970<=year<1990 else 0, i)
     positions=sorted((i for i,x in enumerate(old) if eligible_old(x)),key=old_priority)
     before=sum(certified_modern(x) for x in old)
     song_count=sum(x.get("type")=="song" and not x.get("own") for x in old)
@@ -113,9 +115,13 @@ def plan(playlist, meta, pool, limit=4, used_keys=None):
     decades=Counter((HITS[key(x)]["year"]//10)*10 for x in old if certified_modern(x))
     max_delta=POLICY["maxTrackDeltaSeconds"]
     max_net=POLICY["maxNetDeltaSeconds"]
+    oldies_removed=0
     for i in positions:
         if len(changes)>=min(limit,POLICY["maxChangesPerPlaylist"]):break
         x=old[i]
+        m=re.search(r"(19\d{2}|20\d{2})",str(x.get('release_year') or x.get('year') or ''))
+        is_oldie=bool(m and int(m.group())<1990)
+        if is_oldie and oldies_removed>=1:continue
         opts=[]
         for y in fresh:
             if key(y) in banned or any(z["new_id"]==y["id"] for z in changes):continue
@@ -131,6 +137,7 @@ def plan(playlist, meta, pool, limit=4, used_keys=None):
         out[i]=y["id"]
         banned.add(key(y))
         net+=delta
+        oldies_removed+=is_oldie
         decades[(h["year"]//10)*10]+=1
         changes.append(dict(position=i,old_id=x["id"],old_artist=x.get("artist"),old_title=x.get("title"),
                             new_id=y["id"],new_artist=y.get("artist"),new_title=y.get("title"),
