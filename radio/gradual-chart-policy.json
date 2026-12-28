@@ -1205,7 +1205,8 @@
   "notes": [
     "Original artist/title only; chart year is year of chart evidence, not necessarily original release.",
     "Plan only: no station writes. Retain all unmatched existing entries; apply only after fresh duplicate, timing and schedule checks.",
-    "Current chart priorities are existing official annual 2026 chart evidence checked Dec 17. Refresh annual/monthly chart evidence in separate editorial review."
+    "Current chart priorities are existing official annual 2026 chart evidence checked Dec 17. Refresh annual/monthly chart evidence in separate editorial review.",
+    "Protected familiar exact artist/title pairs are editorial retention preferences, not extra chart evidence. The planner will leave them in situ until explicit review."
   ],
   "currentWeekly": [
     {
@@ -1262,5 +1263,79 @@
       "period": "25.12.2026–31.12.2026",
       "checked": "2026-12-28"
     }
+  ],
+  "protectedFamiliar": [
+    [
+      "Bruce Springsteen",
+      "Dancing In The Dark"
+    ],
+    [
+      "Pet Shop Boys",
+      "West End Girls"
+    ],
+    [
+      "James Blunt",
+      "You're Beautiful"
+    ],
+    [
+      "The Police",
+      "Roxanne"
+    ],
+    [
+      "Tina Turner",
+      "Private Dancer"
+    ],
+    [
+      "Bee Gees",
+      "How Deep Is Your Love"
+    ],
+    [
+      "Bee Gees",
+      "To Love Somebody"
+    ],
+    [
+      "Fleetwood Mac",
+      "Little Lies"
+    ],
+    [
+      "Ed Sheeran",
+      "Afterglow"
+    ],
+    [
+      "Ed Sheeran",
+      "Lego House"
+    ],
+    [
+      "OneRepublic",
+      "If I Lose Myself"
+    ],
+    [
+      "Fleetwood Mac",
+      "Hold Me"
+    ],
+    [
+      "Fleetwood Mac",
+      "Big Love"
+    ],
+    [
+      "Phil Collins",
+      "Sussudio (1985) WEA 259 181-7, Pop, 80er, Original 7\""
+    ],
+    [
+      "A-ha",
+      "Early Morning"
+    ],
+    [
+      "Prince",
+      "Partyman"
+    ],
+    [
+      "Alcazar",
+      "This Is The World We Live In"
+    ],
+    [
+      "Lost Frequencies",
+      "Live It All"
+    ]
   ]
 }
