@@ -1,9 +1,19 @@
 name: POWER RADIO – Lokalnachrichten Stundenplatz
 on:
   workflow_dispatch:
+    inputs:
+      route:
+        description: Explicit manifest booking or read-only structure test
+        type: choice
+        required: true
+        default: structure-test
+        options:
+          - structure-test
+          - manifest
   push:
     paths:
       - 'radio/lokalnachrichten-next.json'
+      - 'radio/lokalnachrichten-structure-test.json'
 permissions:
   contents: read
 concurrency:
@@ -15,9 +25,29 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Validate manifest and verify or book exactly one upcoming regular hour
+        with:
+          fetch-depth: 2
+      - name: Validate targeted manifest or read-only structure fixture
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+          EVENT: ${{ github.event_name }}
+          ROUTE: ${{ inputs.route }}
         run: |
+          set -eu
           python scripts/lokalnachrichten_slot.py --self-test
-          python scripts/lokalnachrichten_slot.py
+          if [ "$EVENT" = "push" ]; then
+            changed="$(git diff --name-only HEAD^ HEAD)"
+            if [ "$changed" = "radio/lokalnachrichten-structure-test.json" ]; then
+              ROUTE=structure-test
+            elif [ "$changed" = "radio/lokalnachrichten-next.json" ]; then
+              ROUTE=manifest
+            else
+              echo "No exact single-file manifest/structure change; refusing station operation"
+              exit 1
+            fi
+          fi
+          case "$ROUTE" in
+            structure-test) python scripts/lokalnachrichten_slot.py --structure-test ;;
+            manifest) python scripts/lokalnachrichten_slot.py ;;
+            *) echo "Explicit route required"; exit 1 ;;
+          esac
