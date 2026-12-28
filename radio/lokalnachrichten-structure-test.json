@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "mode": "structure-test",
+  "test_duration": 84,
+  "cases": [
+    {
+      "weekly_slot": 110,
+      "source_id": 562951,
+      "source_title": "POWER RADIO – Friday Dance Classics 2026-12-25 Stunde 1 – 51779068366",
+      "expect": "pass"
+    },
+    {
+      "weekly_slot": 127,
+      "source_id": 557354,
+      "source_title": "POWER RADIO – Weekend Kickstart 2026-12-05 – Stunde 2 – 46948361225",
+      "expect": "pass"
+    },
+    {
+      "weekly_slot": 151,
+      "source_id": 557364,
+      "source_title": "POWER RADIO – Sunday Feeling 2026-12-06 – Stunde 2 – 46951788540",
+      "expect": "pass"
+    },
+    {
+      "weekly_slot": 20,
+      "source_id": 557234,
+      "source_title": "Gemischt in die Nacht – Radiohits Stunde 06 – 20261128-1147 – Werbung 556567",
+      "expect": "pass"
+    },
+    {
+      "weekly_slot": 126,
+      "source_id": 557353,
+      "source_title": "POWER RADIO – Weekend Kickstart 2026-12-05 – Stunde 1 – 46948361225",
+      "expect": "reject"
+    },
+    {
+      "weekly_slot": 10,
+      "source_id": 558214,
+      "source_title": "POWER RADIO – Der Vormittag 2026-12-07 (Redaktion 2)",
+      "expect": "reject"
+    },
+    {
+      "weekly_slot": 95,
+      "source_id": 557225,
+      "source_title": "POWER RADIO – Best of Music – Werbung 556357",
+      "expect": "reject"
+    },
+    {
+      "weekly_slot": 140,
+      "source_id": 563221,
+      "source_title": "Saturday Night Mix – 2026-12-26 – Stunde 1",
+      "expect": "reject"
+    },
+    {
+      "weekly_slot": 19,
+      "source_id": 555466,
+      "source_title": "Dein Afterwork (Live)",
+      "expect": "reject"
+    }
+  ]
+}
