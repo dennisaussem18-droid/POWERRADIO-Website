@@ -12,10 +12,12 @@ jobs:
     if: github.event_name != 'push' || (github.event.head_commit.message != 'Retire WDR2 Weihnachtswunder advertisement' && github.event.head_commit.message != 'Retire RegioSnack advertising from POWER RADIO')
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
+          from scripts.christmas_music_filter import is_christmas_track
           import os,json,urllib.request,urllib.parse,datetime,random,unicodedata,re,time
           from zoneinfo import ZoneInfo
           def api(path,method='GET',body=None):
@@ -41,7 +43,7 @@ jobs:
               for pair in group.split(';'):
                   artist,title=pair.split('|',1)
                   q=urllib.parse.urlencode(dict(artist=artist,title=title,type='song'))
-                  matches=[x for x in records(api('/tracks?'+q)) if x.get('type')=='song' and not x.get('private') and isinstance(x.get('id'),int) and 120<=x.get('duration',0)<=420 and norm(x.get('artist',''))==norm(artist) and norm(x.get('title',''))==norm(title) and x['id'] not in seen]
+                  matches=[x for x in records(api('/tracks?'+q)) if x.get('type')=='song' and not is_christmas_track(x) and not x.get('private') and isinstance(x.get('id'),int) and 120<=x.get('duration',0)<=420 and norm(x.get('artist',''))==norm(artist) and norm(x.get('title',''))==norm(title) and x['id'] not in seen]
                   if matches:
                       x=matches[0];pool.append(x['id']);seen.add(x['id'])
                   else: print('Unavailable exact hit',artist,title,flush=True)
