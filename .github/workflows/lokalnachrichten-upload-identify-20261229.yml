@@ -1,0 +1,43 @@
+name: Identify and prepare 29 December 2026 station-owned local bulletin
+on:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-upload-identify-20261229.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the exact authorized uploaded voice track
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.parse
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ['LAUTFM_TOKEN']
+          def api(path,method='GET',obj=None):
+              req=urllib.request.Request(base+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=35) as r:
+                  raw=r.read();return json.loads(raw) if raw else {}
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          title='Lokalnachrichten aus der Region'
+          album='Lokalnachrichten · 29.12.2026'
+          rows={x['id']:x for x in records(api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))) if x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('album')==album and 'duration' in x}
+          print('EXACT MATCHES',len(rows),flush=True)
+          assert len(rows)==1,'Expected exactly one authorized upload'
+          tid,x=next(iter(rows.items()))
+          print('MATCH',json.dumps({k:x.get(k) for k in ('id','title','artist','album','duration','type','private')},ensure_ascii=False),flush=True)
+          assert 126<=x['duration']<=129 and x.get('type') in ('moderation','jingle','song')
+          if x.get('type')!='moderation' or x.get('private') is not True:
+              api('/tracks/'+str(tid),'PATCH',{'id':tid,'artist':'POWER RADIO','title':title,'album':album,'type':'moderation','private':True})
+          z=next(x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x)
+          assert z['title']==title and z['artist']=='POWER RADIO' and z['album']==album and z.get('type')=='moderation' and z.get('private') is True and 126<=z['duration']<=129
+          print('VERIFIED TRACK',json.dumps({k:z.get(k) for k in ('id','title','artist','album','duration','type','private')},ensure_ascii=False),flush=True)
+          PY
