@@ -11,6 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
       - name: Current scheduled playlist metadata, exact Christmas candidates
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
@@ -61,4 +62,26 @@ jobs:
           for pid,title,dur,shuffle,seq in pls:
               hit=[t for t in seq if t in candidates]
               if hit:print('AFFECTED',json.dumps([pid,title,dur,shuffle,hit,seq],ensure_ascii=False),flush=True)
+          PY
+      - name: Static tests for regular music filters
+        run: |
+          python3 - <<'PY'
+          import ast,pathlib
+          from scripts.christmas_music_filter import is_christmas_track
+          assert is_christmas_track(dict(id=156304,artist='Wham!',title='Last Christmas'))
+          assert is_christmas_track(dict(id=999999999,artist='Sia',title='Snowman'))
+          assert is_christmas_track(dict(id=999999999,artist='Meghan Trainor',title='Holidays'))
+          assert not is_christmas_track(dict(id=999999999,artist='Madonna',title='Holiday',genre='Pop'))
+          assert not is_christmas_track(dict(id=999999999,artist='Wham!',title='Wake Me Up Before You Go-Go',genre='Pop'))
+          assert not is_christmas_track(dict(id=999999999,artist='Rihanna',title='Stay',genre='Pop'))
+          for name in ('morgen-rotation','vormittag-full','weekend-kickstart','sunday-feeling','friday-dance','nacht-rotation','live-mitschnitte','der-tag-rotation'):
+              p=pathlib.Path('.github/workflows')/(name+'.yml')
+              src=p.read_text()
+              code=src.split("<<'PY'",1)[1].split('\n          PY',1)[0].strip('\n')
+              code='\n'.join(x[10:] for x in code.splitlines())
+              compile(code,str(p),'exec')
+              tree=ast.parse(code)
+              assert any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id=='is_christmas_track' for n in ast.walk(tree)),name
+              assert 'actions/checkout@' in src
+              print('CHRISTMAS GUARD VERIFIED',name,flush=True)
           PY
