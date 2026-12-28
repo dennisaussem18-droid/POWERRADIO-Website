@@ -53,9 +53,14 @@ jobs:
           weekly=api('/schedule');events=api('/schedule/events')
           active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
           active.add(weekly.get('base_playlist_id'))
-          news=api('/playlists/563952')
-          assert 20816181 in [e['track_id'] for e in news['entries']]
-          assert any(x.get('id')==33251 and x.get('playlist_id')==563952 for x in events.get('events',[]))
+          # Preserve any existing dated special. The 28 Dec 2026 localnews may
+          # expire naturally before future previews; don't require it indefinitely.
+          protected_event=next((x for x in events.get('events',[]) if x.get('id')==33251),None)
+          news=None
+          if protected_event is not None:
+              assert protected_event.get('playlist_id')==563952
+              news=api('/playlists/563952')
+              assert 20816181 in [e['track_id'] for e in news['entries']]
           def tracks(ids):
               m={}
               for j in range(0,len(ids),30):
@@ -110,8 +115,10 @@ jobs:
               print('PLAN',json.dumps({k:v for k,v in out.items() if k not in ('old_entries','planned_entries')},ensure_ascii=False),flush=True)
               planned+=1
           assert planned>=1,'No safe actual metadata plans; keep existing playlists'
-          w=api('/schedule');ev=api('/schedule/events');n=api('/playlists/563952')
+          w=api('/schedule');ev=api('/schedule/events')
           assert w['entries']==weekly['entries'] and w['base_playlist_id']==weekly['base_playlist_id'] and ev['events']==events['events']
-          assert n['entries']==news['entries'] and n['duration']==news['duration']
+          if news is not None:
+              n=api('/playlists/563952')
+              assert n['entries']==news['entries'] and n['duration']==news['duration']
           print('VERIFIED_PLAN_ONLY',planned,'Nothing changed; all schedules and localnews identical',flush=True)
           PY
