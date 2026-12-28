@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T23:41:31+01:00",
+  "updated_at": "2026-12-28T02:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -226,13 +226,13 @@
         "expires_at": "2026-12-28T15:00:00+01:00"
       },
       {
-        "title": "Hausexplosion in Jülich: Polizei bestätigt Sprengstofffund",
-        "summary": "Die Polizei bestätigt den Fund von Sprengstoff in der Ruine. Spezialisten machten den Fund unschädlich. Ein Strafverfahren wurde eingeleitet; die genaue Explosionsursache bleibt offen. Der 18-jährige Bewohner wird weiterhin vermisst. Die Rückbauarbeiten und Ermittlungen dauern an. Die frühere Geruchswarnung wurde aufgehoben.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6416658",
-        "source": "Polizei Düren",
+        "title": "Hausexplosion in Jülich: Weitere Funde bei Ermittlungen",
+        "summary": "Ein Polizeisprecher bestätigte dem WDR am Sonntagabend weitere Funde von explosivem Material. Die genaue Ursache wird weiterhin untersucht. Der 18-jährige Bewohner bleibt vermisst. Die Suche und der Rückbau gestalten sich schwierig; die Durchsuchung könnte noch Tage dauern.",
+        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
+        "source": "WDR / Polizei Düren",
         "published_at": "2026-12-25T17:11:00+01:00",
         "priority": "normal",
-        "updated_at": "2026-12-27T16:41:31+01:00"
+        "updated_at": "2026-12-28T02:41:31+01:00"
       },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
@@ -402,30 +402,6 @@
         "url": "https://www.antenneac.de/artikel/alemannia-aachen-erkaempft-sich-wichtigen-punkt-in-duisburg-2838001",
         "source": "Antenne AC",
         "published_at": "2026-12-21T08:48:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachener Kämmerin geht in den Ruhestand",
-        "summary": "Annekathrin Grehling scheidet nach über 20 Jahren Verantwortung für die Stadtfinanzen aus. Oberbürgermeister Michael Ziemons zeichnete sie mit dem Ehrenring aus.",
-        "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/181226-abschied-grehling/",
-        "source": "Stadt Aachen",
-        "published_at": "2026-12-21T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Vorverkauf für Aachener Chorbiennale gestartet",
-        "summary": "Vom 19. bis 29. Mai 2027 findet das internationale Chorfestival statt. Die Ticketpreise bleiben unverändert; regionale Chöre können sich bis 31. Januar anmelden.",
-        "url": "https://www.aachen.de/services/presse/pressemitteilungen/2026/dezember/211226-chorbiennale/",
-        "source": "Stadt Aachen",
-        "published_at": "2026-12-21T00:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachen lädt Vereine zum Ehrenamtstag 2027 ein",
-        "summary": "Am 23. Mai 2027 findet die Veranstaltung Aachen zeigt Engagement erstmals in der gesamten Altstadt statt. Vereine und Initiativen können sich anmelden.",
-        "url": "https://www.aachen.de/in-aachen-leben/gesellschaft-soziales-wohnen/engagement-ehrenamt/artikeluebersicht/aze2027/",
-        "source": "Stadt Aachen",
-        "published_at": "2026-12-21T00:00:00+01:00",
         "priority": "normal"
       }
     ]
