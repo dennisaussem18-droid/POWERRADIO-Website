@@ -1,0 +1,36 @@
+name: Christmas season-end exact snapshot reconciliation (read only)
+on:
+  push:
+    paths:
+      - '.github/workflows/weihnachtsmusik-snapshot-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read exact playlist sequences and removed track identities only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ['LAUTFM_TOKEN']
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=35) as r:return json.load(r)
+          for pid in [555406,557354,557356,557364,557365,557366,557736,557981,558214,558428,562780,562781,562782,562783,562784,562785,562786,562787,562788,562789,562790,562791,562792,562793,562794,562795,562796,562797,562798,562799,562800,562801,562802,562803,562804,562805,562806,562807,563126,563128]:
+              o=get('/playlists/'+str(pid)); seq=o.get('entries',o.get('tracks'))
+              print('SNAPSHOT',json.dumps([pid,o.get('title'),o.get('duration'),o.get('shuffled'),[e['track_id'] if isinstance(e,dict) else e for e in seq]],ensure_ascii=False),flush=True)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          for tid in (611662,20685110):
+              x=next((x for x in records(get('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+              assert x,'Missing metadata'
+              print('REMOVED_IDENTITY',json.dumps({k:x.get(k) for k in ('id','title','artist','type','duration','private')},ensure_ascii=False),flush=True)
+          PY
