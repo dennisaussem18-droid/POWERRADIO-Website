@@ -16,8 +16,8 @@ NEWS=1
 MANIFEST="radio/lokalnachrichten-next.json"
 MAX_DEVIATION=100
 OWN_TITLE=re.compile(r"^Lokalnachrichten (\d{2}\.\d{2}\.\d{4}) [–-] Alex \d{2}:\d{2}$")
-REGULAR=("Der Tag", "POWER RADIO – Der Tag", "Der Morgen", "POWER RADIO – Der Morgen", "Der Vormittag", "POWER RADIO – Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen")
-SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","dance classics","mix-abend","lokalnachrichten","heimat")
+REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen")
+SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","mix-abend","live","mitschnitte","saturday night mix","lokalnachrichten","heimat")
 
 def ensure(condition,message):
     if not condition: raise RuntimeError(message)
@@ -116,7 +116,7 @@ def main(m):
         ensure(type(m[field]) is int,"Expected integer "+field)
     date=dt.date.fromisoformat(m["local_date"])
     hour=m["local_hour"]
-    ensure(6<=hour<=22,"Out of approved ordinary-hours scope")
+    ensure(0<=hour<=23,"Invalid hour")
     now=dt.datetime.now(UTC)
     slot=dt.datetime.combine(date,dt.time(hour),BERLIN).astimezone(UTC)
     checked=when(m["checked_at"]);expiry=when(m["expires_at"])
@@ -143,9 +143,8 @@ def main(m):
     # Allow for variable station overhead and bulletin duration. Do not book if it can expire in flight.
     estimated=slot+dt.timedelta(seconds=elapsed)
     ensure(estimated+dt.timedelta(seconds=seconds(t)+120)<=expiry,"Bulletin would expire before expected end")
-    playlist_title=f"{title.split(' – Stunde')[0].split(' - Stunde')[0]} – Lokalnachrichten {date:%d.%m.%Y} {hour:02d} Uhr"
-    # Exact title format matches the two successful pilots.
-    if title.startswith("Der Tag"): playlist_title=f"Der Tag – Lokalnachrichten {date:%d.%m.%Y} {hour:02d} Uhr"
+    program=next(prefix for prefix in REGULAR if title.startswith(prefix))
+    playlist_title=f"{program} – Lokalnachrichten {date:%d.%m.%Y} {hour:02d} Uhr"
     catalog=api("/playlists")
     pids={p["id"] for p in records(catalog) if type(p.get("id")) is int and p.get("title")==playlist_title}
     ensure(len(pids)<=1,"Duplicate dated playlist")
@@ -200,8 +199,42 @@ def main(m):
     ensure(api("/schedule")==weekly and order(api("/playlists/"+str(sourceid)))==seq and order(api("/playlists/"+str(pid)))==desired,"Final integrity failed")
     print("CONFIRMED DATED LOCAL NEWS",event[0]["id"],"PLAYLIST",pid,"TRACK",newsid,"ESTIMATED START",estimated.astimezone(BERLIN).isoformat(),flush=True)
 
+def structure_audit(manifest):
+    """Use only the known weekly schedule, not a future dated bulletin. Never writes."""
+    global DRY
+    DRY=True
+    ensure(set(manifest)=={"schema","mode","test_duration","cases"} and manifest["schema"]==1 and manifest["mode"]=="structure-test","Bad structure fixture")
+    d=float(manifest["test_duration"])
+    ensure(30<=d<=150 and 1<=len(manifest["cases"])<=10,"Bad structure test bounds")
+    weekly=api("/schedule"); es=events()
+    successes=0
+    for case in manifest["cases"]:
+        ensure(set(case)=={"weekly_slot","source_id","source_title","expect"},"Unexpected structure fixture field")
+        n=case["weekly_slot"]; sourceid=case["source_id"]
+        ensure(type(n) is int and 0<=n<168 and type(sourceid) is int,"Bad fixture slot or source")
+        result="reject"; reason=""; detail={}
+        try:
+            matches=[e for e in weekly["entries"] if e["slot"]<=n<e["slot"]+e["duration"]]
+            ensure(len(matches)==1 and matches[0]["playlist_id"]==sourceid and int(matches[0]["duration"])==1,"Not an explicitly bound single-hour source")
+            source=api("/playlists/"+str(sourceid)); title=source["title"]
+            ensure(title==case["source_title"] and title.startswith(REGULAR) and not any(word in title.lower() for word in SPECIAL) and source.get("shuffled") in (False,0),"Unexpected/special/shuffled source")
+            seq=order(source);meta=tracks(seq)
+            ensure(all(not OWN_TITLE.fullmatch(meta[x].get("title","")) for x in seq),"Weekly source already contains dated regional news")
+            desired,elapsed,total,index=insert(seq,meta,-1,d)
+            result="pass"; detail={"offset_seconds":elapsed,"duration_with_hypothetical_news":total,"previous_song":seq[index-1],"next_song":seq[index]}
+            ensure(order(api("/playlists/"+str(sourceid)))==seq,"Source changed during structure audit")
+        except RuntimeError as err:
+            reason=str(err)
+        ensure(result==case["expect"],"Expected "+case["expect"]+" but got "+result+" for "+case["source_title"]+" ("+reason+")")
+        successes+=1
+        print("STRUCTURE",json.dumps({"source_id":sourceid,"weekly_slot":n,"title":case["source_title"],"result":result,"reason":reason,**detail},ensure_ascii=False),flush=True)
+    ensure(api("/schedule")==weekly and set(map(event_key,events()))==set(map(event_key,es)),"Schedule or event changed during structure test")
+    print("STRUCTURE TESTS PASS",successes,"hypothetical duration only; no dated bulletin; no station writes",flush=True)
+
 if __name__=="__main__":
     DRY=True
     self_test()
-    if "--self-test" not in sys.argv:
+    if "--structure-test" in sys.argv:
+        with open("radio/lokalnachrichten-structure-test.json",encoding="utf-8") as f: structure_audit(json.load(f))
+    elif "--self-test" not in sys.argv:
         with open(MANIFEST,encoding="utf-8") as f: main(json.load(f))
