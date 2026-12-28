@@ -1,0 +1,72 @@
+name: POWER RADIO - remove exact Fleetwood Mac Albatross
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-albatross-611662.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  exact-removal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Confirm exact target and remove only its three confirmed station playlist references
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          tid=611662
+          def exact():
+              t=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+              assert t and t.get('artist')=='Fleetwood Mac' and t.get('title')=='Albatross' and t.get('type')=='song', 'Target identity not confirmed'
+              assert isinstance(t.get('playlist_ids'),list),'References unavailable'
+              return t
+          expected={562181:'Der Morgen bei PowerRadio – Rotation 7 – Stunde 3 – 51290611925',562780:'Der Tag – Stunde 01 – R0008-51765799436-1',563128:'Der Morgen bei PowerRadio – Rotation 8 – Stunde 3 – 51923203898'}
+          t=exact()
+          assert set(t['playlist_ids']).issubset(expected),'Unexpected reference; stop before mutation'
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.update(v['playlist_id'] for v in events.get('events',[]) if v.get('playlist_id'))
+          active.add(weekly.get('base_playlist_id'))
+          def read(pid):
+              p=api('/playlists/'+str(pid))
+              assert p.get('title')==expected[pid] and p.get('shuffled') in (False,0), 'Unexpected playlist'
+              return [e['track_id'] for e in p['entries']],p.get('duration')
+          snap={pid:read(pid) for pid in expected}
+          for pid,(ids,d) in snap.items():
+              assert ids.count(tid)<=1 and len(ids)>1
+              assert (tid in ids)==(pid in t['playlist_ids']),'Reference disagreement'
+          assert exact()['playlist_ids']==t['playlist_ids'],'References changed concurrently'
+          for pid,(ids,d) in snap.items():
+              if tid not in ids:continue
+              assert read(pid)==(ids,d),'Concurrent playlist change'
+              api('/playlists/'+str(pid)+'/entries/'+str(tid),'DELETE')
+              after,newdur=read(pid)
+              assert after==[x for x in ids if x!=tid],'Exact removal not verified'
+              print('REMOVED',pid,'ACTIVE',pid in active,'BEFORE_DURATION',d,'AFTER_DURATION',newdur,flush=True)
+          fresh=exact()
+          assert fresh['playlist_ids']==[],'Remaining exact Albatross references'
+          for pid,(ids,d) in snap.items():
+              assert read(pid)[0]==[x for x in ids if x!=tid]
+          w=api('/schedule');ev=api('/schedule/events')
+          assert w.get('entries')==weekly.get('entries') and w.get('base_playlist_id')==weekly.get('base_playlist_id') and ev.get('events')==events.get('events'),'Schedule changed concurrently'
+          print('VERIFIED EXACT ALBATROSS REMOVED',tid,'remaining references',fresh['playlist_ids'],'all other entries and schedules unchanged',flush=True)
+          PY
