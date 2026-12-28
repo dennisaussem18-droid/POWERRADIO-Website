@@ -1,0 +1,107 @@
+name: POWER RADIO Lokalnachrichten – Aktualitätsprüfung 28.12. 17 Uhr
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-20261228-17-final.yml'
+permissions:
+  contents: read
+concurrency: lokalnachrichten-20261228-17-final
+jobs:
+  verify-and-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify own Alex file and book single dated hour
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,urllib.parse,datetime as dt
+          utc=dt.timezone.utc
+          slot=dt.datetime(2026,12,28,16,tzinfo=utc)
+          original=562783
+          upload_title='Lokalnachrichten Alex private preview V2'
+          final_title='Lokalnachrichten 28.12.2026 – Alex 16:30'
+          playlist_title='Der Tag – Lokalnachrichten 28.12.2026 17 Uhr'
+          def ensure(condition,reason):
+              if not condition: raise RuntimeError(reason)
+          def api(path,method='GET',obj=None):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(obj).encode() if obj is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              with urllib.request.urlopen(req,timeout=60) as r:
+                  b=r.read()
+                  return json.loads(b) if b else {}
+          def records(x):
+              if isinstance(x,dict):
+                  yield x
+                  for v in x.values(): yield from records(v)
+              elif isinstance(x,list):
+                  for v in x: yield from records(v)
+          def when(s):
+              x=dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+              return x.replace(tzinfo=utc) if not x.tzinfo else x.astimezone(utc)
+          def ek(e): return (e['id'],e['playlist_id'],when(e['start_at']),int(e['duration']))
+          def events(): return api('/schedule/events')['events']
+          def order(p): return [x['track_id'] for x in p['entries']]
+          def find(artist,title):
+              o=api('/tracks?'+urllib.parse.urlencode({'artist':artist,'title':title}))
+              return {x['id']:x for x in records(o) if x.get('artist')==artist and x.get('title')==title and x.get('own') is True and 'duration' in x}
+          ensure(dt.datetime.now(utc)<slot-dt.timedelta(minutes=4),'Target hour imminent; no change')
+          weekly=api('/schedule')
+          hit=[e for e in weekly['entries'] if e['slot']<=17<e['slot']+e['duration']]
+          ensure(len(hit)==1 and hit[0]['playlist_id']==original,'Target weekly schedule changed')
+          p=api('/playlists/'+str(original))
+          expected_base=order(p)
+          ensure(len(expected_base)>=12 and p.get('shuffled') in (False,0) and p.get('title','').startswith('Der Tag – Stunde 04'),'Original playlist unexpected')
+          es=events()
+          overlaps=[e for e in es if when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          catalog=api('/playlists')
+          pids={x['id'] for x in records(catalog) if x.get('title')==playlist_title and type(x.get('id')) is int}
+          ensure(len(pids)<=1,'Duplicate dated playlist')
+          pid=next(iter(pids)) if pids else None
+          ensure(len(overlaps)<=1 and all(e['playlist_id']==pid and when(e['start_at'])==slot and int(e['duration'])==1 for e in overlaps),'Other dated event takes priority')
+          candidates=find('POWER RADIO',final_title)
+          ensure(len(candidates)==1,'Expected exactly one station-owned upload')
+          tid,t=next(iter(candidates.items()))
+          ensure(tid==20816181 and abs(float(t['duration'])-84.38322)<1.5 and t.get('private') is True and t.get('type')=='moderation','Approved upload mismatch')
+          ensure(tid not in expected_base,'Bulletin already in base')
+          print('OWN UPLOAD VERIFIED',tid,t['duration'],t.get('title'),t.get('type'),t.get('private'),flush=True)
+          meta={}
+          for j in range(0,len(expected_base),30):
+              ids=set(expected_base[j:j+30])
+              for x in records(api('/tracks/'+','.join(map(str,expected_base[j:j+30])))):
+                  if x.get('id') in ids and 'duration' in x: meta[x['id']]=x
+          ensure(len(meta)==len(expected_base) and meta[1]['type']=='news','Metadata/news mismatch')
+          boundaries=[(sum(float(meta[x]['duration']) for x in expected_base[:i]),i) for i in range(2,len(expected_base))]
+          secs,index=min(boundaries,key=lambda v:abs(v[0]-1800))
+          ensure(abs(secs-1800)<=100 ,'Unexpected half-hour boundary; hold')
+          desired=expected_base[:index]+[tid]+expected_base[index:]
+          duration=sum(float(meta[x]['duration']) for x in expected_base)+float(t['duration'])
+          ensure(desired[0]==1 and desired.count(1)==1 and desired.count(tid)==1 and duration>=3600,'Invalid order or duration')
+          if t.get('title')!=final_title or t.get('type')!='moderation' or t.get('private') is not True:
+              api('/tracks/'+str(tid),'PATCH',{'id':tid,'artist':'POWER RADIO','title':final_title,'type':'moderation','private':True})
+          t2=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+          ensure(t2 and t2.get('title')==final_title and t2.get('own') is True and t2.get('private') is True and t2.get('type')=='moderation','Track update not verified')
+          print('ALEX TRACK VERIFIED',tid,t2['title'],t2['duration'],flush=True)
+          if pid is None:
+              response=api('/playlists','POST',{'title':playlist_title,'color':'#28505e','description':'Einmaliger Der Tag mit Alex Lokalnachrichten gegen halb sechs, 28.12.2026','shuffled':False})
+              hits={x['id'] for x in records(api('/playlists')) if x.get('title')==playlist_title and type(x.get('id')) is int}
+              ensure(len(hits)==1,'Dated playlist creation not verified')
+              pid=hits.pop()
+          target=api('/playlists/'+str(pid))
+          ensure(target.get('title')==playlist_title and target.get('shuffled') in (False,0),'Wrong dated playlist')
+          old=order(target)
+          ensure(old in ([],desired),'Dated playlist not empty or matching')
+          if not old: api('/playlists/'+str(pid),'PATCH',{'entries':desired})
+          ensure(order(api('/playlists/'+str(pid)))==desired,'Order not verified')
+          ensure(order(api('/playlists/'+str(original)))==expected_base,'Original changed; hold')
+          print('PLAYLIST VERIFIED',pid,'ORDER',desired,'SECONDS',duration,'LOCAL NEWS OFFSET',secs,flush=True)
+          ensure(dt.datetime.now(utc)<slot-dt.timedelta(minutes=2),'Too late for timed event')
+          ensure(api('/schedule')==weekly and set(map(ek,events()))==set(map(ek,es)),'Concurrent schedule/event edit; hold')
+          if not overlaps: api('/schedule/events','POST',{'id':0,'playlist_id':pid,'start_at':slot.strftime('%Y-%m-%d %H:%M'),'duration':1})
+          fresh=events()
+          event=[e for e in fresh if e['playlist_id']==pid and when(e['start_at'])==slot and int(e['duration'])==1]
+          ensure(len(event)==1 and set(map(ek,fresh))==set(map(ek,es))|{ek(event[0])},'Event verification failed')
+          ensure(api('/schedule')==weekly and order(api('/playlists/'+str(original)))==expected_base,'Weekly or source changed')
+          print('CONFIRMED DATED LOCAL NEWS',event[0]['id'],'PLAYLIST',pid,'TRACK',tid,'START UTC',slot.isoformat(),'ESTIMATED OFFSET',secs,flush=True)
+          PY
