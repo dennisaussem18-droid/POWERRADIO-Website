@@ -2,23 +2,23 @@
   "schema": 1,
   "mode": "book",
   "local_date": "2026-12-28",
-  "local_hour": 20,
+  "local_hour": 21,
   "track_id": 20816181,
-  "expected_source_id": 557234,
-  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 06 – 20261128-1147 – Werbung 556567",
-  "checked_at": "2026-12-28T19:06:05+01:00",
-  "expires_at": "2026-12-28T21:06:05+01:00",
+  "expected_source_id": 557235,
+  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 07 – 20261128-1147 – Werbung 556568",
+  "checked_at": "2026-12-28T20:32:31+01:00",
+  "expires_at": "2026-12-28T22:32:31+01:00",
   "source_urls": [
     "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
     "https://www.presseportal.de/blaulicht/pm/8/6417258",
     "https://www.presseportal.de/blaulicht/pm/8/6417247",
-    "https://dn-news.de/themen/blaulicht/polizei/2026/12/28/einbruch-in-einfamilienhaus-die-polizei-sucht-zeugen-17/?amp=1",
     "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027",
     "https://www.langerwehe.de/",
     "https://www.langerwehe.de/aktuelles/startseite/notdienst-standesamt.php",
     "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/langerwehe/DE0006052.html",
-    "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/dueren/dueren-innenstadt/DE0001845016.html",
-    "https://www.wetterdienst.de/Deutschlandwetter/Juelich/"
+    "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/dueren/DE0001845.html",
+    "https://www.wetterdienst.de/Deutschlandwetter/Juelich/",
+    "https://www.wetterblick.com/vorhersage/dueren/morgen"
   ],
   "replace_track_id": null
 }
