@@ -1,0 +1,49 @@
+name: POWER RADIO - inventory exact Albatross
+on:
+  push:
+    paths:
+      - '.github/workflows/check-albatross-611662.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  exact-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Confirm exact track and own playlist inventory (read only)
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          tid=611662
+          t=next((x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x),None)
+          assert t and t.get('artist')=='Fleetwood Mac' and t.get('title')=='Albatross' and t.get('type')=='song'
+          assert isinstance(t.get('playlist_ids'),list)
+          print('TRACK',json.dumps({k:t.get(k) for k in ('id','artist','title','type','duration','playlist_ids')}),flush=True)
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.update(v['playlist_id'] for v in events.get('events',[]) if v.get('playlist_id'))
+          active.add(weekly.get('base_playlist_id'))
+          for pid in t['playlist_ids']:
+              p=api('/playlists/'+str(pid)); ids=[e['track_id'] for e in p['entries']]
+              assert tid in ids and len(ids)>ids.count(tid)
+              print('REFERENCE',json.dumps(dict(id=pid,title=p.get('title'),shuffled=p.get('shuffled'),count=ids.count(tid),entries=len(ids),active=pid in active,duration=p.get('duration'))),flush=True)
+          PY
