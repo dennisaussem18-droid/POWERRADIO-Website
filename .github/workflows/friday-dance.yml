@@ -79,7 +79,7 @@ jobs:
               q=urllib.parse.urlencode({'artist':artist,'title':base_title(title),'type':'song'})
               try: result=api('/tracks?'+q)
               except Exception: continue
-              matches=[x for x in records(result) if isinstance(x.get('id'),int) and x['id']!=3546162 and not is_christmas_track(x) and x.get('type')=='song' and norm(x.get('artist'))==norm(artist) and norm(base_title(x.get('title','')))==norm(base_title(title)) and 100<=x.get('duration',0)<=600 and not x.get('private') and not re.search(r'schlager|karneval|karaoke|tribute',str(x.get('genre',''))+' '+str(x.get('title','')),re.I)]
+              matches=[x for x in records(result) if isinstance(x.get('id'),int) and x['id'] not in {3546162,611662} and not is_christmas_track(x) and x.get('type')=='song' and norm(x.get('artist'))==norm(artist) and norm(base_title(x.get('title','')))==norm(base_title(title)) and 100<=x.get('duration',0)<=600 and not x.get('private') and not re.search(r'schlager|karneval|karaoke|tribute',str(x.get('genre',''))+' '+str(x.get('title','')),re.I)]
               matches.sort(key=lambda x:(norm(x['title'])!=norm(title),x['id']))
               if not matches: continue
               x=lookup(matches[0]['id'])
