@@ -233,7 +233,8 @@ jobs:
               genre=str(x.get('genre','')).lower()
 
               return (
-                  x.get('type')=='song'
+                  x.get('id')!=3546162
+                  and x.get('type')=='song'
                   and 120<=x.get('duration',0)<=420
                   and not x.get('private')
                   and not is_live(x)
