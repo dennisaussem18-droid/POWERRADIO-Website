@@ -1,0 +1,23 @@
+name: POWER RADIO – Lokalnachrichten Stundenplatz
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'radio/lokalnachrichten-next.json'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify-and-plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate manifest and verify or book exactly one upcoming regular hour
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python scripts/lokalnachrichten_slot.py --self-test
+          python scripts/lokalnachrichten_slot.py
