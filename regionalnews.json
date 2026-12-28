@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T09:41:31+01:00",
+  "updated_at": "2026-12-28T11:41:47+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -181,38 +181,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-21T13:49:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Lkw-Fahrer mit 2,26 Promille gestoppt",
-        "summary": "Die Polizei stoppte einen Sattelzugfahrer an der Eiswiese. Bei einem Alkoholtest wurden 2,26 Promille festgestellt. Die Weiterfahrt wurde verhindert; das Verkehrskommissariat ermittelt wegen beschädigter Fahrzeuge.",
-        "url": "https://www.news.de/lokales/860288422/blaulicht-news-polizei-einsatz-dueren-21-12-26-verkehrsunfall-in-dueren-heute/1/",
-        "source": "news.de / Polizei Düren",
-        "published_at": "2026-12-21T11:29:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Tankstelleneinbruch in Norddüren",
-        "summary": "Unbekannte stahlen am Samstag Zigaretten aus einer Tankstelle an der Neuen Jülicher Straße. Die Polizei sucht Zeugen.",
-        "url": "https://www.news.de/lokales/860288401/blaulicht-news-polizei-einsatz-dueren-21-12-26-diebstahl-heute/1/",
-        "source": "news.de / Polizei Düren",
-        "published_at": "2026-12-21T11:20:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Grenzüberschreitende Polizeikontrollen: 137 Fahrzeuge überprüft",
-        "summary": "Beim gemeinsamen Einsatz Euregio Protect am 18. Dezember kontrollierten Polizeibehörden aus Deutschland, Belgien und den Niederlanden Fahrzeuge zur Verkehrssicherheit und Kriminalitätsbekämpfung.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6414234",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-21T11:01:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Zwei Raubdelikte im Dürener Bahnhofsumfeld",
-        "summary": "Zwei Menschen wurden bei Raubdelikten in der Nacht zum Sonntag leicht verletzt. Die Kriminalpolizei sucht Zeugen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6414178",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-21T10:39:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -378,22 +346,6 @@
         "url": "https://www.antenneac.de/artikel/staedteregion-vereinfacht-pflegeausbildung-2838513",
         "source": "Antenne AC",
         "published_at": "2026-12-21T14:38:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Weihnachtsmarkt verstärkt nach Bränden die Sicherheitsmaßnahmen",
-        "summary": "Der Veranstalter kündigt zusätzliche nächtliche Sicherheitsmaßnahmen an. Der Weihnachtsmarkt bleibt regulär geöffnet; die beschädigten Buden bleiben abgesperrt.",
-        "url": "https://www.antenneac.de/artikel/nach-braenden-weihnachtsmarkt-verstaerkt-sicherheitsmassnahmen-2838243",
-        "source": "Antenne AC",
-        "published_at": "2026-12-21T11:40:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Aachen bereitet Start der digitalen Ausweis-App vor",
-        "summary": "Die Stadt gehört zu den Startpartnern der staatlichen Identitäts-App d-you, die am 2. Januar bundesweit starten soll. Digitale Ausweise und Nachweise sollen per Smartphone nutzbar werden.",
-        "url": "https://www.antenneac.de/artikel/aachen-bereitet-start-der-ausweis-app-vor-2838220",
-        "source": "Antenne AC",
-        "published_at": "2026-12-21T11:28:00+01:00",
         "priority": "normal"
       }
     ]
