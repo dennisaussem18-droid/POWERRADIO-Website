@@ -1,0 +1,82 @@
+name: POWER RADIO - remove exact Raider Twix interview
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-raider-twix-interview-20685110.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: der-tag-rotation
+jobs:
+  exact-removal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Confirm exact own interview and remove only its occurrences
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          tid=20685110
+          def exact(which=tid,title='Interview'):
+              t=next((x for x in records(api('/tracks/'+str(which))) if x.get('id')==which and 'duration' in x),None)
+              assert t and t.get('artist')=='Von Rider zu Twix' and t.get('title')==title and t.get('type')=='song' and t.get('own') is True
+              assert isinstance(t.get('playlist_ids'),list)
+              return t
+          expected={520041:('Der Tag',2),562781:('Der Tag – Stunde 02 – R0008-51765799436-1',1)}
+          target=exact()
+          assert target['duration']==159 and set(target['playlist_ids'])==set(expected),'Reference mismatch; stop before mutation'
+          info=exact(20685109,'Info')
+          weekly=api('/schedule');events=api('/schedule/events')
+          local_event=next((x for x in events.get('events',[]) if x.get('id')==33251),None)
+          assert local_event and local_event['playlist_id']==563952
+          def read(pid):
+              p=api('/playlists/'+str(pid))
+              assert p.get('title')==expected[pid][0] and p.get('shuffled') in (False,0)
+              return [e['track_id'] for e in p['entries']],p.get('duration')
+          def localnews():
+              p=api('/playlists/563952')
+              ids=[x['track_id'] for x in p['entries']]
+              assert 20816181 in ids and tid not in ids
+              return (p.get('title'),p.get('duration'),ids)
+          news=localnews()
+          snap={pid:read(pid) for pid in expected}
+          for pid,(ids,d) in snap.items():
+              assert ids.count(tid)==expected[pid][1] and len(ids)>ids.count(tid)
+          assert exact()['playlist_ids']==target['playlist_ids']
+          for pid,(ids,d) in snap.items():
+              assert read(pid)==(ids,d),'Concurrent playlist change'
+              filtered=[x for x in ids if x!=tid]
+              remaining=ids
+              while tid in remaining:
+                  before_count=remaining.count(tid)
+                  api('/playlists/'+str(pid)+'/entries/'+str(tid),'DELETE')
+                  after,newdur=read(pid)
+                  assert [x for x in after if x!=tid]==filtered and after.count(tid)<before_count
+                  assert any(after==remaining[:i]+remaining[i+1:] for i,x in enumerate(remaining) if x==tid) or after==filtered
+                  remaining=after
+              print('REMOVED',pid,'COUNT',ids.count(tid),'BEFORE_DURATION',d,'AFTER_DURATION',newdur,flush=True)
+          assert exact()['playlist_ids']==[]
+          for pid,(ids,d) in snap.items():assert read(pid)[0]==[x for x in ids if x!=tid]
+          assert exact(20685109,'Info')['playlist_ids']==info['playlist_ids']
+          assert localnews()==news,'Localnews playlist changed concurrently'
+          w=api('/schedule');ev=api('/schedule/events')
+          assert w.get('entries')==weekly.get('entries') and w.get('base_playlist_id')==weekly.get('base_playlist_id') and ev.get('events')==events.get('events'),'Schedule changed concurrently'
+          print('VERIFIED EXACT INTERVIEW REMOVED',tid,'ZERO REFERENCES; all other entries, Info track, schedule and 16h localnews unchanged',flush=True)
+          PY
