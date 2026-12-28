@@ -1,0 +1,45 @@
+name: Levels Hardstyle - read-only inventory
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-levels-hardstyle-3546162-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check exact track metadata and referencing playlists
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,re,concurrent.futures
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization unavailable')
+          def api(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=22) as r:return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          tid=3546162
+          t=next(x for x in records(api('/tracks/'+str(tid))) if x.get('id')==tid and 'duration' in x)
+          print('TARGET',json.dumps({k:t.get(k) for k in ('id','title','artist','type','duration','playlist_ids')},ensure_ascii=False),flush=True)
+          def check(pid):
+              o=api('/playlists/'+str(pid)); ids=[e.get('track_id') if isinstance(e,dict) else e for e in o.get('entries',o.get('tracks',[]))]
+              return [pid,o.get('title'),len(ids),ids.count(tid)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as worker:
+              for row in worker.map(check,t.get('playlist_ids',[])):print('REF',json.dumps(row,ensure_ascii=False),flush=True)
+          PY
+      - name: Read-only source paths and exact block patterns
+        run: |
+          git ls-files .github/workflows scripts | sed -n '1,250p'
+          git grep -n -i -E 'excluded_track|exclude_track|blocklist|blacklist|blocked_track|forbidden_track|3546162|wildberry|hardstyle|regiosnack.*(spot|advert)' -- .github/workflows scripts | cut -c1-350 | head -150 || true
