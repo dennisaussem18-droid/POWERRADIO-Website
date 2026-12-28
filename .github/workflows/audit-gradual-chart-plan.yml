@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Static tests, verify catalogue IDs, preview small substitutions without writes
+      - name: Static tests, verify current catalogue IDs, preview small substitutions without writes
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
