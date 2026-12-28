@@ -2,12 +2,12 @@
   "schema": 1,
   "mode": "book",
   "local_date": "2026-12-28",
-  "local_hour": 21,
+  "local_hour": 22,
   "track_id": 20816181,
-  "expected_source_id": 557235,
-  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 07 – 20261128-1147 – Werbung 556568",
-  "checked_at": "2026-12-28T20:32:31+01:00",
-  "expires_at": "2026-12-28T22:32:31+01:00",
+  "expected_source_id": 557236,
+  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 08 – 20261128-1147 – Werbung 556569",
+  "checked_at": "2026-12-28T21:38:00+01:00",
+  "expires_at": "2026-12-28T23:38:00+01:00",
   "source_urls": [
     "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
     "https://www.presseportal.de/blaulicht/pm/8/6417258",
@@ -18,7 +18,9 @@
     "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/langerwehe/DE0006052.html",
     "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/dueren/DE0001845.html",
     "https://www.wetterdienst.de/Deutschlandwetter/Juelich/",
-    "https://www.wetterblick.com/vorhersage/dueren/morgen"
+    "https://www.wetterblick.com/vorhersage/dueren/morgen",
+    "https://www.wetterdienst.de/Deutschlandwetter/Langerwehe/",
+    "https://www.wetterdienst.de/Deutschlandwetter/Dueren_Rheinland/"
   ],
   "replace_track_id": null
 }
