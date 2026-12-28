@@ -42,6 +42,8 @@ jobs:
           active.add(weekly.get('base_playlist_id'))
           active.discard(None)
           def group(title):
+              if title=='Rotation':return 'Base Rotation'
+              if title.startswith('POWER RADIO – Best of Music'):return 'Best of Music'
               if title.startswith('Der Morgen bei PowerRadio'):return 'Morgen'
               if re.match(r'^Der Tag [–-] Stunde ',title):return 'Der Tag'
               if title.startswith('POWER RADIO – Der Vormittag'):return 'Vormittag editorial'
