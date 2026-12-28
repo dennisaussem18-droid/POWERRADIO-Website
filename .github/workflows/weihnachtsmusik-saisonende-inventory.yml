@@ -85,3 +85,4 @@ jobs:
               assert 'actions/checkout@' in src
               print('CHRISTMAS GUARD VERIFIED',name,flush=True)
           PY
+# Independent read-only Phase 2 audit, 28 December 2026 after 19:10 CET.
