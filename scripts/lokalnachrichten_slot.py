@@ -16,6 +16,7 @@ NEWS=1
 MANIFEST="radio/lokalnachrichten-next.json"
 MAX_DEVIATION=100
 OWN_TITLE=re.compile(r"^Lokalnachrichten (\d{2}\.\d{2}\.\d{4}) [–-] Alex \d{2}:\d{2}$")
+PRETTY_NEWS_TITLE="Lokalnachrichten aus der Region"
 REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen")
 SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","mix-abend","live","mitschnitte","saturday night mix","lokalnachrichten","heimat")
 
@@ -77,11 +78,21 @@ def seconds(t):
     ensure(math.isfinite(d) and d>0,"Invalid track duration")
     return d
 
+def looks_local_news(t):
+    title=t.get("title","")
+    return bool(OWN_TITLE.fullmatch(title) or (title==PRETTY_NEWS_TITLE and t.get("artist")=="POWER RADIO"))
+
 def own_news(t,date):
     title=OWN_TITLE.fullmatch(t.get("title",""))
-    ensure(title and title.group(1)==date.strftime("%d.%m.%Y") and t.get("artist")=="POWER RADIO" and t.get("own") is True and t.get("private") is True and t.get("type")=="moderation" and 30<=seconds(t)<=150,
+    album=t.get("album")
+    if isinstance(album,dict): album=album.get("name") or album.get("title")
+    # Keep old verified editions valid; new on-air title is clean, date remains in the album.
+    date_ok=(title and title.group(1)==date.strftime("%d.%m.%Y")) or (
+        t.get("title")==PRETTY_NEWS_TITLE and album==f"Lokalnachrichten · {date:%d.%m.%Y}")
+    ensure(date_ok and t.get("artist")=="POWER RADIO" and t.get("own") is True and t.get("private") is True and t.get("type")=="moderation" and 30<=seconds(t)<=150,
            "Track not verified dated private Alex regional news")
     return True
+
 
 def insert(seq,meta,news_id,news_seconds):
     ensure(len(seq)>=12 and len(seq)==len(set(seq)) and seq[0]==NEWS and seq.count(NEWS)==1,"Source must be a sequential single-news hour")
@@ -105,7 +116,19 @@ def self_test():
     try: insert(s+[1],m,200,84)
     except RuntimeError: pass
     else: raise RuntimeError("Duplicate news test failed")
+    d=dt.date(2026,12,28)
+    fresh={"artist":"POWER RADIO","title":PRETTY_NEWS_TITLE,"album":"Lokalnachrichten · 28.12.2026","type":"moderation","private":True,"own":True,"duration":84}
+    ensure(looks_local_news(fresh) and own_news(fresh,d),"New display title/date test")
+    try: own_news(fresh,d+dt.timedelta(days=1))
+    except RuntimeError: pass
+    else: raise RuntimeError("New-title stale date test failed")
+    legacy={**fresh,"title":"Lokalnachrichten 28.12.2026 – Alex 16:30","album":""}
+    ensure(own_news(legacy,d),"Legacy title compatibility")
     print("SELF TESTS PASS")
+
+def dated_title_options(program,date,hour):
+    return (f"{program} · {date:%d.%m.%Y} · {hour:02d} Uhr",
+            f"{program} – Lokalnachrichten {date:%d.%m.%Y} {hour:02d} Uhr")
 
 def main(m):
     global DRY
@@ -138,17 +161,19 @@ def main(m):
     seq=order(source)
     t=track(newsid); own_news(t,date)
     meta=tracks(seq)
-    ensure(all(not OWN_TITLE.fullmatch(meta[x].get("title","")) for x in seq),"Weekly source already contains dated regional news")
+    ensure(all(not looks_local_news(meta[x]) for x in seq),"Weekly source already contains dated regional news")
     desired,elapsed,total,index=insert(seq,meta,newsid,seconds(t))
     # Allow for variable station overhead and bulletin duration. Do not book if it can expire in flight.
     estimated=slot+dt.timedelta(seconds=elapsed)
     ensure(estimated+dt.timedelta(seconds=seconds(t)+120)<=expiry,"Bulletin would expire before expected end")
     program=next(prefix for prefix in REGULAR if title.startswith(prefix))
-    playlist_title=f"{program} – Lokalnachrichten {date:%d.%m.%Y} {hour:02d} Uhr"
+    new_title,legacy_title=dated_title_options(program,date,hour)
     catalog=api("/playlists")
-    pids={p["id"] for p in records(catalog) if type(p.get("id")) is int and p.get("title")==playlist_title}
+    pids={p["id"]:p["title"] for p in records(catalog) if type(p.get("id")) is int and p.get("title") in (new_title,legacy_title)}
     ensure(len(pids)<=1,"Duplicate dated playlist")
     pid=next(iter(pids)) if pids else None
+    # Retain exact existing title and ID, even on idempotent retry of older edition.
+    playlist_title=pids[pid] if pid is not None else new_title
     es=events()
     overlaps=[e for e in es if event_when(e["start_at"])<slot+dt.timedelta(hours=1) and slot<event_when(e["start_at"])+dt.timedelta(hours=int(e["duration"]))]
     ensure(len(overlaps)<=1 and all(e["playlist_id"]==pid and event_when(e["start_at"])==slot and int(e["duration"])==1 for e in overlaps),"Conflicting dated event; do not overwrite")
@@ -203,7 +228,7 @@ def structure_audit(manifest):
     """Use only the known weekly schedule, not a future dated bulletin. Never writes."""
     global DRY
     DRY=True
-    ensure(set(manifest)=={"schema","mode","test_duration","cases"} and manifest["schema"]==1 and manifest["mode"]=="structure-test","Bad structure fixture")
+    ensure(set(manifest) in ({"schema","mode","test_duration","cases"},{"schema","mode","test_duration","cases","legacy_events"}) and manifest["schema"]==1 and manifest["mode"]=="structure-test","Bad structure fixture")
     d=float(manifest["test_duration"])
     ensure(30<=d<=150 and 1<=len(manifest["cases"])<=10,"Bad structure test bounds")
     weekly=api("/schedule"); es=events()
@@ -219,7 +244,7 @@ def structure_audit(manifest):
             source=api("/playlists/"+str(sourceid)); title=source["title"]
             ensure(title==case["source_title"] and title.startswith(REGULAR) and not any(word in title.lower() for word in SPECIAL) and source.get("shuffled") in (False,0),"Unexpected/special/shuffled source")
             seq=order(source);meta=tracks(seq)
-            ensure(all(not OWN_TITLE.fullmatch(meta[x].get("title","")) for x in seq),"Weekly source already contains dated regional news")
+            ensure(all(not looks_local_news(meta[x]) for x in seq),"Weekly source already contains dated regional news")
             desired,elapsed,total,index=insert(seq,meta,-1,d)
             result="pass"; detail={"offset_seconds":elapsed,"duration_with_hypothetical_news":total,"previous_song":seq[index-1],"next_song":seq[index]}
             ensure(order(api("/playlists/"+str(sourceid)))==seq,"Source changed during structure audit")
@@ -228,6 +253,16 @@ def structure_audit(manifest):
         ensure(result==case["expect"],"Expected "+case["expect"]+" but got "+result+" for "+case["source_title"]+" ("+reason+")")
         successes+=1
         print("STRUCTURE",json.dumps({"source_id":sourceid,"weekly_slot":n,"title":case["source_title"],"result":result,"reason":reason,**detail},ensure_ascii=False),flush=True)
+    for item in manifest.get("legacy_events",[]):
+        ensure(set(item)=={"program","date","hour","playlist_id","event_id"},"Invalid alias test fixture")
+        date=dt.date.fromisoformat(item["date"]);hour=item["hour"]
+        slot=dt.datetime.combine(date,dt.time(hour),BERLIN).astimezone(UTC)
+        opts=dated_title_options(item["program"],date,hour)
+        cats={p["id"]:p["title"] for p in records(api("/playlists")) if type(p.get("id")) is int and p.get("title") in opts}
+        ensure(cats=={item["playlist_id"]:opts[1]},"Existing legacy title not unique")
+        match=[e for e in es if e["id"]==item["event_id"] and e["playlist_id"]==item["playlist_id"] and event_when(e["start_at"])==slot and int(e["duration"])==1]
+        ensure(len(match)==1,"Legacy event not found")
+        print("LEGACY EVENT ALIAS VERIFIED",item["event_id"],item["playlist_id"],opts[1],flush=True)
     ensure(api("/schedule")==weekly and set(map(event_key,events()))==set(map(event_key,es)),"Schedule or event changed during structure test")
     print("STRUCTURE TESTS PASS",successes,"hypothetical duration only; no dated bulletin; no station writes",flush=True)
 
