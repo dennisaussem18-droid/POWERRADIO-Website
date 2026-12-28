@@ -1,0 +1,112 @@
+name: POWER RADIO - gradual chart rotation preview (read only)
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-gradual-chart-plan.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Static tests, verify catalogue IDs, preview small substitutions without writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          token=os.environ.get('LAUTFM_TOKEN')
+          if not token:raise SystemExit('Authorization absent')
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          def api(path,method='GET'):
+              req=urllib.request.Request(base+path,method=method,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as r:
+                      raw=r.read();return json.loads(raw) if raw else {}
+              except urllib.error.HTTPError as e:raise RuntimeError('HTTP '+str(e.code)+' '+method+' '+path) from None
+          def records(x):
+              if isinstance(x,list):
+                  for v in x:yield from records(v)
+              elif isinstance(x,dict):
+                  yield x
+                  for v in x.values():yield from records(v)
+          import urllib.parse,concurrent.futures,ast,pathlib
+          from scripts.gradual_chart_rotation import POLICY,HITS,key,candidates_from_metadata,plan,eligible_show
+          source=pathlib.Path('scripts/gradual_chart_rotation.py').read_text()
+          compile(source,'gradual_chart_rotation.py','exec')
+          # Verify pure planner contains neither network nor write API dependency.
+          assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Name) and n.func.id in ('api','urlopen') for n in ast.walk(ast.parse(source)))
+          for t in ('POWER RADIO – Der Vormittag 2026-12-11','POWER RADIO – Friday Dance Classics','Saturday Night Mix','Krimi Nacht','Der Tag – Lokalnachrichten 28.12.2026 16 Uhr','Euro Top 40'):
+              assert eligible_show(t) is None
+          original_api=api
+          def api(path,method='GET'):
+              assert method=='GET'
+              return original_api(path)
+          weekly=api('/schedule');events=api('/schedule/events')
+          active={v['playlist_id'] for v in weekly.get('entries',[]) if v.get('playlist_id')}
+          active.add(weekly.get('base_playlist_id'))
+          news=api('/playlists/563952')
+          assert 20816181 in [e['track_id'] for e in news['entries']]
+          assert any(x.get('id')==33251 and x.get('playlist_id')==563952 for x in events.get('events',[]))
+          def tracks(ids):
+              m={}
+              for j in range(0,len(ids),30):
+                  wanted=set(ids[j:j+30])
+                  for x in records(api('/tracks/'+','.join(map(str,ids[j:j+30])))):
+                      if x.get('id') in wanted and 'type' in x:m[x['id']]=x
+              return m
+          rows=list(tracks(POLICY['priorityVerifiedIds']).values())
+          queries=POLICY['currentChartPriority']+[[h['artist'],h['title']] for h in POLICY['currentWeekly']]
+          queries=list(dict.fromkeys(tuple(x) for x in queries))
+          def query(q):
+              artist,title=q
+              result=api('/tracks?'+urllib.parse.urlencode(dict(artist=artist,title=title,type='song')))
+              return [x for x in records(result) if isinstance(x.get('id'),int) and key(x)==key(dict(artist=artist,title=title))]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              for result in ex.map(query,queries):rows.extend(result)
+          # Full track detail every selected candidate, not merely search rows.
+          pool=candidates_from_metadata(rows)
+          verified=list(tracks([x['id'] for x in pool]).values())
+          pool=candidates_from_metadata(verified)
+          assert len(pool)>=12,'Insufficient verified catalog pool; do not make a plan'
+          print('VERIFIED_POOL',json.dumps([{'id':x['id'],'artist':x['artist'],'title':x['title'],'duration':x['duration'],'chart_year':HITS[key(x)]['year']} for x in pool],ensure_ascii=False),flush=True)
+          names={x['id']:x['title'] for x in records(api('/playlists')) if isinstance(x.get('id'),int) and x.get('title')}
+          groups={}
+          for pid in sorted(active):
+              title=names.get(pid,'')
+              if eligible_show(title) is None:continue
+              if title.startswith('Der Morgen'):g='Morgen'
+              elif title.startswith('Der Tag'):g='Der Tag'
+              elif title.startswith('Gemischt'):g='Nacht'
+              elif 'Weekend Kickstart' in title:g='Weekend'
+              elif 'Sunday Feeling' in title:g='Sunday'
+              elif title=='Rotation':g='Base Rotation'
+              else:g='Best of Music'
+              groups.setdefault(g,pid)
+          planned=0
+          for g,pid in groups.items():
+              p=api('/playlists/'+str(pid))
+              assert p['title']==names[pid]
+              ids=[x['track_id'] for x in p['entries']]
+              meta=tracks(sorted(set(ids)))
+              out=plan(p,meta,pool,limit=4)
+              if not out:
+                  print('NO_PLAN',g,pid,'retained unchanged; no safe candidate set',flush=True)
+                  continue
+              assert 2<=len(out['changes'])<=4 and len(out['planned_entries'])==len(ids)
+              assert out['old_entries']==ids
+              assert out['certified_after']==out['certified_before']+len(out['changes'])
+              for i,old in enumerate(ids):
+                  if meta[old].get('type')!='song' or meta[old].get('own') is True or meta[old].get('private') is True:
+                      assert out['planned_entries'][i]==old
+              print('PLAN',json.dumps({k:v for k,v in out.items() if k not in ('old_entries','planned_entries')},ensure_ascii=False),flush=True)
+              planned+=1
+          assert planned>=1,'No safe actual metadata plans; keep existing playlists'
+          w=api('/schedule');ev=api('/schedule/events');n=api('/playlists/563952')
+          assert w['entries']==weekly['entries'] and w['base_playlist_id']==weekly['base_playlist_id'] and ev['events']==events['events']
+          assert n['entries']==news['entries'] and n['duration']==news['duration']
+          print('VERIFIED_PLAN_ONLY',planned,'Nothing changed; all schedules and localnews identical',flush=True)
+          PY
