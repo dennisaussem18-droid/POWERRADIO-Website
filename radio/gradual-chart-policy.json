@@ -1206,7 +1206,8 @@
     "Original artist/title only; chart year is year of chart evidence, not necessarily original release.",
     "Plan only: no station writes. Retain all unmatched existing entries; apply only after fresh duplicate, timing and schedule checks.",
     "Current chart priorities are existing official annual 2026 chart evidence checked Dec 17. Refresh annual/monthly chart evidence in separate editorial review.",
-    "Protected familiar exact artist/title pairs are editorial retention preferences, not extra chart evidence. The planner will leave them in situ until explicit review."
+    "Protected familiar exact artist/title pairs are editorial retention preferences, not extra chart evidence. The planner will leave them in situ until explicit review.",
+    "ReviewedReplace entries are optional stylistic rotation candidates from actual inventory, not claims that songs are unpopular. Unknown chart status alone must not trigger replacement."
   ],
   "currentWeekly": [
     {
@@ -1312,6 +1313,168 @@
     [
       "Phil Collins",
       "Sussudio (1985) WEA 259 181-7, Pop, 80er, Original 7\""
+    ],
+    [
+      "Ed Sheeran",
+      "Shape of You"
+    ],
+    [
+      "Olivia Rodrigo",
+      "good 4 u"
+    ],
+    [
+      "SNAP",
+      "Rhythm Is A Dancer"
+    ],
+    [
+      "Scatman John",
+      "Scatman"
+    ],
+    [
+      "Sabrina Carpenter",
+      "Manchild"
+    ],
+    [
+      "The Weeknd",
+      "Blinding Lights"
+    ],
+    [
+      "Robin Schulz",
+      "Waves"
+    ],
+    [
+      "Shakira",
+      "Whenever, whereever"
+    ],
+    [
+      "Robin Schulz",
+      "Sugar (feat. Francesco Yates)"
+    ],
+    [
+      "Ava Max",
+      "Torn"
+    ],
+    [
+      "Benson Boone",
+      "Mystical Magical"
+    ],
+    [
+      "George Ezra",
+      "Anyone For You"
+    ]
+  ],
+  "reviewedReplace": [
+    [
+      "A-ha",
+      "Early Morning"
+    ],
+    [
+      "Fleetwood Mac",
+      "Hold Me"
+    ],
+    [
+      "Fleetwood Mac",
+      "Big Love"
+    ],
+    [
+      "Prince",
+      "Partyman"
+    ],
+    [
+      "Crowded House",
+      "Instinct"
+    ],
+    [
+      "George Ezra",
+      "Dance All Over Me"
+    ],
+    [
+      "Lola Young",
+      "Don't hate me"
+    ],
+    [
+      "Freya Skye",
+      "crushed"
+    ],
+    [
+      "Joe Tex",
+      "Ain't Gonna Bump No More (No Big Fat Woman)"
+    ],
+    [
+      "The Real Booty Babes",
+      "Airport (Rave Allstars Remix)"
+    ],
+    [
+      "Brooklyn Bounce",
+      "Rave Hard (Diego Antoine Remix Edit)"
+    ],
+    [
+      "Emmit Fenn",
+      "HOLD UP, I’M DOING SOMETHING (MOGUAI Remix)"
+    ],
+    [
+      "LUM!X & Gabry Ponte",
+      "Monster (Robin Schulz remix)"
+    ],
+    [
+      "OneRepublic",
+      "what you wanted"
+    ],
+    [
+      "Ava Max",
+      "Maybe You’re The Problem (MOTi Remix)"
+    ],
+    [
+      "Schnappi, Das kleine Krokodil",
+      "Schnappi"
+    ],
+    [
+      "Willie Bobo",
+      "Roots"
+    ],
+    [
+      "A-ha",
+      "Velvet"
+    ],
+    [
+      "Deaz D.",
+      "2 Night is the Night"
+    ],
+    [
+      "Lefties Soul Connection",
+      "Freaky Frankie"
+    ],
+    [
+      "Jens O.",
+      "Man On The Mic"
+    ],
+    [
+      "Bee Gees",
+      "I.o.i.o"
+    ],
+    [
+      "David Dundas",
+      "Jeans On"
+    ],
+    [
+      "Anne-Marie",
+      "Don't Panic"
+    ],
+    [
+      "Ti-Mo",
+      "To The Back (Club Mix)"
+    ],
+    [
+      "Master Blaster",
+      "How Old Are You"
+    ],
+    [
+      "The Killers",
+      "Sam's Town"
+    ],
+    [
+      "OneRepublic",
+      "Better Days"
     ]
   ]
 }
