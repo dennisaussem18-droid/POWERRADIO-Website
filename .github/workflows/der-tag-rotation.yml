@@ -222,7 +222,7 @@ jobs:
               genre=str(x.get('genre','')).lower()
 
               return (
-                  x.get('id')!=3546162
+                  x.get('id') not in {3546162,611662}
                   and x.get('type')=='song'
                   and 120<=x.get('duration',0)<=420
                   and not x.get('private')
