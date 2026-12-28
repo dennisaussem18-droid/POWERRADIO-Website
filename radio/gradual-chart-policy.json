@@ -1,0 +1,1208 @@
+{
+  "version": 1,
+  "scope": "Normal multi-decade station music only; plan-only, no writes. Preserve existing positions and station-owned tracks.",
+  "targetModernKnownShare": [
+    0.7,
+    0.75
+  ],
+  "maxChangesPerPlaylist": 4,
+  "minChanges": 2,
+  "maxTrackDeltaSeconds": 24,
+  "maxNetDeltaSeconds": 12,
+  "blockedIds": [
+    611662,
+    3546162,
+    20685110,
+    14243294,
+    15341324
+  ],
+  "knownHits": [
+    {
+      "artist": "ABBA",
+      "title": "Fernando",
+      "language": "en",
+      "year": 1976,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sailor",
+      "title": "A Glass Of Champagne",
+      "language": "en",
+      "year": 1976,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sailor",
+      "title": "Girls, Girls, Girls",
+      "language": "en",
+      "year": 1976,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Harpo",
+      "title": "Moviestar",
+      "language": "en",
+      "year": 1976,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "ABBA",
+      "title": "Mamma Mia",
+      "language": "en",
+      "year": 1976,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Boney M.",
+      "title": "Daddy Cool",
+      "language": "en",
+      "year": 1976,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Brotherhood Of Man",
+      "title": "Save Your Kisses For Me",
+      "language": "en",
+      "year": 1976,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Silver Convention",
+      "title": "Fly, Robin, Fly",
+      "language": "en",
+      "year": 1976,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Tina Charles",
+      "title": "I Love To Love",
+      "language": "en",
+      "year": 1976,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "ABBA",
+      "title": "Dancing Queen",
+      "language": "en",
+      "year": 1976,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Hot Chocolate",
+      "title": "You Sexy Thing",
+      "language": "en",
+      "year": 1976,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Penny McLean",
+      "title": "Lady Bump",
+      "language": "en",
+      "year": 1976,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Donna Summer",
+      "title": "Love To Love You Baby",
+      "language": "en",
+      "year": 1976,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Hello",
+      "title": "New York Groove",
+      "language": "en",
+      "year": 1976,
+      "rank": 30,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "John Miles",
+      "title": "Music",
+      "language": "en",
+      "year": 1976,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Elton John & Kiki Dee",
+      "title": "Don't Go Breaking My Heart",
+      "language": "en",
+      "year": 1976,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Andrea True Connection",
+      "title": "More More More",
+      "language": "en",
+      "year": 1976,
+      "rank": 45,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Queen",
+      "title": "Bohemian Rhapsody",
+      "language": "en",
+      "year": 1976,
+      "rank": 47,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Desireless",
+      "title": "Voyage voyage",
+      "language": "fr",
+      "year": 1987,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Madonna",
+      "title": "La isla bonita",
+      "language": "en",
+      "year": 1987,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Pet Shop Boys",
+      "title": "It's A Sin",
+      "language": "en",
+      "year": 1987,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Whitney Houston",
+      "title": "I Wanna Dance With Somebody (Who Loves Me)",
+      "language": "en",
+      "year": 1987,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "John Farnham",
+      "title": "You're The Voice",
+      "language": "en",
+      "year": 1987,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Richard Sanderson",
+      "title": "Reality",
+      "language": "en",
+      "year": 1987,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Jan Hammer",
+      "title": "Crockett's Theme",
+      "language": "en",
+      "year": 1987,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Billy Idol",
+      "title": "Sweet Sixteen",
+      "language": "en",
+      "year": 1987,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Bee Gees",
+      "title": "You Win Again",
+      "language": "en",
+      "year": 1987,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Rick Astley",
+      "title": "Never Gonna Give You Up",
+      "language": "en",
+      "year": 1987,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Clowns & Helden",
+      "title": "Ich liebe dich",
+      "language": "de",
+      "year": 1987,
+      "rank": 19,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Starship",
+      "title": "Nothing's Gonna Stop Us Now",
+      "language": "en",
+      "year": 1987,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Madonna",
+      "title": "Who's That Girl",
+      "language": "en",
+      "year": 1987,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Bangles",
+      "title": "Walk Like An Egyptian",
+      "language": "en",
+      "year": 1987,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Living In A Box",
+      "title": "Living In A Box",
+      "language": "en",
+      "year": 1987,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "U2",
+      "title": "With Or Without You",
+      "language": "en",
+      "year": 1987,
+      "rank": 32,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Depeche Mode",
+      "title": "Strangelove",
+      "language": "en",
+      "year": 1987,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Aretha Franklin & George Michael",
+      "title": "I Knew You Were Waiting (For Me)",
+      "language": "en",
+      "year": 1987,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Depeche Mode",
+      "title": "Never Let Me Down Again",
+      "language": "en",
+      "year": 1987,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Genesis",
+      "title": "Land Of Confusion",
+      "language": "en",
+      "year": 1987,
+      "rank": 57,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Johnny Hates Jazz",
+      "title": "Shattered Dreams",
+      "language": "en",
+      "year": 1987,
+      "rank": 62,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "New Order",
+      "title": "True Faith",
+      "language": "en",
+      "year": 1987,
+      "rank": 68,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Black",
+      "title": "Wonderful Life",
+      "language": "en",
+      "year": 1987,
+      "rank": 69,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Michael Jackson",
+      "title": "Bad",
+      "language": "en",
+      "year": 1987,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Eiffel 65",
+      "title": "Blue (Da Ba Dee)",
+      "language": "en",
+      "year": 1999,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "...Baby One More Time",
+      "language": "en",
+      "year": 1999,
+      "rank": 3,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Emilia",
+      "title": "Big Big World",
+      "language": "en",
+      "year": 1999,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Whitney Houston",
+      "title": "My Love Is Your Love",
+      "language": "en",
+      "year": 1999,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Christina Aguilera",
+      "title": "Genie In A Bottle",
+      "language": "en",
+      "year": 1999,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Blondie",
+      "title": "Maria",
+      "language": "en",
+      "year": 1999,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Die Fantastischen Vier",
+      "title": "MfG (Mit freundlichen Grüßen)",
+      "language": "de",
+      "year": 1999,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Backstreet Boys",
+      "title": "I Want It That Way",
+      "language": "en",
+      "year": 1999,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Liquido",
+      "title": "Narcotic",
+      "language": "en",
+      "year": 1999,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cher",
+      "title": "Believe",
+      "language": "en",
+      "year": 1999,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "TLC",
+      "title": "No Scrubs",
+      "language": "en",
+      "year": 1999,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Jennifer Lopez",
+      "title": "If You Had My Love",
+      "language": "en",
+      "year": 1999,
+      "rank": 32,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shania Twain",
+      "title": "That Don't Impress Me Much",
+      "language": "en",
+      "year": 1999,
+      "rank": 34,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Texas",
+      "title": "Summer Son",
+      "language": "en",
+      "year": 1999,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cher",
+      "title": "Strong Enough",
+      "language": "en",
+      "year": 1999,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Echt",
+      "title": "Du trägst keine Liebe in dir",
+      "language": "de",
+      "year": 1999,
+      "rank": 41,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Britney Spears",
+      "title": "(You Drive Me) Crazy",
+      "language": "en",
+      "year": 1999,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Ricky Martin",
+      "title": "Livin' la vida loca",
+      "language": "es",
+      "year": 1999,
+      "rank": 51,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sixpence None The Richer",
+      "title": "Kiss Me",
+      "language": "en",
+      "year": 1999,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lenny Kravitz",
+      "title": "Fly Away",
+      "language": "en",
+      "year": 1999,
+      "rank": 61,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Backstreet Boys",
+      "title": "Larger Than Life",
+      "language": "en",
+      "year": 1999,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lady Gaga",
+      "title": "Poker Face",
+      "language": "en",
+      "year": 2009,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Emilíana Torrini",
+      "title": "Jungle Drum",
+      "language": "en",
+      "year": 2009,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cassandra Steen feat. Adel Tawil",
+      "title": "Stadt",
+      "language": "de",
+      "year": 2009,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Mando Diao",
+      "title": "Dance With Somebody",
+      "language": "en",
+      "year": 2009,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Razorlight",
+      "title": "Wire To Wire",
+      "language": "en",
+      "year": 2009,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Silbermond",
+      "title": "Irgendwas bleibt",
+      "language": "de",
+      "year": 2009,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Gossip",
+      "title": "Heavy Cross",
+      "language": "en",
+      "year": 2009,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Black Eyed Peas",
+      "title": "I Gotta Feeling",
+      "language": "en",
+      "year": 2009,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Katy Perry",
+      "title": "Hot N Cold",
+      "language": "en",
+      "year": 2009,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Polarkreis 18",
+      "title": "Allein allein",
+      "language": "de",
+      "year": 2009,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Peter Fox",
+      "title": "Haus am See",
+      "language": "de",
+      "year": 2009,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Beyoncé",
+      "title": "Halo",
+      "language": "en",
+      "year": 2009,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Killers",
+      "title": "Human",
+      "language": "en",
+      "year": 2009,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lady Gaga",
+      "title": "Paparazzi",
+      "language": "en",
+      "year": 2009,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Cascada",
+      "title": "Evacuate The Dancefloor",
+      "language": "en",
+      "year": 2009,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Sportfreunde Stiller",
+      "title": "Ein Kompliment",
+      "language": "de",
+      "year": 2009,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Ich + Ich",
+      "title": "Pflaster",
+      "language": "de",
+      "year": 2009,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Amy Macdonald",
+      "title": "This Is The Life",
+      "language": "en",
+      "year": 2009,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "P!nk",
+      "title": "Sober",
+      "language": "en",
+      "year": 2009,
+      "rank": 30,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Linkin Park",
+      "title": "New Divide",
+      "language": "en",
+      "year": 2009,
+      "rank": 33,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Agnes",
+      "title": "Release Me",
+      "language": "en",
+      "year": 2009,
+      "rank": 37,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Kings Of Leon",
+      "title": "Use Somebody",
+      "language": "en",
+      "year": 2009,
+      "rank": 58,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "OneRepublic",
+      "title": "Secrets",
+      "language": "en",
+      "year": 2009,
+      "rank": 60,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "La Roux",
+      "title": "Bulletproof",
+      "language": "en",
+      "year": 2009,
+      "rank": 61,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Alan Walker",
+      "title": "Faded",
+      "language": "en",
+      "year": 2016,
+      "rank": 1,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Chainsmokers feat. Daya",
+      "title": "Don't Let Me Down",
+      "language": "en",
+      "year": 2016,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Twenty One Pilots",
+      "title": "Stressed Out",
+      "language": "en",
+      "year": 2016,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Rag'n'Bone Man",
+      "title": "Human",
+      "language": "en",
+      "year": 2016,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Justin Timberlake",
+      "title": "Can't Stop The Feeling!",
+      "language": "en",
+      "year": 2016,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Justin Bieber",
+      "title": "Love Yourself",
+      "language": "en",
+      "year": 2016,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Chainsmokers feat. Halsey",
+      "title": "Closer",
+      "language": "en",
+      "year": 2016,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Mark Forster",
+      "title": "Wir sind gross",
+      "language": "de",
+      "year": 2016,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Lukas Graham",
+      "title": "7 Years",
+      "language": "en",
+      "year": 2016,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shawn Mendes",
+      "title": "Treat You Better",
+      "language": "en",
+      "year": 2016,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Coldplay",
+      "title": "Hymn For The Weekend",
+      "language": "en",
+      "year": 2016,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Max Giesinger",
+      "title": "80 Millionen",
+      "language": "de",
+      "year": 2016,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Twenty One Pilots",
+      "title": "Heathens",
+      "language": "en",
+      "year": 2016,
+      "rank": 34,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Shawn Mendes",
+      "title": "Stitches",
+      "language": "en",
+      "year": 2016,
+      "rank": 35,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "DNCE",
+      "title": "Cake By The Ocean",
+      "language": "en",
+      "year": 2016,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "EFF",
+      "title": "Stimme",
+      "language": "de",
+      "year": 2016,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Glasperlenspiel",
+      "title": "Geiles Leben",
+      "language": "de",
+      "year": 2016,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Zara Larsson",
+      "title": "Lush Life",
+      "language": "en",
+      "year": 2016,
+      "rank": 54,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Clean Bandit feat. Sean Paul & Anne-Marie",
+      "title": "Rockabye",
+      "language": "en",
+      "year": 2016,
+      "rank": 59,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "The Strumbellas",
+      "title": "Spirits",
+      "language": "en",
+      "year": 2016,
+      "rank": 68,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Mark Forster",
+      "title": "Chöre",
+      "language": "de",
+      "year": 2016,
+      "rank": 76,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Wincent Weiss",
+      "title": "Musik sein",
+      "language": "de",
+      "year": 2016,
+      "rank": 81,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "checked": "2026-12-11"
+    },
+    {
+      "artist": "Raye",
+      "title": "Where Is My Husband!",
+      "language": "en",
+      "year": 2026,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Tame Impala",
+      "title": "Dracula",
+      "language": "en",
+      "year": 2026,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Olivia Dean",
+      "title": "Man I Need",
+      "language": "en",
+      "year": 2026,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Temper City",
+      "title": "Self Aware",
+      "language": "en",
+      "year": 2026,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Disco Lines & Tinashe",
+      "title": "No Broke Boys",
+      "language": "en",
+      "year": 2026,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Ravyn Lenae",
+      "title": "Love Me Not",
+      "language": "en",
+      "year": 2026,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Sombr",
+      "title": "12 To 12",
+      "language": "en",
+      "year": 2026,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Taylor Swift",
+      "title": "Opalite",
+      "language": "en",
+      "year": 2026,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Bruno Mars",
+      "title": "I Just Might",
+      "language": "en",
+      "year": 2026,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Harry Styles",
+      "title": "American Girls",
+      "language": "en",
+      "year": 2026,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Olivia Rodrigo",
+      "title": "Drop Dead",
+      "language": "en",
+      "year": 2026,
+      "rank": 60,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "PinkPantheress",
+      "title": "Stateside",
+      "language": "en",
+      "year": 2026,
+      "rank": 63,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "language": "en",
+      "year": 2026,
+      "rank": 67,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Ariana Grande",
+      "title": "Hate That I Made You Love Me",
+      "language": "en",
+      "year": 2026,
+      "rank": 71,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    },
+    {
+      "artist": "Sombr",
+      "title": "Homewrecker",
+      "language": "en",
+      "year": 2026,
+      "rank": 73,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "checked": "2026-12-17"
+    }
+  ],
+  "priorityVerifiedIds": [
+    87550,
+    198064,
+    99732,
+    178230,
+    171358,
+    2513506,
+    1968482,
+    2262785,
+    2167913,
+    19507120,
+    19429974,
+    19527134,
+    19527356,
+    18989395,
+    19428901,
+    19198119
+  ],
+  "currentChartPriority": [
+    [
+      "Bruno Mars",
+      "I Just Might"
+    ],
+    [
+      "Harry Styles",
+      "American Girls"
+    ],
+    [
+      "Olivia Rodrigo",
+      "Drop Dead"
+    ],
+    [
+      "Ariana Grande",
+      "Hate That I Made You Love Me"
+    ],
+    [
+      "Teddy Swims",
+      "Mr. Know It All"
+    ],
+    [
+      "Temper City",
+      "Self Aware"
+    ],
+    [
+      "Sombr",
+      "Homewrecker"
+    ],
+    [
+      "PinkPantheress",
+      "Stateside"
+    ]
+  ],
+  "mellowAllowArtists": [
+    "Olivia Dean",
+    "RAYE",
+    "Rag'n'Bone Man",
+    "Teddy Swims",
+    "Harry Styles",
+    "Taylor Swift",
+    "Ravyn Lenae",
+    "Sombr",
+    "Temper City",
+    "Ariana Grande",
+    "Christina Aguilera",
+    "Backstreet Boys"
+  ],
+  "notes": [
+    "Original artist/title only; chart year is year of chart evidence, not necessarily original release.",
+    "Plan only: no station writes. Retain all unmatched existing entries; apply only after fresh duplicate, timing and schedule checks.",
+    "Current chart priorities are existing official annual 2026 chart evidence checked Dec 17. Refresh annual/monthly chart evidence in separate editorial review."
+  ]
+}
