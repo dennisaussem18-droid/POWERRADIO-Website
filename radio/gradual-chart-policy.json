@@ -1198,11 +1198,69 @@
     "Temper City",
     "Ariana Grande",
     "Christina Aguilera",
-    "Backstreet Boys"
+    "Backstreet Boys",
+    "Jamie Miller",
+    "Ashe"
   ],
   "notes": [
     "Original artist/title only; chart year is year of chart evidence, not necessarily original release.",
     "Plan only: no station writes. Retain all unmatched existing entries; apply only after fresh duplicate, timing and schedule checks.",
     "Current chart priorities are existing official annual 2026 chart evidence checked Dec 17. Refresh annual/monthly chart evidence in separate editorial review."
+  ],
+  "currentWeekly": [
+    {
+      "artist": "Jamie Miller",
+      "title": "Babydoll",
+      "year": 2026,
+      "rank": 38,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "artist": "Tate McRae",
+      "title": "Housewife",
+      "year": 2026,
+      "rank": 46,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "year": 2026,
+      "rank": 65,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "artist": "Finn Askew",
+      "title": "Music All Over Her Body",
+      "year": 2026,
+      "rank": 83,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "artist": "Temper City",
+      "title": "Self Aware",
+      "year": 2026,
+      "rank": 85,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    },
+    {
+      "artist": "Shakira x Burna Boy",
+      "title": "Dai dai",
+      "year": 2026,
+      "rank": 87,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "period": "25.12.2026–31.12.2026",
+      "checked": "2026-12-28"
+    }
   ]
 }
