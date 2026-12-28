@@ -1,0 +1,53 @@
+name: Krimi-Nacht 29 December read-only music metadata planning
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-readonly-plan.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read current weekly schedule and candidate track identities only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,concurrent.futures,datetime as dt
+          base='https://api.radioadmin.laut.fm/stations/1687'
+          token=os.environ['LAUTFM_TOKEN']
+          def get(path):
+              req=urllib.request.Request(base+path,headers={'Authorization':'Bearer '+token,'Origin':'LautfmMCP','Accept':'application/json'})
+              with urllib.request.urlopen(req,timeout=35) as r:return json.load(r)
+          def records(x):
+              if isinstance(x,list):
+                  for y in x:yield from records(y)
+              if isinstance(x,dict):
+                  yield x
+                  for y in x.values():yield from records(y)
+          weekly=get('/schedule');events=get('/schedule/events')['events']
+          slots={i:weekly['base_playlist_id'] for i in range(168)}
+          for e in weekly['entries']:
+              for slot in range(e['slot'],e['slot']+e['duration']):slots[slot]=e['playlist_id']
+          print('SLOTS',json.dumps({s:slots[s] for s in (46,47,48,49)}),flush=True)
+          print('EVENTS',json.dumps([e for e in events if '2026-12-29' in e['start_at'] or '2026-12-30' in e['start_at']]),flush=True)
+          def playlist(pid):
+              o=get('/playlists/'+str(pid)); seq=o.get('entries',o.get('tracks'))
+              return [pid,o.get('title'),o.get('duration'),o.get('shuffled'),[e['track_id'] if isinstance(e,dict) else e for e in seq]]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:pls=list(w.map(playlist,sorted(set(slots.values()))))
+          for p in pls:
+              if p[0] in [slots[s] for s in (46,47,48,49)]:print('SOURCE',json.dumps(p,ensure_ascii=False),flush=True)
+          tids=set(t for p in pls for t in p[4]); tids.add(1)
+          chunks=[sorted(tids)[i:i+30] for i in range(0,len(tids),30)]
+          def batch(c):
+              return {x['id']:x for x in records(get('/tracks/'+','.join(map(str,c)))) if x.get('id') in c and 'duration' in x}
+          meta={}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              for x in w.map(batch,chunks):meta.update(x)
+          print('META_COUNT',len(meta),len(tids),flush=True)
+          for tid,x in sorted(meta.items()):
+              d=x.get('duration',0); a=str(x.get('artist','')).lower(); t=str(x.get('title',''))
+              if tid==1 or (x.get('type')=='song' and not x.get('private') and 115<=d<=195):
+                  print('CANDIDATE',json.dumps([tid,x.get('artist'),t,d,x.get('type'),x.get('private')],ensure_ascii=False),flush=True)
+          PY
