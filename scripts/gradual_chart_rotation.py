@@ -37,6 +37,7 @@ def evidence():
 HITS = evidence()
 MELLOW = {norm(x) for x in POLICY["mellowAllowArtists"]}
 PROTECTED = {(norm(a),norm(t)) for a,t in POLICY["protectedFamiliar"]}
+REVIEWED = {(norm(a),norm(t)) for a,t in POLICY["reviewedReplace"]}
 WEAK_VERSION = re.compile(r"\bremix\b|\(live|\[live|\blive at\b|\blive version\b|karaoke|tribute|cover version|sped up|slowed|schnappi|crazy frog|schlager|karneval|christmas|weihnacht",re.I)
 
 def clean_new(x, mood):
@@ -71,7 +72,8 @@ def certified_modern(x):
 def eligible_old(x):
     # A track labelled song can still be an owned interview, jingle, or news item.
     return (x.get("type")=="song" and x.get("private") is False and x.get("own") is not True
-            and isinstance(x.get("duration"),(int,float)) and key(x) not in HITS and key(x) not in PROTECTED)
+            and isinstance(x.get("duration"),(int,float)) and key(x) not in HITS and key(x) not in PROTECTED
+            and (key(x) in REVIEWED or WEAK_VERSION.search(' '.join(str(x.get(k) or '') for k in ('artist','title','album','genre'))) or is_christmas_track(x)))
 
 def eligible_show(title):
     if title == "Rotation": return "general"
