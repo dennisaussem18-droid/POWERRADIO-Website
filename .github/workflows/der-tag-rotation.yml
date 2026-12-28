@@ -21,6 +21,7 @@ jobs:
     timeout-minutes: 90
 
     steps:
+      - uses: actions/checkout@v4
       - name: Der Tag Musikredaktion
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
@@ -30,6 +31,7 @@ jobs:
           RUN_ATTEMPT: ${{ github.run_attempt }}
         run: |
           python - <<'PY'
+          from scripts.christmas_music_filter import is_christmas_track
           import os,json,urllib.request,urllib.parse
           import random,re,unicodedata,time
           from datetime import date,datetime
@@ -124,20 +126,7 @@ jobs:
               )
 
           def is_christmas(x):
-              title=norm(x.get('title',''))
-
-              return any(w in title for w in (
-                  'christmas','xmas','weihnacht',
-                  'feliznavidad','jinglebell',
-                  'mistletoe','santaclaus',
-                  'santatellme','underneaththetree',
-                  'onemoresleep','snowman',
-                  'marysboychild',
-                  'fairytaleofnewyork',
-                  'santascomingforus',
-                  'timeforchange',
-                  'holidays'
-              ))
+              return is_christmas_track(x)
 
           # LIVE-MUSIK ERKENNEN UND AUSSCHLIESSEN
 
