@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "book",
   "local_date": "2026-12-28",
   "local_hour": 18,
   "track_id": 20816181,
   "expected_source_id": 562784,
   "expected_source_title": "Der Tag – Stunde 05 – R0008-51765799436-1",
-  "checked_at": "2026-12-28T16:36:10+01:00",
-  "expires_at": "2026-12-28T18:36:10+01:00",
+  "checked_at": "2026-12-28T16:37:45+01:00",
+  "expires_at": "2026-12-28T18:37:45+01:00",
   "source_urls": [
     "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
     "https://www.presseportal.de/blaulicht/pm/8/6417258",
