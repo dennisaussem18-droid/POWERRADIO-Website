@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-28T14:41:30+01:00",
+  "updated_at": "2026-12-28T16:41:31+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
-        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-12-27T15:53:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-28T15:00:00+01:00"
-      },
       {
         "title": "Standesamt bietet Notdienst am 28. und 31. Dezember",
         "summary": "Für die Beurkundung von Sterbefällen ist das Standesamt an beiden Tagen von 10:30 bis 12 Uhr telefonisch unter 02423 409-135 erreichbar. Der reguläre Verwaltungsbetrieb beginnt am 4. Januar.",
@@ -52,15 +43,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-28T13:30:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
-        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-12-27T15:53:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-28T15:00:00+01:00"
       },
       {
         "title": "Erster Generationentag im Kreis Düren bringt rund 70 Menschen zusammen",
@@ -141,22 +123,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-22T06:58:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Neue Parkregeln in Düren ab Januar",
-        "summary": "Ab 1. Januar 2027 ändern sich Parkgebühren und Gebührenzeiten. In der zentralen Tarifzone sind an Straßenparkplätzen bis zu 15 Minuten kostenlos möglich; samstags endet die Gebührenpflicht dort um 13 Uhr. Die allgemeine Gebührenbefreiung für Elektroautos entfällt.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-21T16:09:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Geförderter Glasfaserausbau in Düren kommt voran",
-        "summary": "2.757 Adressen in Düren sind förderfähig. Für sieben Kommunen liegt ein vorläufiger Bundesförderbescheid über bis zu 29,6 Millionen Euro vor. In Düren sind Investitionen von rund 20,7 Millionen Euro vorgesehen; konkrete Bautermine stehen noch nicht fest.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/gefoerderter-glasfaserausbau-in-dueren-nimmt-naechste-huerde",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-21T15:26:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -167,15 +133,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-28T13:29:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Windwarnung für den Kreis Düren am Montag",
-        "summary": "Von Montag 0 bis 15 Uhr werden Windböen um 55 km/h erwartet, in Schauernähe bis 65 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://wettwarn.de/txt/DNX.html",
-        "source": "DWD / WettWarn",
-        "published_at": "2026-12-27T15:53:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-28T15:00:00+01:00"
       },
       {
         "title": "Hausexplosion in Jülich: Weitere Funde bei Ermittlungen",
