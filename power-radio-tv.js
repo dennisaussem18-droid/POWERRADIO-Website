@@ -2,6 +2,10 @@
 const stage=document.getElementById('prTvStage'),status=document.getElementById('prTvStatus');
 const fallback=document.getElementById('prTvFallback'),video=document.getElementById('prTvVideo'),radioBtn=document.getElementById('prTvRadio');
 const radioAudio=document.getElementById('audio');
+const shell=document.getElementById('prTvShell'),modeLabel=document.getElementById('prTvModeLabel');
+function fitOwnTV(){if(!shell||!fallback)return;const w=shell.clientWidth,h=shell.clientHeight;if(w>0&&h>0)fallback.style.setProperty('--pr-tv-zoom',String(Math.min(w/960,h/540)));}
+if(window.ResizeObserver&&shell)new ResizeObserver(fitOwnTV).observe(shell);
+window.addEventListener('resize',fitOwnTV);fitOwnTV();
 const updateRadioButton=()=>{radioBtn.textContent=radioAudio&&!radioAudio.paused?'Radioton pausieren':'Radioton einschalten'};
 radioBtn.addEventListener('click',()=>{document.getElementById('play')?.click();setTimeout(updateRadioButton,250)});
 radioAudio?.addEventListener('play',updateRadioButton);radioAudio?.addEventListener('pause',updateRadioButton);updateRadioButton();
@@ -11,13 +15,15 @@ function showOwnRadioTV(label='Twitch offline · POWER RADIO Liveanzeige'){
   stage.hidden=false;
   video.style.opacity='0';video.style.pointerEvents='none';
   if(fallback?.dataset.src&&fallback.getAttribute('src')!==fallback.dataset.src)fallback.src=fallback.dataset.src;
-  status.textContent=label;
+  if(modeLabel)modeLabel.textContent='POWER RADIO TV · Liveanzeige';
+  status.textContent=label;fitOwnTV();
 }
 function setLive(value){
   live=value;
   if(value){
     stage.hidden=true;video.style.opacity='1';video.style.pointerEvents='auto';
     if(fallback)fallback.src='about:blank';
+    if(modeLabel)modeLabel.textContent='POWER TV · Twitch';
     status.textContent='🔴 LIVE · Twitch-Bild ohne Ton';
   } else showOwnRadioTV();
 }
