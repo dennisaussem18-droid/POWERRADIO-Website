@@ -19,11 +19,11 @@ jobs:
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=True
-          title="Lokalnachrichten 29.12.2026 - 14:30 Uhr"
+          title="Lokalnachrichten 29.12.2026 - 16:30 Uhr"
           hits={x["id"]:x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int and "duration" in x}
           r.ensure(len(hits)==1,"Exact title not unique")
           x=next(iter(hits.values()))
-          r.ensure(130<=r.seconds(x)<=133,"Exact upload duration mismatch")
+          r.ensure(136<=r.seconds(x)<=139,"Exact upload duration mismatch")
           print("EXACT NEWS UPLOAD",json.dumps({k:x.get(k) for k in ("id","title","artist","album","duration","type","private","own")},ensure_ascii=False),flush=True)
           print("READONLY NEWS IDENTIFICATION COMPLETE",flush=True)
           PY
