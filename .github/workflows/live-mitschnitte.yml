@@ -75,8 +75,8 @@ jobs:
               weekly=api("/schedule")
               entries=[e for e in weekly["entries"] if e["playlist_id"]==PID]
               print("WEEKLY TARGET",json.dumps({"entries":entries,"base":weekly.get("base_playlist_id")}),flush=True)
-              ensure(len(entries)==1 and entries[0]["slot"]==158 and int(entries[0]["duration"])==7 and weekly.get("base_playlist_id")!=PID,"Weekly binding changed")
-              ensure(not 157<=slot<166,"Too near/live Sunday slot")
+              ensure({(e["slot"],int(e["duration"])) for e in entries}=={(70,8),(158,7)} and len(entries)==2 and weekly.get("base_playlist_id")!=PID,"Weekly binding changed")
+              ensure(not any(e["slot"]-1<=slot<e["slot"]+int(e["duration"])+1 for e in entries),"Too near/live weekly slot")
               events=api("/schedule/events")["events"]
               ensure(not any(e["playlist_id"]==PID and event_when(e["start_at"])<=now.astimezone(UTC)+dt.timedelta(hours=1) and event_when(e["start_at"])+dt.timedelta(hours=e["duration"])>now.astimezone(UTC)-dt.timedelta(hours=1) for e in events),"Dated target active or near")
               with urllib.request.urlopen("https://api.laut.fm/station/powerradio?check="+str(int(now.timestamp())),timeout=30) as f: public=json.load(f)
@@ -143,7 +143,7 @@ jobs:
               raise SystemExit(0)
           desired,removed,added=result
           new_desc=re.sub(r"\s*\n?Wöchentlich neu gemischt · KW \d{2}/\d{4}\s*$","",desc).rstrip()+"\n"+marker
-          print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{k:x.get(k) for k in ("id","artist","title")} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slot":158},ensure_ascii=False),flush=True)
+          print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{k:x.get(k) for k in ("id","artist","title")} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slots":[70,158]},ensure_ascii=False),flush=True)
           w2,e2,_=safety()
           ensure(w2==weekly and e2==events and order(api(path))==seq and api(path).get("description")==old.get("description"),"Concurrent station change")
           if DRY:
