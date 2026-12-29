@@ -1,0 +1,45 @@
+name: Krimi-Nacht 29 December exact private moderation metadata
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-upload-finalize.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and classify precisely eleven authorized own uploads
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          titles=['Intro','Inga Gehricke','Bode-Goldmünze','Maria Bögerl','Ursula Herrmann','Harry Wörz','Jan Philipp Reemtsma','Mirco aus Grefrath','FlowTex','Die gefälschten Hitler-Tagebücher','Ausklang']
+          durations=[49,383,404,643,590,602,665,722,806,657,62]
+          album='Krimi-Nacht 29.12.2026'
+          weekly=r.api('/schedule'); es=r.events()
+          exact=[]
+          for i,(t,d) in enumerate(zip(titles,durations),1):
+              title=f'Krimi-Nacht 29.12.2026 - {i:02d} {t}'
+              rows={x['id']:x for x in r.records(r.api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))) if x.get('artist')=='POWER RADIO' and x.get('title')==title and 'duration' in x}
+              assert len(rows)==1,(title,len(rows))
+              x=next(iter(rows.values()))
+              assert x.get('own') is True and x.get('album')==album and abs(r.seconds(x)-d)<=3 and x.get('type') in ('song','jingle','moderation'),(title,x.get('own'),x.get('album'),x.get('duration'),x.get('type'))
+              exact.append(x)
+              print("EXACT",json.dumps({k:x.get(k) for k in ('id','title','artist','album','duration','type','private','own')},ensure_ascii=False),flush=True)
+          assert len({x['id'] for x in exact})==11
+          r.DRY=False
+          for x in exact:
+              if x.get('type')!='moderation' or x.get('private') is not True:
+                  r.api('/tracks/'+str(x['id']),'PATCH',{'id':x['id'],'artist':'POWER RADIO','title':x['title'],'album':album,'type':'moderation','private':True})
+              z=r.track(x['id'])
+              assert z.get('type')=='moderation' and z.get('private') is True and z.get('own') is True and z['title']==x['title'] and z['album']==album and z['artist']=='POWER RADIO' and z['duration']==x['duration']
+              print('VERIFIED TRACK',json.dumps({k:z.get(k) for k in ('id','title','artist','album','duration','type','private','own')},ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('VERIFIED ELEVEN, duration',sum(r.seconds(x) for x in exact),'schedule unchanged')
+          PY
