@@ -1,0 +1,111 @@
+name: Krimi-Nacht 29-30 December exact dated booking without news
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-exact-slot.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-kriminacht-20261229-exact
+  cancel-in-progress: false
+jobs:
+  verify-and-book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact two dated Krimi-Nacht hours without news
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          MODE="dry-run"
+          r.DRY=MODE=="dry-run"
+          E=r.ensure
+          D=dt.date(2026,12,29)
+          NOW=dt.datetime.now(r.UTC)
+          E(NOW.astimezone(r.BERLIN).date()==D and NOW<dt.datetime(2026,12,29,21,45,tzinfo=r.UTC),"Date or booking deadline guard")
+          cases=[
+           {"slot":47,"date":"2026-12-29","hour":23,"source":557246,"source_title":"Gemischt in die Nacht – Radiohits Stunde 17 – 20261128-1147 – Werbung 556579","source_seq":[1,19896219,751018,81750,16319411,81823,19893862,14689108,103569,91083,233584,91016,17395464,1034011,94878,19849290,19498300,20046745,86717],"title":"POWER RADIO Krimi-Nacht · 29.12.2026 · 23 Uhr","seq":[20821131,20821135,84986,20821139,2652244,20821144,18729054,565138,20821149,9377299,20821153,1873402]},
+           {"slot":48,"date":"2026-12-30","hour":0,"source":557247,"source_title":"Gemischt in die Nacht – Radiohits Stunde 18 – 20261128-1147 – Werbung 556580","source_seq":[1,19896219,145649,465275,6490691,11261374,19893862,100863,87999,20568706,6485,20206088,83888,138489,92475,19849290,2505962,2204655],"title":"POWER RADIO Krimi-Nacht · 30.12.2026 · 00 Uhr","seq":[20821157,16378883,20821162,5305586,7319495,20821166,91231,20821170,20821172,332137]}
+          ]
+          desc="Einmalige POWER RADIO Krimi-Nacht 29./30.12.2026 ohne Nachrichten"
+          voice_ids=[20821131,20821135,20821139,20821144,20821149,20821153,20821157,20821162,20821166,20821170,20821172]
+          voice_names=['Intro','Inga Gehricke','Bode-Goldmünze','Maria Bögerl','Ursula Herrmann','Harry Wörz','Jan Philipp Reemtsma','Mirco aus Grefrath','FlowTex','Die gefälschten Hitler-Tagebücher','Ausklang']
+          voice_durations=[49,383,404,643,590,602,665,722,806,657,62]
+          music={84986:134,2652244:91,18729054:121,565138:158,9377299:183,1873402:242,16378883:166,5305586:129,7319495:144,91231:137,332137:113}
+          meta=r.tracks(voice_ids+list(music))
+          for i,(tid,title,d) in enumerate(zip(voice_ids,voice_names,voice_durations),1):
+           x=meta[tid];E(x.get("title")==f"Krimi-Nacht 29.12.2026 - {i:02d} {title}" and x.get("artist")=="POWER RADIO" and x.get("album")=="Krimi-Nacht 29.12.2026" and x.get("type")=="moderation" and x.get("own") is True and x.get("private") is True and r.seconds(x)==d,"Voice identity "+str(tid))
+          for tid,d in music.items():
+           x=meta[tid];E(x.get("type")=="song" and x.get("private") is False and r.seconds(x)==d and tid not in [611662,3546162,20685110,19085049],"Song metadata guard "+str(tid))
+          E([i for c in cases for i in c["seq"] if i in voice_ids]==voice_ids,"All and only eleven ordered voice tracks")
+          weekly=r.api("/schedule");es=r.events();original=set(map(r.event_key,es))
+          def keyset(es):return set(map(r.event_key,es))
+          def slot(c):return dt.datetime.combine(dt.date.fromisoformat(c["date"]),dt.time(c["hour"]),r.BERLIN).astimezone(r.UTC)
+          def overlap(es,c):
+           t=slot(c);return [e for e in es if r.event_when(e["start_at"])<t+dt.timedelta(hours=1) and t<r.event_when(e["start_at"])+dt.timedelta(hours=int(e["duration"]))]
+          def verify_source(c):
+           w=[e for e in weekly["entries"] if e["slot"]<=c["slot"]<e["slot"]+int(e["duration"])]
+           E(len(w)==1 and w[0]["playlist_id"]==c["source"] and int(w[0]["duration"])==1,"Unexpected weekly source")
+           q=r.api("/playlists/"+str(c["source"]))
+           E(q["title"]==c["source_title"] and q.get("shuffled") in (False,0) and r.order(q)==c["source_seq"],"Original weekly source changed")
+          def find_target(c,events):
+           pids={p["id"] for p in r.records(r.api("/playlists")) if p.get("title")==c["title"] and type(p.get("id")) is int}
+           E(len(pids)<=1,"Duplicate exact target title")
+           p=next(iter(pids)) if pids else None
+           o=overlap(events,c)
+           E(len(o)<=1 and all(e["playlist_id"]==p and r.event_when(e["start_at"])==slot(c) and int(e["duration"])==1 for e in o),"Conflicting existing dated event")
+           if p:
+            E(p!=weekly["base_playlist_id"] and all(e["playlist_id"]!=p for e in weekly["entries"]) and all(e in o for e in events if e["playlist_id"]==p),"Target reused elsewhere")
+            q=r.api("/playlists/"+str(p))
+            E(q["title"]==c["title"] and q.get("description")==desc and q.get("shuffled") in (False,0),"Target identity changed")
+            order=r.order(q)
+            E(order in ([],c["seq"]) and (not o or order==c["seq"]),"Existing target content differs")
+           else:
+            E(not o,"Unidentified overlap");order=[]
+           return p,o,order
+          for c in cases:
+           verify_source(c)
+           p,o,order=find_target(c,es)
+           seq=c["seq"];E(1 not in seq and len(seq)==len(set(seq)) and all(meta[x].get("type") in ("song","moderation") for x in seq),"No news/duplicates guard")
+           d=sum(r.seconds(meta[x]) for x in seq)
+           speech_end=max(sum(r.seconds(meta[x]) for x in seq[:i+1]) for i,x in enumerate(seq) if x in voice_ids)
+           E(3600<=d<=3620 and speech_end<3520,"Unsafe end boundary "+str((d,speech_end)))
+           print("KRIMI PLAN",json.dumps({"mode":MODE,"slot":c["slot"],"date":c["date"],"hour":c["hour"],"start_utc":slot(c).isoformat(),"source":c["source"],"target":p,"event":o[0]["id"] if o else None,"sequence":seq,"duration":d,"speech_end_seconds":speech_end},ensure_ascii=False),flush=True)
+          E(r.api("/schedule")==weekly and keyset(r.events())==original,"Concurrent schedule change before execution")
+          if r.DRY:
+           print("KRIMI DRY RUN PASS: no station writes",flush=True);sys.exit(0)
+          # Prepare both unscheduled exact targets before making either event.
+          for c in cases:
+           verify_source(c);p,o,order=find_target(c,r.events())
+           E(r.api("/schedule")==weekly and keyset(r.events())==original,"Concurrent event changed")
+           if not p:
+            r.api("/playlists","POST",{"title":c["title"],"description":desc,"color":"#293242","shuffled":False})
+            p,o,order=find_target(c,r.events())
+            E(p and not o and not order,"New dated playlist not empty/unique")
+           if order!=c["seq"]:
+            E(not o and not order,"Never overwrite existing populated target")
+            r.api("/playlists/"+str(p),"PATCH",{"entries":c["seq"]})
+           E(r.order(r.api("/playlists/"+str(p)))==c["seq"],"Exact playlist order missing")
+           c["pid"]=p
+          current=original.copy()
+          for c in cases:
+           E(r.api("/schedule")==weekly and keyset(r.events())==current,"Concurrent schedule or event changed")
+           verify_source(c);p,o,order=find_target(c,r.events())
+           E(p==c["pid"] and order==c["seq"],"Target changed")
+           if not o:
+            r.api("/schedule/events","POST",{"id":0,"playlist_id":p,"start_at":slot(c).strftime("%Y-%m-%d %H:%M"),"duration":1})
+           fresh=r.events();m=overlap(fresh,c)
+           E(len(m)==1 and m[0]["playlist_id"]==p and r.event_when(m[0]["start_at"])==slot(c) and int(m[0]["duration"])==1,"Exact event missing")
+           E(keyset(fresh)==current|{r.event_key(m[0])},"Unexpected event changed")
+           current=keyset(fresh)
+           print("KRIMI EVENT CONFIRMED",c["date"],c["hour"],m[0]["id"],p,flush=True)
+          E(r.api("/schedule")==weekly and keyset(r.events())==current,"Final schedule integrity")
+          for c in cases:
+           verify_source(c);E(r.order(r.api("/playlists/"+str(c["pid"])))==c["seq"],"Final target integrity")
+          print("CONFIRMED BOTH KRIMI HOURS NO NEWS, WEEKLY UNCHANGED",flush=True)
+          PY
