@@ -1,4 +1,4 @@
-name: Krimi Nacht Teaser - read-only preflight
+name: 17h regional news boundary diagnostic
 on:
   push:
     paths:
@@ -10,20 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Identify exact new afternoon news upload (read only)
-        env:
+      - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import sys,json,urllib.parse
+          import sys,json
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=True
-          title="Lokalnachrichten 29.12.2026 - 17:30 Uhr"
-          hits={x["id"]:x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int and "duration" in x}
-          r.ensure(len(hits)==1,"Exact title not unique")
-          x=next(iter(hits.values()))
-          r.ensure(136<=r.seconds(x)<=139,"Exact upload duration mismatch")
-          print("EXACT NEWS UPLOAD",json.dumps({k:x.get(k) for k in ("id","title","artist","album","duration","type","private","own")},ensure_ascii=False),flush=True)
-          print("READONLY NEWS IDENTIFICATION COMPLETE",flush=True)
+          p=r.api("/playlists/562788")
+          r.ensure(p["title"]=="Der Tag – Stunde 09 – R0008-51765799436-1","Exact source mismatch")
+          seq=r.order(p); m=r.tracks(seq)
+          elapsed=0
+          for i,t in enumerate(seq):
+              elapsed+=r.seconds(m[t])
+              print("BOUNDARY",i+1,elapsed,json.dumps({k:m[t].get(k) for k in ("id","artist","title","type","duration")},ensure_ascii=False),flush=True)
+          print("READONLY BOUNDARY CHECK COMPLETE",flush=True)
           PY
