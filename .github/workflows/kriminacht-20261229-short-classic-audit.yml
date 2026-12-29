@@ -1,0 +1,28 @@
+name: Krimi-Nacht 29 December short classics metadata audit
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-short-classic-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read candidate song metadata only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          for artist,title in [('The Beatles','Golden Slumbers'),('The Beatles',"I'll Follow the Sun"),('The Beatles','For No One'),('The Beatles','Blackbird'),('Simon & Garfunkel','The 59th Street Bridge Song'),('Simon & Garfunkel','April Come She Will'),('Elvis Presley','Love Me Tender'),('The Beatles','Yesterday'),('The Beatles','And I Love Her'),('The Beatles','Here Comes The Sun')]:
+              rows={x['id']:x for x in r.records(r.api('/tracks?'+urllib.parse.urlencode({'artist':artist,'title':title}))) if 'duration' in x and x.get('type')=='song' and not x.get('private')}
+              for tid,x in rows.items():
+                  if 75<=r.seconds(x)<=200 and title.lower() in x.get('title','').lower() and artist.lower() in str(x.get('artist')).lower():
+                      print('CANDIDATE',json.dumps([tid,x.get('artist'),x.get('title'),r.seconds(x),x.get('private')],ensure_ascii=False),flush=True)
+          print('READ ONLY OK')
+          PY
