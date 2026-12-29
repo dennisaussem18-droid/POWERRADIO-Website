@@ -1,0 +1,48 @@
+name: Silvester 2026 - nur lesendes Musikpool Audit
+on:
+  push:
+    paths:
+      - '.github/workflows/silvester-2026-pool-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only station playlist metadata and dated event audit
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,concurrent.futures,datetime as dt
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          weekly=r.api('/schedule')
+          events=r.events()
+          start=dt.datetime(2026,12,31,7,tzinfo=r.UTC)
+          end=dt.datetime(2027,1,1,5,tzinfo=r.UTC)
+          overlaps=[e for e in events if r.event_when(e['start_at'])<end and start<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          print("SILVESTER EVENTS",json.dumps(overlaps,ensure_ascii=False),flush=True)
+          print("SILVESTER WEEKLY",json.dumps([e for e in weekly["entries"] if e["slot"]<102 and e["slot"]+e["duration"]>80],ensure_ascii=False),flush=True)
+          pids={e['playlist_id'] for e in weekly['entries']}|{weekly['base_playlist_id']}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              pls=list(w.map(lambda p:r.api('/playlists/'+str(p)),sorted(pids)))
+          tids=sorted({x for p in pls for x in r.order(p)})
+          chunks=[tids[i:i+30] for i in range(0,len(tids),30)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              chunks=list(w.map(r.tracks,chunks))
+          tracks={k:v for m in chunks for k,v in m.items()}
+          assert len(tracks)==len(tids)
+          n=0
+          for tid,x in tracks.items():
+              if x.get('type')=='song' and not x.get('private') and tid not in [611662,3546162,20685110,19085049,8880860,14243294]:
+                  d=r.seconds(x)
+                  if 100<=d<=600:
+                      print('POOL',json.dumps([tid,x.get('artist'),x.get('title'),d,x.get('release_year'),x.get('year'),x.get('genre')],ensure_ascii=False),flush=True)
+                      n+=1
+          print("SILVESTER AUDIT",len(pls),len(tracks),n,"metadata only",flush=True)
+          PY
