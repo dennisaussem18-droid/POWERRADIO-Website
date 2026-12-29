@@ -18,6 +18,7 @@ jobs:
           import sys,json
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
+          r.DRY=False
           tid=20822725
           original="Lokalnachrichten 29.12.2026 - 14:30 Uhr"
           title="Lokalnachrichten aus der Region"
