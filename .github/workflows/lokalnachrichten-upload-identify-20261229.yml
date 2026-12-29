@@ -19,8 +19,8 @@ jobs:
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=False
-          tid=20823777
-          original="Lokalnachrichten 29.12.2026 - 16:30 Uhr"
+          tid=20824096
+          original="Lokalnachrichten 29.12.2026 - 17:30 Uhr"
           title="Lokalnachrichten aus der Region"
           album="Lokalnachrichten · 29.12.2026"
           x=r.track(tid)
