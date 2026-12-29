@@ -1,13 +1,13 @@
 {
-  "mode": "book-news",
+  "mode": "dry-news",
   "teaser_id": 20821614,
   "news": {
-    "hour": 20,
+    "hour": 22,
     "track_id": 20824096,
-    "expected_event_id": 33275,
-    "expected_playlist_id": 564122,
-    "checked_at": "2026-12-29T19:15:13+01:00",
-    "expires_at": "2026-12-29T21:15:00+01:00",
+    "expected_event_id": 33276,
+    "expected_playlist_id": 564123,
+    "checked_at": "2026-12-29T21:15:14+01:00",
+    "expires_at": "2026-12-29T23:15:00+01:00",
     "source_urls": [
       "https://www.presseportal.de/blaulicht/pm/8/6417629",
       "https://www.presseportal.de/blaulicht/pm/8/6417631",
