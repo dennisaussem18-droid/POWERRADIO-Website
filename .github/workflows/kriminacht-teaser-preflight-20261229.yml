@@ -19,7 +19,7 @@ jobs:
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=True
-          title="Lokalnachrichten 29.12.2026 - 16:30 Uhr"
+          title="Lokalnachrichten 29.12.2026 - 17:30 Uhr"
           hits={x["id"]:x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int and "duration" in x}
           r.ensure(len(hits)==1,"Exact title not unique")
           x=next(iter(hits.values()))
