@@ -1,10 +1,11 @@
-name: 17h regional news boundary diagnostic
+name: 17h regional news exact dated clone (adjacent song swap)
 on:
   push:
     paths:
       - '.github/workflows/kriminacht-teaser-preflight-20261229.yml'
 permissions:
   contents: read
+concurrency: local-news-20261229-17-exact
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -14,16 +15,27 @@ jobs:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import sys,json
+          import sys,json,hashlib,collections
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=True
-          p=r.api("/playlists/562788")
-          r.ensure(p["title"]=="Der Tag – Stunde 09 – R0008-51765799436-1","Exact source mismatch")
-          seq=r.order(p); m=r.tracks(seq)
-          elapsed=0
-          for i,t in enumerate(seq):
-              elapsed+=r.seconds(m[t])
-              print("BOUNDARY",i+1,elapsed,json.dumps({k:m[t].get(k) for k in ("id","artist","title","type","duration")},ensure_ascii=False),flush=True)
-          print("READONLY BOUNDARY CHECK COMPLETE",flush=True)
+          r.self_test()
+          mode="dry-run"
+          manifest=json.loads("{\"schema\":1,\"mode\":\"dry-run\",\"local_date\":\"2026-12-29\",\"local_hour\":17,\"track_id\":20824096,\"expected_source_id\":562788,\"expected_source_title\":\"Der Tag – Stunde 09 – R0008-51765799436-1\",\"checked_at\":\"2026-12-29T16:15:40+01:00\",\"expires_at\":\"2026-12-29T18:15:00+01:00\",\"source_urls\":[\"https://www.presseportal.de/blaulicht/pm/8/6417629\",\"https://www.presseportal.de/blaulicht/pm/8/6417631\",\"https://www.juelich.de/aktuelles?news=Silvester_feiern_ohne_B_oe_ller\",\"https://www.langerwehe.de/aktuelles/startseite/notdienst-standesamt.php\",\"https://www.langerwehe.de/\",\"https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027\",\"https://www1.wdr.de/nrw/wetter/wettervorhersage/index.html\",\"https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/nach-hausexplosion-an-heiligabend-18-jaehriger-tot-gefunden-100.amp\",\"https://www.welt.de/article6b33b8d22e7f6136c9ba7f0c\",\"https://www.ksta.de/region/nach-hausexplosion-in-juelich-leiche-im-keller-geborgen-1450448\",\"https://www.wetterdienst.de/Deutschlandwetter/Dueren_Rheinland/Vorhersage/16-Tage-Wetter/\"],\"replace_track_id\":null}")
+          manifest["mode"]=mode
+          expected=[1,19896219,963201,3017988,277576,19893862,8306698,1612314,13519871,1504134,3220498,18434345,11758921,19849290,6584821,14348522,16378883,1849651,1087685]
+          exact_insert=r.insert
+          def insert(seq,meta,news_id,news_seconds):
+              r.ensure(seq==expected and news_id==20824096 and news_seconds==137,"Exact source or news changed")
+              r.ensure(seq[9:11]==[1504134,3220498] and all(meta[x]["type"]=="song" for x in seq[9:11]),"Adjacent swap guard")
+              changed=seq.copy()
+              changed[9],changed[10]=changed[10],changed[9]
+              r.ensure(collections.Counter(changed)==collections.Counter(seq) and [i for i,(a,b) in enumerate(zip(seq,changed)) if a!=b]==[9,10],"Swap regression")
+              desired,elapsed,total,index=exact_insert(changed,meta,news_id,news_seconds)
+              r.ensure([x for x in desired if x!=news_id]==changed and desired[0]==1 and abs(elapsed-1800)<=100 and 3600<=total<=4000 and desired.count(news_id)==1,"Exact output regression")
+              digest=hashlib.sha256(json.dumps(desired,separators=(",",":")).encode()).hexdigest()
+              print("EXACT SWAP",json.dumps({"swapped":seq[9:11],"offset":elapsed,"total":total,"hash":digest,"sequence":desired}),flush=True)
+              return desired,elapsed,total,index
+          r.insert=insert
+          r.main(manifest)
           PY
