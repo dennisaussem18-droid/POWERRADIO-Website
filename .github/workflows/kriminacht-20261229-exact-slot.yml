@@ -22,7 +22,7 @@ jobs:
           import sys,json,datetime as dt
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
-          MODE="book"
+          MODE="dry-run"
           r.DRY=MODE=="dry-run"
           E=r.ensure
           D=dt.date(2026,12,29)
