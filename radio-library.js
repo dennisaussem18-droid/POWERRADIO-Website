@@ -5,6 +5,7 @@ import { connectLiveMediaSession } from './radio-media-session.js?v=20261128-mus
 
 const byId = id => document.getElementById(id);
 const audio = byId('audio');
+const HISTORY_POLL_MS = 20000;
 const current = window.powerRadioSongs || Object.create(null);
 const histories = new Map(Object.keys(STATIONS).map(station => [station, { songs: [], error: '', loading: false, fetched: 0 }]));
 const lastMusic = new Map(Object.keys(STATIONS).map(station => [station, normalizeSong(current[station], station)]));
@@ -118,7 +119,7 @@ function renderFavorites() {
 }
 
 function previousFive(station) {
-  const live = normalizeSong(current[station], station);
+  const live = normalizeSong(current[station], station) || (!current[station] ? lastMusic.get(station) : null);
   return mergeHistory(histories.get(station)?.songs, null, station)
     .filter(song => !live || playKey(song) !== playKey(live)).slice(0, 5);
 }
@@ -172,14 +173,16 @@ function renderHistory() {
 
 async function fetchHistory(station, force = false) {
   const state = histories.get(station);
-  if (!state || state.loading || (!force && Date.now() - state.fetched < 30000)) return;
+  if (!state || state.loading || (!force && Date.now() - state.fetched < HISTORY_POLL_MS)) return;
   state.loading = true; state.error = '';
   if (station === historyStation) renderHistory();
   if (station === activeStation()) renderHomeHistory();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch('https://api.laut.fm/station/' + station + '/last_songs', { signal: controller.signal, cache: 'no-store' });
+    const endpoint = new URL('https://api.laut.fm/station/' + station + '/last_songs');
+    endpoint.searchParams.set('_', String(Date.now()));
+    const response = await fetch(endpoint.href, { signal: controller.signal, cache: 'no-store' });
     if (!response.ok) throw new Error('History unavailable');
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Invalid history');
@@ -221,15 +224,20 @@ window.addEventListener('power-radio:song', event => {
   if (!STATIONS[station]) return;
   const previous = lastMusic.get(station);
   const next = normalizeSong(song, station);
-  if (previous && (!next || playKey(previous) !== playKey(next))) {
+  // Only an actual metadata event, not a transient request failure, completes a song.
+  const changed = Boolean(song) && (previous ? !next || playKey(previous) !== playKey(next) : Boolean(next));
+  if (changed && previous) {
     const state = histories.get(station);
     state.songs = mergeHistory([previous, ...state.songs], null, station);
   }
-  lastMusic.set(station, next);
+  if (song) lastMusic.set(station, next);
   current[station] = song;
   updateCurrentFavorite(); updateMediaSession();
   if (station === historyStation && inLibrary() && !savedMode()) renderHistory();
-  if (station === activeStation()) renderHomeHistory();
+  if (station === activeStation()) {
+    renderHomeHistory();
+    if (changed) void fetchHistory(station, true);
+  }
 });
 window.addEventListener('power-radio:stationchange', () => {
   historyStation = activeStation();
@@ -268,9 +276,9 @@ window.addEventListener('storage', event => {
   renderFavorites(); updateCurrentFavorite();
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { updateMediaSession(); renderHomeHistory(); void fetchHistory(activeStation()); if (inLibrary() && !savedMode()) void fetchHistory(historyStation); }
+  if (!document.hidden) { updateMediaSession(); renderHomeHistory(); void fetchHistory(activeStation(), true); if (inLibrary() && !savedMode() && historyStation !== activeStation()) void fetchHistory(historyStation, true); }
 });
-setInterval(() => { if (!document.hidden) { void fetchHistory(activeStation(), true); if (inLibrary() && !savedMode() && historyStation !== activeStation()) void fetchHistory(historyStation, true); } }, 60000);
+setInterval(() => { if (!document.hidden) { void fetchHistory(activeStation(), true); if (inLibrary() && !savedMode() && historyStation !== activeStation()) void fetchHistory(historyStation, true); } }, HISTORY_POLL_MS);
 renderFavorites(); updateCurrentFavorite(); renderHomeHistory(); showLibrary();
 // Warm independent station histories for instant, correctly scoped switching.
 for (const station of Object.keys(STATIONS)) void fetchHistory(station);
