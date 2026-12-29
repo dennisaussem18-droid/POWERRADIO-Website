@@ -1,4 +1,22 @@
 {
-  "mode": "book-teaser",
-  "teaser_id": 20821614
+  "mode": "dry-news",
+  "teaser_id": 20821614,
+  "news": {
+    "hour": 14,
+    "track_id": 20822725,
+    "expected_event_id": 33272,
+    "expected_playlist_id": 564119,
+    "checked_at": "2026-12-29T13:15:23+01:00",
+    "expires_at": "2026-12-29T15:15:00+01:00",
+    "source_urls": [
+      "https://www.presseportal.de/blaulicht/pm/8/6417629",
+      "https://www.presseportal.de/blaulicht/pm/8/6417631",
+      "https://www.juelich.de/aktuelles?news=Silvester_feiern_ohne_B_oe_ller",
+      "https://www.langerwehe.de/aktuelles/startseite/notdienst-standesamt.php",
+      "https://www.langerwehe.de/",
+      "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027",
+      "https://www1.wdr.de/nrw/wetter/wettervorhersage/index.html"
+    ],
+    "replace_track_id": null
+  }
 }
