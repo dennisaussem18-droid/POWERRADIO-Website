@@ -1,0 +1,36 @@
+name: Silvester 2026 - Charttitel Metadaten
+on:
+  push:
+    paths:
+      - '.github/workflows/silvester-2026-charts-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only exact chart title search
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,unicodedata,re,concurrent.futures
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          candidates=[("Taylor Swift","The Fate Of Ophelia"),("Zara Larsson","Lush Life"),("HUNTR/X","Golden"),("Raye","Where Is My Husband!"),("Justin Bieber","Beauty And A Beat"),("KitschKrieg","Gut genug"),("MilleniumKid","Vielleicht Vielleicht"),("Zartmann","Tau mich auf"),("Eagles","Hotel California"),("Queen","Bohemian Rhapsody"),("AC/DC","T.N.T."),("Lynyrd Skynyrd","Sweet Home Alabama"),("Bob Marley","Is This Love"),("Led Zeppelin","Stairway To Heaven"),("Pink Floyd","Wish You Were Here"),("Eurythmics","Sweet Dreams"),("Eiffel 65","Blue (Da Ba Dee)"),("Gigi D'Agostino","L'Amour Toujours"),("Faithless","Insomnia"),("2 Unlimited","No Limit"),("Rednex","Cotton Eye Joe"),("Vengaboys","Boom Boom Boom Boom"),("Safri Duo","Played-A-Live"),("Darude","Sandstorm"),("Corona","The Rhythm Of The Night"),("Kungs","This Girl"),("LMFAO","Party Rock Anthem"),("PSY","Gangnam Style"),("Pitbull","Give Me Everything"),("Benny Benassi","Satisfaction"),("Flo Rida","Low"),("Jennifer Lopez","On The Floor"),("Black Eyed Peas","Pump It"),("Dua Lipa","Don't Start Now"),("Bruno Mars","24K Magic"),("Mark Ronson","Uptown Funk"),("Shakira","Waka Waka"),("Robin Schulz","Prayer In C"),("Avicii","The Nights"),("Swedish House Mafia","Don't You Worry Child"),("Alok","Hear Me Now"),("Imany","Don't Be So Shy"),("Miley Cyrus","Party In The U.S.A."),("BTS","Dynamite"),("David Guetta","Memories"),("Katy Perry","Firework"),("Icona Pop","I Love It"),("Macklemore","Thrift Shop")]
+          def norm(s):return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s or '')).casefold())
+          def lookup(q):
+              artist,title=q
+              hits=[]
+              for x in r.records(r.api('/tracks?'+urllib.parse.urlencode({'title':title,'type':'song'}))):
+                  if type(x.get('id')) is int and norm(x.get('artist')).find(norm(artist))>=0 and norm(x.get('title'))==norm(title) and x.get('type')=='song' and not x.get('private') and 100<=r.seconds(x)<=600:
+                      hits.append([x['id'],x.get('artist'),x.get('title'),r.seconds(x),x.get('release_year'),x.get('year'),x.get('genre')])
+              return [artist,title,hits[:5]]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as w:
+              for result in w.map(lookup,candidates):print("CHART",json.dumps(result,ensure_ascii=False),flush=True)
+          print("CHART AUDIT COMPLETE",len(candidates))
+          PY
