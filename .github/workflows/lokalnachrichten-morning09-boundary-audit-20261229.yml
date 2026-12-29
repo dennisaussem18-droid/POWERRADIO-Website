@@ -1,0 +1,41 @@
+name: POWER RADIO – 09 hour boundary read-only audit
+on:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-morning09-boundary-audit-20261229.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact 09 hour track boundaries and candidates
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          weekly=r.api('/schedule'); es=r.events()
+          match=[e for e in weekly["entries"] if e["slot"]<=33<e["slot"]+e["duration"]]
+          assert len(match)==1 and match[0]["playlist_id"]==563129 and match[0]["duration"]==1
+          source=r.api('/playlists/563129');seq=r.order(source);meta=r.tracks(seq)
+          elapsed=0
+          for n,t in enumerate(seq):
+              m=meta[t];elapsed+=r.seconds(m)
+              print('TRACK',json.dumps([n+1,t,m.get('title'),m.get('type'),r.seconds(m),elapsed],ensure_ascii=False))
+          prev=r.order(r.api('/playlists/564103'));nxt=r.order(r.api('/playlists/558428'))
+          for tid in [6944224,125295,84986,91231,9377299,6465746,19860691,19960742]:
+              t=r.track(tid)
+              if tid not in seq+prev+nxt and t.get('type')=='song':
+                  q=seq+[tid]; mm={**meta,tid:t}
+                  try:
+                      desired,offset,total,i=r.insert(q,mm,20819536,127)
+                      if 3600<=total<=3780: print('OPTION',json.dumps([tid,t.get('artist'),t.get('title'),r.seconds(t),offset,total,q[i-1],q[i]],ensure_ascii=False))
+                  except RuntimeError as err: print('GUARD',tid,str(err))
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,es)) and r.order(r.api('/playlists/563129'))==seq
+          print('READ-ONLY OK')
+          PY
