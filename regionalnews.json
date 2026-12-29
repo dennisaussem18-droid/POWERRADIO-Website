@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T16:41:31+01:00",
+  "updated_at": "2026-12-29T12:41:33+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -25,17 +25,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-23T06:34:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
-        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
-        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T06:58:00+01:00",
-        "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Einbruch in Büro in der Lourdesstraße",
+        "summary": "Unbekannte entwendeten zwischen Sonntag und Montag eine Geldkassette und einen Tresor aus einem Bürogebäude. Die Kriminalpolizei ermittelt und bittet um Zeugenhinweise.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6417629",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-29T10:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zwei Leichtverletzte bei Unfall auf der Langerweher Straße",
         "summary": "Am 23. Dezember kollidierten zwei Autos an der Kreuzung zur Dampfmühlenstraße. Beide Fahrer wurden leicht verletzt; der Sachschaden beträgt rund 8.000 Euro.",
@@ -115,14 +115,6 @@
         "source": "Stadt Düren",
         "published_at": "2026-12-22T12:45:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
-        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
-        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T06:58:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -173,22 +165,6 @@
         "url": "https://www.antenneac.de/artikel/56-jaehriger-stirbt-nach-notfall-auf-der-a44-2839325",
         "source": "Antenne AC",
         "published_at": "2026-12-22T12:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei warnt vor ungeprüften Meldungen über Kindergefährdung",
-        "summary": "Die Polizei Düren nimmt Hinweise besorgter Eltern ernst, hat derzeit aber keine Erkenntnisse über eine konkrete Gefährdung von Kindern im Kreis. Sie bittet darum, ungeprüfte Warnungen nicht in sozialen Medien weiterzuverbreiten.",
-        "url": "https://www.radiorur.de/artikel/duerener-polizei-warnt-vor-verbreitung-von-falschmeldungen-2838906",
-        "source": "Radio Rur",
-        "published_at": "2026-12-22T06:58:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Feuerwehr Jülich löscht brennendes Auto auf der A44",
-        "summary": "Am Dienstag brannte auf der A44 in Richtung Titz ein Auto vollständig. Beim Eintreffen der Feuerwehr befand sich niemand mehr im Fahrzeug. Der Einsatz endete um 13:52 Uhr.",
-        "url": "https://bos-einsatzreporter.de/juelich-pkw-in-vollbrand-auf-der-bab-44/",
-        "source": "BOS-Einsatzreporter / Feuerwehr Jülich",
-        "published_at": "2026-12-22T00:00:00+01:00",
         "priority": "normal"
       }
     ],
@@ -271,14 +247,6 @@
         "url": "https://www.antenneac.de/artikel/der-wunschzettel-weihnachtsbaum-erfuellt-378-kinderwuensche-2839320",
         "source": "Antenne AC",
         "published_at": "2026-12-22T12:51:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Bundespolizei entdeckt selbstgedruckten Schlagring in Aachen",
-        "summary": "Bei einer Kontrolle in Aachen hat die Bundespolizei einen selbstgedruckten Schlagring entdeckt.",
-        "url": "https://www.antenneac.de/artikel/selbstgedruckter-schlagring-bei-kontrolle-in-aachen-entdeckt-2839145",
-        "source": "Antenne AC",
-        "published_at": "2026-12-22T11:00:00+01:00",
         "priority": "normal"
       }
     ]
