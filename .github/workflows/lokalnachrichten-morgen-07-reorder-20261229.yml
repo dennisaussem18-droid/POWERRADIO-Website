@@ -1,0 +1,44 @@
+name: POWER RADIO – Dated 07 hour news adjacent song swap
+on:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-morgen-07-reorder-20261229.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify-book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dry-run then exact authorized one-hour booking
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.self_test()
+          m=json.load(open("radio/lokalnachrichten-next.json",encoding="utf-8"))
+          assert m["local_date"]=="2026-12-29" and m["local_hour"]==7 and m["expected_source_id"]==563127 and m["track_id"]==20819536
+          assert m["replace_track_id"] is None and m["mode"]=="book" and m["checked_at"]=="2026-12-29T06:35:56+01:00" and m["expires_at"]=="2026-12-29T08:35:56+01:00"
+          original=[1,19896219,3363526,3758894,242799,19893862,978693,259639,2252146,85706,725897,499021,19849290,1873402,15335188,6681082,4701777,17629859,2632630]
+          insert=r.insert
+          def verified_swap(seq,meta,news_id,news_seconds):
+              assert seq==original and news_id==20819536
+              assert meta[2252146]["type"]==meta[85706]["type"]=="song"
+              assert all(not r.looks_local_news(meta[x]) for x in seq)
+              q=seq[:];q[8],q[9]=q[9],q[8]
+              desired,offset,total,i=insert(q,meta,news_id,news_seconds)
+              assert desired[:i][-1]==85706 and desired[i+1]==2252146 and desired[i]==news_id
+              assert [x for x in desired if x!=news_id]==q and sorted(q)==sorted(original)
+              assert desired[0]==1 and desired.count(1)==1 and len(desired)==20
+              print("EXACT SWAP",json.dumps({"before":85706,"after":2252146,"index":i,"offset_seconds":offset,"duration":total,"sequence":desired}),flush=True)
+              return desired,offset,total,i
+          r.insert=verified_swap
+          r.main(dict(m,mode="dry-run"))
+          r.main(m)
+          PY
