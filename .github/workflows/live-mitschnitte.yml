@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-          MODE: ${{ inputs.mode || 'dry-run' }}
+          MODE: book
         run: |
           python - <<'PY'
           from scripts.christmas_music_filter import is_christmas_track
@@ -143,6 +143,7 @@ jobs:
           desired,removed,added=result
           new_desc=re.sub(r"\s*\n?Wöchentlich neu gemischt · KW \d{2}/\d{4}\s*$","",desc).rstrip()+"\n"+marker
           print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{k:x.get(k) for k in ("id","artist","title")} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slots":[70,158]},ensure_ascii=False),flush=True)
+          ensure(fingerprint(seq)=="bb3085871448f83ac3c6ef0f6e043e80fdbed241ab121ab521fd3a86554288d3" and fingerprint(desired)=="0fc790f2fd582eecedecab4dcecd408a724c28cd70a0158d0db7eab60aa30b34","Exact approved dry-run fingerprint changed")
           w2,e2,_=safety()
           ensure(w2==weekly and e2==events and order(api(path))==seq and api(path).get("description")==old.get("description"),"Concurrent station change")
           if DRY:
