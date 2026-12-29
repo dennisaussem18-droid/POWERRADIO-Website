@@ -1,0 +1,53 @@
+name: POWER RADIO – Dated 08 hour news with one existing song
+on:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-morgen-08-fill-20261229.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify-book:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify library song and dry-run then exact dated booking
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.self_test()
+          m=json.load(open("radio/lokalnachrichten-next.json",encoding="utf-8"))
+          assert m["local_date"]=="2026-12-29" and m["local_hour"]==7 and m["track_id"]==20819536
+          m.update(local_hour=8,expected_source_id=563128,expected_source_title="Der Morgen bei PowerRadio – Rotation 8 – Stunde 3 – 51923203898",checked_at="2026-12-29T07:36:07+01:00",expires_at="2026-12-29T09:36:07+01:00",mode="book",replace_track_id=None)
+          original=[1,19896219,7319495,4702506,1078541,19893862,13331977,4869644,467160,1352413,2922513,19849290,32141,241321,12477521,3146388,2423448,847325]
+          addition=84986
+          r.DRY=True
+          t=r.track(addition)
+          assert t["type"]=="song" and t["title"].lower()=="never going back again"
+          assert "fleetwood mac" in str(t["artist"]).lower()
+          assert 90<=r.seconds(t)<=150 and addition not in original and addition not in [611662,3546162,20685110]
+          # Verify no adjacent-hour repeat including the actually booked 07 hour and weekly 09 source.
+          assert addition not in r.order(r.api("/playlists/564100"))
+          assert addition not in r.order(r.api("/playlists/563129"))
+          print("VERIFIED ADDITION",json.dumps({"id":addition,"title":t["title"],"artist":t["artist"],"duration":r.seconds(t)}),flush=True)
+          insert=r.insert
+          def verified_fill(seq,meta,news_id,news_seconds):
+              assert seq==original and news_id==20819536 and addition not in seq
+              q=seq+[addition]
+              desired,offset,total,i=insert(q,{**meta,addition:t},news_id,news_seconds)
+              assert desired[:i][-1]==2922513 and desired[i+1]==19849290 and desired[i]==news_id
+              assert [x for x in desired if x not in [news_id,addition]]==original
+              assert desired[0]==1 and desired.count(1)==1 and len(desired)==20 and desired[-1]==addition
+              assert 3600<=total<=3780
+              print("EXACT FILL",json.dumps({"previous_song":2922513,"next_track":19849290,"offset_seconds":offset,"duration":total,"sequence":desired}),flush=True)
+              return desired,offset,total,i
+          r.insert=verified_fill
+          r.main(dict(m,mode="dry-run"))
+          r.main(m)
+          PY
