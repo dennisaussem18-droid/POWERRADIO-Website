@@ -119,9 +119,10 @@ function renderFavorites() {
 
 function renderHistory() {
   const state = histories.get(historyStation);
-  const songs = mergeHistory(state.songs, current[historyStation], historyStation);
+  const live = normalizeSong(current[historyStation], historyStation);
+  const songs = mergeHistory(state.songs, null, historyStation).filter(song => !live || playKey(song) !== playKey(live)).slice(0, 5);
   byId('historyStationName').textContent = STATIONS[historyStation];
-  byId('historyStatus').textContent = state.error || (state.loading ? 'Songverlauf wird geladen …' : 'Jetzt und zuletzt auf ' + STATIONS[historyStation]);
+  byId('historyStatus').textContent = state.error || (state.loading ? 'Songverlauf wird geladen …' : 'Die letzten 5 gespielten Songs auf ' + STATIONS[historyStation]);
   byId('historyReload').disabled = state.loading;
   byId('recentSongs').setAttribute('aria-busy', String(state.loading));
   byId('recentSongs').replaceChildren(...(songs.length ? songs.map(song => songRow(song))
@@ -192,12 +193,19 @@ window.addEventListener('power-radio:song', event => {
   updateCurrentFavorite(); updateMediaSession();
   if (station === historyStation && inLibrary() && !savedMode()) renderHistory();
 });
-window.addEventListener('power-radio:stationchange', () => { updateCurrentFavorite(); updateMediaSession(); });
+window.addEventListener('power-radio:stationchange', () => {
+  historyStation = activeStation();
+  updateCurrentFavorite(); updateMediaSession();
+  if (inLibrary() && !savedMode()) renderHistory();
+  void fetchHistory(historyStation, true);
+});
 byId('currentFavorite').addEventListener('click', () => toggleFavorite(normalizeSong(current[activeStation()], activeStation())));
 byId('favoritesSearch').addEventListener('input', renderFavorites);
 byId('historyReload').addEventListener('click', () => void fetchHistory(historyStation, true));
 document.querySelectorAll('[data-history-station]').forEach(button => button.addEventListener('click', () => {
-  historyStation = button.dataset.historyStation;
+  const station = button.dataset.historyStation;
+  if (station !== activeStation()) document.querySelector('[data-station="' + station + '"]')?.click();
+  historyStation = activeStation();
   renderHistory(); void fetchHistory(historyStation);
 }));
 
@@ -225,3 +233,5 @@ document.addEventListener('visibilitychange', () => {
 });
 setInterval(() => { if (!document.hidden && inLibrary() && !savedMode()) void fetchHistory(historyStation, true); }, 60000);
 renderFavorites(); updateCurrentFavorite(); showLibrary();
+// Warm independent station histories for instant, correctly scoped switching.
+for (const station of Object.keys(STATIONS)) void fetchHistory(station);
