@@ -1,0 +1,22 @@
+name: Krimi Nacht Teaser - date-scoped slot management
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-teaser-slots-20261229.yml'
+      - 'radio/kriminacht-teaser-20261229.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-krimi-teaser-20261229
+  cancel-in-progress: false
+jobs:
+  guarded-slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate or apply exact dated manifest
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: python scripts/kriminacht_teaser_slot_20261229.py
