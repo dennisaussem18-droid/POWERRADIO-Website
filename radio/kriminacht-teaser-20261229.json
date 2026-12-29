@@ -1,13 +1,13 @@
 {
-  "mode": "book-news",
+  "mode": "dry-news",
   "teaser_id": 20821614,
   "news": {
-    "hour": 18,
+    "hour": 20,
     "track_id": 20824096,
-    "expected_event_id": 33274,
-    "expected_playlist_id": 564121,
-    "checked_at": "2026-12-29T17:15:14+01:00",
-    "expires_at": "2026-12-29T19:15:00+01:00",
+    "expected_event_id": 33275,
+    "expected_playlist_id": 564122,
+    "checked_at": "2026-12-29T19:15:13+01:00",
+    "expires_at": "2026-12-29T21:15:00+01:00",
     "source_urls": [
       "https://www.presseportal.de/blaulicht/pm/8/6417629",
       "https://www.presseportal.de/blaulicht/pm/8/6417631",
@@ -20,7 +20,8 @@
       "https://www.welt.de/article6b33b8d22e7f6136c9ba7f0c",
       "https://www.presseportal.de/blaulicht/pm/8/6417953",
       "https://www.wetterdienst.de/Deutschlandwetter/Juelich/",
-      "https://www.wetter.com/wetter_aktuell/wettervorhersage/morgen/deutschland/dueren/DE0001845.html"
+      "https://www.wetter.com/wetter_aktuell/wettervorhersage/morgen/deutschland/dueren/DE0001845.html",
+      "https://www.wetterdienst.de/Deutschlandwetter/Dueren_Rheinland/Vorhersage/16-Tage-Wetter/"
     ],
     "replace_track_id": null
   }
