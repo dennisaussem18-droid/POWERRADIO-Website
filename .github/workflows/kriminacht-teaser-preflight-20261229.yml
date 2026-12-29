@@ -10,31 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check single teaser identity and exact upcoming slots
+      - name: Identify exact new afternoon news upload (read only)
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
           python - <<'PY'
-          import sys,json,urllib.parse,datetime as dt
+          import sys,json,urllib.parse
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
           r.DRY=True
-          title="POWER RADIO Krimi-Nacht - Teaser 29.12.2026"
-          hits=[x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int]
-          print("TEASER DUPLICATES",json.dumps([[x.get("id"),x.get("type"),x.get("private"),x.get("duration")] for x in hits]),flush=True)
-          r.ensure(len(hits)==0,"Exact title already exists; no upload")
-          weekly=r.api('/schedule')
-          es=r.events()
-          for hour,pid in [(14,562785),(16,562787),(18,562789),(20,562791),(22,557245)]:
-              v=dt.datetime(2026,12,29,hour,tzinfo=r.BERLIN).astimezone(r.UTC)
-              w=[e for e in weekly["entries"] if e["slot"]<=24+hour<e["slot"]+e["duration"]]
-              r.ensure(len(w)==1 and w[0]["playlist_id"]==pid and w[0]["duration"]==1,"Unexpected weekly source")
-              overlap=[e for e in es if r.event_when(e["start_at"])<v+dt.timedelta(hours=1) and v<r.event_when(e["start_at"])+dt.timedelta(hours=int(e["duration"]))]
-              pl=r.api("/playlists/"+str(pid)); ids=r.order(pl); m=r.tracks(ids)
-              r.ensure(ids[0]==1 and ids.count(1)==1 and len(ids)==len(set(ids)),"Source integrity")
-              boundaries=[(sum(r.seconds(m[x]) for x in ids[:i]),i) for i in range(2,len(ids)) if m[ids[i-1]].get("type")=="song"]
-              near=min(boundaries,key=lambda x:abs(x[0]-900))
-              near2=min(boundaries,key=lambda x:abs(x[0]+23-1800))
-              print("SLOT",json.dumps({"hour":hour,"pid":pid,"title":pl["title"],"seconds":sum(r.seconds(m[x]) for x in ids),"entries":len(ids),"overlaps":overlap,"teaser":near,"local_if_23s_teaser":near2,"source_order":ids},ensure_ascii=False),flush=True)
-          print("READONLY PREFLIGHT COMPLETE")
+          title="Lokalnachrichten 29.12.2026 - 14:30 Uhr"
+          hits={x["id"]:x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int and "duration" in x}
+          r.ensure(len(hits)==1,"Exact title not unique")
+          x=next(iter(hits.values()))
+          r.ensure(130<=r.seconds(x)<=133,"Exact upload duration mismatch")
+          print("EXACT NEWS UPLOAD",json.dumps({k:x.get(k) for k in ("id","title","artist","album","duration","type","private","own")},ensure_ascii=False),flush=True)
+          print("READONLY NEWS IDENTIFICATION COMPLETE",flush=True)
           PY
