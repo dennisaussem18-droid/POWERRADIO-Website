@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:41:33+01:00",
+  "updated_at": "2026-12-29T13:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -99,22 +99,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-23T06:29:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Einbruchsversuch an Kiosk in Rölsdorf",
-        "summary": "Unbekannte beschädigten in der Nacht zu Montag die Eingangstür eines Kiosks an der Monschauer Straße und flohen. Die Polizei bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6415265",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-22T13:10:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "VHS Rur-Eifel bietet Kurse zur Steuererklärung an",
-        "summary": "Am 7. Januar 2027 findet ein Abendkurs zur Steuererklärung für 6 Euro statt. Ein dreiteiliger Onlinekurs beginnt am 15. Januar und kostet 21 Euro.",
-        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vhs-rur-eifel-bietet-kurse-rund-um-die-steuererklaerung-an",
-        "source": "Stadt Düren",
-        "published_at": "2026-12-22T12:45:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -150,25 +134,17 @@
         "source": "Rheinticker",
         "published_at": "2026-12-23T08:37:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Eine Leichtverletzte bei Unfall in Bourheim",
-        "summary": "Zwei Autos stießen am Montag an der B56 und Adenauerstraße zusammen. Eine 76-Jährige wurde leicht verletzt; der Sachschaden beträgt rund 6.000 Euro.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6415263",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-22T13:10:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "56-Jähriger stirbt nach medizinischem Notfall auf der A44",
-        "summary": "Ein Autofahrer kam am Dienstagmorgen bei Jülich nach einem medizinischen Notfall von der Fahrbahn ab. Trotz Wiederbelebungsversuchen starb er im Krankenhaus.",
-        "url": "https://www.antenneac.de/artikel/56-jaehriger-stirbt-nach-notfall-auf-der-a44-2839325",
-        "source": "Antenne AC",
-        "published_at": "2026-12-22T12:58:00+01:00",
-        "priority": "normal"
       }
     ],
     "Aachen": [
+      {
+        "title": "Brandstiftungen im Aachener Ostviertel: Verdächtiger festgenommen",
+        "summary": "Nach mehreren Bränden und versuchten Brandstiftungen hat die Polizei einen 46-Jährigen vorläufig festgenommen. Die Kriminalpolizei prüft Zusammenhänge mit weiteren Bränden im Stadtgebiet.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6417733",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-29T11:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Zigarettenautomat in der Altstraße gesprengt",
         "summary": "Die Kriminalpolizei ermittelt nach der Beschädigung eines Zigarettenautomaten am ersten Weihnachtstag und bittet um Zeugenhinweise.",
@@ -231,22 +207,6 @@
         "url": "https://www.antenneac.de/artikel/150-jahre-alt-geigendiebstahl-bei-konzert-2839577",
         "source": "Antenne AC",
         "published_at": "2026-12-22T16:47:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "StädteRegion und Alemannia verlängern Bildungspartnerschaft",
-        "summary": "Die Kooperation wird bis Ende 2031 fortgesetzt. Kinder und Jugendliche sollen weiterhin Bildungs- und Bewegungsangebote erhalten.",
-        "url": "https://www.antenneac.de/artikel/staedteregion-und-alemannia-verlaengern-bildungspartnerschaft-2839332",
-        "source": "Antenne AC",
-        "published_at": "2026-12-22T13:04:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Wunschzettel-Weihnachtsbaum erfüllt 378 Kinderwünsche",
-        "summary": "Menschen aus Aachen haben Weihnachtswünsche von Kindern aus Jugendhilfeeinrichtungen erfüllt. Die Geschenke wurden am Montag an drei Einrichtungen übergeben.",
-        "url": "https://www.antenneac.de/artikel/der-wunschzettel-weihnachtsbaum-erfuellt-378-kinderwuensche-2839320",
-        "source": "Antenne AC",
-        "published_at": "2026-12-22T12:51:00+01:00",
         "priority": "normal"
       }
     ]
