@@ -1,0 +1,29 @@
+name: Krimi-Nacht 29 December exact upload duplicate audit
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-upload-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact named track metadata only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          titles=['Intro','Inga Gehricke','Bode-Goldmünze','Maria Bögerl','Ursula Herrmann','Harry Wörz','Jan Philipp Reemtsma','Mirco aus Grefrath','FlowTex','Die gefälschten Hitler-Tagebücher','Ausklang']
+          for i,t in enumerate(titles,1):
+              title=f'Krimi-Nacht 29.12.2026 - {i:02d} {t}'
+              rows={x['id']:x for x in r.records(r.api('/tracks?'+urllib.parse.urlencode({'artist':'POWER RADIO','title':title}))) if x.get('artist')=='POWER RADIO' and x.get('title')==title and 'duration' in x}
+              print("EXACT",title,len(rows),json.dumps([{k:x.get(k) for k in ('id','title','album','duration','type','private')} for x in rows.values()],ensure_ascii=False),flush=True)
+              assert not rows,'Exact existing track: do not upload again'
+          print("NO EXACT DUPLICATES")
+          PY
