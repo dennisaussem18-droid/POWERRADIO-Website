@@ -61,7 +61,7 @@
     } catch {
       byId('prTvStatus').textContent='Twitch ist momentan nicht erreichbar · POWER RADIO Liveanzeige.';
     }
-    try { await import('./power-radio-tv.js?v=20261229-offline-regio1'); }
+    try { await import('./power-radio-tv.js?v=20261229-offline-regio2'); }
     catch {
       tvStarted=false;
       byId('prTvStatus').textContent='Twitch nicht erreichbar · POWER RADIO Liveanzeige. Öffne TV später erneut, um Twitch zu prüfen.';
