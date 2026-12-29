@@ -1,0 +1,38 @@
+name: Krimi-Nacht 29 December music-length metadata audit
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-20261229-duration-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read current weekly library song metadata only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,concurrent.futures
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          weekly=r.api('/schedule')
+          pids={e['playlist_id'] for e in weekly['entries']}|{weekly['base_playlist_id']}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              pls=list(w.map(lambda p:r.api('/playlists/'+str(p)),sorted(pids)))
+          tids=sorted({x for p in pls for x in r.order(p)})
+          chunks=[tids[i:i+30] for i in range(0,len(tids),30)]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as w:
+              chunks=list(w.map(r.tracks,chunks))
+          tracks={k:v for m in chunks for k,v in m.items()}
+          assert len(tracks)==len(tids)
+          for tid,x in tracks.items():
+              if x.get('type')=='song' and not x.get('private') and tid not in [611662,3546162,20685110,19085049]:
+                  d=r.seconds(x)
+                  if 75<=d<=150 or 215<=d<=250:
+                      print('CANDIDATE',json.dumps([tid,x.get('artist'),x.get('title'),d],ensure_ascii=False),flush=True)
+          print('POOL AUDIT',len(tracks),'metadata only',flush=True)
+          PY
