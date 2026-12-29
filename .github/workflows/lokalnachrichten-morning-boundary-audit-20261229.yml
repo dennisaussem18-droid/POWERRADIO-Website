@@ -1,0 +1,44 @@
+name: POWER RADIO – Morning hour boundary read-only audit
+on:
+  push:
+    paths:
+      - '.github/workflows/lokalnachrichten-morning-boundary-audit-20261229.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact morning track boundaries without station writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          weekly=r.api("/schedule")
+          es=r.events()
+          for hour,pid in [(7,563127),(8,563128)]:
+              source=r.api("/playlists/"+str(pid))
+              match=[e for e in weekly["entries"] if e["slot"]<=24+hour<e["slot"]+e["duration"]]
+              assert len(match)==1 and match[0]["playlist_id"]==pid and match[0]["duration"]==1
+              seq=r.order(source); meta=r.tracks(seq)
+              elapsed=0
+              print("SOURCE",hour,pid,source["title"])
+              for n,t in enumerate(seq):
+                  m=meta[t]; elapsed+=r.seconds(m)
+                  print("TRACK",json.dumps({"position":n+1,"id":t,"title":m.get("title"),"type":m.get("type"),"duration":r.seconds(m),"end":elapsed},ensure_ascii=False))
+              for i in range(1,len(seq)-1):
+                  if meta[seq[i]].get("type")=="song" and meta[seq[i+1]].get("type")=="song":
+                      q=seq[:];q[i],q[i+1]=q[i+1],q[i]
+                      try:
+                          _,offset,total,index=r.insert(q,meta,20819536,127)
+                          print("ADJACENT SONG SWAP OPTION",hour,i+1,i+2,seq[i],seq[i+1],offset,total,index)
+                      except RuntimeError: pass
+              assert r.order(r.api("/playlists/"+str(pid)))==seq
+          assert r.api("/schedule")==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print("READ ONLY OK")
+          PY
