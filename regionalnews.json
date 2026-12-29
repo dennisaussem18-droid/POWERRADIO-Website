@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T13:41:31+01:00",
+  "updated_at": "2026-12-29T15:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -103,21 +103,20 @@
     ],
     "Jülich": [
       {
+        "title": "Hausexplosion in Jülich: Tote Person geborgen",
+        "summary": "Die Polizei hat fünf Tage nach der Hausexplosion sterbliche Überreste einer Person geborgen. Vermutlich handelt es sich um den vermissten 18-jährigen Bewohner. Ein DNA-Test soll die Identität klären. Die Ermittlungen zur Ursache dauern an.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6417953",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-29T14:45:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Wohnungsbrand an Weihnachten: Polizei ermittelt",
         "summary": "Bei einem Wohnungsbrand am 25. Dezember in der Straße Am Aachener Tor erlitt ein Bewohner eine Rauchgasvergiftung. Die Feuerwehr löschte den Brand; die Ursache wird untersucht.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6417253",
         "source": "Polizei Düren",
         "published_at": "2026-12-28T13:29:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Hausexplosion in Jülich: Weitere Funde bei Ermittlungen",
-        "summary": "Ein Polizeisprecher bestätigte dem WDR am Sonntagabend weitere Funde von explosivem Material. Die genaue Ursache wird weiterhin untersucht. Der 18-jährige Bewohner bleibt vermisst. Die Suche und der Rückbau gestalten sich schwierig; die Durchsuchung könnte noch Tage dauern.",
-        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
-        "source": "WDR / Polizei Düren",
-        "published_at": "2026-12-25T17:11:00+01:00",
-        "priority": "normal",
-        "updated_at": "2026-12-28T02:41:31+01:00"
       },
       {
         "title": "Apotheken-Notdienst über die Weihnachtsfeiertage",
