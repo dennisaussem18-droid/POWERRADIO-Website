@@ -21,8 +21,11 @@
     byId('popPreview').classList.toggle('is-selected', pop);
     document.body.classList.toggle('pop-active', pop);
     const plan = stationPlans.find(p => p.station === selectedStation);
-    const current = plan?.events.filter(e => e.t <= Date.now()).at(-1);
-    byId('homeCurrent').textContent = plan?.state === 'loading' ? 'Sendeplan wird geladen …' : plan?.state === 'error' ? 'Sendeplan nicht verfügbar' : current ? tidy(current.name) : 'Musikmix auf ' + name;
+    const now = Date.now();
+    const current = plan?.events.filter(e => e.t <= now && (e.end === null || e.end > now)).at(-1);
+    const known = plan?.state === 'ok' || current?.special;
+    byId('homeCurrent').textContent = plan?.state === 'loading' ? 'Sendeplan wird geladen …' : !known ? 'Sendeplan nicht verfügbar' : current ? tidy(current.name) : 'Musikmix auf ' + name;
+    byId('homeCurrentRange').textContent = known && current ? localTime(current.t) + (Number.isFinite(current.end) ? ' – ' + localTime(current.end) : '') + ' Uhr' : '';
     byId('homeNext').textContent = tidy(byId(pop ? 'popNext' : 'mainNext').textContent);
     byId('homeCountdown').textContent = byId(pop ? 'popCountdown' : 'mainCountdown').textContent;
     const playing = !audio.paused;
@@ -56,12 +59,12 @@
         document.head.append(script);
       });
     } catch {
-      byId('prTvStatus').textContent='Twitch ist momentan nicht erreichbar. Die TV-Werbung wird geladen.';
+      byId('prTvStatus').textContent='Twitch ist momentan nicht erreichbar · POWER RADIO Liveanzeige.';
     }
-    try { await import('./power-radio-tv.js?v=20261128-1'); }
+    try { await import('./power-radio-tv.js?v=20261229-offline-regio1'); }
     catch {
       tvStarted=false;
-      byId('prTvStatus').textContent='TV derzeit nicht erreichbar. Öffne die TV-Ansicht erneut, um es noch einmal zu versuchen.';
+      byId('prTvStatus').textContent='Twitch nicht erreichbar · POWER RADIO Liveanzeige. Öffne TV später erneut, um Twitch zu prüfen.';
     }
   }
 
