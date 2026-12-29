@@ -109,3 +109,5 @@ jobs:
            verify_source(c);E(r.order(r.api("/playlists/"+str(c["pid"])))==c["seq"],"Final target integrity")
           print("CONFIRMED BOTH KRIMI HOURS NO NEWS, WEEKLY UNCHANGED",flush=True)
           PY
+
+# Read-only recheck 2026-12-29 16:15 CET; MODE remains dry-run.
