@@ -74,7 +74,8 @@ jobs:
               slot=now.weekday()*24+now.hour+now.minute/60
               weekly=api("/schedule")
               entries=[e for e in weekly["entries"] if e["playlist_id"]==PID]
-              ensure(len(entries)==1 and entries[0]["slot"]==158 and entries[0]["duration"]==7 and weekly.get("base_playlist_id")!=PID,"Weekly binding changed")
+              print("WEEKLY TARGET",json.dumps({"entries":entries,"base":weekly.get("base_playlist_id")}),flush=True)
+              ensure(len(entries)==1 and entries[0]["slot"]==158 and int(entries[0]["duration"])==7 and weekly.get("base_playlist_id")!=PID,"Weekly binding changed")
               ensure(not 157<=slot<166,"Too near/live Sunday slot")
               events=api("/schedule/events")["events"]
               ensure(not any(e["playlist_id"]==PID and event_when(e["start_at"])<=now.astimezone(UTC)+dt.timedelta(hours=1) and event_when(e["start_at"])+dt.timedelta(hours=e["duration"])>now.astimezone(UTC)-dt.timedelta(hours=1) for e in events),"Dated target active or near")
