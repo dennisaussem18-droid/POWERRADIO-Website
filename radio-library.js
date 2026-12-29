@@ -117,10 +117,46 @@ function renderFavorites() {
   updateFavoriteButtons();
 }
 
+function previousFive(station) {
+  const live = normalizeSong(current[station], station);
+  return mergeHistory(histories.get(station)?.songs, null, station)
+    .filter(song => !live || playKey(song) !== playKey(live)).slice(0, 5);
+}
+
+let homeRenderSignature = '';
+function renderHomeHistory() {
+  const station = activeStation();
+  const state = histories.get(station);
+  const list = byId('homeRecentSongs');
+  const label = byId('homeRecentStation');
+  const status = byId('homeRecentStatus');
+  if (!list || !label || !status || !state) return;
+  const songs = previousFive(station);
+  const message = state.error ? 'Verlauf momentan nicht erreichbar. ' + (songs.length ? 'Letzter verfügbarer Stand.' : 'Bitte später neu versuchen.') :
+    state.loading && !songs.length ? 'Letzte Songs werden geladen …' :
+    songs.length === 0 ? 'Derzeit keine Musiktitel verfügbar.' :
+    songs.length < 5 ? 'Aktuell ' + songs.length + ' letzte Musiktitel verfügbar.' : '';
+  const signature = JSON.stringify([station, message, songs.map(playKey)]);
+  if(signature === homeRenderSignature) return;
+  homeRenderSignature = signature;
+  label.textContent = STATIONS[station];
+  status.textContent = message;
+  status.hidden = !message;
+  list.setAttribute('aria-busy', String(state.loading && !songs.length));
+  list.replaceChildren(...songs.map(song => {
+    const row = node('li','home-recent-row');
+    const info = node('div','home-recent-info');
+    info.append(node('strong','home-recent-title',song.title),
+      node('span','home-recent-artist',song.artist || 'Interpret nicht angegeben'));
+    row.append(info,favoriteButton(song));
+    return row;
+  }));
+  updateFavoriteButtons();
+}
+
 function renderHistory() {
   const state = histories.get(historyStation);
-  const live = normalizeSong(current[historyStation], historyStation);
-  const songs = mergeHistory(state.songs, null, historyStation).filter(song => !live || playKey(song) !== playKey(live)).slice(0, 5);
+  const songs = previousFive(historyStation);
   byId('historyStationName').textContent = STATIONS[historyStation];
   byId('historyStatus').textContent = state.error || (state.loading ? 'Songverlauf wird geladen …' : 'Die letzten 5 gespielten Songs auf ' + STATIONS[historyStation]);
   byId('historyReload').disabled = state.loading;
@@ -139,6 +175,7 @@ async function fetchHistory(station, force = false) {
   if (!state || state.loading || (!force && Date.now() - state.fetched < 30000)) return;
   state.loading = true; state.error = '';
   if (station === historyStation) renderHistory();
+  if (station === activeStation()) renderHomeHistory();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
   try {
@@ -149,7 +186,7 @@ async function fetchHistory(station, force = false) {
     state.songs = mergeHistory([...data, ...state.songs], null, station);
     state.fetched = Date.now();
   } catch { state.error = 'Die vorherigen Titel können momentan nicht geladen werden.'; }
-  finally { clearTimeout(timeout); state.loading = false; if (station === historyStation) renderHistory(); }
+  finally { clearTimeout(timeout); state.loading = false; if (station === historyStation) renderHistory(); if (station === activeStation()) renderHomeHistory(); }
 }
 
 function updateCurrentFavorite() {
@@ -192,10 +229,12 @@ window.addEventListener('power-radio:song', event => {
   current[station] = song;
   updateCurrentFavorite(); updateMediaSession();
   if (station === historyStation && inLibrary() && !savedMode()) renderHistory();
+  if (station === activeStation()) renderHomeHistory();
 });
 window.addEventListener('power-radio:stationchange', () => {
   historyStation = activeStation();
   updateCurrentFavorite(); updateMediaSession();
+  renderHomeHistory();
   if (inLibrary() && !savedMode()) renderHistory();
   void fetchHistory(historyStation, true);
 });
@@ -229,9 +268,9 @@ window.addEventListener('storage', event => {
   renderFavorites(); updateCurrentFavorite();
 });
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) { updateMediaSession(); if (inLibrary() && !savedMode()) void fetchHistory(historyStation); }
+  if (!document.hidden) { updateMediaSession(); renderHomeHistory(); void fetchHistory(activeStation()); if (inLibrary() && !savedMode()) void fetchHistory(historyStation); }
 });
-setInterval(() => { if (!document.hidden && inLibrary() && !savedMode()) void fetchHistory(historyStation, true); }, 60000);
-renderFavorites(); updateCurrentFavorite(); showLibrary();
+setInterval(() => { if (!document.hidden) { void fetchHistory(activeStation(), true); if (inLibrary() && !savedMode() && historyStation !== activeStation()) void fetchHistory(historyStation, true); } }, 60000);
+renderFavorites(); updateCurrentFavorite(); renderHomeHistory(); showLibrary();
 // Warm independent station histories for instant, correctly scoped switching.
 for (const station of Object.keys(STATIONS)) void fetchHistory(station);
