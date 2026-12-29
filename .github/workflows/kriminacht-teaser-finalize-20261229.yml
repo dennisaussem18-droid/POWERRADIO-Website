@@ -1,0 +1,34 @@
+name: Krimi Nacht Teaser - finalize uploaded track
+on:
+  push:
+    paths:
+      - '.github/workflows/kriminacht-teaser-finalize-20261229.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate approved uploaded teaser and private moderation classification
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          title="POWER RADIO Krimi-Nacht – Teaser 29.12.2026"
+          hits={x["id"]:x for x in r.records(r.api("/tracks?"+urllib.parse.urlencode({"title":"Krimi-Nacht","artist":"POWER RADIO"}))) if x.get("title")==title and x.get("artist")=="POWER RADIO" and type(x.get("id")) is int}
+          r.ensure(len(hits)==1,"Uploaded title missing/ambiguous")
+          id=next(iter(hits)); t=r.track(id)
+          r.ensure(t.get("title")==title and t.get("artist")=="POWER RADIO" and t.get("own") is True and 21<=r.seconds(t)<=24,"Not exact own uploaded teaser")
+          print("TEASER BEFORE",id,t.get("type"),t.get("private"),r.seconds(t),flush=True)
+          r.DRY=False
+          r.api("/tracks/"+str(id),"PATCH",{"private":True,"type":"moderation","album":"Krimi-Nacht 29.12.2026"})
+          r.DRY=True
+          t=r.track(id)
+          r.ensure(t.get("own") is True and t.get("private") is True and t.get("type")=="moderation" and t.get("title")==title and t.get("artist")=="POWER RADIO" and 21<=r.seconds(t)<=24,"Teaser not confirmed")
+          print("TEASER CONFIRMED",id,r.seconds(t),t.get("type"),t.get("private"),t.get("album"),flush=True)
+          PY
