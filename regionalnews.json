@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T15:41:31+01:00",
+  "updated_at": "2026-12-29T19:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -111,6 +111,14 @@
         "priority": "normal"
       },
       {
+        "title": "Stadtwerke bitten um sparsamen Trinkwasserverbrauch",
+        "summary": "Wegen planmäßiger Wartungsarbeiten steht in der ersten Januarhälfte vorübergehend nur die Hälfte des Trinkwasserspeichervolumens zur Verfügung. Die Stadtwerke bitten um sparsamen Verbrauch.",
+        "url": "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
+        "source": "Stadt Jülich / Stadtwerke Jülich",
+        "published_at": "2026-12-29T00:00:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Wohnungsbrand an Weihnachten: Polizei ermittelt",
         "summary": "Bei einem Wohnungsbrand am 25. Dezember in der Straße Am Aachener Tor erlitt ein Bewohner eine Rauchgasvergiftung. Die Feuerwehr löschte den Brand; die Ursache wird untersucht.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6417253",
@@ -136,6 +144,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Jugendlicher durch Feuerwerkskörper schwer verletzt",
+        "summary": "Ein 14-Jähriger erlitt am Montag in Richterich eine schwere Handverletzung und wurde ins Krankenhaus gebracht. Die Polizei ermittelt und warnt vor unsachgemäßem Umgang mit Feuerwerk.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6417961",
+        "source": "Polizei Aachen",
+        "published_at": "2026-12-29T15:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Brandstiftungen im Aachener Ostviertel: Verdächtiger festgenommen",
         "summary": "Nach mehreren Bränden und versuchten Brandstiftungen hat die Polizei einen 46-Jährigen vorläufig festgenommen. Die Kriminalpolizei prüft Zusammenhänge mit weiteren Bränden im Stadtgebiet.",
@@ -198,14 +214,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/70116/6415471",
         "source": "Bundespolizeidirektion Sankt Augustin",
         "published_at": "2026-12-23T06:03:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Wertvolle Geige bei Konzert in Aachen gestohlen",
-        "summary": "Eine rund 150 Jahre alte Geige samt Bogen wurde am Samstagabend aus der Künstlergarderobe der Aula Carolina entwendet. Der Wert des Instruments liegt bei mehreren tausend Euro.",
-        "url": "https://www.antenneac.de/artikel/150-jahre-alt-geigendiebstahl-bei-konzert-2839577",
-        "source": "Antenne AC",
-        "published_at": "2026-12-22T16:47:00+01:00",
         "priority": "normal"
       }
     ]
