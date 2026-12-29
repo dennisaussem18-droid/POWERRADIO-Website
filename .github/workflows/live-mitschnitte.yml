@@ -1,27 +1,43 @@
-name: Live Mitschnitte erweitern
+name: Live Mitschnitte Wochenrotation
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Dry-run (Standard) oder freigegebene Wochenrotation"
+        type: choice
+        options: [dry-run, book]
+        default: dry-run
   push:
     paths: ['.github/workflows/live-mitschnitte.yml']
 permissions:
   contents: read
 concurrency: live-mitschnitte
 jobs:
-  build:
+  rotate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+          MODE: ${{ inputs.mode || 'dry-run' }}
         run: |
           python - <<'PY'
           from scripts.christmas_music_filter import is_christmas_track
-          import os,json,urllib.request,urllib.parse,re,random,unicodedata
-          def api(path,method='GET',body=None):
-              req=urllib.request.Request('https://api.radioadmin.laut.fm/stations/1687'+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json','Content-Type':'application/json'})
+          import collections,datetime as dt,hashlib,json,os,random,re,unicodedata,urllib.parse,urllib.request
+          from zoneinfo import ZoneInfo
+          PID=555406
+          DRY=os.environ["MODE"]!="book"
+          BERLIN=ZoneInfo("Europe/Berlin")
+          UTC=dt.timezone.utc
+          def ensure(ok,msg):
+              if not ok: raise RuntimeError(msg)
+          def api(path,method="GET",body=None):
+              ensure(not DRY or method=="GET","Dry-run write blocked")
+              ensure(method=="GET" or (method=="PATCH" and path==f"/playlists/{PID}"),"Only exact playlist PATCH permitted")
+              req=urllib.request.Request("https://api.radioadmin.laut.fm/stations/1687"+path,method=method,data=json.dumps(body).encode() if body is not None else None,headers={"Authorization":"Bearer "+os.environ["LAUTFM_TOKEN"],"Origin":"LautfmMCP","Accept":"application/json","Content-Type":"application/json"})
               with urllib.request.urlopen(req,timeout=60) as r:
                   raw=r.read()
-                  return json.loads(raw) if raw else None
+                  return json.loads(raw) if raw else {}
           def records(o):
               if isinstance(o,dict):
                   yield o
@@ -29,43 +45,111 @@ jobs:
               elif isinstance(o,list):
                   for v in o: yield from records(v)
           def norm(s):
-              return re.sub(r'[^a-z0-9]','',unicodedata.normalize('NFKD',str(s).lower()).encode('ascii','ignore').decode())
-          matches={x['id'] for x in records(api('/playlists')) if norm(x.get('title',''))=='livemitschnitte' and x.get('id')}
-          assert len(matches)==1, 'Exact playlist not uniquely found'
-          path='/playlists/'+str(matches.pop())
-          old=api(path)
-          ids=[e['track_id'] for e in old['entries']]
-          keys=set()
+              return re.sub(r"[^a-z0-9]","",unicodedata.normalize("NFKD",str(s).lower()).encode("ascii","ignore").decode())
           def key(x):
-              return (norm(x.get('artist','')),norm(re.split(r'\s*[\[(]|\s+-\s+live\b',str(x.get('title','')),flags=re.I)[0]))
-          for i in range(0,len(ids),25):
-              for x in records(api('/tracks/'+','.join(map(str,ids[i:i+25])))):
-                  if x.get('id') in ids: keys.add(key(x))
-          artists='Queen|Pink Floyd|Eagles|Fleetwood Mac|Elton John|David Bowie|Bruce Springsteen|AC/DC|The Rolling Stones|Led Zeppelin|Dire Straits|Tina Turner|Genesis|Phil Collins|U2|Depeche Mode|Bon Jovi|Bryan Adams|Nirvana|Metallica|R.E.M.|Oasis|Pearl Jam|Coldplay|Robbie Williams|Linkin Park|Foo Fighters|Green Day|Adele|Ed Sheeran|P!nk|Imagine Dragons|Taylor Swift|Lady Gaga|Bruno Mars|The Weeknd|Dua Lipa|Billie Eilish|Harry Styles|Miley Cyrus|Beyoncé|Shakira|Alanis Morissette|The Killers|Muse|Red Hot Chili Peppers|Sting|The Police|Eric Clapton|Billy Joel|Journey|Toto|a-ha|Simply Red|George Michael|Michael Jackson|Madonna|Roxette|Scorpions|Lenny Kravitz|Anastacia|Keane|Snow Patrol|OneRepublic|Maroon 5|Paramore|Arctic Monkeys'.split('|')
-          pool={}
+              return (norm(x.get("artist","")),norm(re.split(r"\s*[\[(]|\s+-\s+live\b",str(x.get("title","")),flags=re.I)[0]))
+          def valid(x):
+              title=str(x.get("title","")); artist=norm(x.get("artist","")); k=key(x)
+              return (x.get("type")=="song" and x.get("private") is False and type(x.get("id")) is int and 90<=x.get("duration",0)<=1800
+                  and not is_christmas_track(x) and "schlager" not in norm(x.get("genre","")) and x["id"] not in (3546162,20685110)
+                  and not (artist=="fleetwoodmac" and k[1]=="albatross")
+                  and not (artist=="ninachuba" and k[1]=="wildberrylillet") and artist!="blackfooss"
+                  and not re.search(r"\b(remix|studio|demo|karaoke|tribute|cover|radio edit|live lounge)\b",title,re.I)
+                  and bool(re.search(r"\b(live (?:at|in|from|on)|in concert)\b",title,re.I)))
+          def order(p): return [e["track_id"] for e in p["entries"]]
+          def tracks(ids):
+              meta={}
+              uniq=list(dict.fromkeys(ids))
+              for i in range(0,len(uniq),30):
+                  batch=set(uniq[i:i+30])
+                  for x in records(api("/tracks/"+",".join(map(str,sorted(batch))))):
+                      if x.get("id") in batch and "duration" in x: meta[x["id"]]=x
+              ensure(set(uniq)==set(meta),"Missing metadata")
+              return meta
+          def event_when(s):
+              v=dt.datetime.fromisoformat(s.replace("Z","+00:00"))
+              return v.replace(tzinfo=UTC) if v.tzinfo is None else v.astimezone(UTC)
+          def safety():
+              now=dt.datetime.now(BERLIN)
+              slot=now.weekday()*24+now.hour+now.minute/60
+              weekly=api("/schedule")
+              entries=[e for e in weekly["entries"] if e["playlist_id"]==PID]
+              ensure(len(entries)==1 and entries[0]["slot"]==158 and entries[0]["duration"]==7 and weekly.get("base_playlist_id")!=PID,"Weekly binding changed")
+              ensure(not 157<=slot<166,"Too near/live Sunday slot")
+              events=api("/schedule/events")["events"]
+              ensure(not any(e["playlist_id"]==PID and event_when(e["start_at"])<=now.astimezone(UTC)+dt.timedelta(hours=1) and event_when(e["start_at"])+dt.timedelta(hours=e["duration"])>now.astimezone(UTC)-dt.timedelta(hours=1) for e in events),"Dated target active or near")
+              with urllib.request.urlopen("https://api.laut.fm/station/powerradio?check="+str(int(now.timestamp())),timeout=30) as f: public=json.load(f)
+              ensure(all(public.get(k,{}).get("id")!=PID for k in ("current_playlist","next_playlist")),"Target active or next")
+              return weekly,events,now
+          def fingerprint(seq): return hashlib.sha256(json.dumps(seq,separators=(",",":")).encode()).hexdigest()
+          def plan(seq,meta,additions,seed):
+              rng=random.Random(seed)
+              old_choices=[i for i,t in enumerate(seq) if valid(meta[t]) and seq.count(t)==1]
+              if len(old_choices)<3 or len(additions)<3: return None
+              n=min(4,len(old_choices),len(additions))
+              removed=rng.sample(old_choices,n)
+              out=seq.copy()
+              for i,x in zip(removed,additions[:n]): out[i]=x["id"]
+              songpos=[i for i,t in enumerate(out) if t in meta and meta[t].get("type")=="song" or t in {x["id"] for x in additions[:n]}]
+              songs=[out[i] for i in songpos]
+              rng.shuffle(songs)
+              for i,t in zip(songpos,songs): out[i]=t
+              ensure(len(out)==len(seq) and out!=seq and len(set(out)-set(seq))==n and len(set(seq)-set(out))==n,"Rotation invariant failed")
+              ensure(all(out[i]==seq[i] for i,t in enumerate(seq) if meta[t].get("type")!="song"),"Nonmusic moved")
+              return out,[seq[i] for i in removed],additions[:n]
+          # Regression: count, non-music position and insufficient candidates.
+          fixture={i:{"id":i,"artist":"Queen","title":f"Track {i} (Live at Arena)","type":"song","private":False,"duration":200} for i in range(10,21)}
+          fixture[1]={"id":1,"type":"news","duration":160}
+          test=plan([1,10,11,12,13,14,15],fixture,[fixture[i] for i in (17,18,19,20)],1)
+          ensure(test and len(test[0])==7 and test[0][0]==1 and len(test[1])==4,"Regression failed")
+          ensure(plan([1,10,11],fixture,[fixture[17]],1) is None,"Insufficient candidates regression")
+          ensure(not valid({**fixture[10],"title":"Track (Live at Arena) remix"}),"Filter regression")
+          print("REGRESSION PASS",flush=True)
+          weekly,events,now=safety()
+          year,week,_=now.isocalendar()
+          marker=f"Wöchentlich neu gemischt · KW {week:02d}/{year}"
+          path=f"/playlists/{PID}"
+          old=api(path)
+          ensure(old.get("id")==PID and norm(old["title"])=="livemitschnitte" and old.get("shuffled") in (False,0),"Exact target mismatch")
+          desc=old.get("description") or ""
+          seq=order(old)
+          if marker in desc:
+              print("SKIP already rotated",marker,flush=True)
+              raise SystemExit(0)
+          if len(seq)<6:
+              print("SKIP empty or insufficient playlist",flush=True)
+              raise SystemExit(0)
+          meta=tracks(seq)
+          keys={key(x) for x in meta.values() if x.get("type")=="song"}
+          seed=year*100+week
+          artists="Queen|Pink Floyd|Eagles|Fleetwood Mac|Elton John|David Bowie|Bruce Springsteen|AC/DC|The Rolling Stones|Led Zeppelin|Dire Straits|Tina Turner|Genesis|Phil Collins|U2|Depeche Mode|Bon Jovi|Bryan Adams|Nirvana|Metallica|R.E.M.|Oasis|Pearl Jam|Coldplay|Robbie Williams|Linkin Park|Foo Fighters|Green Day|Adele|Ed Sheeran|P!nk|Imagine Dragons|Taylor Swift|Lady Gaga|Bruno Mars|The Weeknd|Dua Lipa|Billie Eilish|Harry Styles|Miley Cyrus|Beyoncé|Shakira|Alanis Morissette|The Killers|Muse|Red Hot Chili Peppers|Sting|The Police|Eric Clapton|Billy Joel|Journey|Toto|a-ha|Simply Red|George Michael|Michael Jackson|Madonna|Roxette|Scorpions|Lenny Kravitz|Anastacia|Keane|Snow Patrol|OneRepublic|Maroon 5|Paramore|Arctic Monkeys".split("|")
+          random.Random(seed).shuffle(artists)
+          pool=[]
           for artist in artists:
-              for term in ['Live','Live at','Live in','Live from','Concert']:
-                  for x in records(api('/tracks?'+urllib.parse.urlencode({'artist':artist,'title':term,'type':'song'}))):
-                      title=str(x.get('title',''))
-                      genre=str(x.get('genre','')).lower()
-                      if is_christmas_track(x) or norm(x.get('artist',''))!=norm(artist) or x.get('type')!='song' or x.get('private') or not isinstance(x.get('id'),int) or not 90<=x.get('duration',0)<=1800: continue
-                      if 'schlager' in genre or re.search(r'\b(remix|studio|demo|karaoke|tribute|cover|radio edit|live lounge)\b',title,re.I): continue
-                      if not re.search(r'\b(live (?:at|in|from|on)|in concert)\b',title,re.I): continue
-                      if x['id'] not in ids and key(x) not in keys: pool[x['id']]=x
-          candidates=list(pool.values())
-          random.Random(1687).shuffle(candidates)
-          chosen=[]; counts={}
-          for x in candidates:
-              k=key(x)
-              if k in keys or counts.get(k[0],0)>=8: continue
-              keys.add(k);counts[k[0]]=counts.get(k[0],0)+1;chosen.append(x)
-              if len(chosen)>=300: break
-          assert chosen, 'No qualifying concert recordings found'
-          assert [e['track_id'] for e in api(path)['entries']]==ids, 'Playlist changed during search'
-          for x in chosen:
-              api(path,'POST',dict(track_id=x['id']))
-              print('ADDED',x['id'],x.get('artist'),x.get('title'),flush=True)
-          actual=api(path)
-          assert [e['track_id'] for e in actual['entries']]==ids+[x['id'] for x in chosen]
-          print('VERIFIED',len(chosen),'new tracks',actual.get('duration'),flush=True)
+              candidates={}
+              for term in ("Live","Concert"):
+                  for x in records(api("/tracks?"+urllib.parse.urlencode({"artist":artist,"title":term,"type":"song"}))):
+                      if valid(x) and norm(x["artist"])==norm(artist) and x["id"] not in seq and key(x) not in keys:
+                          candidates[x["id"]]=x
+              if candidates:
+                  x=random.Random(seed+sum(map(ord,artist))).choice(sorted(candidates.values(),key=lambda x:x["id"]))
+                  keys.add(key(x));pool.append(x)
+              if len(pool)>=12: break
+          random.Random(seed+PID).shuffle(pool)
+          result=plan(seq,meta,pool,seed)
+          if not result:
+              print("SKIP no 3 qualifying replacements",flush=True)
+              raise SystemExit(0)
+          desired,removed,added=result
+          new_desc=re.sub(r"\s*\n?Wöchentlich neu gemischt · KW \d{2}/\d{4}\s*$","",desc).rstrip()+"\n"+marker
+          print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{k:x.get(k) for k in ("id","artist","title")} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slot":158},ensure_ascii=False),flush=True)
+          w2,e2,_=safety()
+          ensure(w2==weekly and e2==events and order(api(path))==seq and api(path).get("description")==old.get("description"),"Concurrent station change")
+          if DRY:
+              print("DRY-RUN PASS: no writes",flush=True)
+          else:
+              api(path,"PATCH",{"entries":desired,"description":new_desc})
+              actual=api(path)
+              ensure(order(actual)==desired and actual.get("description")==new_desc and api("/schedule")==weekly and api("/schedule/events")["events"]==events,"Readback failed")
+              print("CONFIRMED WEEKLY LIVE ROTATION",marker,len(seq),len(added),fingerprint(desired),flush=True)
           PY
