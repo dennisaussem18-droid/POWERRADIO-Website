@@ -2,12 +2,12 @@
   "schema": 1,
   "mode": "book",
   "local_date": "2026-12-29",
-  "local_hour": 4,
+  "local_hour": 5,
   "track_id": 20819536,
-  "expected_source_id": 557243,
-  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 14 – 20261128-1147 – Werbung 556576",
-  "checked_at": "2026-12-29T02:46:25+01:00",
-  "expires_at": "2026-12-29T04:46:25+01:00",
+  "expected_source_id": 557244,
+  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 15 – 20261128-1147 – Werbung 556577",
+  "checked_at": "2026-12-29T04:36:41+01:00",
+  "expires_at": "2026-12-29T06:36:41+01:00",
   "source_urls": [
     "https://www.juelich.de/aktuelles?news=Silvester_feiern_ohne_B_oe_ller",
     "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/hausexplosion-in-juelich-mutmasslich-durch-sprengstoff-ausgeloest-100.html",
@@ -17,7 +17,8 @@
     "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/kleine-enten-sorgen-fuer-grosse-weihnachtsfreude",
     "https://download.dwd.de/pub/data/forecasts/tables/germany/Daten_Deutschland_heute_frueh_HTML",
     "https://download.dwd.de/pub/data/forecasts/tables/germany/Daten_Deutschland_heute_spaet_HTML",
-    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html"
+    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+    "https://opendata.dwd.de/weather/text_forecasts/html/VHDL54_DWEH_LATEST_html"
   ],
   "replace_track_id": null
 }
