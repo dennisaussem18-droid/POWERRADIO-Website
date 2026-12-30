@@ -1,0 +1,36 @@
+name: Silvester upload metadata audit (read only)
+on:
+  push:
+    paths:
+      - '.github/workflows/silvester-20261231-upload-audit.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-silvester-upload-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify only exact expected station-owned upload titles
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys, json, urllib.parse
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          r.ensure(r.STATION==1687,"Station guard")
+          expected=["silvester-31-08-01","silvester-31-08-02"]
+          for title in expected:
+              params=urllib.parse.urlencode({"title":title,"artist":"POWER RADIO"})
+              hits={t["id"]:t for t in r.records(r.api("/tracks?"+params)) if type(t.get("id")) is int and "duration" in t and t.get("title")==title and t.get("artist")=="POWER RADIO"}
+              r.ensure(len(hits)==1,"Exact title missing/ambiguous "+title)
+              t=next(iter(hits.values()))
+              r.ensure(t.get("own") is True,"Expected own track")
+              print("SILVESTER AUDIT",json.dumps({k:t.get(k) for k in ("id","artist","title","album","duration","own","private","type")},ensure_ascii=False),flush=True)
+          print("PASS read-only exact upload mapping",flush=True)
+          PY
