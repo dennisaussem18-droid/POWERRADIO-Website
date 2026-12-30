@@ -1,0 +1,53 @@
+name: Finalize exact 99 station-owned Silvester voice uploads
+on:
+  push:
+    paths:
+      - '.github/workflows/silvester-20261231-finalize-voice.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-silvester-voice-finalize
+  cancel-in-progress: false
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate own private voice IDs, normalize type only, verify individually
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,time
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          r.ensure(r.STATION==1687,"Station guard")
+          expected=json.loads("[[\"silvester-31-08-01\",20831388,\"silvester-31-08-01\",13,null],[\"silvester-31-08-02\",20831389,\"silvester-31-08-02\",12,null],[\"silvester-31-08-03\",20831392,\"silvester-31-08-03\",11,null],[\"silvester-31-08-04\",20831393,\"silvester-31-08-04\",13,null],[\"silvester-31-09-01\",20831394,\"silvester-31-09-01\",11,null],[\"silvester-31-09-02\",20831395,\"silvester-31-09-02\",11,null],[\"silvester-31-09-03\",20831396,\"silvester-31-09-03\",12,null],[\"silvester-31-09-04\",20831397,\"silvester-31-09-04\",12,null],[\"silvester-31-10-01\",20831398,\"silvester-31-10-01\",12,null],[\"silvester-31-10-02\",20831399,\"silvester-31-10-02\",11,null],[\"silvester-31-10-03\",20831401,\"silvester-31-10-03\",11,null],[\"silvester-31-10-04\",20831402,\"silvester-31-10-04\",11,null],[\"silvester-31-11-01\",20831403,\"silvester-31-11-01\",12,null],[\"silvester-31-11-02\",20831409,\"silvester-31-11-02\",11,null],[\"silvester-31-11-03\",20831404,\"silvester-31-11-03\",12,null],[\"silvester-31-11-04\",20831405,\"silvester-31-11-04\",10,null],[\"silvester-31-12-01\",20831406,\"silvester-31-12-01\",11,null],[\"silvester-31-12-02\",20831407,\"silvester-31-12-02\",12,null],[\"silvester-31-12-03\",20831427,\"silvester-31-12-03\",13,null],[\"silvester-31-12-04\",20831426,\"silvester-31-12-04\",11,null],[\"silvester-31-12-05\",20831428,\"silvester-31-12-05\",12,null],[\"silvester-31-13-01\",20831433,\"silvester-31-13-01\",11,null],[\"silvester-31-13-02\",20831429,\"silvester-31-13-02\",11,null],[\"silvester-31-13-03\",20831430,\"silvester-31-13-03\",12,null],[\"silvester-31-13-04\",20831431,\"silvester-31-13-04\",13,null],[\"silvester-31-14-01\",20831432,\"silvester-31-14-01\",12,null],[\"silvester-31-14-02\",20831437,\"silvester-31-14-02\",11,null],[\"silvester-31-14-03\",20831438,\"silvester-31-14-03\",13,null],[\"silvester-31-14-04\",20831439,\"silvester-31-14-04\",14,null],[\"silvester-31-14-05\",20831441,\"silvester-31-14-05\",12,null],[\"silvester-31-15-01\",20831440,\"silvester-31-15-01\",10,null],[\"silvester-31-15-02\",20831442,\"silvester-31-15-02\",11,null],[\"silvester-31-15-03\",20831443,\"silvester-31-15-03\",12,null],[\"silvester-31-15-04\",20831444,\"silvester-31-15-04\",12,null],[\"silvester-31-16-01\",20831446,\"silvester-31-16-01\",12,null],[\"silvester-31-16-02\",20831447,\"silvester-31-16-02\",11,null],[\"silvester-31-16-03\",20831449,\"silvester-31-16-03\",12,null],[\"silvester-31-16-04\",20831448,\"silvester-31-16-04\",10,null],[\"silvester-31-16-05\",20831450,\"silvester-31-16-05\",14,null],[\"silvester-31-17-01\",20831451,\"silvester-31-17-01\",14,null],[\"silvester-31-17-02\",20831452,\"silvester-31-17-02\",14,null],[\"silvester-31-17-03\",20831453,\"silvester-31-17-03\",16,null],[\"silvester-31-17-04\",20831456,\"silvester-31-17-04\",13,null],[\"silvester-31-17-05\",20831457,\"silvester-31-17-05\",14,null],[\"silvester-31-18-01\",20831458,\"silvester-31-18-01\",14,null],[\"silvester-31-18-02\",20831461,\"silvester-31-18-02\",11,null],[\"silvester-31-18-03\",20831460,\"silvester-31-18-03\",12,null],[\"silvester-31-18-04\",20831459,\"silvester-31-18-04\",10,null],[\"silvester-31-18-05\",20831462,\"silvester-31-18-05\",10,null],[\"silvester-31-19-01\",20831463,\"silvester-31-19-01\",11,null],[\"silvester-31-19-02\",20831466,\"silvester-31-19-02\",9,null],[\"silvester-31-19-03\",20831467,\"silvester-31-19-03\",12,null],[\"silvester-31-19-04\",20831468,\"silvester-31-19-04\",12,null],[\"silvester-31-20-01\",20831469,\"silvester-31-20-01\",11,null],[\"silvester-31-20-02\",20831470,\"silvester-31-20-02\",11,null],[\"silvester-31-20-03\",20831472,\"silvester-31-20-03\",11,null],[\"silvester-31-20-04\",20831471,\"silvester-31-20-04\",9,null],[\"silvester-31-20-05\",20831473,\"silvester-31-20-05\",13,null],[\"silvester-31-21-01\",20831477,\"silvester-31-21-01\",13,null],[\"silvester-31-21-02\",20831478,\"silvester-31-21-02\",10,null],[\"silvester-31-21-03\",20831479,\"silvester-31-21-03\",10,null],[\"silvester-31-21-04\",20831480,\"silvester-31-21-04\",11,null],[\"silvester-31-22-01\",20831481,\"silvester-31-22-01\",12,null],[\"silvester-31-22-02\",20831482,\"silvester-31-22-02\",10,null],[\"silvester-31-22-03\",20831483,\"silvester-31-22-03\",11,null],[\"silvester-31-22-04\",20831484,\"silvester-31-22-04\",13,null],[\"silvester-31-23-01\",20831488,\"silvester-31-23-01\",14,null],[\"silvester-31-23-02\",20831489,\"silvester-31-23-02\",15,null],[\"silvester-31-23-03\",20831490,\"silvester-31-23-03\",14,null],[\"silvester-31-23-04\",20831491,\"silvester-31-23-04\",16,null],[\"silvester-31-23-05\",20831492,\"silvester-31-23-05\",15,null],[\"silvester-countdown-v4\",20831556,\"POWER RADIO Silvester Countdown 2027 - Pro Radio V4\",28,null],[\"silvester-01-00-01\",20831498,\"silvester-01-00-01\",14,null],[\"silvester-01-00-02\",20831499,\"silvester-01-00-02\",12,null],[\"silvester-01-00-03\",20831500,\"silvester-01-00-03\",14,null],[\"silvester-01-00-04\",20831501,\"silvester-01-00-04\",11,null],[\"silvester-01-00-05\",20831502,\"silvester-01-00-05\",10,null],[\"silvester-01-01-01\",20831503,\"silvester-01-01-01\",12,null],[\"silvester-01-01-02\",20831504,\"silvester-01-01-02\",9,null],[\"silvester-01-01-03\",20831505,\"silvester-01-01-03\",11,null],[\"silvester-01-01-04\",20831508,\"silvester-01-01-04\",9,null],[\"silvester-01-02-01\",20831509,\"silvester-01-02-01\",11,null],[\"silvester-01-02-02\",20831515,\"silvester-01-02-02\",10,null],[\"silvester-01-02-03\",20831510,\"silvester-01-02-03\",11,null],[\"silvester-01-02-04\",20831511,\"silvester-01-02-04\",11,null],[\"silvester-01-02-05\",20831512,\"silvester-01-02-05\",10,null],[\"silvester-01-03-01\",20831513,\"silvester-01-03-01\",10,null],[\"silvester-01-03-02\",20831514,\"silvester-01-03-02\",9,null],[\"silvester-01-03-03\",20831518,\"silvester-01-03-03\",9,null],[\"silvester-01-03-04\",20831519,\"silvester-01-03-04\",11,null],[\"silvester-01-04-01\",20831520,\"silvester-01-04-01\",11,null],[\"silvester-01-04-02\",20831523,\"silvester-01-04-02\",9,null],[\"silvester-01-04-03\",20831522,\"silvester-01-04-03\",11,null],[\"silvester-01-04-04\",20831527,\"silvester-01-04-04\",11,null],[\"silvester-01-04-05\",20831526,\"silvester-01-04-05\",10,null],[\"silvester-01-05-01\",20831529,\"silvester-01-05-01\",13,null],[\"silvester-01-05-02\",20831548,\"silvester-01-05-02\",10,null],[\"silvester-01-05-03\",20831549,\"silvester-01-05-03\",10,null],[\"silvester-01-05-04\",20831550,\"silvester-01-05-04\",17,null]]")
+          r.ensure(len(expected)==len({x[1] for x in expected})==99,"Exact 99 IDs")
+          def check(v,x):
+              s,tid,title,d,album=x
+              r.ensure(v.get("id")==tid and v.get("artist")=="POWER RADIO" and v.get("title")==title and v.get("album")==album and r.seconds(v)==d and v.get("own") is True and v.get("private") is True and v.get("type") in ("jingle","moderation"),"Voice mismatch "+s)
+          meta=r.tracks([x[1] for x in expected])
+          for x in expected:check(meta[x[1]],x)
+          v4=[x for x in expected if x[0]=="silvester-countdown-v4"]
+          r.ensure(len(v4)==1 and v4[0][3]==28,"V4 duration")
+          reserve=r.track(7967705)
+          r.ensure(reserve.get("type")=="song" and reserve.get("private") is False and r.seconds(reserve)==210,"Reserve metadata drift")
+          print("RESERVE CONFIRMED",json.dumps({k:reserve.get(k) for k in ("id","artist","title","duration")},ensure_ascii=False),flush=True)
+          weekly=r.api("/schedule");events=set(map(r.event_key,r.events()))
+          changed=0
+          for x in expected:
+              s,tid,title,d,album=x
+              before=r.track(tid);check(before,x)
+              if before.get("type")!="moderation":
+                  r.api("/tracks/"+str(tid),"PATCH",{"id":tid,"artist":"POWER RADIO","title":title,"type":"moderation","private":True})
+                  changed+=1
+              after=r.track(tid);check(after,x)
+              r.ensure(after.get("type")=="moderation","Type not confirmed "+s)
+              print("SILVESTER FINALIZED",s,tid,d,flush=True)
+              time.sleep(0.10)
+          r.ensure(r.api("/schedule")==weekly and set(map(r.event_key,r.events()))==events,"Concurrent schedule change")
+          print("PASS 99 exact private moderations; changed",changed,"schedule unchanged",flush=True)
+          PY
