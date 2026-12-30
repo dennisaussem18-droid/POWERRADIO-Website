@@ -1,4 +1,4 @@
-name: POWER RADIO exact Pink Floyd live version removal dry run
+name: POWER RADIO exact Pink Floyd live version removal
 on:
   push:
     paths:
@@ -7,12 +7,12 @@ permissions:
   contents: read
 concurrency: morgen-rotation
 jobs:
-  dry-run:
+  exact-removal:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Inventory station-owned playlist references for exact last played track
+      - name: Remove only four validated exact playlist entries and verify zero references
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
@@ -20,7 +20,7 @@ jobs:
           import sys,json,hashlib
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
-          r.DRY=True
+          r.DRY=False
           E=r.ensure
           TID=17376917
           TITLE="On the Run (Live at the Empire Pool, Wembley, London, 1974)"
@@ -47,6 +47,21 @@ jobs:
           print("CATALOG COUNT",len(catalog),"REFERENCES",len(refs),"OCCURRENCES",sum(x["seq"].count(TID) for x in snap.values()),flush=True)
           print("PINK FLOYD BACKUP",json.dumps(snap,ensure_ascii=False),flush=True)
           print("PINK FLOYD SNAPSHOT",sha(snap),flush=True)
-          print("DRY RUN PASS; NO MUTATION",flush=True)
+          E(sha(snap)=="6fc3bd047c752bbd94c0a2adfbf394e24158451925790d2d80999aad20af7f8b" and refs==[555406,556995,557006,557082],"Approved dry-run changed; stop")
+          for pid,s in snap.items():
+           E(r.api("/schedule")==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events)),"Concurrent schedule change")
+           p=r.api("/playlists/"+pid)
+           E(p.get("title")==s["title"] and p.get("shuffled")==s["shuffled"] and r.order(p)==s["seq"],"Playlist changed")
+           r.api("/playlists/"+pid+"/entries/"+str(TID),"DELETE")
+           after=r.api("/playlists/"+pid)
+           want=[x for x in s["seq"] if x!=TID]
+           E(after.get("title")==s["title"] and after.get("shuffled")==s["shuffled"] and r.order(after)==want,"Exact removal not verified")
+           print("PINK FLOYD REMOVED",pid,len(s["seq"]),len(want),"duration",s["duration"],after.get("duration"),flush=True)
+          E(exact()["playlist_ids"]==[],"Remaining exact station references")
+          for pid,s in snap.items():
+           p=r.api("/playlists/"+pid)
+           E(r.order(p)==[x for x in s["seq"] if x!=TID],"Final order mismatch")
+          E(r.api("/schedule")==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events)),"Schedule changed")
+          print("VERIFIED EXACT TRACK17376917 ZERO REFERENCES, 4 PLAYLISTS, UNRELATED ORDER AND SCHEDULE UNCHANGED",flush=True)
           
           PY
