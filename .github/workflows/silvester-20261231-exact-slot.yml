@@ -1,4 +1,4 @@
-name: Prepare exact Silvester 2026 detached playlists
+name: Book exact Silvester 2026 twelve dated events
 on:
   push:
     paths:
@@ -9,12 +9,12 @@ concurrency:
   group: power-radio-silvester-20261231-exact
   cancel-in-progress: false
 jobs:
-  prepare:
+  book:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Validate exact 445 IDs and prepare all detached playlists before dated booking
+      - name: Validate approved snapshot and book only preverified 12 detached playlists
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
@@ -22,7 +22,7 @@ jobs:
           import sys,json,hashlib,datetime as dt
           sys.path.insert(0,"scripts")
           import lokalnachrichten_slot as r
-          MODE="prepare"
+          MODE="book"
           r.DRY=False
           E=r.ensure
           S=dt.datetime(2026,12,31,8,tzinfo=r.BERLIN)
@@ -89,25 +89,47 @@ jobs:
            q=r.api("/playlists/"+str(p));order=r.order(q)
            E(q["title"]==c["title"] and q["description"]==DESC and q.get("shuffled") in (False,0) and order in ([],c["seq"]) and (not o or order==c["seq"]),"target content differs")
            return p,o,order
-          for c in cases:
+          # Explicitly approved 12 prepared detached IDs and baseline snapshot.
+          pids=[564468,564469,564470,564471,564472,564473,564474,564475,564476,564477,564478,564479]
+          APPROVED="2694400ed79163a1a28445c8ce8341dd19f56c18c0b61a5351441fc54055829f"
+          preexisting=[]
+          for c,pid in zip(cases,pids):
            p,o,order=target(c,es)
-           E(not o,"unexpected prior dated event in prepare phase")
+           E(p==pid and order==c["seq"],"prepared target changed")
+           c["pid"]=pid
+           preexisting.extend(o)
+          # An idempotent resume may contain only an identical event for a prepared target.
+          normalized={**backup,"events":[e for e in es if e not in preexisting]}
+          E(digest(normalized)==APPROVED,"baseline snapshot changed; re-audit required")
           stable(original);sourcecheck()
+          current=original.copy()
+          completed=[]
           for c in cases:
-           stable(original);p,o,order=target(c,r.events());E(not o,"dated collision")
-           if not p:
-            r.api("/playlists","POST",{"title":c["title"],"description":DESC,"color":"#293242","shuffled":False})
-            p,o,order=target(c,r.events());E(p and not o and not order,"not unique new empty playlist")
-           if order!=c["seq"]:
-            E(not o and not order,"never overwrite populated target")
-            r.api("/playlists/"+str(p),"PATCH",{"entries":c["seq"]})
-           E(r.order(r.api("/playlists/"+str(p)))==c["seq"],"order readback mismatch")
-           c["pid"]=p
-           print("SILVESTER DETACHED",c["date"],c["hour"],p,len(c["seq"]),flush=True)
-          stable(original);sourcecheck()
+           stable(current)
+           p,o,order=target(c,r.events())
+           E(p==c["pid"] and order==c["seq"],"prepared target changed before creation")
+           if not o:
+            print("POST EXACT DATE",c["date"],c["hour"],p,c["duration"],flush=True)
+            try:
+             r.api("/schedule/events","POST",{"id":0,"playlist_id":p,"start_at":start(c).strftime("%Y-%m-%d %H:%M"),"duration":c["duration"]})
+            except Exception:
+             # No retry or compensating delete on uncertain result; stop and inspect.
+             try:
+              f=r.events();m=[e for e in f if overlap(e,c)]
+              print("UNCERTAIN POST READBACK",json.dumps(m,ensure_ascii=False),flush=True)
+             except Exception:print("UNCERTAIN POST: readback also failed",flush=True)
+             print("STOPPED; previously confirmed",json.dumps(completed),flush=True)
+             raise
+           f=r.events();m=[e for e in f if overlap(e,c)]
+           E(len(m)==1 and m[0]["playlist_id"]==p and r.event_when(m[0]["start_at"])==start(c) and int(m[0]["duration"])==c["duration"],"event readback mismatch; no retry")
+           E(keyset(f)==current|{r.event_key(m[0])},"unexpected event change; stop")
+           current=keyset(f);completed.append([c["date"],c["hour"],m[0]["id"],p,c["duration"]])
+           print("SILVESTER EVENT CONFIRMED",json.dumps(completed[-1]),flush=True)
+          stable(current);sourcecheck()
           for c in cases:
            p,o,order=target(c,r.events())
-           E(p==c["pid"] and not o and order==c["seq"],"detached verification failed")
-          print("PASS ALL 12 DETACHED PLAYLISTS, NO DATE EVENT OR WEEKLY CHANGE",flush=True)
+           E(p==c["pid"] and len(o)==1 and order==c["seq"],"final exact event/playlist missing")
+          E(len(completed)==12,"final count")
+          print("CONFIRMED ALL 12 EXACT DATED EVENTS, REGULAR AND UNRELATED EVENTS UNCHANGED",flush=True)
           
           PY
