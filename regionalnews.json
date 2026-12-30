@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T06:41:31+01:00",
+  "updated_at": "2026-12-30T09:41:39+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -29,6 +29,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Zimmerbrand in Gürzenich: Eine Person verletzt",
+        "summary": "Eine unbeaufsichtigte Kerze löste einen Brand aus. Ein Rauchwarnmelder schlug Alarm. Eine Person erlitt beim Löschversuch eine Rauchgasvergiftung und wurde ins Krankenhaus gebracht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/134173/6418072",
+        "source": "Feuerwehr Düren",
+        "published_at": "2026-12-30T07:04:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
         "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -85,14 +93,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-23T10:10:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Stadt Düren zieht positives Fazit zum Weihnachtsmarkt",
-        "summary": "Die Stadt berichtet von positiven Rückmeldungen der Beschicker und teilweise deutlich höheren Umsätzen. Neue Attraktionen und die DJ-Veranstaltungen Beats&Bells hätten viele Besucher angezogen. Am 23. Dezember findet die letzte Ausgabe vor Weihnachten statt.",
-        "url": "https://www.radiorur.de/artikel/positives-fazit-zum-duerener-weihnachtsmarkt-2839973",
-        "source": "Radio Rur",
-        "published_at": "2026-12-23T09:27:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
@@ -135,14 +135,6 @@
         "url": "https://www.radiorur.de/artikel/apotheken-notdienst-im-kreis-dueren-2840129",
         "source": "Radio Rur",
         "published_at": "2026-12-23T11:56:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Parkverbot am Propst-Bechte-Platz vom 4. bis 6. Januar",
-        "summary": "Wegen der Fällung dreier geschädigter Kastanien werden beide Parkstreifen gesperrt. Am 5. und 6. Januar sind kurzzeitige Vollsperrungen möglich.",
-        "url": "https://rheinticker.de/2026/12/23/juelich-parkverbot-am-propst-bechte-platz-vom-4-bis-6-januar/",
-        "source": "Rheinticker",
-        "published_at": "2026-12-23T08:37:00+01:00",
         "priority": "normal"
       }
     ],
@@ -202,14 +194,6 @@
         "url": "https://www.antenneac.de/artikel/feuerwehr-rettet-katze-aus-lebensgefaehrlicher-lage-2840101",
         "source": "Antenne AC",
         "published_at": "2026-12-23T11:16:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Mitarbeiterin verhindert Einbruch in Architekturbüro",
-        "summary": "Eine Mitarbeiterin bemerkte in der Nacht zum Mittwoch einen Einbruchsversuch an einem Büro in der Jülicher Straße und verscheuchte den Verdächtigen. Die Polizei nahm ihn später fest.",
-        "url": "https://www.antenneac.de/artikel/einbrecher-von-mitarbeiterin-verschreckt-2839934",
-        "source": "Antenne AC",
-        "published_at": "2026-12-23T08:24:00+01:00",
         "priority": "normal"
       }
     ]
