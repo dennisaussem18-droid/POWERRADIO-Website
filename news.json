@@ -1,12 +1,18 @@
 {
-  "updated_at": "2026-12-30T17:42:04.376840+00:00",
+  "updated_at": "2026-12-30T23:40:59.963985+00:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Wetter Langerwehe: 14-Tage-Trend & Regenradar - wetter.net",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2SmJMX3Aya1E0UGcteWI2X2tFQUhZQllNNUZQX1d2YlZpYzBSVEdmV1pwdVoxX3lxTlB3eUJMMGNyUmJINkpydmo4RldpR0owMWFvTTdGZ0tmM0Y0M3RDMVdR?oc=5",
+        "source": "wetter.net",
+        "published_at": "2026-12-27T05:05:16+00:00"
+      },
       {
         "title": "Autobahn-Baustellen 2027: Wo in der Region gebaut wird - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQUsxUU9JcVhqX1B0VlNlR050aG1HZndiOVlFR2lpWVF1ZDg5cU41LU03ZWJ2WGdXQVpiQk1DTUJ6VTBDUldjM09IZzV6dnI4bU9pc0VlbzVDVFJ2UVB0aG45Y1dOZFk1TGhtLTlUblNBTmI5WDhWSzlZYmlPTjE1cGdlLVgzOTl2VDhKaUN2Tnh2OVFOR2JyTlVpamdUWFlZb1o3S2hrTnFMWW8yR1hoTklTZU11NXZPalJvRHp2eDRhNlNrS294Yw?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-30T15:05:04+00:00"
+        "published_at": "2026-12-30T16:00:00+00:00"
       },
       {
         "title": "Polizei-News Düren, 28.12.26: Zwei Leichtverletzte Verkehrsunfall in Kreuzungsbereich - News.de",
@@ -111,22 +117,16 @@
         "published_at": "2026-12-30T09:00:00+00:00"
       },
       {
-        "title": "Alemannia Aachen: Winter-Zugänge? Sportchef Azzouzi bezieht Stellung - RevierSport online",
-        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNdkhJVm5fLThOc3F1WTdVdUxqVnR4NXdFRlJfYkJleURoSGd4R0ZCZm9LUTlMalQ5NVQxZnB4eG5ad19wRGwwS3lSY2Q2MWRXRHpxUFNwRURnZ2c3NEdJUGRGVkIxTFl2Z1lPekRoNVFQSGFKTmxPc1lQYWRVZEtWbzNtRmtQX2tXc3JVWDQxdFppYl8zdENHYnRLMTVieTFoLXRpTnhOaWlMSnVMQ3dlTEVlU1hDbXI5ZUF4OWV3SnVHUQ?oc=5",
-        "source": "RevierSport online",
-        "published_at": "2026-12-29T06:40:00+00:00"
+        "title": "Polizei-News Aachen, 28.12.26: Kriminalpolizei ermittelt nach Bränden in Aachen - News.de",
+        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd2lxSjEyVjFHcU1XTGs4UlAzZnVyZWE5VFVtM2hkbGJIQWJTSnJsVl9zZGxfZGdfYlkyZFd2ckRCa1gzQVYyOWw3TXlKRW5JOVZfMThyRm1tZ0JJb280cTFNTkhrZzBBSTAzejFpSVBCc3FfNDZGVGNuLXFBeEhJRzEybVhhS04tR2h0TE5mVHhDbTVWRDU2d2RzNUVJazVEd3hRLTVENUpJcWdtZkF3?oc=5",
+        "source": "News.de",
+        "published_at": "2026-12-28T14:41:01+00:00"
       },
       {
         "title": "Unfall-Tragödie in NRW: Junge Männer frühmorgens in einem Audi unterwegs - es endet tödlich - DerWesten",
         "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPY1ZIWGU5a2poV1dFWkwtN3JhQU1keW1YaVYyOGhSN09TeFNOQWNtckZZa3BIMlo4YnVaYWRJR0FXMXNfbDJwdjBfRUYwX3ZFbzM1Z056bkk2dU51SVFKR0huUHVmT3N4ZHlmckRubTk4UmoxMzdod20wT0tkTDFFQ1d6aTU4aUd2ZEdDS3U2eXU?oc=5",
         "source": "DerWesten",
         "published_at": "2026-12-27T08:45:29+00:00"
-      },
-      {
-        "title": "Polizei-News Aachen, 28.12.26: Kriminalpolizei ermittelt nach Bränden in Aachen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd2lxSjEyVjFHcU1XTGs4UlAzZnVyZWE5VFVtM2hkbGJIQWJTSnJsVl9zZGxfZGdfYlkyZFd2ckRCa1gzQVYyOWw3TXlKRW5JOVZfMThyRm1tZ0JJb280cTFNTkhrZzBBSTAzejFpSVBCc3FfNDZGVGNuLXFBeEhJRzEybVhhS04tR2h0TE5mVHhDbTVWRDU2d2RzNUVJazVEd3hRLTVENUpJcWdtZkF3?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-28T14:41:01+00:00"
       },
       {
         "title": "76 Punkte und eine neue Küche: Was sich hinter Aachens Aufschwung verändert hat - Liga 3 News",
@@ -139,6 +139,12 @@
         "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPR2dGMGhJVE1RbGNvQndHVUlPZ3E0b0lSQ21aZEFxV2stX1FYSm1aTW5xOHRSRnRkQVJmN3JVZHFRblk5NVd3andMaTN2cFI1aWE5ZWlVVEhqbHVYOEl1Mm9ickZObkYtYWZMRDN2dHRaOFcyU2QtVmU5aW1SMjJqckhZS2piajllV09fVnAtYUtXRVJFVkJGTw?oc=5",
         "source": "Neue Westfälische",
         "published_at": "2026-12-27T09:28:54+00:00"
+      },
+      {
+        "title": "22-Jähriger stirbt bei Unfall in NRW – drei Männer in Autowrack eingeklemmt - RUHR24",
+        "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNODdFVUgxbFFMYTVEWXBQYjJQUEhLU3N1Nm56RFpoX0dFdDVYLTBiQy16YUxLMlItOUNhdXJVbzl3N3FwdDhSYnZCNHp4VEoyMzhNUE5nVkRId1l5a2hSelM4RWlkODIzdV9YYkdfWjRHenQ4WDZCelJBR19qSDFwQXp3R1cwNWlkeGlDZFREc29NdXg0UV9PWGxMVmRqSlBxYlRzQjVmM3JlNnNTb2tUSkYwaDVOY25wYWJWOTN0dkNYYU9QWWxLQzg3VQ?oc=5",
+        "source": "RUHR24",
+        "published_at": "2026-12-28T08:03:00+00:00"
       }
     ]
   }
