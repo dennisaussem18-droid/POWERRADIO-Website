@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T13:41:33+01:00",
+  "updated_at": "2026-12-30T14:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -92,14 +92,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/8/6417258",
         "source": "Polizei Düren",
         "published_at": "2026-12-28T13:30:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Erster Generationentag im Kreis Düren bringt rund 70 Menschen zusammen",
-        "summary": "Im Kreishaus diskutierten rund 70 Teilnehmende in Vorträgen und Workshops über Begegnungen zwischen Jung und Alt, gesellschaftliche Teilhabe und Möglichkeiten gegen Einsamkeit. Organisiert wurde der Generationentag vom Kreis Düren.",
-        "url": "https://rheinticker.de/2026/12/23/kreis-dueren-erster-generationentag/",
-        "source": "Rheinticker / Kreis Düren",
-        "published_at": "2026-12-23T14:38:00+01:00",
         "priority": "normal"
       }
     ],
