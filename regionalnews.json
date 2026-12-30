@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T14:41:32+01:00",
+  "updated_at": "2026-12-30T17:42:36+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -9,15 +9,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-30T09:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
-        "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (Warnungswiedergabe)",
-        "published_at": "2026-12-29T17:57:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-30T16:00:00+01:00"
       },
       {
         "title": "Standesamt bietet Notdienst am 28. und 31. Dezember",
@@ -70,15 +61,6 @@
         "priority": "normal"
       },
       {
-        "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
-        "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (Warnungswiedergabe)",
-        "published_at": "2026-12-29T17:57:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-30T16:00:00+01:00"
-      },
-      {
         "title": "Einbruch in Büro in der Lourdesstraße",
         "summary": "Unbekannte entwendeten zwischen Sonntag und Montag eine Geldkassette und einen Tresor aus einem Bürogebäude. Die Kriminalpolizei ermittelt und bittet um Zeugenhinweise.",
         "url": "https://www.presseportal.de/blaulicht/pm/8/6417629",
@@ -103,15 +85,6 @@
         "source": "Polizei Düren",
         "published_at": "2026-12-30T09:15:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
-        "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst (Warnungswiedergabe)",
-        "published_at": "2026-12-29T17:57:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-30T16:00:00+01:00"
       },
       {
         "title": "Hausexplosion in Jülich: Tote Person geborgen",
@@ -146,15 +119,6 @@
         "source": "Radio Rur",
         "published_at": "2026-12-30T06:08:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
-        "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
-        "url": "https://www.tixio.de/1406156-windwarnung-fuer-den-kreis-viersen-staedteregion-aachen-und-weitere-gebiete.html",
-        "source": "Deutscher Wetterdienst (Warnungswiedergabe)",
-        "published_at": "2026-12-29T17:57:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-30T16:00:00+01:00"
       },
       {
         "title": "Jugendlicher durch Feuerwerkskörper schwer verletzt",
