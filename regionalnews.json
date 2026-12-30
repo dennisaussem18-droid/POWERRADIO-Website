@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-30T09:41:39+01:00",
+  "updated_at": "2026-12-30T11:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Polizei gibt Sicherheitstipps für Silvester",
+        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-30T09:15:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
         "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -30,11 +38,43 @@
     ],
     "Düren": [
       {
+        "title": "Polizei gibt Sicherheitstipps für Silvester",
+        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-30T09:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Fußgängerin bei Abbiegeunfall leicht verletzt",
+        "summary": "Eine Autofahrerin erfasste am Dienstag beim Abbiegen in die Rurstraße eine Fußgängerin. Die Frau wurde leicht verletzt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6418153",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-30T09:15:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Matratzenbrand in der Schillingsstraße",
+        "summary": "Bei einem Brand in einem Einfamilienhaus wurde ein Mann beim Löschversuch leicht verletzt. Die Feuerwehr löschte das Feuer; das Haus bleibt bewohnbar.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6418152",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-30T09:15:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Zimmerbrand in Gürzenich: Eine Person verletzt",
         "summary": "Eine unbeaufsichtigte Kerze löste einen Brand aus. Ein Rauchwarnmelder schlug Alarm. Eine Person erlitt beim Löschversuch eine Rauchgasvergiftung und wurde ins Krankenhaus gebracht.",
         "url": "https://www.presseportal.de/blaulicht/pm/134173/6418072",
         "source": "Feuerwehr Düren",
         "published_at": "2026-12-30T07:04:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Zwei Dürener Teams erreichen Hallencup-Endrunde",
+        "summary": "Der 1. FC Düren gewann die Vorrunde mit 3:1 gegen die Sportfreunde Düren. Beide Teams qualifizierten sich für die Endrunde am 6. Januar in Aachen.",
+        "url": "https://www.radiorur.de/artikel/1-fc-dueren-gewinnt-vorrunde-beim-sparkassen-hallencup-2843269",
+        "source": "Radio Rur",
+        "published_at": "2026-12-30T06:08:00+01:00",
         "priority": "normal"
       },
       {
@@ -77,25 +117,17 @@
         "source": "Radio Rur",
         "published_at": "2026-12-23T11:56:00+01:00",
         "priority": "normal"
-      },
-      {
-        "title": "Einbruch in Dürener Kindergarten",
-        "summary": "Unbekannte brachen in einen Kindergarten in der Straße Kirchfeld ein und entwendeten Bargeld sowie eine Bankkarte. Die Kriminalpolizei ermittelt und bittet um Hinweise.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6415631",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-23T10:10:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei stoppt alkoholisierten E-Scooter-Fahrer",
-        "summary": "In der Cyriakusstraße stoppte die Polizei einen 36-Jährigen auf einem E-Scooter ohne Versicherungskennzeichen. Ein Atemalkoholtest ergab 1,72 Promille. Die Weiterfahrt wurde untersagt und ein Strafverfahren eingeleitet.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6415633",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-23T10:10:00+01:00",
-        "priority": "normal"
       }
     ],
     "Jülich": [
+      {
+        "title": "Polizei gibt Sicherheitstipps für Silvester",
+        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
+        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
+        "source": "Polizei Düren",
+        "published_at": "2026-12-30T09:15:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
         "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -139,6 +171,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Zwei Dürener Teams erreichen Hallencup-Endrunde",
+        "summary": "Der 1. FC Düren gewann die Vorrunde mit 3:1 gegen die Sportfreunde Düren. Beide Teams qualifizierten sich für die Endrunde am 6. Januar in Aachen.",
+        "url": "https://www.radiorur.de/artikel/1-fc-dueren-gewinnt-vorrunde-beim-sparkassen-hallencup-2843269",
+        "source": "Radio Rur",
+        "published_at": "2026-12-30T06:08:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Amtliche Warnung vor Windböen bis 16 Uhr",
         "summary": "Der Deutsche Wetterdienst erwartet südwestliche Windböen um 60 km/h. Lose Gegenstände sollten gesichert werden.",
@@ -186,14 +226,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6416116",
         "source": "Polizei Aachen",
         "published_at": "2026-12-24T12:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Feuerwehr rettet eingeklemmte Katze in Aachen",
-        "summary": "Nahe dem Bushof befreite die Feuerwehr eine unter einem Rolltor eingeklemmte Katze. Das Tier wurde in einer Tierklinik behandelt und anschließend ins Tierheim gebracht. Es überstand den Einsatz wohlbehalten.",
-        "url": "https://www.antenneac.de/artikel/feuerwehr-rettet-katze-aus-lebensgefaehrlicher-lage-2840101",
-        "source": "Antenne AC",
-        "published_at": "2026-12-23T11:16:00+01:00",
         "priority": "normal"
       }
     ]
