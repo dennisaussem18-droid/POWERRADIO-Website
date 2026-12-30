@@ -1,0 +1,52 @@
+name: POWER RADIO exact Pink Floyd live version removal dry run
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-pink-floyd-on-the-run-17376917.yml'
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inventory station-owned playlist references for exact last played track
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          E=r.ensure
+          TID=17376917
+          TITLE="On the Run (Live at the Empire Pool, Wembley, London, 1974)"
+          E(r.STATION==1687,"Exact POWER RADIO station")
+          def exact():
+           t=r.track(TID)
+           E(t.get("id")==TID and t.get("artist")=="Pink Floyd" and t.get("title")==TITLE and t.get("type")=="song","Track identity")
+           E(isinstance(t.get("playlist_ids"),list) and all(type(x) is int for x in t["playlist_ids"]),"References unavailable")
+           return t
+          def sha(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+          t=exact();refs=sorted(set(t["playlist_ids"]))
+          catalog={p["id"]:p.get("title") for p in r.records(r.api("/playlists")) if type(p.get("id")) is int and isinstance(p.get("title"),str)}
+          E(set(refs).issubset(catalog),"Track references missing in all-station catalog")
+          E(not set(refs).intersection(range(564468,564480)),"Silvester conflict; stop before mutation")
+          weekly=r.api("/schedule");events=r.events()
+          snap={}
+          for pid in refs:
+           p=r.api("/playlists/"+str(pid));seq=r.order(p)
+           E(p.get("title")==catalog[pid] and seq.count(TID)>0 and len(seq)>seq.count(TID),"Playlist identity/order invalid")
+           snap[str(pid)]={"title":p["title"],"shuffled":p.get("shuffled"),"duration":p.get("duration"),"seq":seq}
+           print("PINK FLOYD INVENTORY",json.dumps({"pid":pid,"title":p["title"],"count":seq.count(TID),"entries":len(seq),"duration":p.get("duration")},ensure_ascii=False),flush=True)
+          E(sorted(set(exact()["playlist_ids"]))==refs and r.api("/schedule")==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events)),"Concurrent reference or schedule changed")
+          for pid,s in snap.items():E(r.order(r.api("/playlists/"+pid))==s["seq"],"Concurrent playlist edit")
+          print("CATALOG COUNT",len(catalog),"REFERENCES",len(refs),"OCCURRENCES",sum(x["seq"].count(TID) for x in snap.values()),flush=True)
+          print("PINK FLOYD BACKUP",json.dumps(snap,ensure_ascii=False),flush=True)
+          print("PINK FLOYD SNAPSHOT",sha(snap),flush=True)
+          print("DRY RUN PASS; NO MUTATION",flush=True)
+          
+          PY
