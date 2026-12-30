@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T17:42:36+01:00",
+  "updated_at": "2026-12-30T19:41:30+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -78,6 +78,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Gedenkgottesdienst nach Hausexplosion in Jülich angekündigt",
+        "summary": "Am Silvestertag soll ein Gedenkgottesdienst an den mutmaßlich verstorbenen 18-Jährigen erinnern. Laut WDR ist die Spurensuche der Brandsachverständigen vor Ort abgeschlossen; die Explosionsursache bleibt Gegenstand der Ermittlungen.",
+        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/juelich-verzichtet-auf-boellern-100.html",
+        "source": "WDR",
+        "published_at": "2026-12-30T18:08:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei gibt Sicherheitstipps für Silvester",
         "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
