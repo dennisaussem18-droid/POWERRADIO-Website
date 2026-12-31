@@ -2,7 +2,8 @@ name: POWER RADIO – Sunday Feeling
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 1,2 * * 0'
+    # Prepare Sunday 06:00 early on Saturday, with a second safe attempt.
+    - cron: '17 6,12 * * 6'
 permissions:
   contents: read
 concurrency: sunday-feeling
@@ -23,8 +24,13 @@ jobs:
           from datetime import date,datetime,timedelta
           from zoneinfo import ZoneInfo
           now=datetime.now(ZoneInfo('Europe/Berlin'))
-          if os.environ['EVENT']=='schedule' and (now.weekday()!=6 or now.hour!=3): raise SystemExit(0)
+          if os.environ['EVENT']=='schedule' and not (now.weekday()==5 or (now.weekday()==6 and now.hour<4)):
+              print('SKIP delayed outside safe Saturday/Sunday preparation window',now.isoformat())
+              raise SystemExit(0)
           target=now.date()+timedelta(days=(6-now.weekday())%7)
+          if now.date()==target and now.hour>=4:
+              print('SKIP Sunday programme is too near or already airing',now.isoformat())
+              raise SystemExit(0)
           cycle=target.isoformat()
           rng=random.Random('sunday-'+cycle)
           def api(path,method='GET',body=None):
@@ -55,8 +61,12 @@ jobs:
           slots=list(range(150,154))
           active={before[i] for i in slots}
           prefix=f'POWER RADIO – Sunday Feeling {cycle} – '
-          if os.environ['EVENT']=='schedule' and all(names.get(p,'').startswith(prefix) for p in active): raise SystemExit(0)
-          previous=list(dict.fromkeys(t for p in sorted(p for p in active if names.get(p,'').startswith('POWER RADIO – Sunday Feeling')) for t in tracks(p)))
+          def is_sunday_name(title): return bool(re.match(r'^POWER RADIO\s*[-–—]\s*Sunday Feeling\b',title,re.I))
+          assert len(active)==4 and all(is_sunday_name(names.get(p,'')) for p in active), 'Unexpected Sunday schedule; no write'
+          if all(names.get(p,'').startswith(prefix) for p in active):
+              print('SKIP already prepared',cycle)
+              raise SystemExit(0)
+          previous=list(dict.fromkeys(t for p in sorted(active) for t in tracks(p)))
           pool=set(previous)
           for pid,title in names.items():
               if re.search(r'karneval|schlager|hörspiel|test|live|krimi|ballermann',title,re.I): continue
@@ -76,7 +86,7 @@ jobs:
               g=str(x.get('genre',''))
               a=str(x.get('artist',''))
               title=str(x.get('title',''))
-              return t not in {3546162,611662} and not is_christmas_track(x) and x.get('type')=='song' and 120<=x.get('duration',0)<=420 and not x.get('private') and (t==3635754 or not re.search(r'schlager|karneval|volksmusik|ballermann|fasching|apres|après|party|hardstyle|hardcore|techno|metal|trance|hard rock|dance',g,re.I)) and not re.search(r'brings|höhner|cat ballou|kasalla|klüngelköpp|paveier|bläck fööss|helene fischer|mickie krause|jürgen drews|querbeat|domstürmer|buddy|loona|scooter',a,re.I) and not re.search(r'\(live|\bunplugged\b|\blive at\b|ballermann|partymix|party mix',title,re.I)
+              return t not in {3546162,611662,20685110,17376917,10476130} and not is_christmas_track(x) and x.get('type')=='song' and 120<=x.get('duration',0)<=420 and not x.get('private') and (t==3635754 or not re.search(r'schlager|karneval|volksmusik|ballermann|fasching|apres|après|party|hardstyle|hardcore|techno|metal|trance|hard rock|dance',g,re.I)) and not re.search(r'brings|höhner|cat ballou|kasalla|klüngelköpp|paveier|bläck fööss|helene fischer|mickie krause|jürgen drews|querbeat|domstürmer|buddy|loona|scooter',a,re.I) and not re.search(r'\(live|\bunplugged\b|\blive at\b|ballermann|partymix|party mix',title,re.I)
           def key(t): return (norm(meta[t].get('artist')),norm(meta[t].get('title')))
           old=[t for t in previous if allowed(t)]
           fresh=[t for t in ids if t not in previous and allowed(t) and re.search(r'pop|rock|soul|funk|rnb|80|90|70',str(meta[t].get('genre','')),re.I)]
@@ -161,7 +171,7 @@ jobs:
               assert tracks(pid)==seq and p['duration']>=3600 and p['shuffled'] is False
               new.append(pid)
           current=datetime.now(ZoneInfo('Europe/Berlin'))
-          assert current.date()<target or (current.date()==target and current.hour<6)
+          assert current.date()<target or (current.date()==target and current.hour<4), 'Too near Sunday; keep current schedule'
           latest=api('/schedule')
           assert expand(latest)==before and latest['base_playlist_id']==s['base_playlist_id']
           after=before[:]
