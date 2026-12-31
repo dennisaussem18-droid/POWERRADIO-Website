@@ -133,7 +133,9 @@ jobs:
           ensure(not valid({**fixture[10],"id":17376917}) and not valid({**fixture[10],"id":10476130}),"Exact banned tracks regression")
           print("REGRESSION PASS",flush=True)
           weekly,events,now=safety()
-          year,week,_=now.isocalendar()
+          # Sunday prepares the coming radio week; Sunday 03.01.2027 must not be skipped on the prior ISO-week marker.
+          rotation_date=now.date()+dt.timedelta(days=1 if now.weekday()==6 else 0)
+          year,week,_=rotation_date.isocalendar()
           marker=f"Wöchentlich neu gemischt · KW {week:02d}/{year}"
           path=f"/playlists/{PID}"
           old=api(path)
