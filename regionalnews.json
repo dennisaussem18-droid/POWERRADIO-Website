@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:41:30+01:00",
+  "updated_at": "2026-12-31T12:41:31+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -194,14 +194,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/11559/6416529",
         "source": "Polizei Aachen",
         "published_at": "2026-12-27T09:18:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Erneut acht Brände in der Aachener Innenstadt",
-        "summary": "In der Nacht auf Heiligabend registrierte die Polizei acht Brandstellen. Mehrere Gebäude wurden beschädigt, niemand wurde verletzt. Die Kriminalpolizei ermittelt wegen vorsätzlicher Brandlegung, prüft Zusammenhänge mit den Bränden vom 20. Dezember und hat die Polizeipräsenz verstärkt. Zeugen werden gesucht.",
-        "url": "https://www.presseportal.de/blaulicht/pm/11559/6416116",
-        "source": "Polizei Aachen",
-        "published_at": "2026-12-24T12:00:00+01:00",
         "priority": "normal"
       }
     ]
