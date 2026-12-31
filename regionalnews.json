@@ -1,7 +1,16 @@
 {
-  "updated_at": "2026-12-31T18:41:39+01:00",
+  "updated_at": "2027-01-01T00:41:31+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "DWD warnt vor Windböen am Neujahrstag",
+        "summary": "Für den Kreis Düren gelten am 1. Januar von 10 bis 21 Uhr amtliche Windwarnungen. Ab 15 Uhr sind in exponierten Lagen und bei Schauern Böen bis 75 km/h möglich. Lose Gegenstände sichern.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-31T19:14:00+01:00",
+        "expires_at": "2027-01-01T21:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei gibt Sicherheitstipps für Silvester",
         "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
@@ -20,6 +29,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "DWD warnt vor Windböen am Neujahrstag",
+        "summary": "Für den Kreis Düren gelten am 1. Januar von 10 bis 21 Uhr amtliche Windwarnungen. Ab 15 Uhr sind in exponierten Lagen und bei Schauern Böen bis 75 km/h möglich. Lose Gegenstände sichern.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-31T19:14:00+01:00",
+        "expires_at": "2027-01-01T21:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei gibt Sicherheitstipps für Silvester",
         "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
@@ -79,11 +97,20 @@
     ],
     "Jülich": [
       {
-        "title": "Gedenkgottesdienst nach Hausexplosion in Jülich angekündigt",
-        "summary": "Am Silvestertag soll ein Gedenkgottesdienst an den mutmaßlich verstorbenen 18-Jährigen erinnern. Laut WDR ist die Spurensuche der Brandsachverständigen vor Ort abgeschlossen; die Explosionsursache bleibt Gegenstand der Ermittlungen.",
-        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/juelich-verzichtet-auf-boellern-100.html",
+        "title": "DWD warnt vor Windböen am Neujahrstag",
+        "summary": "Für den Kreis Düren gelten am 1. Januar von 10 bis 21 Uhr amtliche Windwarnungen. Ab 15 Uhr sind in exponierten Lagen und bei Schauern Böen bis 75 km/h möglich. Lose Gegenstände sichern.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2026-12-31T19:14:00+01:00",
+        "expires_at": "2027-01-01T21:00:00+01:00",
+        "priority": "normal"
+      },
+      {
+        "title": "Jülich gedenkt mutmaßlich verstorbenem 18-Jährigen",
+        "summary": "Beim Altjahresgottesdienst in der Christuskirche gedachten Angehörige, Freunde und weitere Besucher des jungen Mannes. Die DNA-Bestätigung seiner Identität steht noch aus. Eine Spendenaktion für die Familie erbrachte laut WDR mehr als 86.000 Euro.",
+        "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/juelich-explosion-gottesdienst-gedenken-100.html",
         "source": "WDR",
-        "published_at": "2026-12-30T18:08:00+01:00",
+        "published_at": "2026-12-31T18:11:00+01:00",
         "priority": "normal"
       },
       {
