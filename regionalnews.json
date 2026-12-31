@@ -1,16 +1,7 @@
 {
-  "updated_at": "2026-12-31T12:41:31+01:00",
+  "updated_at": "2026-12-31T18:41:39+01:00",
   "regions": {
     "Langerwehe": [
-      {
-        "title": "Amtliche Windwarnung für Silvester",
-        "summary": "Am 31. Dezember von 10 bis 18 Uhr werden südwestliche Windböen um 60 km/h erwartet, in Schauernähe und exponierten Lagen bis 75 km/h. Lose Gegenstände und Abdeckungen sichern.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-30T18:56:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-31T18:00:00+01:00"
-      },
       {
         "title": "Polizei gibt Sicherheitstipps für Silvester",
         "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
@@ -29,15 +20,6 @@
       }
     ],
     "Düren": [
-      {
-        "title": "Amtliche Windwarnung für Silvester",
-        "summary": "Am 31. Dezember von 10 bis 18 Uhr werden südwestliche Windböen um 60 km/h erwartet, in Schauernähe und exponierten Lagen bis 75 km/h. Lose Gegenstände und Abdeckungen sichern.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-30T18:56:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-31T18:00:00+01:00"
-      },
       {
         "title": "Polizei gibt Sicherheitstipps für Silvester",
         "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
@@ -97,15 +79,6 @@
     ],
     "Jülich": [
       {
-        "title": "Amtliche Windwarnung für Silvester",
-        "summary": "Am 31. Dezember von 10 bis 18 Uhr werden südwestliche Windböen um 60 km/h erwartet, in Schauernähe und exponierten Lagen bis 75 km/h. Lose Gegenstände und Abdeckungen sichern.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-30T18:56:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-31T18:00:00+01:00"
-      },
-      {
         "title": "Gedenkgottesdienst nach Hausexplosion in Jülich angekündigt",
         "summary": "Am Silvestertag soll ein Gedenkgottesdienst an den mutmaßlich verstorbenen 18-Jährigen erinnern. Laut WDR ist die Spurensuche der Brandsachverständigen vor Ort abgeschlossen; die Explosionsursache bleibt Gegenstand der Ermittlungen.",
         "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/juelich-verzichtet-auf-boellern-100.html",
@@ -148,13 +121,12 @@
     ],
     "Aachen": [
       {
-        "title": "Amtliche Windwarnung für Silvester",
-        "summary": "Am 31. Dezember von 10 bis 18 Uhr werden südwestliche Windböen um 60 km/h erwartet, in Schauernähe und exponierten Lagen bis 75 km/h. Lose Gegenstände und Abdeckungen sichern.",
-        "url": "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-        "source": "Deutscher Wetterdienst",
-        "published_at": "2026-12-30T18:56:00+01:00",
-        "priority": "normal",
-        "expires_at": "2026-12-31T18:00:00+01:00"
+        "title": "Mordkommission Aachen ermittelt nach Bränden in Geilenkirchen",
+        "summary": "Nach mehreren Gebäudebränden mit zwei Verletzten ermitteln Staatsanwaltschaft und Kriminalpolizei Aachen wegen des Verdachts schwerer Brandstiftung und eines versuchten Tötungsdelikts. Die Fahndung dauert an; mögliche Zusammenhänge werden geprüft.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6418705",
+        "source": "Polizei Aachen / Staatsanwaltschaft Aachen",
+        "published_at": "2026-12-31T15:16:00+01:00",
+        "priority": "normal"
       },
       {
         "title": "Zwei Dürener Teams erreichen Hallencup-Endrunde",
