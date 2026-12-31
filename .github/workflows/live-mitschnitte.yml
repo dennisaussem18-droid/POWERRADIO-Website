@@ -53,11 +53,32 @@ jobs:
           def valid(x):
               title=str(x.get("title","")); artist=norm(x.get("artist","")); k=key(x)
               return (x.get("type")=="song" and x.get("private") is False and type(x.get("id")) is int and 90<=x.get("duration",0)<=1800
-                  and not is_christmas_track(x) and "schlager" not in norm(x.get("genre","")) and x["id"] not in (3546162,20685110)
+                  and not is_christmas_track(x) and "schlager" not in norm(x.get("genre","")) and x["id"] not in (3546162,20685110,17376917,10476130)
                   and not (artist=="fleetwoodmac" and k[1]=="albatross")
                   and not (artist=="ninachuba" and k[1]=="wildberrylillet") and artist!="blackfooss"
                   and not re.search(r"\b(remix|studio|demo|karaoke|tribute|cover|radio edit|live lounge)\b",title,re.I)
                   and bool(re.search(r"\b(live (?:at|in|from|on)|in concert)\b",title,re.I)))
+          def recent_recording_year(x, current_year):
+              # Recording year must explicitly appear with the live performance in the title.
+              # A release/reissue/remaster year by itself is not evidence of recording date.
+              title=str(x.get("title",""))
+              m=re.search(r"\b(?:live (?:at|in|from|on)|in concert)\b",title,re.I)
+              if not m:return None
+              tail=title[m.end():]
+              years=[]
+              for match in re.finditer(r"(?<!\d)(?:19|20)\d{2}(?!\d)",tail):
+                  before=tail[max(0,match.start()-35):match.start()]
+                  after=tail[match.end():match.end()+30]
+                  if re.search(r"(?:remaster(?:ed)?|reissue|edition|release|version)\s*[-:–(]?\s*$",before,re.I) or re.match(r"\s*[-–)]?\s*(?:remaster(?:ed)?|reissue|edition|release|version)\b",after,re.I):continue
+                  years.append(int(match.group()))
+              if not years:return None
+              # Old actual performance plus a newer reissue date must never be treated as recent.
+              year=min(years)
+              return year if current_year-4<=year<=current_year else None
+          CONTEMPORARY={"taylorswift","dualipa","billieeilish","harrystyles","edsheeran","theweeknd","brunomars","mileycyrus","ladygaga","shakira","beyonce","imaginedragons","coldplay","onerepublic","maroon5","pink","adele","paramore","linkinpark"}
+          FAMILIAR={norm(t) for t in ("Anti-Hero","Cruel Summer","Blinding Lights","Save Your Tears","Flowers","bad guy","BIRDS OF A FEATHER","Levitating","Don't Start Now","Houdini","As It Was","Watermelon Sugar","Shape of You","Bad Habits","Shivers","Perfect","Viva la Vida","A Sky Full of Stars","Believer","Thunder","Radioactive","Counting Stars","Sugar","Girls Like You","Uptown Funk","Die With A Smile","Shallow","Rolling in the Deep","Easy On Me")}
+          def priority(x,current_year):
+              return (key(x)[0] in CONTEMPORARY,key(x)[1] in FAMILIAR,recent_recording_year(x,current_year) or 0)
           def order(p): return [e["track_id"] for e in p["entries"]]
           def tracks(ids):
               meta={}
@@ -106,6 +127,10 @@ jobs:
           ensure(test and len(test[0])==7 and test[0][0]==1 and len(test[1])==4,"Regression failed")
           ensure(plan([1,10,11],fixture,[fixture[17]],1) is None,"Insufficient candidates regression")
           ensure(not valid({**fixture[10],"title":"Track (Live at Arena) remix"}),"Filter regression")
+          ensure(recent_recording_year({"title":"Flowers (Live in Los Angeles 2024)"},2026)==2024,"Recent recording regression")
+          ensure(recent_recording_year({"title":"Old Hit (Live at Wembley 1974) (2025 remaster)","release_year":2025},2026) is None,"Reissue regression")
+          ensure(recent_recording_year({"title":"Track (Live at Arena)","release_year":2026},2026) is None,"Unknown recording date regression")
+          ensure(not valid({**fixture[10],"id":17376917}) and not valid({**fixture[10],"id":10476130}),"Exact banned tracks regression")
           print("REGRESSION PASS",flush=True)
           weekly,events,now=safety()
           year,week,_=now.isocalendar()
@@ -126,25 +151,28 @@ jobs:
           seed=year*100+week
           artists="Queen|Pink Floyd|Eagles|Fleetwood Mac|Elton John|David Bowie|Bruce Springsteen|AC/DC|The Rolling Stones|Led Zeppelin|Dire Straits|Tina Turner|Genesis|Phil Collins|U2|Depeche Mode|Bon Jovi|Bryan Adams|Nirvana|Metallica|R.E.M.|Oasis|Pearl Jam|Coldplay|Robbie Williams|Linkin Park|Foo Fighters|Green Day|Adele|Ed Sheeran|P!nk|Imagine Dragons|Taylor Swift|Lady Gaga|Bruno Mars|The Weeknd|Dua Lipa|Billie Eilish|Harry Styles|Miley Cyrus|Beyoncé|Shakira|Alanis Morissette|The Killers|Muse|Red Hot Chili Peppers|Sting|The Police|Eric Clapton|Billy Joel|Journey|Toto|a-ha|Simply Red|George Michael|Michael Jackson|Madonna|Roxette|Scorpions|Lenny Kravitz|Anastacia|Keane|Snow Patrol|OneRepublic|Maroon 5|Paramore|Arctic Monkeys".split("|")
           random.Random(seed).shuffle(artists)
+          artists.sort(key=lambda a:norm(a) in CONTEMPORARY,reverse=True)
           pool=[]
           for artist in artists:
               candidates={}
               for term in ("Live","Concert"):
                   for x in records(api("/tracks?"+urllib.parse.urlencode({"artist":artist,"title":term,"type":"song"}))):
-                      if valid(x) and norm(x["artist"])==norm(artist) and x["id"] not in seq and key(x) not in keys:
+                      if valid(x) and recent_recording_year(x,now.year) is not None and norm(x["artist"])==norm(artist) and x["id"] not in seq and key(x) not in keys:
                           candidates[x["id"]]=x
               if candidates:
-                  x=random.Random(seed+sum(map(ord,artist))).choice(sorted(candidates.values(),key=lambda x:x["id"]))
+                  best=max(priority(x,now.year) for x in candidates.values())
+                  x=random.Random(seed+sum(map(ord,artist))).choice(sorted((x for x in candidates.values() if priority(x,now.year)==best),key=lambda x:x["id"]))
                   keys.add(key(x));pool.append(x)
               if len(pool)>=12: break
           random.Random(seed+PID).shuffle(pool)
+          pool.sort(key=lambda x:priority(x,now.year),reverse=True)
           result=plan(seq,meta,pool,seed)
           if not result:
-              print("SKIP no 3 qualifying replacements",flush=True)
+              print("SKIP fewer than 3 recent verified live recording replacements",flush=True)
               raise SystemExit(0)
           desired,removed,added=result
           new_desc=re.sub(r"\s*\n?Wöchentlich neu gemischt · KW \d{2}/\d{4}\s*$","",desc).rstrip()+"\n"+marker
-          print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{k:x.get(k) for k in ("id","artist","title")} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slots":[70,158]},ensure_ascii=False),flush=True)
+          print("PLAN",json.dumps({"playlist":PID,"length":len(seq),"old_hash":fingerprint(seq),"new_hash":fingerprint(desired),"removed":[{k:meta[t].get(k) for k in ("id","artist","title")} for t in removed],"added":[{**{k:x.get(k) for k in ("id","artist","title")},"recording_year_from_title":recent_recording_year(x,now.year)} for x in added],"marker":marker,"shuffled_song_count":sum(x.get("type")=="song" for x in meta.values()),"weekly_slots":[70,158]},ensure_ascii=False),flush=True)
           w2,e2,_=safety()
           ensure(w2==weekly and e2==events and order(api(path))==seq and api(path).get("description")==old.get("description"),"Concurrent station change")
           if DRY:
