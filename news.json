@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T23:40:59.963985+00:00",
+  "updated_at": "2026-12-31T06:35:23.749377+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -12,7 +12,7 @@
         "title": "Autobahn-Baustellen 2027: Wo in der Region gebaut wird - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQUsxUU9JcVhqX1B0VlNlR050aG1HZndiOVlFR2lpWVF1ZDg5cU41LU03ZWJ2WGdXQVpiQk1DTUJ6VTBDUldjM09IZzV6dnI4bU9pc0VlbzVDVFJ2UVB0aG45Y1dOZFk1TGhtLTlUblNBTmI5WDhWSzlZYmlPTjE1cGdlLVgzOTl2VDhKaUN2Tnh2OVFOR2JyTlVpamdUWFlZb1o3S2hrTnFMWW8yR1hoTklTZU11NXZPalJvRHp2eDRhNlNrS294Yw?oc=5",
         "source": "Aachener Zeitung",
-        "published_at": "2026-12-30T16:00:00+00:00"
+        "published_at": "2026-12-31T00:00:00+00:00"
       },
       {
         "title": "Polizei-News Düren, 28.12.26: Zwei Leichtverletzte Verkehrsunfall in Kreuzungsbereich - News.de",
@@ -53,12 +53,6 @@
         "published_at": "2026-12-28T09:00:00+00:00"
       },
       {
-        "title": "1. FC Düren gewinnt Vorrunde beim Sparkassen Hallencup - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSmtJZ3FzRlQtVl9DU1BHSUpJR1dfaXF2aDA2NGdnNmFHX0prUjd3OGwwcnV4dVhwUzdRYURZTXpuX2Jyd090WmtPblBCTFRBXzZqSS1CLU9aMHJxTEhIajdfT1FQVjRUTXdydzQ1UElJSk1vMU43NzQ4am82NXVwTFR5SFFTQmJCQUNZRTR4TmIyUlBPeVVOeXlB?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-30T05:08:00+00:00"
-      },
-      {
         "title": "Amira Aly über Zoff mit Christian Düren: „Ich kann mich nicht entschuldigen“ - BUNTE.de",
         "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOeE5wUkFDeUtuUXptSmVjeE5FQnpmMEpZcWNFdThrbGlHWFp3clo2Z2FwcEN6bHNDcU9lRW1ScXlmcW56NWZkZ3lXeElLYXJ4VkNjT3pnOGFyTXdxcElWeGtpY19xb1MwOWZKTFNBMEVEM2VhUkVZRVNaMjZBWFp5d2ttd19qVm9IY0dRTkU4TmM1d3hmd1EtVFFNTF9lbzh2RVNsQTZmeUVOZVZBRHlUdzRBWldXS01Wd3VUZTVmaWdBR3AwVzVsYm95UlFMcGNwNDNWU29PNWZhSlduRnB4VVpPcUtaeHZ2WEE?oc=5",
         "source": "BUNTE.de",
@@ -69,6 +63,12 @@
         "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNME12d1Z4VFNnUzgzQ0Yzdml4M0NNSExBTTFyNE9sTTNOcTctcGJVeXB1QUszYWRuMlhBQXJsSWk3QnBBNVBMYTdPdTVTU25RVE9xM0hxcUZaeHJsa19BTFh3Q3dSQm5hUVVPZk1GaVdDWnA4NUE2cGNvY0JKd0NIU3p2OUU4TC1ibmJuVVh6MW5EMDd0eEFuRGt3Vm1Ydw?oc=5",
         "source": "upday News",
         "published_at": "2026-12-30T11:09:15+00:00"
+      },
+      {
+        "title": "Explosion zerstört Haus in Jülich an Heiligabend – eine Person vermisst - Neue Westfälische",
+        "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQMHdJZGlKVzhpVDhSdHBJdHloMndvcDAtWUFydS1rRThiMEVCY3kwQ0NaMkFHa1dDSXNaYVVZRDJldjNMWnc4SzhKNTloLXNacU5RYVh1UTlocVozSEoyS3dNNHFUZ1ptSlFST0NlV2xZaTRPRFNpd1R6TzNIUjFFZGVGVjMzOHdYdlVBQmNpREo2RFNlOEpoQkRhZmpRVnRTdHRad0NtQWJmdFpNR2l2cG5KSXdCdmg4Smk5OEtlMVNuUQ?oc=5",
+        "source": "Neue Westfälische",
+        "published_at": "2026-12-25T12:57:00+00:00"
       }
     ],
     "Jülich": [
@@ -85,16 +85,16 @@
         "published_at": "2026-12-24T17:06:56+00:00"
       },
       {
-        "title": "Ursachensuche: Hausexplosion Jülich: Trümmer werden abgetragen - DIE ZEIT",
-        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVkVyVHZFb05sekk1RWhaTDc3U0pQQW5reC0yc3NtcE1TdjlYN1hGbmhWR3E1QW1ZNnVRX21ZTDVWam4xY0dlSXdXLXpMRV96MnZZUUpkcXRvaUhuS3BRM0ttS1k1T1VkVzJqRUNoUkZKYlBQNnlyRTBFX29lYjI5SXFhRzhwd3dWZWZQOQ?oc=5",
-        "source": "DIE ZEIT",
-        "published_at": "2026-12-28T09:33:41+00:00"
-      },
-      {
         "title": "Nach Hausexplosion in Jülich: Leiche aus Keller geborgen - FAZ",
         "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQby0zN1Bmei1BTGg1clVTdmFvbVgxQ0lWWkFVLTJCb252NGFMc05VRzRCZ3RTcmcyQVJrQTI2aWRPZTNTLWlvV1VOM0dWeXk3LWpqWFNCcTBCUTJ0NW1ySVhQekhiU1hJWWVSQ054UEtpQ0NqanVPcUVWcndWSkF6UTdEOV9tSlhGdjZBZmJlZkprZGMxQklnMVdMY0V6ZF9sQU5jUERvbHVMeS1pUjJ0Ynk3cmdnbEtiNnZnMnVNS3o4NU1oblE?oc=5",
         "source": "FAZ",
         "published_at": "2026-12-29T13:36:20+00:00"
+      },
+      {
+        "title": "Ursachensuche: Hausexplosion Jülich: Trümmer werden abgetragen - DIE ZEIT",
+        "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQVkVyVHZFb05sekk1RWhaTDc3U0pQQW5reC0yc3NtcE1TdjlYN1hGbmhWR3E1QW1ZNnVRX21ZTDVWam4xY0dlSXdXLXpMRV96MnZZUUpkcXRvaUhuS3BRM0ttS1k1T1VkVzJqRUNoUkZKYlBQNnlyRTBFX29lYjI5SXFhRzhwd3dWZWZQOQ?oc=5",
+        "source": "DIE ZEIT",
+        "published_at": "2026-12-28T09:33:41+00:00"
       },
       {
         "title": "Nach Hausexplosion in Jülich: Suche nach vermisstem 18-Jährigen dauert an - Ruhr Nachrichten",
