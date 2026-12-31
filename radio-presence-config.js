@@ -1,0 +1,1 @@
+export const config={...{apiKey:'AIzaSyBE6tRuluvkrClC3GfR1rV9HbZCYshY5RU',authDomain:'power-radio-ccac6.firebaseapp.com',projectId:'power-radio-ccac6',appId:'1:152541059221:web:eaf366af3ba47a20ac639c'},databaseURL:'https://power-radio-ccac6-default-rtdb.europe-west1.firebasedatabase.app'};
