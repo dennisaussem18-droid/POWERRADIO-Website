@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 import lokalnachrichten_slot as r
 BERLIN=ZoneInfo('Europe/Berlin');DATE=dt.date(2027,1,6);SPOT=20838651
 M=json.load(open('radio/midweek-20270106.json',encoding='utf-8'))
-assert M['schema']==1 and M['date']==str(DATE) and M['mode'] in ('dry-run','classify-and-clone','verify-clones','bind')
+assert M['schema']==1 and M['date']==str(DATE) and M['mode'] in ('dry-run','classify-and-clone','adjust-dry','adjust-detached','verify-clones','bind')
 assert M['theme']=='Songs, die jeder mitsingen kann'
 assert M['old']['id']==555406 and M['old']['slot']==70 and M['old']['hours']==8
 assert {h['slot'] for h in M['hours']}==set(range(70,78)) and len(M['hours'])==8
@@ -72,7 +72,7 @@ def check_cue(c):
     assert t['own'] is True and t['private'] is True and t['duration']==c['duration']
     assert r.when(c['created_start'])<=r.when(t['created_at'])<=r.when(c['created_end'])
     assert t['type'] in ('jingle','moderation') and t.get('album')==M['cue_album']
-    if M['mode'] in ('verify-clones','bind'):assert t['type']=='moderation'
+    if M['mode'] in ('adjust-dry','adjust-detached','verify-clones','bind'):assert t['type']=='moderation'
     return t
 for c in cues.values():check_cue(c)
 all_ids=list(dict.fromkeys(x for h in M['hours'] for x in h['sequence']))
@@ -128,6 +128,30 @@ def check_detached(pid,h,filled=True):
     p=r.api('/playlists/'+str(pid));assert p['title']==h['title'] and p['shuffled'] is False
     if filled:assert r.order(p)==h['sequence']
     return r.order(p)
+if M['mode'] in ('adjust-dry','adjust-detached'):
+    clones={int(k):v for k,v in M['clones'].items()}
+    assert clones=={i:565108+i-70 for i in range(70,78)}
+    old={int(k):v for k,v in M['adjustments'].items()}
+    assert set(old)=={70,75}
+    assert plans[70]['sequence']==[19849290 if x==19893862 else x for x in old[70]] and old[70].count(19893862)==1 and 19849290 not in old[70]
+    assert plans[75]['sequence']==old[75][:1]+[19893862]+old[75][1:] and 19893862 not in old[75]
+    assert meta[19893862]['duration']==3 and meta[19849290]['duration']==20
+    for slot,h in plans.items():
+        current=check_detached(clones[slot],h,False)
+        assert current==old.get(slot,h['sequence']),'Detached original or unaffected clone changed'
+    safe({555406}|set(clones.values()));read_sources()
+    if M['mode']=='adjust-dry':
+        print('MIDWEEK_ADJUST_DRY_PASS only two exact detached jingle corrections',flush=True);sys.exit(0)
+    for slot in (70,75):
+        h=plans[slot];pid=clones[slot]
+        safe({555406}|set(clones.values()))
+        assert check_detached(pid,h,False)==old[slot]
+        patch_once('/playlists/'+str(pid),{'entries':h['sequence']},lambda:r.order(r.api('/playlists/'+str(pid)))==h['sequence'])
+        check_detached(pid,h)
+        print('MIDWEEK_ADJUSTED',slot,pid,digest(h['sequence']),flush=True)
+    for slot,h in plans.items():check_detached(clones[slot],h)
+    safe({555406}|set(clones.values()));read_sources()
+    print('MIDWEEK_ADJUST_PASS; exact two detached corrections only; no schedule write',flush=True);sys.exit(0)
 if M['mode']=='classify-and-clone':
     for c in cues.values():
         safe({555406});t=check_cue(c);tid=t['id']
