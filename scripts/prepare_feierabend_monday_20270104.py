@@ -97,7 +97,7 @@ def main(m,apply=False):
     ensure([x for x in seq if x in cue_ids]==cue_ids and [x for x in seq if x in song_ids]==song_ids and set(seq)==set(song_ids)|set(cue_ids)|{NEWS,SPOT},"Exact order mismatch")
     meta=r.tracks(seq)
     ensure(meta[NEWS]["type"]=="news" and meta[SPOT]["type"]=="jingle" and meta[SPOT]["own"] is True and meta[SPOT]["private"] is True and float(meta[SPOT]["duration"])==24,"News/app classification mismatch")
-    ensure(all(a.clean(meta[x]) for x in song_ids),"Forbidden/unknown/unverified catalog song")
+    ensure(all(a.clean(meta[x]) and x!=19429974 and key(meta[x])!=("oliviadean","manineed") for x in song_ids),"Forbidden/unknown/unverified or disputed catalog song")
     ensure(len({key(meta[x]) for x in song_ids})==len(song_ids) and len({key(meta[x])[0] for x in song_ids})==len(song_ids),"Duplicate canonical song/artist")
     years=[HITS[key(meta[x])]["year"] for x in song_ids]
     old=sum(y<2000 for y in years);new=len(years)-old
