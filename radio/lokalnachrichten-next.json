@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "book",
   "local_date": "2027-01-01",
   "local_hour": 22,
   "track_id": 20840703,
