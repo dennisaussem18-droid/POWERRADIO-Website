@@ -18,3 +18,5 @@ jobs:
         run: |
           python -m py_compile scripts/midweek_20270106.py
           python scripts/midweek_20270106.py
+
+# Read-only prebind transport recovery: GET only, exact checks unchanged.
