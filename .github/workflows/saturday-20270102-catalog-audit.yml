@@ -1,0 +1,38 @@
+name: POWER RADIO – Saturday 20270102 verified original catalog read-only
+on:
+  push:
+    paths: ['.github/workflows/saturday-20270102-catalog-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only exact chart title/artist catalog candidates
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,concurrent.futures,re
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          p=json.load(open('radio/gradual-chart-policy.json',encoding='utf-8'))
+          extra=[{'artist':a,'title':b,'year':y,'source':'https://www.offiziellecharts.de/charts/single'} for a,b,y in [('Jamie Miller','Babydoll',2026),('Tate McRae','Housewife',2026),('Ashe','Stop The Wedding!',2026),('Finn Askew','Music All Over Her Body',2026)]]
+          def norm(s):return re.sub(r'[^\w]+','',str(s).casefold())
+          def search(h):
+              rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist=h['artist'],title=h['title'],type='song'))))
+              v=[]
+              for t in rows:
+                  if type(t.get('id')) is not int or t.get('type')!='song' or norm(t.get('artist'))!=norm(h['artist']) or norm(t.get('title'))!=norm(h['title']) or not 95<=t.get('duration',0)<=420:continue
+                  row={k:t.get(k) for k in ('id','artist','title','album','duration','genre','release_year','version','own','private')}
+                  v.append(row)
+              v=sorted(v,key=lambda x:(x.get('own') is True,x.get('private') is True,abs(x['duration']-210),x['id']))[:6]
+              return ({'artist':h['artist'],'title':h['title'],'chart_year':h['year'],'source':h['source'],'tracks':v})
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+              for row in ex.map(search,p['knownHits']+extra):
+                  print('SAT_CATALOG',json.dumps(row,ensure_ascii=False),flush=True)
+          print('SAT_CATALOG_PASS metadata only; no station writes',flush=True)
+          PY
