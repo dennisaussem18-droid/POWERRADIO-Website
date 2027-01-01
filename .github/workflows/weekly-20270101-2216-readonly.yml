@@ -1,0 +1,48 @@
+name: POWER RADIO – verified weekly schedule snapshot 22:16
+on:
+  push:
+    paths:
+      - '.github/workflows/weekly-20270101-2216-readonly.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read current weekly schedule and titles only; no station mutation
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,time,socket,urllib.error
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original=r.api
+          def safe(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try:return original(path,method,obj)
+                  except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+                      if isinstance(exc,urllib.error.HTTPError):raise
+                      reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+                      if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)) or attempt==2:raise
+                      time.sleep(2 if attempt==0 else 5)
+          r.api=safe
+          w=r.api('/schedule'); es=r.events()
+          ids={e['playlist_id'] for e in w['entries']}|{w['base_playlist_id']}
+          titles={p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str) and p['id'] in ids}
+          assert set(titles)==ids
+          calendar=[None]*168
+          for e in w['entries']:
+              for slot in range(e['slot'],e['slot']+int(e['duration'])):
+                  assert calendar[slot] is None
+                  calendar[slot]=(e['playlist_id'],titles[e['playlist_id']])
+          assert all(calendar)
+          print('WEEKLY_CURRENT_BASE',w['base_playlist_id'],titles[w['base_playlist_id']],flush=True)
+          for day in range(7):
+              print('WEEKLY_CURRENT_DAY',day,json.dumps(calendar[day*24:day*24+24],ensure_ascii=False),flush=True)
+          print('WEEKLY_CURRENT_FUTURE_DATED',json.dumps([[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in es if e['start_at']>='2027-01-02T00:00:00'],ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('WEEKLY_CURRENT_PASS',len(w['entries']),len(es))
+          PY
