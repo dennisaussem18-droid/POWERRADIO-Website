@@ -1,0 +1,20 @@
+name: Book one-off Friday 01.01.2027 10-12 regional news
+on:
+  push:
+    paths:
+      - .github/workflows/book-vormittag-news-20270101.yml
+permissions:
+  contents: read
+concurrency:
+  group: book-vormittag-news-20270101
+  cancel-in-progress: false
+jobs:
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      VORMITTAG_NEWS_MANIFEST: '{"schema":1,"mode":"book","local_date":"2027-01-01","track_id":20838798,"expected_source_id":564881,"checked_at":"2027-01-01T09:45:25+01:00","expires_at":"2027-01-01T11:45:25+01:00","source_urls":["https://embed.presseportal.de/de/12415/article/6418736","https://www.tagesschau.de/inland/regional/nordrheinwestfalen/wdr-hausexplosion-an-heiligabend-juelich-gedenkt-18-jaehrigem-bei-gottesdienst-100.html","https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn","https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027","https://www.langerwehe.de/","https://www.juelich.de/aktuelles?news=Oe_ffnungszeiten_an_Weihnachten_und_Silvester_2026_sowie_Erreich_barkeit_der_Bereitschaftsdienste5","https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html","https://www.wetterdienst.de/Deutschlandwetter/Langerwehe_Langerwehe/","https://www.wetterdienst.de/Deutschlandwetter/Juelich/"]}'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/book_vormittag_news_20270101.py --book
