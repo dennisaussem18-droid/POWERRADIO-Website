@@ -1,0 +1,44 @@
+name: Saturday afternoon postbind exact readback
+on:
+  push:
+    paths: ['.github/workflows/saturday-afternoon-20270102-final-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm six bound hours, private cues and nearby protected programming
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,sys,hashlib,datetime as dt
+          sys.path.insert(0,'.')
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          m=json.load(open('radio/saturday-afternoon-20270102.json'));clones={int(k):v for k,v in m['clones'].items()}
+          s=r.api('/schedule')
+          rows=[e for e in s['entries'] if e['slot']<140 and e['slot']+int(e['duration'])>134]
+          assert {(e['slot'],int(e['duration']),e['playlist_id']) for e in rows}=={(k,1,v) for k,v in clones.items()}
+          am=[e for e in s['entries'] if e['slot']<134 and e['slot']+int(e['duration'])>126]
+          assert {(e['slot'],int(e['duration']),e['playlist_id']) for e in am}=={(126+i,1,565058+i) for i in range(8)}
+          eve=[e for e in s['entries'] if e['slot']<144 and e['slot']+int(e['duration'])>140]
+          assert {(e['slot'],int(e['duration']),e['playlist_id']) for e in eve}=={(140,1,563221),(141,1,563222),(142,1,557244),(143,1,557245)}
+          cues={q['id'] for q in m['cues']};out=[]
+          for h in m['hours']:
+              slot=120+h['hour'];p=r.api('/playlists/'+str(clones[slot]));seq=r.order(p)
+              assert p['title']==h['title'] and p['shuffled'] is False and seq==h['sequence']
+              meta=r.tracks(seq);actual=[x for x in seq if x in cues];assert len(actual)==2 and all(meta[x]['type']=='moderation' and meta[x]['private'] is True and meta[x]['own'] is True for x in actual)
+              assert seq[0]==1 and seq.count(1)==seq.count(20838651)==1
+              desired,offset,total,i=r.insert(seq,meta,-999999999,115)
+              out.append(dict(slot=slot,id=clones[slot],title=p['title'],hash=hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),duration=sum(r.seconds(meta[x]) for x in seq),regional_offset=offset,spot_offset=sum(r.seconds(meta[x]) for x in seq[:seq.index(20838651)])))
+          es=r.events();d=dt.datetime.combine(dt.date(2027,1,2),dt.time(14),r.BERLIN).astimezone(r.UTC)
+          assert not [e for e in es if r.event_when(e['start_at'])<d+dt.timedelta(hours=6) and d<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          eids={e['id'] for e in es}
+          print('SAT_AFTER_FINAL_READBACK',json.dumps({'hours':out,'morning_126_133_unchanged':True,'evening_140_143_unchanged':True,'protected_events_33363_33364':{str(x):x in eids for x in (33363,33364)},'no_target_dated_conflict':True},ensure_ascii=False),flush=True)
+          print('SAT_AFTER_FINAL_READBACK_PASS; read only')
+          PY
