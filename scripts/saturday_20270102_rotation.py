@@ -26,6 +26,7 @@ def active_ids():
 def eventset(es):return set(map(r.event_key,es))
 def target_start(h):return dt.datetime.combine(TARGET,dt.time(h),tzinfo=BERLIN).astimezone(dt.timezone.utc)
 weekly=r.api('/schedule');events=r.events();before=canonical(weekly)
+if M['mode']=='bind':assert digest(before)==M['expected_weekly_hash'],'Weekly baseline changed after separate prebind audit; hold'
 target_bindings={(s['slot'],s['hours'],s['id']) for s in M['sources']}
 sourceids={s['id'] for s in M['sources']}
 assert len(target_bindings)==5 and set(e for e in before if e[2] in sourceids)==target_bindings
