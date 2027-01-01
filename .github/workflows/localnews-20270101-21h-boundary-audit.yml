@@ -1,0 +1,47 @@
+name: POWER RADIO – read-only 21h regional bulletin boundary audit
+on:
+  push:
+    paths: ['.github/workflows/localnews-20270101-21h-boundary-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only adjacent song boundary audit
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          pid=562958; tid=20840703; title='POWER RADIO – Friday Dance Classics 2026-12-25 Stunde 8 – 51779068366'
+          w=r.api('/schedule'); events=r.events(); p=r.api('/playlists/'+str(pid)); seq=r.order(p); meta=r.tracks(seq)
+          assert p['title']==title and p['shuffled'] is False
+          assert [(e['slot'],int(e['duration']),e['playlist_id']) for e in w['entries'] if e['slot']<=117<e['slot']+int(e['duration'])]==[(117,1,pid)]
+          target=dt.datetime.fromisoformat('2027-01-01T21:00:00+01:00').astimezone(dt.timezone.utc)
+          assert not any(r.event_when(e['start_at'])<target+dt.timedelta(hours=1) and target<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration'])) for e in events)
+          assert 1==seq[0] and seq.count(1)==1 and seq.count(20838651)==1 and len(seq)==len(set(seq))
+          assert not any(r.looks_local_news(meta[x]) for x in seq)
+          t=r.track(tid);r.own_news(t,dt.date(2027,1,1));assert t['duration']==114
+          print('SOURCE',json.dumps({'id':pid,'hash':hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),'duration':p['duration'],'rows':[[i,x,meta[x]['type'],meta[x]['duration']] for i,x in enumerate(seq)]}),flush=True)
+          def near(s):
+              v=[(sum(r.seconds(meta[x]) for x in s[:i]),i) for i in range(2,len(s)) if meta[s[i-1]]['type']=='song']
+              return min(v,key=lambda x:abs(x[0]-1800))
+          print('ORIGINAL_NEAR',near(seq),flush=True)
+          options=[]
+          for i in range(1,len(seq)-1):
+              if meta[seq[i]]['type']!='song' or meta[seq[i+1]]['type']!='song':continue
+              alt=seq.copy();alt[i],alt[i+1]=alt[i+1],alt[i]
+              try:
+                  desired,elapsed,total,index=r.insert(alt,meta,tid,t['duration'])
+              except RuntimeError:continue
+              options.append({'pos0':i,'swap':[seq[i],seq[i+1]],'offset':elapsed,'duration':total,'news_pos0':index,'desired':desired,'base_reordered':alt,'spot_offset':sum(r.seconds(meta[x]) for x in alt[:alt.index(20838651)])})
+          print('SAFE_OPTIONS',json.dumps(sorted(options,key=lambda x:abs(x['offset']-1800)),ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,events)) and r.order(r.api('/playlists/'+str(pid)))==seq
+          print('READONLY_BOUNDARY_AUDIT_PASS; no station writes',flush=True)
+          PY
