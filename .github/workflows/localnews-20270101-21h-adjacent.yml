@@ -1,0 +1,20 @@
+name: POWER RADIO – exact one-off 21h regional bulletin adjacent boundary
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-20270101-21h-adjacent.yml'
+      - 'radio/localnews-20270101-21h-adjacent.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact future dated slot only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/localnews_20270101_21h_adjacent.py
+          python scripts/localnews_20270101_21h_adjacent.py
