@@ -190,7 +190,7 @@ for h in plans.values():
     assert ns['valid_fixed_teasers'](h['sequence'],meta,1) is not None
     assert ns['valid_fixed_teasers'](h['sequence'],meta,2) is None
 safe({555406}|set(clones.values()));read_sources()
-print('MIDWEEK_SNAPSHOT',json.dumps({'weekly_hash':digest(before),'bindings':len(before),'base':weekly['base_playlist_id'],'current_next':sorted(active_ids()),'exact_target':target,'event_count':len(events)},ensure_ascii=False),flush=True)
+print('MIDWEEK_SNAPSHOT',json.dumps({'weekly_hash':digest(before),'bindings':len(before),'base':weekly['base_playlist_id'],'current_next':sorted(active_ids()),'exact_target':target,'event_count':len(events),'event_hash':digest(sorted([e['id'],e['playlist_id'],r.event_when(e['start_at']).isoformat(),int(e['duration'])] for e in events))},ensure_ascii=False),flush=True)
 if M['mode']=='verify-clones':print('MIDWEEK_PREBIND_PASS');sys.exit(0)
 assert M['mode']=='bind' and M['expected_weekly_hash']==digest(before)
 after=[]
