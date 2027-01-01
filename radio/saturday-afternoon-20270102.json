@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "classify-and-clone",
+  "mode": "verify-clones",
   "first_air_date": "2027-01-02",
   "source_bindings": [
     {
@@ -2038,5 +2038,13 @@
       "local_duration": 11.328,
       "sha256": "26aadb5c89cbce52bd9780095e5d3874d2f0970a2139dedb9abf507e36fa4ee5"
     }
-  ]
+  ],
+  "clones": {
+    "134": 565075,
+    "135": 565076,
+    "136": 565077,
+    "137": 565078,
+    "138": 565079,
+    "139": 565080
+  }
 }
