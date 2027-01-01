@@ -1,0 +1,42 @@
+name: POWER RADIO App-Teaser 2027 private metadata
+on:
+  push:
+    paths: ['.github/workflows/app-teaser-20270101-classify.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Identify exactly one freshly uploaded original and mark private
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          start=datetime.datetime.fromisoformat('2027-01-01T06:28:00+01:00')
+          end=datetime.datetime.fromisoformat('2027-01-01T06:36:00+01:00')
+          def match(x):
+              try: created=r.when(x['created_at'])
+              except (ValueError,TypeError,KeyError): return False
+              return start<=created<=end and x.get('own') is True and x.get('duration') in (23,24,25) and not x.get('title') and not x.get('artist') and type(x.get('id')) is int
+          hits={x['id']:x for x in r.records(r.api('/tracks;incomplete')) if match(x)}
+          if not hits:
+              rows=r.records(r.api('/tracks?own=true&min_created_at=2027-01-01&min_duration=23&max_duration=25'))
+              hits={x['id']:x for x in rows if match(x)}
+          assert len(hits)==1, 'No unique station-owned matching original; no changes'
+          tid=next(iter(hits)); x=r.track(tid)
+          assert match(x),'Upload metadata differs; no changes'
+          print('VERIFIED EXACT INCOMPLETE ORIGINAL',json.dumps({k:x.get(k) for k in ('id','title','artist','duration','created_at','type','private','own')}),flush=True)
+          r.DRY=False
+          r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'artist':'POWER RADIO','title':'POWER RADIO App – Dein Lieblingsradio immer dabei','album':'POWER RADIO App-Teaser 2027','type':'jingle','private':True})
+          z=r.track(tid)
+          assert z.get('id')==tid and z.get('own') is True and z.get('private') is True and z.get('type')=='jingle' and z.get('title')=='POWER RADIO App – Dein Lieblingsradio immer dabei' and z.get('artist')=='POWER RADIO' and z.get('duration')==x['duration']
+          print('APP_TEASER_READY',json.dumps({k:z.get(k) for k in ('id','title','artist','duration','private','type','own')}),flush=True)
+          PY
