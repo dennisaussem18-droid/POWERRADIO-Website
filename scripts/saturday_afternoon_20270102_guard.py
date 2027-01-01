@@ -39,7 +39,7 @@ cues={c['id']:c for c in M['cues']};assert all(type(x) is int and x>0 for x in c
 def check_cue(c):
  t=r.track(c['id']);assert t['artist']=='POWER RADIO' and t['own'] is True and t['private'] is True and t['title']==c['title'] and t['duration']==c['duration']
  assert r.when(c['created_start'])<=r.when(t['created_at'])<=r.when(c['created_end'])
- assert (t['type']=='jingle' and not t.get('album')) or (t['type']=='moderation' and t.get('album')==M['cue_album'])
+ assert (t['type'] in ('jingle','moderation') and t.get('album')==M['cue_album'])
  if M['mode'] in ('verify-clones','bind'):assert t['type']=='moderation'
  return t
 for c in cues.values():check_cue(c)
