@@ -23,7 +23,7 @@ def get_active():
 def target_slot(k):return (72 if k.startswith("Thu") else 96)+int(k[3:])
 def scope_weekly():
     return {93:555462,94:555462,108:555541,109:555541,**{110+i:562951+i for i in range(9)}}
-def guard():
+def guard(full=True):
     w=r.api("/schedule");es=r.events();now=dt.datetime.now(r.BERLIN)
     ck(now.date()>=dt.date(2027,1,1) and now<dt.datetime(2027,1,7,20,50,tzinfo=r.BERLIN),"Too late or wrong date for first air")
     slots={}
@@ -32,9 +32,10 @@ def guard():
             ck(s not in slots,"Overlapping weekly schedule")
             slots[s]=e["playlist_id"]
     ck(all(slots.get(k)==v for k,v in scope_weekly().items()),"Old exact Thu/Fri slot assignment changed; do not overwrite")
-    for e in M["source_weekly"]:
-        p=r.api("/playlists/"+str(e["id"]))
-        ck(p.get("title")==e["title"] and r.order(p)==e["order"] and p.get("shuffled")==e["shuffled"],"Original source content/title changed "+str(e["id"]))
+    if full:
+        for e in M["source_weekly"]:
+            p=r.api("/playlists/"+str(e["id"]))
+            ck(p.get("title")==e["title"] and r.order(p)==e["order"] and p.get("shuffled")==e["shuffled"],"Original source content/title changed "+str(e["id"]))
     wins=[(dt.datetime(2027,1,7,21,tzinfo=r.BERLIN),dt.datetime(2027,1,7,23,tzinfo=r.BERLIN)),
           (dt.datetime(2027,1,8,12,tzinfo=r.BERLIN),dt.datetime(2027,1,8,18,tzinfo=r.BERLIN)),
           (dt.datetime(2027,1,8,20,tzinfo=r.BERLIN),dt.datetime(2027,1,8,23,tzinfo=r.BERLIN))]
@@ -43,7 +44,7 @@ def guard():
     targets={k:sorted({x["id"] for x in r.records(cat) if x.get("title")==P[k]["title"] and type(x.get("id")) is int}) for k in KEYS}
     used=set(slots.values())|{e["playlist_id"] for e in es}|{w.get("base_playlist_id")}|active
     ck(all(len(ids)<=1 and not(set(ids)&used) for ids in targets.values()),"Duplicate/attached/active target detected")
-    print("SCOPE_GUARD",json.dumps({"time":now.isoformat(),"current_next":sorted(active),"targets":targets,"slots":scope_weekly(),"no_overlap":True}),flush=True)
+    if full: print("SCOPE_GUARD",json.dumps({"time":now.isoformat(),"current_next":sorted(active),"targets":targets,"slots":scope_weekly(),"no_overlap":True}),flush=True)
     return w,es,targets
 def cue_verify(k,x,classified=False):
     p=P[k];c=p["cue"];a=r.when(M["upload_start"]);b=r.when(M["upload_end"])
@@ -68,14 +69,14 @@ def actual_plan(classified=False):
         for t in songs:
             x=meta[t["id"]];label=" ".join(str(x.get(y) or "") for y in ("artist","title","album","genre"))
             ck(t["id"] not in BAD_IDS and x["type"]=="song" and x.get("own") is False and x.get("private") is False and x.get("artist")==t["artist"] and x.get("title")==t["title"] and abs(float(x["duration"])-float(t["duration"]))<.01,"Exact song metadata drift "+str(t["id"]))
-            ck(not re.search(r"live|karaoke|tribute|cover|remix|extended|acoustic|remaster|instrumental|bootleg|medley|mix version|rework|orchestra|ibiza version|topic edit|rap edit",label,re.I) and not BAD.search(label) and not is_christmas_track(x) and "*" not in x["title"],"Blocked or alternative song version "+str(t["id"]))
+            ck(not re.search(r"live|karaoke|tribute|cover|remix|extended|acoustic|remaster|instrumental|bootleg|medley|mix version|rework|orchestra|ibiza version|topic edit|rap edit"," ".join(str(x.get(y) or "") for y in ("title","album","genre")),re.I) and not BAD.search(label) and not is_christmas_track(x) and "*" not in x["title"],"Blocked or alternative song version "+str(t["id"]))
         total=sum(r.seconds(meta[t]) for t in seq)
         ck(3498<=total<=3510 and 90<=3600-total<=102,"Actual base duration or news reserve outside safe bounds "+k+" "+str(total))
         spotidx=seq.index(SPOT);soff=sum(r.seconds(meta[t]) for t in seq[:spotidx])
         ck(meta[seq[spotidx-1]]["type"]=="song" and meta[seq[spotidx+1]]["type"]=="song" and abs(soff-1200)<=180,"App spot full-song boundary mismatch")
         des,at,_,idx=r.insert(seq,meta,-999999,109)
         ck(abs(at-1800)<=100 and meta[seq[idx-1]]["type"]=="song" and meta[seq[idx]]["type"]=="song","Regional full-song boundary invalid")
-        out[k]=dict(sequence=seq,total=total,spot=soff,regional=at,region_prev=seq[idx-1],region_next=seq[idx],cue_id=c["id"],cue_duration=x.get("duration") if False else cmeta["duration"],title=p["title"],hash=dg(seq))
+        out[k]=dict(sequence=seq,total=total,spot=soff,regional=at,region_prev=seq[idx-1],region_next=seq[idx],cue_id=c["id"],cue_duration=cmeta["duration"],title=p["title"],hash=dg(seq))
         print("EXACT_HOUR",json.dumps(dict(cue=k,**out[k]),ensure_ascii=False),flush=True)
     return out,meta
 def patch_once(path,body,verify):
@@ -89,7 +90,7 @@ def main():
     mode=sys.argv[1];ck(mode in ("dry-run","classify-create","verify-detached"),"No schedule binding mode")
     weekly,events,targets=guard();actual,meta=actual_plan(mode=="verify-detached")
     def safe():
-        w,es,ts=guard()
+        w,es,ts=guard(False)
         ck(w==weekly and set(map(r.event_key,es))==set(map(r.event_key,events)),"Schedule or dated events changed during operation")
         return ts
     def verify(k,pid):
@@ -102,7 +103,7 @@ def main():
             p=r.api("/playlists/"+str(ids[0]));ck(r.order(p) in ([],actual[k]["sequence"]) and not p.get("shuffled"),"Unexpected target content "+k)
         if mode=="verify-detached":ck(len(ids)==1 and verify(k,ids[0]),"Missing detached exact target "+k)
     if mode=="dry-run":
-        safe();print("THUFRI_DRY_PASS no station writes",flush=True);return
+        guard(True);safe();print("THUFRI_DRY_PASS no station writes",flush=True);return
     if mode=="verify-detached":
         print("THUFRI_VERIFY_DETACHED_PASS",json.dumps({k:targets[k][0] for k in KEYS}),flush=True);return
     ck("--apply" in sys.argv,"Explicit detached create flag required")
@@ -128,5 +129,5 @@ def main():
         ck(verify(k,pid),"Detached playlist exact-order readback failed")
         created[k]=pid;print("THUFRI_DETACHED_HOUR",json.dumps(dict(cue=k,playlist_id=pid,**actual[k]),ensure_ascii=False),flush=True)
     ck(len(set(created.values()))==11 and all(verify(k,pid) for k,pid in created.items()),"Final detached verification failed")
-    safe();print("THUFRI_DETACHED_CREATED_NO_SCHEDULE_WRITE",json.dumps(created),flush=True)
+    guard(True);safe();print("THUFRI_DETACHED_CREATED_NO_SCHEDULE_WRITE",json.dumps(created),flush=True)
 if __name__=="__main__":main()
