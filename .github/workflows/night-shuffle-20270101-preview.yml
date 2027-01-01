@@ -1,0 +1,66 @@
+name: Night shuffle 2027-01-01 preview
+on:
+  push:
+    paths:
+      - '.github/workflows/night-shuffle-20270101-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: morgen-rotation
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate new song order, preserve all clocked breaks
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request,random,collections
+          from scripts import lokalnachrichten_slot as r
+          r.DRY=True
+          def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
+          def snap(p):return dict(title=p['title'],shuffled=p['shuffled'],duration=p['duration'],seq=r.order(p))
+          def public():
+              req=urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER-RADIO hour planning'})
+              with urllib.request.urlopen(req,timeout=20) as f:return json.load(f)
+          now=dt.datetime.now(r.BERLIN);assert now.date()==dt.date(2027,1,1) and 8<=now.hour<=16
+          w=r.api('/schedule'); es=r.events(); p=public()
+          names={x['id']:x['title'] for x in r.records(r.api('/playlists')) if type(x.get('id')) is int and isinstance(x.get('title'),str)}
+          night=sorted({e['playlist_id'] for e in w['entries'] if names.get(e.get('playlist_id'),'').startswith('Gemischt in die Nacht – Radiohits Stunde ') and int(e['duration'])==1})
+          assert len(night)==18 and {p['current_playlist']['id'],p['next_playlist']['id']}.isdisjoint(night)
+          h=now.weekday()*24+now.hour
+          assert not any(e.get('playlist_id') in night and e['slot']<=h+2 and e['slot']+e['duration']>h for e in w['entries'])
+          assert not any(e.get('playlist_id') in night and r.event_when(e['start_at'])<now.astimezone(r.UTC)+dt.timedelta(hours=2) and r.event_when(e['start_at'])+dt.timedelta(hours=e['duration'])>now.astimezone(r.UTC) for e in es)
+          before={pid:snap(r.api('/playlists/'+str(pid))) for pid in night}
+          meta=r.tracks(sorted({tid for s in before.values() for tid in s['seq']}))
+          def music(x):
+              t=meta[x];return t['type']=='song' and t['private'] is False and t['own'] is not True
+          plans=[]
+          for pid,s in before.items():
+              orig=s['seq']; assert s['shuffled'] is False and len(orig)==len(set(orig))
+              seq=list(orig);rng=random.Random(20270101*1000000+pid)
+              blocks=[];a=0
+              while a<len(seq):
+                  if not music(seq[a]):a+=1;continue
+                  b=a+1
+                  while b<len(seq) and music(seq[b]):b+=1
+                  if b-a>1:
+                      old=seq[a:b];new=list(old);rng.shuffle(new)
+                      if new==old:new=new[1:]+new[:1]
+                      seq[a:b]=new;assert sum(r.seconds(meta[x]) for x in old)==sum(r.seconds(meta[x]) for x in new)
+                      blocks.append([a,b])
+                  a=b
+              assert seq!=orig and collections.Counter(seq)==collections.Counter(orig)
+              assert all(seq[i]==x for i,x in enumerate(orig) if not music(x))
+              for i,x in enumerate(orig):
+                  if not music(x):assert sum(r.seconds(meta[y]) for y in orig[:i])==sum(r.seconds(meta[y]) for y in seq[:i])
+              plans.append(dict(pid=pid,snapshot=s,hash=digest(s),desired=seq,blocks=blocks,changed=sum(a!=b for a,b in zip(orig,seq))))
+          assert all(snap(r.api('/playlists/'+str(q['pid'])))==q['snapshot'] for q in plans)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('SHUFFLE_PLAN',json.dumps({'pairs':plans,'weekly_hash':digest(w),'events_hash':digest(sorted([list(r.event_key(e)) for e in es]))},ensure_ascii=False,default=str),flush=True)
+          print('PREVIEW VERIFIED',len(plans),'playlists',sum(q['changed'] for q in plans),'changed song positions, all remaining clocked breaks preserved')
+          PY
