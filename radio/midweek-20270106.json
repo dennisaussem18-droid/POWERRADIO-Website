@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "adjust-dry",
+  "mode": "adjust-detached",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
