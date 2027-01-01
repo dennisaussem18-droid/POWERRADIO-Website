@@ -32,7 +32,7 @@ jobs:
               v=sorted(v,key=lambda x:(x.get('own') is True,x.get('private') is True,abs(x['duration']-210),x['id']))[:6]
               return ({'artist':h['artist'],'title':h['title'],'chart_year':h['year'],'source':h['source'],'tracks':v})
           with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-              for row in ex.map(search,p['knownHits']+extra):
+              for row in ex.map(search,[{'artist':a,'title':b,'year':y,'source':f'https://www.offiziellecharts.de/charts/single-jahr/for-date-{y}'} for a,b,y in [('Artemas','I Like The Way You Kiss Me',2024),('Gracie Abrams',"That's So True",2025),('Zartmann','Tau mich auf',2025),('Mark Ambor','Belong Together',2024),('Myles Smith','Stargazing',2024),('Sabrina Carpenter','Espresso',2024),('Teddy Swims','Bad Dreams',2025)]]):
                   print('SAT_CATALOG',json.dumps(row,ensure_ascii=False),flush=True)
           print('SAT_CATALOG_PASS metadata only; no station writes',flush=True)
           PY
