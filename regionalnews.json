@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T12:44:44+01:00",
+  "updated_at": "2027-01-01T17:41:33+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -35,15 +35,6 @@
         "url": "https://www.presseportal.de/blaulicht/pm/134173/6418829",
         "source": "Feuerwehr Düren",
         "published_at": "2027-01-01T08:30:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "DWD warnt vor Schneefall und Glätte in höheren Lagen",
-        "summary": "Im Kreis Düren gilt am Neujahrstag von 11 bis 17 Uhr oberhalb von 400 Metern eine amtliche Warnung vor leichtem Schneefall. Bis zu fünf Zentimeter, in Staulagen bis zu zehn Zentimeter Schnee sind möglich. Es besteht Glättegefahr.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2027-01-01T07:22:00+01:00",
-        "expires_at": "2027-01-01T17:00:00+01:00",
         "priority": "normal"
       },
       {
@@ -172,6 +163,14 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Polizei Aachen zieht Bilanz der Silvesternacht",
+        "summary": "In der StädteRegion Aachen verzeichnete die Polizei rund 250 Einsätze, darunter mehr als 45 wegen Pyrotechnik und elf wegen Bränden. Alle eingesetzten Polizeikräfte blieben unverletzt.",
+        "url": "https://www.presseportal.de/blaulicht/pm/11559/6419034",
+        "source": "Polizei Aachen",
+        "published_at": "2027-01-01T13:02:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Mordkommission Aachen ermittelt nach Bränden in Geilenkirchen",
         "summary": "Nach mehreren Gebäudebränden mit zwei Verletzten ermitteln Staatsanwaltschaft und Kriminalpolizei Aachen wegen des Verdachts schwerer Brandstiftung und eines versuchten Tötungsdelikts. Die Fahndung dauert an; mögliche Zusammenhänge werden geprüft.",
