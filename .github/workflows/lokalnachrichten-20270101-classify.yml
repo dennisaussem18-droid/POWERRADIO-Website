@@ -19,18 +19,18 @@ jobs:
           sys.path.insert(0,'scripts')
           import lokalnachrichten_slot as r
           r.DRY=True
-          original='Lokalnachrichten 2027-01-01 14:30'
+          original='Lokalnachrichten 2027-01-01 15:30'
           title='Lokalnachrichten aus der Region'
           album='Lokalnachrichten · 01.01.2027'
           q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=original))
           rows=r.records(r.api('/tracks?'+q))
-          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==original and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-114)<=1}
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==original and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-113)<=1}
           assert len(ids)==1,'Expected one exact new local news track'
           tid=ids.pop()
           t=r.track(tid)
-          start=datetime.datetime.fromisoformat('2027-01-01T12:39:00+01:00')
-          end=datetime.datetime.fromisoformat('2027-01-01T12:43:00+01:00')
-          assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==original and abs(t['duration']-114)<=1
+          start=datetime.datetime.fromisoformat('2027-01-01T13:28:00+01:00')
+          end=datetime.datetime.fromisoformat('2027-01-01T13:31:00+01:00')
+          assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==original and abs(t['duration']-113)<=1
           assert t.get('album')=='POWER RADIO Lokalnachrichten 2027-01-01' 
           assert (t['private'] is False and t['type']=='song') or (t['private'] is True and t['type']=='moderation')
           r.DRY=False
