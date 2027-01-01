@@ -1,0 +1,67 @@
+name: POWER RADIO - remove two exact expired Vormittag entries
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-vormittag-20270101-exact-two.yml'
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify completed dated show and remove only two entries
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib,datetime as dt,urllib.request
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          pid=564900
+          orig=[1,20838663,5973880,10707705,20838667,19506336,1707615,20838651,20838668,19465777,19986501,20838669,3423193,20838798,3774867,20838682,4565146,3425446,20838683,10067285,20838684,2275065,4808269,2578616,1,20838685,2525482,11520220,20838686,17594769,6001753,20838651,20838687,20359835,15841405,20838661,9642186,20838798,6352745,20838662,5346641,3858230,20838664,20236427,20838666,5162246,777929,195219]
+          targets={19986501:("Olivia Dean","Man I Need"),4565146:("Mark Forster","Wir sind gross")}
+          end=dt.datetime(2027,1,1,12,tzinfo=r.BERLIN)
+          assert dt.datetime.now(r.BERLIN).date()==end.date() and dt.datetime.now(r.BERLIN)>end
+          def live_guard():
+              req=urllib.request.Request("https://api.laut.fm/station/powerradio",headers={"User-Agent":"POWER-RADIO hour planning"})
+              with urllib.request.urlopen(req,timeout=12) as result: live=json.load(result)
+              cur,nxt=live["current_playlist"],live["next_playlist"]
+              assert type(cur.get("id")) is int and cur["id"]!=pid and nxt.get("id")!=pid
+              print("LIVE GUARD",cur["id"],cur["name"],"NEXT",nxt.get("id"),flush=True)
+          def fetch():
+              p=r.api("/playlists/"+str(pid))
+              assert p["id"]==pid and p["title"]=="POWER RADIO – Der Vormittag mit Alex · 01.01.2027 · 10–12 Uhr" and p.get("shuffled")==False
+              return p
+          def schedule():
+              return (r.api("/schedule"),set(map(r.event_key,r.events())))
+          def guard_schedule(s):
+              w,es=s
+              assert w.get("base_playlist_id")!=pid and all(e["playlist_id"]!=pid for e in w["entries"])
+              ps=[e for e in es if e[1]==pid]
+              assert all(e[0]==33357 and e[2]==dt.datetime(2027,1,1,9,tzinfo=r.UTC) and e[3]==2 for e in ps)
+          baseline=schedule();guard_schedule(baseline)
+          live_guard()
+          p=fetch();seq=r.order(p)
+          snap={"title":p["title"],"shuffled":p.get("shuffled"),"duration":p.get("duration"),"seq":seq}
+          assert seq==orig and len(seq)==48
+          assert hashlib.sha256(json.dumps(snap,ensure_ascii=False,sort_keys=True).encode()).hexdigest()=="88a8c4dcba28cec8b98821a764daa98d2334a609378fcf40e18bc70217fa5540"
+          for tid,(artist,title) in targets.items():
+              t=r.track(tid)
+              assert t["id"]==tid and t["artist"]==artist and t["title"]==title and t["type"]=="song" and seq.count(tid)==1
+          print("VERIFIED EXACT SOURCE",pid,len(seq),"TARGETS",list(targets),flush=True)
+          for tid in targets:
+              live_guard()
+              assert schedule()==baseline and r.order(fetch())==seq
+              r.api("/playlists/"+str(pid)+"/entries/"+str(tid),"DELETE")
+              expected=[x for x in seq if x!=tid]
+              actual=r.order(fetch())
+              assert actual==expected and schedule()==baseline
+              seq=actual
+              print("REMOVED EXACT ENTRY",tid,"REMAINING",len(seq),flush=True)
+          assert seq==[x for x in orig if x not in targets] and seq.count(20838798)==2 and seq.count(1)==2
+          print("CONFIRMED ONLY TWO REMOVALS",pid,"FINAL SEQUENCE",json.dumps(seq),flush=True)
+          PY
