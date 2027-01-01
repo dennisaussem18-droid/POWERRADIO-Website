@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "classify-and-clone",
   "date": "2027-01-02",
   "cue_album": "POWER RADIO – Samstag 02.01.2027 – Hauptstimme",
   "cues": [
