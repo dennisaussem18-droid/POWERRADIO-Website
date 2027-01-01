@@ -34,4 +34,13 @@ jobs:
               print('UPLOAD_AUDIT',json.dumps({'index':i,'matches':matches},ensure_ascii=False),flush=True)
               total+=len(matches)==1
           print('UPLOAD_AUDIT_TOTAL',total,'/14; no station writes',flush=True)
+          for tid in (20839784,20839785):
+              try:
+                  t=r.track(tid)
+                  if t.get('own') is True and start<=r.when(t['created_at'])<=end:
+                      print('GAP_OWN_UPLOAD',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+                  else:
+                      print('GAP_NOT_OWN_OR_WRONG_TIME',tid,flush=True)
+              except Exception:
+                  print('GAP_NOT_AVAILABLE',tid,flush=True)
           PY
