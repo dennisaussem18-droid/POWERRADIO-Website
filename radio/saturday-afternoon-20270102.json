@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "verify-clones",
+  "mode": "bind",
   "first_air_date": "2027-01-02",
   "source_bindings": [
     {
