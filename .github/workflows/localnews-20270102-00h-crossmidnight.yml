@@ -1,0 +1,18 @@
+name: POWER RADIO – sole upcoming midnight local-news guard
+on:
+  push:
+    paths:
+      - 'radio/localnews-20270102-00h-crossmidnight.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate only exact Jan2 midnight regional slot with previous-date authorization
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/localnews_20270102_00h_crossmidnight.py
+          python scripts/localnews_20270102_00h_crossmidnight.py
