@@ -1,0 +1,65 @@
+name: POWER RADIO – Midweek independent final readback
+on:
+  push:
+    paths:
+      - '.github/workflows/midweek-20270106-final-readback.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently verify eight exact weekly slots and all protected fingerprints
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,time,socket,urllib.error,urllib.request
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original=r.api
+          def safe(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try:return original(path,method,obj)
+                  except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+                      if isinstance(exc,urllib.error.HTTPError):raise
+                      reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+                      if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)) or attempt==2:raise
+                      time.sleep(2 if attempt==0 else 5)
+          r.api=safe
+          m=json.load(open('radio/midweek-20270106.json',encoding='utf-8'));assert m['mode']=='bind'
+          clones={int(k):v for k,v in m['clones'].items()};assert clones=={i:565108+i-70 for i in range(70,78)}
+          digest=lambda seq:hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest()
+          w=r.api('/schedule');es=r.events();now=[(e['slot'],int(e['duration']),e['playlist_id']) for e in w['entries']]
+          assert w['base_playlist_id']==117360 and len(now)==m['expected_binding_count']+7
+          assert [e for e in now if e[0]<78 and e[0]+e[1]>70]==[(i,1,clones[i]) for i in range(70,78)]
+          before=[]
+          for e in now:
+              if e[2] in clones.values():
+                  if e[0]==70:before.append((70,8,555406))
+              else:before.append(e)
+          assert digest(before)==m['expected_weekly_hash'],'Unrelated weekly schedule mismatch'
+          dhash=digest(sorted([e['id'],e['playlist_id'],r.event_when(e['start_at']).isoformat(),int(e['duration'])] for e in es))
+          assert dhash==m['expected_event_hash'] and len(es)==m['expected_event_count']
+          assert {(e['id'],e['playlist_id']) for e in es}>={(33363,565055),(33364,565067),(33365,565093)}
+          for s in [m['old']]+m['sources']:
+              p=r.api('/playlists/'+str(s['id']));seq=r.order(p)
+              assert p['title']==s['title'] and p['shuffled'] is False and digest(seq)==s['hash'] and len(seq)==s['entries']
+          ids=list(dict.fromkeys(x for h in m['hours'] for x in h['sequence']));meta=r.tracks(ids)
+          assert meta[1]['type']=='news' and meta[1]['title']=='Nachrichten & Wetter'
+          assert meta[20838651]['own'] is True and meta[20838651]['private'] is True
+          for c in m['cues']:
+              t=meta[c['id']];assert t['title']==c['title'] and t['own'] is True and t['private'] is True and t['type']=='moderation' and t['album']==m['cue_album']
+          for h in m['hours']:
+              pid=clones[h['slot']];p=r.api('/playlists/'+str(pid));seq=r.order(p)
+              assert p['title']==h['title'] and p['shuffled'] is False and seq==h['sequence']
+              assert seq[0]==1 and seq.count(1)==seq.count(20838651)==1
+              _,off,total,_=r.insert(seq,meta,-999999999,114)
+              print('MIDWEEK_FINAL_HOUR',h['slot'],pid,p['title'],sum(r.seconds(meta[x]) for x in seq),off,digest(seq),flush=True)
+          with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER RADIO Midweek independent verification'}),timeout=10) as f:j=json.load(f)
+          active={j.get('current_playlist',{}).get('id'),j.get('next_playlist',{}).get('id')};assert all(type(x) is int for x in active) and not active&set(clones.values())
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('MIDWEEK_INDEPENDENT_PASS',json.dumps({'weekly_count':len(now),'dated_count':len(es),'protected_event_hash':dhash,'current_next':sorted(active),'id1':meta[1]['duration'],'clones':clones}),flush=True)
+          PY
