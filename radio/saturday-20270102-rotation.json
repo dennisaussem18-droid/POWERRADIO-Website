@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "verify-clones",
+  "mode": "bind",
   "date": "2027-01-02",
   "cue_album": "POWER RADIO – Samstag 02.01.2027 – Hauptstimme",
   "cues": [
@@ -940,5 +940,6 @@
     "131": 565063,
     "132": 565064,
     "133": 565065
-  }
+  },
+  "expected_weekly_hash": "66d75096ddbc413f336f594a1de9a5d307258a7e2dd14e913b4d813ed407e400"
 }
