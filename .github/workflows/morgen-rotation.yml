@@ -1,10 +1,7 @@
 name: POWER RADIO – Morgen Musikrotation
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '20 2 * * *'
-  push:
-    paths: ['.github/workflows/morgen-rotation.yml']
+# Legacy manual fallback only. Daily next-day editorial production now starts at 18:00 Europe/Berlin.
 permissions:
   contents: read
 concurrency: morgen-rotation
