@@ -20,3 +20,5 @@ jobs:
           python scripts/midweek_20270106.py
 
 # Read-only prebind transport recovery: GET only, exact checks unchanged.
+
+# Repeat adjustment dry after resolving local variable shadow, no station writes.
