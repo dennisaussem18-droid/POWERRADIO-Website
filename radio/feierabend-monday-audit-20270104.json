@@ -1,0 +1,1586 @@
+{
+  "schema": 1,
+  "mode": "read-only-audit",
+  "source_id": 555466,
+  "source_title": "Dein Afterwork (Live)",
+  "weekly_slot": 19,
+  "duration_hours": 1,
+  "first_air_date": "2027-01-04",
+  "new_title": "POWER RADIO – Feierabend – Montag",
+  "verified_run": 53172855935,
+  "verified_job": 164658730689,
+  "verified_at": "2027-01-01T18:27:48+01:00",
+  "notes": "Metadata only. No station writes. Hypothetic timings must be recomputed against actual classified own cue IDs and live catalog durations, with fresh weekly/event/current/next guards. No protected audio fetched.",
+  "catalog_pool": [
+    {
+      "id": 84409,
+      "artist": "Amy Macdonald",
+      "title": "This Is The Life",
+      "duration": 186,
+      "year": 2009,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 87550,
+      "artist": "Backstreet Boys",
+      "title": "I Want It That Way",
+      "duration": 215,
+      "year": 1999,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 88920,
+      "artist": "Sportfreunde Stiller",
+      "title": "Ein Kompliment",
+      "duration": 200,
+      "year": 2009,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 90568,
+      "artist": "Lenny Kravitz",
+      "title": "Fly Away",
+      "duration": 221,
+      "year": 1999,
+      "rank": 61,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 94052,
+      "artist": "Hot Chocolate",
+      "title": "You Sexy Thing",
+      "duration": 247,
+      "year": 1976,
+      "rank": 25,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 243238,
+      "artist": "Echt",
+      "title": "Du Tragst Keine Liebe In Dir",
+      "duration": 264,
+      "year": 1999,
+      "rank": 41,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 99897,
+      "artist": "Elton John & Kiki Dee",
+      "title": "Don't Go Breaking My Heart",
+      "duration": 270,
+      "year": 1976,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 100063,
+      "artist": "John Farnham",
+      "title": "You're the Voice",
+      "duration": 300,
+      "year": 1987,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 100312,
+      "artist": "Rick Astley",
+      "title": "Never gonna give you up",
+      "duration": 346,
+      "year": 1987,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 100494,
+      "artist": "Sixpence None The Richer",
+      "title": "Kiss me",
+      "duration": 197,
+      "year": 1999,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 100593,
+      "artist": "Texas",
+      "title": "Summer Son",
+      "duration": 241,
+      "year": 1999,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 34433,
+      "artist": "Bee Gees",
+      "title": "You Win Again",
+      "duration": 242,
+      "year": 1987,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 30191,
+      "artist": "Black",
+      "title": "Wonderful Life",
+      "duration": 288,
+      "year": 1987,
+      "rank": 69,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 115814,
+      "artist": "Aretha Franklin/George Michael",
+      "title": "I Knew You Were Waiting (For Me)",
+      "duration": 240,
+      "year": 1987,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 901585,
+      "artist": "ABBA",
+      "title": "Mamma Mia",
+      "duration": 213,
+      "year": 1976,
+      "rank": 14,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 121504,
+      "artist": "Liquido",
+      "title": "Narcotic",
+      "duration": 275,
+      "year": 1999,
+      "rank": 15,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 268076,
+      "artist": "Shania Twain",
+      "title": "That Don't Impress me Much",
+      "duration": 219,
+      "year": 1999,
+      "rank": 34,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 186730,
+      "artist": "Razorlight",
+      "title": "Wire To Wire",
+      "duration": 185,
+      "year": 2009,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 129677,
+      "artist": "Kings Of Leon",
+      "title": "Use Somebody",
+      "duration": 233,
+      "year": 2009,
+      "rank": 58,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 190076,
+      "artist": "The Killers",
+      "title": "Human",
+      "duration": 246,
+      "year": 2009,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 34531,
+      "artist": "Starship",
+      "title": "Nothing's Gonna Stop Us Now",
+      "duration": 267,
+      "year": 1987,
+      "rank": 20,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 20779,
+      "artist": "Depeche Mode",
+      "title": "Never Let Me Down Again",
+      "duration": 261,
+      "year": 1987,
+      "rank": 53,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 224192,
+      "artist": "Cher",
+      "title": "Believe",
+      "duration": 239,
+      "year": 1999,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 133534,
+      "artist": "TLC",
+      "title": "No Scrubs",
+      "duration": 217,
+      "year": 1999,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 136771,
+      "artist": "ABBA",
+      "title": "Dancing Queen",
+      "duration": 232,
+      "year": 1976,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 780854,
+      "artist": "ABBA",
+      "title": "Fernando",
+      "duration": 253,
+      "year": 1976,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 141718,
+      "artist": "Depeche Mode",
+      "title": "Strangelove",
+      "duration": 294,
+      "year": 1987,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 142584,
+      "artist": "Peter Fox",
+      "title": "Haus am See",
+      "duration": 216,
+      "year": 2009,
+      "rank": 17,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 145456,
+      "artist": "Genesis",
+      "title": "Land Of Confusion",
+      "duration": 287,
+      "year": 1987,
+      "rank": 57,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 156702,
+      "artist": "Katy Perry",
+      "title": "Hot 'N Cold",
+      "duration": 220,
+      "year": 2009,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 171358,
+      "artist": "Mando Diao",
+      "title": "Dance With Somebody",
+      "duration": 241,
+      "year": 2009,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 181824,
+      "artist": "Emilia",
+      "title": "Big Big World",
+      "duration": 203,
+      "year": 1999,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 198336,
+      "artist": "beyonce",
+      "title": "Halo",
+      "duration": 215,
+      "year": 2009,
+      "rank": 18,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 204083,
+      "artist": "Silbermond",
+      "title": "irgendwas bleibt",
+      "duration": 193,
+      "year": 2009,
+      "rank": 7,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 209850,
+      "artist": "Johnny Hates Jazz",
+      "title": "Shattered dreams",
+      "duration": 210,
+      "year": 1987,
+      "rank": 62,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 219574,
+      "artist": "Blondie",
+      "title": "Maria",
+      "duration": 250,
+      "year": 1999,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 224330,
+      "artist": "Whitney Houston",
+      "title": "I Wanna Dance With Somebody (Who Loves Me)",
+      "duration": 289,
+      "year": 1987,
+      "rank": 5,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 224532,
+      "artist": "Madonna",
+      "title": "La Isla Bonita",
+      "duration": 228,
+      "year": 1987,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 237147,
+      "artist": "Backstreet Boys",
+      "title": "Larger Than Life",
+      "duration": 232,
+      "year": 1999,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 238505,
+      "artist": "Cassandra Steen feat. Adel Tawil",
+      "title": "Stadt",
+      "duration": 185,
+      "year": 2009,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 284885,
+      "artist": "Madonna",
+      "title": "Who's that Girl",
+      "duration": 240,
+      "year": 1987,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 292461,
+      "artist": "OneRepublic",
+      "title": "Secrets",
+      "duration": 223,
+      "year": 2009,
+      "rank": 60,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 294947,
+      "artist": "Ich + Ich",
+      "title": "pflaster",
+      "duration": 203,
+      "year": 2009,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 1707849,
+      "artist": "Glasperlenspiel",
+      "title": "Geiles Leben",
+      "duration": 210,
+      "year": 2016,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1878197,
+      "artist": "Lukas Graham",
+      "title": "7 Years",
+      "duration": 231,
+      "year": 2016,
+      "rank": 22,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1176013,
+      "artist": "Gossip",
+      "title": "Heavy Cross",
+      "duration": 251,
+      "year": 2009,
+      "rank": 8,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 1167191,
+      "artist": "Zara Larsson",
+      "title": "Lush Life",
+      "duration": 200,
+      "year": 2016,
+      "rank": 54,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1719169,
+      "artist": "Bangles",
+      "title": "Walk Like An Egyptian",
+      "duration": 200,
+      "year": 1987,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 1751325,
+      "artist": "Shawn Mendes",
+      "title": "Stitches",
+      "duration": 204,
+      "year": 2016,
+      "rank": 35,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1928985,
+      "artist": "DNCE",
+      "title": "Cake By The Ocean",
+      "duration": 218,
+      "year": 2016,
+      "rank": 36,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1892030,
+      "artist": "Justin Bieber",
+      "title": "Love Yourself",
+      "duration": 230,
+      "year": 2016,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2745513,
+      "artist": "Jennifer Lopez",
+      "title": "If You Had My Love",
+      "duration": 227,
+      "year": 1999,
+      "rank": 32,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 1895614,
+      "artist": "EFF",
+      "title": "Stimme",
+      "duration": 186,
+      "year": 2016,
+      "rank": 39,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 1905724,
+      "artist": "Coldplay",
+      "title": "Hymn For The Weekend",
+      "duration": 259,
+      "year": 2016,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2015953,
+      "artist": "The Strumbellas",
+      "title": "Spirits",
+      "duration": 204,
+      "year": 2016,
+      "rank": 68,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2061516,
+      "artist": "Max Giesinger",
+      "title": "80 Millionen",
+      "duration": 215,
+      "year": 2016,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2139045,
+      "artist": "Wincent Weiss",
+      "title": "Musik sein",
+      "duration": 192,
+      "year": 2016,
+      "rank": 81,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2186219,
+      "artist": "Justin Timberlake",
+      "title": "Can't Stop The Feeling!",
+      "duration": 236,
+      "year": 2016,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2204655,
+      "artist": "Mark Forster",
+      "title": "Chöre",
+      "duration": 208,
+      "year": 2016,
+      "rank": 76,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2235144,
+      "artist": "Mark Forster",
+      "title": "Wir Sind Gross",
+      "duration": 204,
+      "year": 2016,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2226061,
+      "artist": "Shawn Mendes",
+      "title": "Treat You Better",
+      "duration": 188,
+      "year": 2016,
+      "rank": 24,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 2262785,
+      "artist": "Rag'n'Bone Man",
+      "title": "Human",
+      "duration": 199,
+      "year": 2016,
+      "rank": 9,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 19068301,
+      "artist": "Ravyn Lenae",
+      "title": "Love Me Not",
+      "duration": 213,
+      "year": 2026,
+      "rank": 21,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19428901,
+      "artist": "sombr",
+      "title": "12 to 12",
+      "duration": 242,
+      "year": 2026,
+      "rank": 29,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19429974,
+      "artist": "Olivia Dean",
+      "title": "Man I Need *",
+      "duration": 184,
+      "year": 2026,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19527134,
+      "artist": "Taylor Swift",
+      "title": "Opalite",
+      "duration": 235,
+      "year": 2026,
+      "rank": 31,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19817014,
+      "artist": "Bruno Mars",
+      "title": "I Just Might",
+      "duration": 213,
+      "year": 2026,
+      "rank": 43,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19898810,
+      "artist": "sombr",
+      "title": "Homewrecker",
+      "duration": 209,
+      "year": 2026,
+      "rank": 73,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 19982062,
+      "artist": "Harry Styles",
+      "title": "American Girls",
+      "duration": 213,
+      "year": 2026,
+      "rank": 52,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 20046745,
+      "artist": "Temper City",
+      "title": "Self Aware",
+      "duration": 180,
+      "year": 2026,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 20089658,
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "duration": 198,
+      "year": 2026,
+      "rank": 67,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 20224069,
+      "artist": "Ariana Grande",
+      "title": "hate that i made you love me",
+      "duration": 197,
+      "year": 2026,
+      "rank": 71,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 20531881,
+      "artist": "Ashe",
+      "title": "Stop The Wedding!",
+      "duration": 198,
+      "year": 2026,
+      "rank": 65,
+      "source": "https://www.offiziellecharts.de/charts/single",
+      "type": "song"
+    }
+  ],
+  "hypothetical_plans": [
+    {
+      "news_duration": 166,
+      "spot_duration": 24,
+      "sequence": [
+        1,
+        -1,
+        1928985,
+        190076,
+        133534,
+        -2,
+        20089658,
+        136771,
+        20838651,
+        292461,
+        219574,
+        2061516,
+        115814,
+        -3,
+        100494,
+        20531881,
+        90568,
+        2226061,
+        -4,
+        142584,
+        181824
+      ],
+      "total": 3502,
+      "reserve": 98,
+      "spot_offset": 1303,
+      "regional_offset": 1800,
+      "regional_index": 11,
+      "regional_previous": 219574,
+      "regional_next": 2061516,
+      "cue_starts": {
+        "-1": 166,
+        "-2": 860,
+        "-3": 2255,
+        "-4": 3071
+      },
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 1,
+        "1980": 1,
+        "1990": 5,
+        "2000": 3,
+        "2010": 3,
+        "2020": 2
+      },
+      "songs": [
+        {
+          "id": 1928985,
+          "artist": "DNCE",
+          "title": "Cake By The Ocean",
+          "duration": 218,
+          "year": 2016,
+          "rank": 36,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 190076,
+          "artist": "The Killers",
+          "title": "Human",
+          "duration": 246,
+          "year": 2009,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 133534,
+          "artist": "TLC",
+          "title": "No Scrubs",
+          "duration": 217,
+          "year": 1999,
+          "rank": 27,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 20089658,
+          "artist": "Teddy Swims",
+          "title": "Mr. Know It All",
+          "duration": 198,
+          "year": 2026,
+          "rank": 67,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+          "type": "song"
+        },
+        {
+          "id": 136771,
+          "artist": "ABBA",
+          "title": "Dancing Queen",
+          "duration": 232,
+          "year": 1976,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+          "type": "song"
+        },
+        {
+          "id": 292461,
+          "artist": "OneRepublic",
+          "title": "Secrets",
+          "duration": 223,
+          "year": 2009,
+          "rank": 60,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 219574,
+          "artist": "Blondie",
+          "title": "Maria",
+          "duration": 250,
+          "year": 1999,
+          "rank": 11,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2061516,
+          "artist": "Max Giesinger",
+          "title": "80 Millionen",
+          "duration": 215,
+          "year": 2016,
+          "rank": 31,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 115814,
+          "artist": "Aretha Franklin/George Michael",
+          "title": "I Knew You Were Waiting (For Me)",
+          "duration": 240,
+          "year": 1987,
+          "rank": 52,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 100494,
+          "artist": "Sixpence None The Richer",
+          "title": "Kiss me",
+          "duration": 197,
+          "year": 1999,
+          "rank": 53,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 20531881,
+          "artist": "Ashe",
+          "title": "Stop The Wedding!",
+          "duration": 198,
+          "year": 2026,
+          "rank": 65,
+          "source": "https://www.offiziellecharts.de/charts/single",
+          "type": "song"
+        },
+        {
+          "id": 90568,
+          "artist": "Lenny Kravitz",
+          "title": "Fly Away",
+          "duration": 221,
+          "year": 1999,
+          "rank": 61,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2226061,
+          "artist": "Shawn Mendes",
+          "title": "Treat You Better",
+          "duration": 188,
+          "year": 2016,
+          "rank": 24,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 142584,
+          "artist": "Peter Fox",
+          "title": "Haus am See",
+          "duration": 216,
+          "year": 2009,
+          "rank": 17,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 181824,
+          "artist": "Emilia",
+          "title": "Big Big World",
+          "duration": 203,
+          "year": 1999,
+          "rank": 4,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        }
+      ],
+      "hypothetical_cue_durations": [
+        13,
+        13,
+        12,
+        12
+      ]
+    },
+    {
+      "news_duration": 166,
+      "spot_duration": 24,
+      "sequence": [
+        1,
+        -1,
+        87550,
+        2139045,
+        145456,
+        -2,
+        224192,
+        20838651,
+        2015953,
+        100494,
+        780854,
+        20531881,
+        198336,
+        -3,
+        90568,
+        1751325,
+        2235144,
+        243238,
+        -4,
+        20089658,
+        20046745
+      ],
+      "total": 3507,
+      "reserve": 93,
+      "spot_offset": 1123,
+      "regional_offset": 1801,
+      "regional_index": 11,
+      "regional_previous": 780854,
+      "regional_next": 20531881,
+      "cue_starts": {
+        "-1": 166,
+        "-2": 872,
+        "-3": 2214,
+        "-4": 3118
+      },
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 1,
+        "1980": 1,
+        "1990": 5,
+        "2000": 1,
+        "2010": 4,
+        "2020": 3
+      },
+      "songs": [
+        {
+          "id": 87550,
+          "artist": "Backstreet Boys",
+          "title": "I Want It That Way",
+          "duration": 215,
+          "year": 1999,
+          "rank": 14,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2139045,
+          "artist": "Wincent Weiss",
+          "title": "Musik sein",
+          "duration": 192,
+          "year": 2016,
+          "rank": 81,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 145456,
+          "artist": "Genesis",
+          "title": "Land Of Confusion",
+          "duration": 287,
+          "year": 1987,
+          "rank": 57,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 224192,
+          "artist": "Cher",
+          "title": "Believe",
+          "duration": 239,
+          "year": 1999,
+          "rank": 16,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2015953,
+          "artist": "The Strumbellas",
+          "title": "Spirits",
+          "duration": 204,
+          "year": 2016,
+          "rank": 68,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 100494,
+          "artist": "Sixpence None The Richer",
+          "title": "Kiss me",
+          "duration": 197,
+          "year": 1999,
+          "rank": 53,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 780854,
+          "artist": "ABBA",
+          "title": "Fernando",
+          "duration": 253,
+          "year": 1976,
+          "rank": 4,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+          "type": "song"
+        },
+        {
+          "id": 20531881,
+          "artist": "Ashe",
+          "title": "Stop The Wedding!",
+          "duration": 198,
+          "year": 2026,
+          "rank": 65,
+          "source": "https://www.offiziellecharts.de/charts/single",
+          "type": "song"
+        },
+        {
+          "id": 198336,
+          "artist": "beyonce",
+          "title": "Halo",
+          "duration": 215,
+          "year": 2009,
+          "rank": 18,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 90568,
+          "artist": "Lenny Kravitz",
+          "title": "Fly Away",
+          "duration": 221,
+          "year": 1999,
+          "rank": 61,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 1751325,
+          "artist": "Shawn Mendes",
+          "title": "Stitches",
+          "duration": 204,
+          "year": 2016,
+          "rank": 35,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 2235144,
+          "artist": "Mark Forster",
+          "title": "Wir Sind Gross",
+          "duration": 204,
+          "year": 2016,
+          "rank": 21,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 243238,
+          "artist": "Echt",
+          "title": "Du Tragst Keine Liebe In Dir",
+          "duration": 264,
+          "year": 1999,
+          "rank": 41,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 20089658,
+          "artist": "Teddy Swims",
+          "title": "Mr. Know It All",
+          "duration": 198,
+          "year": 2026,
+          "rank": 67,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+          "type": "song"
+        },
+        {
+          "id": 20046745,
+          "artist": "Temper City",
+          "title": "Self Aware",
+          "duration": 180,
+          "year": 2026,
+          "rank": 12,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+          "type": "song"
+        }
+      ],
+      "hypothetical_cue_durations": [
+        12,
+        12,
+        11,
+        11
+      ]
+    },
+    {
+      "news_duration": 166,
+      "spot_duration": 24,
+      "sequence": [
+        1,
+        -1,
+        1928985,
+        190076,
+        133534,
+        -2,
+        20089658,
+        136771,
+        20838651,
+        292461,
+        219574,
+        2061516,
+        115814,
+        -3,
+        100494,
+        20531881,
+        90568,
+        2226061,
+        -4,
+        142584,
+        181824
+      ],
+      "total": 3510,
+      "reserve": 90,
+      "spot_offset": 1307,
+      "regional_offset": 1804,
+      "regional_index": 11,
+      "regional_previous": 219574,
+      "regional_next": 2061516,
+      "cue_starts": {
+        "-1": 166,
+        "-2": 862,
+        "-3": 2259,
+        "-4": 3077
+      },
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 1,
+        "1980": 1,
+        "1990": 5,
+        "2000": 3,
+        "2010": 3,
+        "2020": 2
+      },
+      "songs": [
+        {
+          "id": 1928985,
+          "artist": "DNCE",
+          "title": "Cake By The Ocean",
+          "duration": 218,
+          "year": 2016,
+          "rank": 36,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 190076,
+          "artist": "The Killers",
+          "title": "Human",
+          "duration": 246,
+          "year": 2009,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 133534,
+          "artist": "TLC",
+          "title": "No Scrubs",
+          "duration": 217,
+          "year": 1999,
+          "rank": 27,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 20089658,
+          "artist": "Teddy Swims",
+          "title": "Mr. Know It All",
+          "duration": 198,
+          "year": 2026,
+          "rank": 67,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+          "type": "song"
+        },
+        {
+          "id": 136771,
+          "artist": "ABBA",
+          "title": "Dancing Queen",
+          "duration": 232,
+          "year": 1976,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+          "type": "song"
+        },
+        {
+          "id": 292461,
+          "artist": "OneRepublic",
+          "title": "Secrets",
+          "duration": 223,
+          "year": 2009,
+          "rank": 60,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 219574,
+          "artist": "Blondie",
+          "title": "Maria",
+          "duration": 250,
+          "year": 1999,
+          "rank": 11,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2061516,
+          "artist": "Max Giesinger",
+          "title": "80 Millionen",
+          "duration": 215,
+          "year": 2016,
+          "rank": 31,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 115814,
+          "artist": "Aretha Franklin/George Michael",
+          "title": "I Knew You Were Waiting (For Me)",
+          "duration": 240,
+          "year": 1987,
+          "rank": 52,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 100494,
+          "artist": "Sixpence None The Richer",
+          "title": "Kiss me",
+          "duration": 197,
+          "year": 1999,
+          "rank": 53,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 20531881,
+          "artist": "Ashe",
+          "title": "Stop The Wedding!",
+          "duration": 198,
+          "year": 2026,
+          "rank": 65,
+          "source": "https://www.offiziellecharts.de/charts/single",
+          "type": "song"
+        },
+        {
+          "id": 90568,
+          "artist": "Lenny Kravitz",
+          "title": "Fly Away",
+          "duration": 221,
+          "year": 1999,
+          "rank": 61,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2226061,
+          "artist": "Shawn Mendes",
+          "title": "Treat You Better",
+          "duration": 188,
+          "year": 2016,
+          "rank": 24,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 142584,
+          "artist": "Peter Fox",
+          "title": "Haus am See",
+          "duration": 216,
+          "year": 2009,
+          "rank": 17,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 181824,
+          "artist": "Emilia",
+          "title": "Big Big World",
+          "duration": 203,
+          "year": 1999,
+          "rank": 4,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        }
+      ],
+      "hypothetical_cue_durations": [
+        15,
+        15,
+        14,
+        14
+      ]
+    },
+    {
+      "news_duration": 166,
+      "spot_duration": 24,
+      "sequence": [
+        1,
+        -1,
+        115814,
+        34531,
+        20046745,
+        -2,
+        90568,
+        20838651,
+        129677,
+        224192,
+        2139045,
+        294947,
+        99897,
+        -3,
+        142584,
+        100494,
+        1719169,
+        1895614,
+        -4,
+        1707849,
+        20531881
+      ],
+      "total": 3510,
+      "reserve": 90,
+      "spot_offset": 1110,
+      "regional_offset": 1798,
+      "regional_index": 11,
+      "regional_previous": 2139045,
+      "regional_next": 294947,
+      "cue_starts": {
+        "-1": 166,
+        "-2": 871,
+        "-3": 2271,
+        "-4": 3086
+      },
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 1,
+        "1980": 3,
+        "1990": 3,
+        "2000": 3,
+        "2010": 3,
+        "2020": 2
+      },
+      "songs": [
+        {
+          "id": 115814,
+          "artist": "Aretha Franklin/George Michael",
+          "title": "I Knew You Were Waiting (For Me)",
+          "duration": 240,
+          "year": 1987,
+          "rank": 52,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 34531,
+          "artist": "Starship",
+          "title": "Nothing's Gonna Stop Us Now",
+          "duration": 267,
+          "year": 1987,
+          "rank": 20,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 20046745,
+          "artist": "Temper City",
+          "title": "Self Aware",
+          "duration": 180,
+          "year": 2026,
+          "rank": 12,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+          "type": "song"
+        },
+        {
+          "id": 90568,
+          "artist": "Lenny Kravitz",
+          "title": "Fly Away",
+          "duration": 221,
+          "year": 1999,
+          "rank": 61,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 129677,
+          "artist": "Kings Of Leon",
+          "title": "Use Somebody",
+          "duration": 233,
+          "year": 2009,
+          "rank": 58,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 224192,
+          "artist": "Cher",
+          "title": "Believe",
+          "duration": 239,
+          "year": 1999,
+          "rank": 16,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 2139045,
+          "artist": "Wincent Weiss",
+          "title": "Musik sein",
+          "duration": 192,
+          "year": 2016,
+          "rank": 81,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 294947,
+          "artist": "Ich + Ich",
+          "title": "pflaster",
+          "duration": 203,
+          "year": 2009,
+          "rank": 28,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 99897,
+          "artist": "Elton John & Kiki Dee",
+          "title": "Don't Go Breaking My Heart",
+          "duration": 270,
+          "year": 1976,
+          "rank": 40,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+          "type": "song"
+        },
+        {
+          "id": 142584,
+          "artist": "Peter Fox",
+          "title": "Haus am See",
+          "duration": 216,
+          "year": 2009,
+          "rank": 17,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+          "type": "song"
+        },
+        {
+          "id": 100494,
+          "artist": "Sixpence None The Richer",
+          "title": "Kiss me",
+          "duration": 197,
+          "year": 1999,
+          "rank": 53,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+          "type": "song"
+        },
+        {
+          "id": 1719169,
+          "artist": "Bangles",
+          "title": "Walk Like An Egyptian",
+          "duration": 200,
+          "year": 1987,
+          "rank": 28,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+          "type": "song"
+        },
+        {
+          "id": 1895614,
+          "artist": "EFF",
+          "title": "Stimme",
+          "duration": 186,
+          "year": 2016,
+          "rank": 39,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 1707849,
+          "artist": "Glasperlenspiel",
+          "title": "Geiles Leben",
+          "duration": 210,
+          "year": 2016,
+          "rank": 40,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+          "type": "song"
+        },
+        {
+          "id": 20531881,
+          "artist": "Ashe",
+          "title": "Stop The Wedding!",
+          "duration": 198,
+          "year": 2026,
+          "rank": 65,
+          "source": "https://www.offiziellecharts.de/charts/single",
+          "type": "song"
+        }
+      ],
+      "hypothetical_cue_durations": [
+        18,
+        18,
+        16,
+        16
+      ]
+    }
+  ],
+  "cues": [
+    "Feierabend! Schön, dass du da bist. Ob du noch unterwegs bist, gerade die Schuhe ausziehst oder längst die Füße hochlegst: Jetzt lassen wir den Tag einfach ausklingen. Mit Power Radio und einem Mix, bei dem bestimmt etwas für dich dabei ist.",
+    "Kennst du das? Man kommt nach Hause, legt die Schlüssel irgendwo hin, und eine Stunde später weiß keiner mehr, wo sie liegen. Heute darf die To-do-Liste liegen bleiben. Mach's dir gemütlich, wir haben noch ein paar richtig gute Songs für dich.",
+    "Ein Lied kann einen manchmal sofort an einen ganz bestimmten Moment erinnern. Eine Autofahrt, einen Sommerabend oder einen Menschen. Genau dafür mag ich diesen Mix aus neuen und vertrauten Hits. Vielleicht ist dein eigener Soundtrack ja auch gleich dabei.",
+    "So langsam wird's richtig gemütlich. Egal, ob du jetzt kochst, noch eine Runde mit dem Hund gehst oder einfach mal nichts machst: Schön, dass du uns dabei laufen lässt. Wir bleiben bei guter Musik, hier auf Power Radio."
+  ]
+}
