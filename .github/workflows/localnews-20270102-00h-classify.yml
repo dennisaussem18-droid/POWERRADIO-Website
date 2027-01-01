@@ -25,14 +25,14 @@ jobs:
           q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=original))
           rows=r.records(r.api('/tracks?'+q))
           ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==original and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-76.776)<=1}
-          assert len(ids)==1,'Expected one exact new local news track'
+          assert ids=={20841929},'Expected the one audited exact new local news track'
           tid=ids.pop()
           t=r.track(tid)
-          start=datetime.datetime.fromisoformat('2027-01-01T23:42:00+01:00')
-          end=datetime.datetime.fromisoformat('2027-01-01T23:45:59+01:00')
+          start=datetime.datetime.fromisoformat('2027-01-01T23:40:12+01:00')
+          end=datetime.datetime.fromisoformat('2027-01-01T23:40:12+01:00')
           assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==original and abs(t['duration']-76.776)<=1
           assert t.get('album')=='POWER RADIO Lokalnachrichten 2027-01-02' 
-          assert type(t['private']) is bool and t['type']=='song', 'Exact new song-class upload only'
+          assert t['private'] is False and t['type']=='song' and t['duration']==76, 'Exact audited new song-class upload only'
           print('LOCAL_NEWS_MATCH',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
           r.DRY=False
           r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
