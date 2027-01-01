@@ -1,0 +1,42 @@
+name: POWER RADIO – Midweek metadata-only audit
+on:
+  push:
+    paths:
+      - '.github/workflows/midweek-20270106-readonly.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect exact current weekly and candidate sources; no station writes or audio access
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,datetime as dt
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          w=r.api('/schedule'); es=r.events()
+          cs=[(x['slot'],int(x['duration']),x['playlist_id']) for x in w['entries']]
+          print('WEEKLY',json.dumps(cs),flush=True)
+          print('WEEKLY_HASH',hashlib.sha256(json.dumps(cs,separators=(',',':')).encode()).hexdigest(),flush=True)
+          print('BASE',w['base_playlist_id'],flush=True)
+          print('EVENTS',json.dumps([[x['id'],x['playlist_id'],x['start_at'],x['duration']] for x in es]),flush=True)
+          pids={p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str)}
+          candidates=[(pid,title) for pid,title in pids.items() if 'gemischt in die nacht' in title.casefold()]
+          print('NIGHT_CANDIDATES',json.dumps(candidates,ensure_ascii=False),flush=True)
+          ids={p for s,d,p in cs if s<78 and s+d>68}|{p for s,d,p in cs if p in dict(candidates)}
+          ids|={p for s,d,p in cs if 19<=s<=23 or 45<=s<=47 or 117<=s<=119}
+          print('NIGHT_BINDINGS',json.dumps([(s,d,p,pids.get(p)) for s,d,p in cs if p in dict(candidates)],ensure_ascii=False))
+          for pid in sorted(ids):
+              p=r.api('/playlists/'+str(pid)); seq=r.order(p)
+              print('SOURCE',json.dumps({'id':pid,'title':p['title'],'shuffled':p['shuffled'],'entries':len(seq),'hash':hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),'seq':seq if pid!=555406 else []},ensure_ascii=False),flush=True)
+              if pid==555406 or not seq: continue
+              m=r.tracks(list(dict.fromkeys(seq)))
+              print('TRACKS',pid,json.dumps([[i,m[i].get('artist'),m[i].get('title'),m[i].get('duration'),m[i].get('type'),m[i].get('own'),m[i].get('private'),m[i].get('album'),m[i].get('release_year')] for i in dict.fromkeys(seq)],ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('MIDWEEK_AUDIT_PASS; read only',flush=True)
+          PY
