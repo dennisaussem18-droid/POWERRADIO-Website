@@ -1,0 +1,166 @@
+name: POWER RADIO flexible small-block rotation preview
+on:
+  push:
+    paths: ['.github/workflows/morning-vormittag-blocks-20270101.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate variable 1–4-song blocks and safe schedule
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,random,urllib.request,re,itertools
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          B=ZoneInfo('Europe/Berlin'); SPOT=20838651; r.DRY=True
+          APPLY='--apply' in sys.argv
+          m=json.load(open('radio/morning-vormittag-blocks-20270101.json',encoding='utf-8'))
+          assert m['date']=='2027-01-01'
+          now=dt.datetime.now(B)
+          assert now.date()==dt.date(2027,1,1) and now.hour<8
+          weekly=r.api('/schedule');events=r.events()
+          def expand(s):
+              out=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert out[i] is None;out[i]=e['playlist_id']
+              return out
+          old=expand(weekly)
+          def current():
+              req=urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER-RADIO hour planning'})
+              with urllib.request.urlopen(req,timeout=10) as f:return json.load(f)['current_playlist']['id']
+          def guard(pid=None):
+              n=dt.datetime.now(B)
+              assert n.date()==dt.date(2027,1,1) and n.hour<8
+              assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+              active={current(),old[n.weekday()*24+n.hour]}
+              if n.minute>=50:active.add(old[n.weekday()*24+n.hour+1])
+              assert not pid or pid not in active
+          def artist(x):return re.sub(r'[^\w]+','',x['artist'].casefold().split(' feat.')[0])
+          def partition(n,k,rng):
+              a=[]
+              for i in range(k):
+                  left=k-i-1
+                  bounds=list(range(max(1,n-4*left),min(4,n-left)+1))
+                  assert bounds
+                  size=rng.choice(bounds);a.append(size);n-=size
+              assert n==0
+              return a
+          def music_order(rows,pid):
+              rng=random.Random('2027-01-01 flexible blocks '+str(pid))
+              a=[t for t in rows if t['year']<2000]; b=[t for t in rows if t['year']>=2000]
+              n=len(rows)
+              assert abs(len(a)-len(b))<=1
+              k=max(3,round(min(len(a),len(b))/2.4))
+              for tries in range(500):
+                  ac=partition(len(a),k,rng);bc=partition(len(b),k,rng)
+                  lengths=ac+bc
+                  if len(set(lengths))<3 or max(lengths)!=4:continue
+                  aa=a.copy();bb=b.copy();rng.shuffle(aa);rng.shuffle(bb)
+                  p=[];runs=[]
+                  # Start each morning hour with modern group and finish with older group;
+                  # sequence still freely varies and hour boundaries do not combine long blocks.
+                  for x,y in zip(ac,bc):
+                      p+=bb[:y]+aa[:x];del bb[:y];del aa[:x]
+                      runs.extend([y,x])
+                  if any(artist(x)==artist(y) for x,y in zip(p,p[1:])):continue
+                  assert not aa and not bb and len(p)==n and len(set(t['id'] for t in p))==n
+                  assert [x['id'] for x in p]!=[x['id'] for x in rows]
+                  return [x['id'] for x in p],runs
+              raise RuntimeError('No valid variable 1–4 pattern: '+str(pid))
+          def revise(entries,rows,hours,meta,pid):
+              songs={t['id'] for t in rows}
+              original=[x for x in entries if x in songs]
+              assert set(original)==songs and len(original)==len(songs)
+              # Exact audit order required; any competing sequence modification stops.
+              assert original==[x['id'] for x in rows]
+              ordered,runs=music_order(rows,pid); it=iter(ordered)
+              oldfixed=[x for x in entries if x not in songs and x!=SPOT]
+              out=[next(it) if x in songs else x for x in entries if x!=SPOT]
+              assert next(it,None) is None
+              offsets=[]
+              for h in range(hours):
+                  elapsed=0;cand=[]
+                  for i,t in enumerate(out[:-1]):
+                      elapsed+=meta[t]['duration']
+                      if t in songs and abs(elapsed-(1200+3600*h))<=900:
+                          cand.append((abs(elapsed-(1200+3600*h)),i+1,elapsed))
+                  assert cand
+                  _,i,elapsed=min(cand)
+                  out.insert(i,SPOT);offsets.append(elapsed)
+              assert sorted(entries)==sorted(out)
+              assert [x for x in out if x not in songs and x!=SPOT]==oldfixed
+              assert sum(x==SPOT for x in out)==hours
+              assert sum(meta[x]['duration'] for x in out)==sum(meta[x]['duration'] for x in entries)
+              return out,runs,offsets
+          plans=[]
+          for p in m['vormittag']:
+              pid=p['pid'];hours=p['hours'];d=p['day']
+              assert old[d*24+10:d*24+10+hours]==[pid]*hours
+              x=r.api('/playlists/'+str(pid));assert x['shuffled'] is False
+              entries=r.order(x);meta=r.tracks(list(dict.fromkeys(entries)))
+              assert all(meta[t['id']]['type']=='song' and meta[t['id']]['artist']==t['artist'] for t in p['songs'])
+              assert all(meta[t]['type']=='moderation' and meta[t]['private'] is True and meta[t]['own'] is True for t in entries if t not in [v['id'] for v in p['songs']] and t!=SPOT)
+              out,runs,offsets=revise(entries,p['songs'],hours,meta,pid)
+              assert sum(meta[t]['type']=='moderation' for t in out)==14
+              plans.append((pid,entries,out,runs,offsets,'Vormittag',d,x['duration']))
+          new_ids={}
+          for p in sorted(m['morning'],key=lambda x:x['hour']):
+              pid=p['pid'];h=p['hour']
+              assert pid not in old and pid!=weekly['base_playlist_id']
+              x=r.api('/playlists/'+str(pid));assert x['shuffled'] is False
+              entries=r.order(x);assert entries==p['expected']
+              meta=r.tracks(list(dict.fromkeys(entries)))
+              assert x['duration']==3620 and entries[0]==1
+              assert all(meta[t['id']]['type']=='song' and meta[t['id']]['artist']==t['artist'] for t in p['songs'])
+              assert all(old[d*24+h]==p['source_id'] for d in range(5))
+              out,runs,offsets=revise(entries,p['songs'],1,meta,pid)
+              assert out[0]==1
+              new_ids[h]=pid
+              plans.append((pid,entries,out,runs,offsets,'Morgen',h,x['duration']))
+          for pid,oldset,out,runs,offsets,name,slot,duration in plans:
+              guard(pid)
+              print('BLOCK_PLAN',json.dumps({'id':pid,'show':name,'slot':slot,'runs':runs,'spot_offsets':offsets,'duration':duration}),flush=True)
+          if not APPLY:
+              print('BLOCK_DRY_RUN_PASS',flush=True);raise SystemExit(0)
+          r.DRY=False
+          for pid,oldset,out,runs,offsets,name,slot,duration in plans:
+              guard(pid)
+              assert r.order(r.api('/playlists/'+str(pid)))==oldset
+              r.api('/playlists/'+str(pid),'PATCH',{'entries':out})
+              confirmed=r.api('/playlists/'+str(pid))
+              assert r.order(confirmed)==out and confirmed['duration']==duration
+              print('BLOCK_VERIFIED',json.dumps({'id':pid,'show':name,'slot':slot,'runs':runs,'spot_offsets':offsets}),flush=True)
+          guard()
+          now=dt.datetime.now(B)
+          b=old.copy()
+          for d in range(4):
+              for h,pid in new_ids.items():b[d*24+h]=pid
+          for h in (8,9):
+              start=dt.datetime.combine(now.date(),dt.time(h),B)
+              if start-now>dt.timedelta(minutes=10) and all(not (r.event_when(e['start_at'])<start.astimezone(dt.timezone.utc)+dt.timedelta(hours=1) and start.astimezone(dt.timezone.utc)<r.event_when(e['start_at'])+dt.timedelta(hours=e['duration'])) for e in events):
+                  b[4*24+h]=new_ids[h]
+          assert b[now.weekday()*24+now.hour]==old[now.weekday()*24+now.hour]
+          assert b[4*24+6:4*24+8]==old[4*24+6:4*24+8] and current() not in new_ids.values()
+          entries=[]
+          for i,pid in enumerate(b):
+              if pid is None:continue
+              if entries and i%24 and entries[-1]['playlist_id']==pid and entries[-1]['slot']+entries[-1]['duration']==i:entries[-1]['duration']+=1
+              else:entries.append(dict(playlist_id=pid,slot=i,duration=1))
+          guard()
+          try:r.api('/schedule','PATCH',{'base_playlist_id':weekly['base_playlist_id'],'entries':entries})
+          except Exception:assert expand(r.api('/schedule'))==b,'Do not blindly retry schedule change'
+          a=r.api('/schedule')
+          assert expand(a)==b and a['base_playlist_id']==weekly['base_playlist_id']
+          assert all(b[i]==old[i] for i in range(168) if not ((i//24<4 and i%24 in (6,7,8,9)) or (i//24==4 and i%24 in (8,9))))
+          print('BLOCK_SCHEDULE_VERIFIED',json.dumps({'changed_slots':sum(b[i]!=old[i] for i in range(168)),'fri_08_09':b[4*24+8:4*24+10],'new_ids':new_ids,'vormittag':[p['pid'] for p in m['vormittag']]}),flush=True)
+          
+          PY
