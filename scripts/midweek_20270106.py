@@ -131,21 +131,21 @@ def check_detached(pid,h,filled=True):
 if M['mode'] in ('adjust-dry','adjust-detached'):
     clones={int(k):v for k,v in M['clones'].items()}
     assert clones=={i:565108+i-70 for i in range(70,78)}
-    old={int(k):v for k,v in M['adjustments'].items()}
-    assert set(old)=={70,75}
-    assert plans[70]['sequence']==[19849290 if x==19893862 else x for x in old[70]] and old[70].count(19893862)==1 and 19849290 not in old[70]
-    assert plans[75]['sequence']==old[75][:1]+[19893862]+old[75][1:] and 19893862 not in old[75]
+    prior_seq={int(k):v for k,v in M['adjustments'].items()}
+    assert set(prior_seq)=={70,75}
+    assert plans[70]['sequence']==[19849290 if x==19893862 else x for x in prior_seq[70]] and prior_seq[70].count(19893862)==1 and 19849290 not in prior_seq[70]
+    assert plans[75]['sequence']==prior_seq[75][:1]+[19893862]+prior_seq[75][1:] and 19893862 not in prior_seq[75]
     assert meta[19893862]['duration']==3 and meta[19849290]['duration']==20
     for slot,h in plans.items():
         current=check_detached(clones[slot],h,False)
-        assert current==old.get(slot,h['sequence']),'Detached original or unaffected clone changed'
+        assert current==prior_seq.get(slot,h['sequence']),'Detached original or unaffected clone changed'
     safe({555406}|set(clones.values()));read_sources()
     if M['mode']=='adjust-dry':
         print('MIDWEEK_ADJUST_DRY_PASS only two exact detached jingle corrections',flush=True);sys.exit(0)
     for slot in (70,75):
         h=plans[slot];pid=clones[slot]
         safe({555406}|set(clones.values()))
-        assert check_detached(pid,h,False)==old[slot]
+        assert check_detached(pid,h,False)==prior_seq[slot]
         patch_once('/playlists/'+str(pid),{'entries':h['sequence']},lambda:r.order(r.api('/playlists/'+str(pid)))==h['sequence'])
         check_detached(pid,h)
         print('MIDWEEK_ADJUSTED',slot,pid,digest(h['sequence']),flush=True)
