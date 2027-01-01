@@ -162,6 +162,24 @@ def recheck_clones():
         p=plans[src]; c=r.api('/playlists/'+str(clone))
         assert c['title']==p['s']['new_title'] and c['shuffled'] is False and r.order(c)==p['desired'] and abs(c['duration']-p['duration'])<=2
         assert clone not in {e[2] for e in before} and clone!=weekly['base_playlist_id'] and all(e['playlist_id']!=clone for e in events)
+# Verify actual production App-Teaser code against all detached clones without importing it.
+import ast
+app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8'))
+ns={'r':r,'TID':SPOT}
+allow=next(n for n in app.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='NEW_VORMITTAG_TITLES' for t in n.targets))
+fixed=next(n for n in app.body if isinstance(n,ast.FunctionDef) and n.name=='valid_fixed_teasers')
+exec(compile(ast.Module(body=[allow,fixed],type_ignores=[]),'app_teaser_verified_functions','exec'),ns)
+assert ns['NEW_VORMITTAG_TITLES']=={p['s']['new_title'] for p in plans.values()}
+app_loop=next(n for n in ast.walk(app) if isinstance(n,ast.If) and 'title not in NEW_VORMITTAG_TITLES' in ast.unparse(n.test))
+predicate=compile(ast.Expression(app_loop.test),'app_teaser_title_guard','eval')
+assert all(not eval(predicate,{'title':p['s']['new_title'],'NEW_VORMITTAG_TITLES':ns['NEW_VORMITTAG_TITLES']}) for p in plans.values())
+assert eval(predicate,{'title':'POWER RADIO – Der Vormittag Unbekannt','NEW_VORMITTAG_TITLES':ns['NEW_VORMITTAG_TITLES']})
+assert not eval(predicate,{'title':'POWER RADIO – Der Vormittag mit Alex – Montag – 2027','NEW_VORMITTAG_TITLES':ns['NEW_VORMITTAG_TITLES']})
+for src,clone in clones.items():
+    p=plans[src]; seq=r.order(r.api('/playlists/'+str(clone))); meta=r.tracks(list(dict.fromkeys(seq)))
+    assert ns['valid_fixed_teasers'](seq,meta,p['s']['hours'])==p['offsets']
+    assert ns['valid_fixed_teasers'](seq,meta,p['s']['hours']+1) is None
+print('VOICE_APP_TEASER_TEST_PASS seven exact title allowlist, current offsets unchanged, wrong count and unknown title rejected',flush=True)
 recheck_sources();recheck_clones();safe_window(sourceids|set(clones.values()))
 after=[(s,d,clones[p]) if (s,d,p) in target_bindings else (s,d,p) for s,d,p in before]
 assert sum(a!=b for a,b in zip(before,after))==7
