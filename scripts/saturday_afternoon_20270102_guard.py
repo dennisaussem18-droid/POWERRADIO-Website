@@ -67,6 +67,16 @@ for h in M['hours']:
  plans[slot]={'sequence':seq,'duration':total,'reserve':3600-total,'offset':at,'spot_offset':spotoffset,'title':h['title']}
  print('SAT_AFTER_HOUR',json.dumps({'slot':slot,'title':h['title'],'duration':total,'reserve':3600-total,'boundary':at,'spot_offset':spotoffset,'hash':digest(seq),'song_count':len(songmeta),'cue_ids':hc}),flush=True)
 assert len(used_cues)==len(set(used_cues)) and set(used_cues)==set(cues)
+# Recheck ACTUAL Saturday morning/vormittag song titles, not a stale draft.
+earlier_ids=[]
+for slot in range(126,134):
+ e=[x for x in before if x[0]<=slot<x[0]+x[1]]
+ assert len(e)==1 and e[0][0]==slot and e[0][1]==1
+ earlier_ids.extend(r.order(r.api('/playlists/'+str(e[0][2]))))
+early_meta=r.tracks(list(dict.fromkeys(earlier_ids)))
+early_song_keys={key(q) for q in early_meta.values() if q.get('type')=='song'}
+assert not songkeys&early_song_keys,'Unexpected same-day song repetition'
+print('SAT_AFTER_NO_DAY_REPEATS',json.dumps({'earlier_unique_song_keys':len(early_song_keys),'afternoon_unique_song_keys':len(songkeys),'repeats':0}),flush=True)
 safe_window(SOURCEIDS)
 if M['mode']=='dry-run':print('SAT_AFTER_DRY_RUN_PASS; no station writes');raise SystemExit(0)
 # The production phases below require separate root authorization and explicit manifest mode.
