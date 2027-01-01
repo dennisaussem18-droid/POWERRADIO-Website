@@ -1,0 +1,41 @@
+name: Saturday afternoon exact private uploaded cue identity
+on:
+  push:
+    paths: ['.github/workflows/saturday-afternoon-20270102-cue-readback.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only exact 12 private track IDs and durations
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,sys,urllib.parse,datetime as dt
+          sys.path.insert(0,'.')
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          specs=json.loads("[{\"cue\":\"14B\",\"title\":\"Zeitreise 14 Uhr – Walkman\",\"duration\":16.296,\"sha256\":\"0eccd2223fb6e6e0fb74de5532f2955615f6c76e3fd90efc25b0c9cf343e1d24\"},{\"cue\":\"15B\",\"title\":\"Zeitreise 15 Uhr – CD\",\"duration\":15.504,\"sha256\":\"6ed0075e41908958d1e1c0a59b65d9bed358f4e128ddfd5cb2082223c9432087\"},{\"cue\":\"16A\",\"title\":\"Samstag 16 Uhr – Begrüßung\",\"duration\":11.976,\"sha256\":\"8b5b01f510cf6e915c3e47627120e408f58bee36ae2a9e7d988943db92016858\"},{\"cue\":\"17A\",\"title\":\"Samstag 17 Uhr – Wohlfühlen\",\"duration\":10.368,\"sha256\":\"0a93851529ceaa6178190b35ba2866bc25cb6e4b306b780531e18052d7a11725\"},{\"cue\":\"18A\",\"title\":\"Samstag 18 Uhr – Übergang\",\"duration\":11.664,\"sha256\":\"d1a2ba61ac9dd3216fb5d6f7c18f237ff55eb5d9fd59a3383b61cb9841a73955\"},{\"cue\":\"19A\",\"title\":\"Samstag 19 Uhr – Ausklang\",\"duration\":11.016,\"sha256\":\"4010754675508af4fbad3616ac150b4d7cf2cfde95619e8817108c15cced630f\"},{\"cue\":\"14A\",\"title\":\"Zeitreise 14 Uhr – Willkommen\",\"duration\":10.704,\"sha256\":\"e577b9e95b9bd841be065fcf00087a7e8fdc7fad8e370cb315bfb2ef46c98797\"},{\"cue\":\"15A\",\"title\":\"Zeitreise 15 Uhr – Erinnerungen\",\"duration\":10.536,\"sha256\":\"cb8ac59ffe60d05af1effc1b0cb784f3ceff9653434d863e9f8c5f4e3e30ce2c\"},{\"cue\":\"16B\",\"title\":\"Samstag 16 Uhr – Wochenende\",\"duration\":12.456,\"sha256\":\"70945a2f0684a932e86402f3e9fd2aa25f492a1ddab4942c653de444787111a7\"},{\"cue\":\"17B\",\"title\":\"Samstag 17 Uhr – Gemeinsame Musik\",\"duration\":12.768,\"sha256\":\"80ad4e7598a6dba6d2586c4537c7bc93259fb24a141678de02c6ce448499354d\"},{\"cue\":\"18B\",\"title\":\"Samstag 18 Uhr – kleine Auszeit\",\"duration\":11.808,\"sha256\":\"c1fc3d9cc80bd9945fd8b11ba28069ad779e5e04a0c86268f9940382c269e16e\"},{\"cue\":\"19B\",\"title\":\"Samstag 19 Uhr – Schlussmoderation\",\"duration\":11.328,\"sha256\":\"26aadb5c89cbce52bd9780095e5d3874d2f0970a2139dedb9abf507e36fa4ee5\"}]")
+          start=r.when('2027-01-01T18:27:00Z');end=r.when('2027-01-01T18:32:00Z')
+          weekly=r.api('/schedule');events=r.events();out=[]
+          for x in specs:
+              rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=x['title']))))
+              candidates=[q for q in rows if q.get('title')==x['title'] and q.get('artist')=='POWER RADIO' and q.get('own') is True and q.get('private') is True and q.get('created_at') and start<=r.when(q['created_at'])<=end and abs(q.get('duration',999)-x['duration'])<1.6]
+              ids={q['id'] for q in candidates};assert len(ids)==1,(x['cue'],len(ids))
+              q=r.track(ids.pop());assert q['title']==x['title'] and q['artist']=='POWER RADIO' and q['own'] is True and q['private'] is True and q.get('type') in ('jingle','moderation')
+              assert start<=r.when(q['created_at'])<=end and abs(q['duration']-x['duration'])<1.6
+              out.append(dict(cue=x['cue'],id=q['id'],title=q['title'],duration=q['duration'],artist=q['artist'],album=q.get('album'),created_at=q['created_at'],created_start=start.isoformat(),created_end=end.isoformat(),type=q['type'],own=q['own'],private=q['private'],local_duration=x['duration'],sha256=x['sha256']))
+          assert len({q['id'] for q in out})==12
+          print('SAT_AFTER_CUES',json.dumps(out,ensure_ascii=False),flush=True)
+          target={(e['slot'],int(e['duration']),e['playlist_id']) for e in weekly['entries'] if e['slot']<140 and e['slot']+int(e['duration'])>134}
+          assert target=={(134,2,555683),(136,4,555467)}
+          a=dt.datetime.combine(dt.date(2027,1,2),dt.time(14),r.BERLIN).astimezone(r.UTC);b=a+dt.timedelta(hours=6)
+          assert not [e for e in events if r.event_when(e['start_at'])<b and a<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+          print('SAT_AFTER_CUE_READBACK_PASS 12; private, unique, exact window; schedule/events unchanged; no writes')
+          PY
