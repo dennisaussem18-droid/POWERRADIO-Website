@@ -33,9 +33,9 @@ def actual_manifest(m,now=None):
 
 def current():
     # Metadata only. Public current_playlist may be null; do not make a write if its identity is unavailable.
-    request=urllib.request.Request("https://api.laut.fm/station/powerradio/current_playlist",headers={"Accept":"application/json"})
+    request=urllib.request.Request("https://api.laut.fm/station/powerradio",headers={"Accept":"application/json","User-Agent":"POWER-RADIO hour planning"})
     with urllib.request.urlopen(request,timeout=15) as result:
-        obj=json.load(result)
+        obj=json.load(result).get("current_playlist")
     ensure(isinstance(obj,dict),"Public current-playlist identity unavailable")
     print("PUBLIC_CURRENT_PLAYLIST",json.dumps(obj,ensure_ascii=False),flush=True)
     identity=obj.get("id",obj.get("playlist_id"))
