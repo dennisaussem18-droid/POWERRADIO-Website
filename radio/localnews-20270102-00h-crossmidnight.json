@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "mode": "dry-run",
+  "local_date": "2027-01-02",
+  "local_hour": 0,
+  "track_id": 20841929,
+  "expected_source_id": 557235,
+  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 07 – 20261128-1147 – Werbung 556568",
+  "expected_source_hash": "6ccd926f47e952f517a4417a53fae97c2ecc3be8502d9aafa90b45f657e89144",
+  "checked_at": "2027-01-01T23:31:42+01:00",
+  "expires_at": "2027-01-02T01:31:42+01:00",
+  "source_urls": [
+    "https://dn-news.de/dueren/2027/01/01/silvesterbilanz-2026-2027-17-feuerwehreinsaetze-und-51-rettungsdiensteinsaetze/",
+    "https://www.presseportal.de/blaulicht/pm/11559/6419034",
+    "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
+    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+    "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
+    "https://www.langerwehe.de/aktuelles/startseite/jil-traegerschaft.php",
+    "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1",
+    "https://mobilithek.info/offers/648512079906336768"
+  ],
+  "replace_track_id": null
+}
