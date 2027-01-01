@@ -1,0 +1,33 @@
+name: POWER RADIO - inspect exact current Vormittag entry
+on:
+  push:
+    paths:
+      - '.github/workflows/inspect-man-i-need-20270101.yml'
+permissions:
+  contents: read
+concurrency: morgen-rotation
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only exact track and current playlist inventory
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib
+          sys.path.insert(0,"scripts")
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          t=r.track(19986501)
+          assert t["id"]==19986501 and t["artist"]=="Olivia Dean" and t["title"]=="Man I Need" and t["type"]=="song"
+          p=r.api("/playlists/564900");seq=r.order(p)
+          assert p["id"]==564900 and "Vormittag" in p["title"] and "01.01.2027" in p["title"]
+          snap={"title":p["title"],"shuffled":p.get("shuffled"),"duration":p.get("duration"),"seq":seq}
+          print("EXACT CURRENT PLAYLIST",json.dumps(snap,ensure_ascii=False),flush=True)
+          print("SONG POSITIONS", [i for i,x in enumerate(seq) if x==19986501],"LOCAL NEWS POSITIONS",[i for i,x in enumerate(seq) if x==20838798],flush=True)
+          print("SNAPSHOT_SHA",hashlib.sha256(json.dumps(snap,ensure_ascii=False,sort_keys=True).encode()).hexdigest(),flush=True)
+          print("INVENTORY_ONLY_NO_MUTATION",flush=True)
+          PY
