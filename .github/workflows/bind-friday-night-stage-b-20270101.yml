@@ -1,0 +1,45 @@
+name: Apply authorized Friday Night Stage B after 23-10
+on:
+  push:
+    paths:
+      - .github/workflows/bind-friday-night-stage-b-20270101.yml
+permissions:
+  contents: read
+concurrency:
+  group: thu-fri-stage-b-20270101
+  cancel-in-progress: false
+jobs:
+  bind-three-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      THUFRI_DETACHED_IDS: '{"Thu21":565097,"Thu22":565098,"Fri12":565099,"Fri13":565100,"Fri14":565101,"Fri15":565102,"Fri16":565103,"Fri17":565104,"Fri20":565105,"Fri21":565106,"Fri22":565107}'
+      THUFRI_EXPECTED_SNAPSHOT: '422c07bf605872874ecad1973c2f30a3410d77adef2939945c3a4684bce61613'
+      THUFRI_EXPECTED_AFTER: '[[0,1,557229],[1,1,557230],[2,1,557231],[3,1,557232],[4,1,557233],[5,1,557234],[6,1,564884],[7,1,564885],[8,1,564886],[9,1,564887],[10,4,565003],[14,1,562780],[15,1,562781],[16,1,562782],[17,1,562783],[18,1,562784],[19,1,565066],[20,1,557234],[21,1,557235],[22,1,557236],[23,1,557237],[24,1,557239],[25,1,557240],[26,1,557241],[27,1,557242],[28,1,557243],[29,1,557244],[30,1,564884],[31,1,564885],[32,1,564886],[33,1,564887],[34,4,565004],[38,1,562785],[39,1,562786],[40,1,562787],[41,1,562788],[42,1,562789],[43,1,562790],[44,1,562791],[45,1,562792],[46,1,557245],[47,1,557246],[48,1,557247],[49,1,557229],[50,1,557230],[51,1,557231],[52,1,557232],[53,1,557233],[54,1,564884],[55,1,564885],[56,1,564886],[57,1,564887],[58,4,565005],[62,1,562793],[63,1,562794],[64,1,562795],[65,1,562796],[66,1,562797],[67,1,562798],[68,1,562799],[69,1,562800],[70,1,565108],[71,1,565109],[72,1,565110],[73,1,565111],[74,1,565112],[75,1,565113],[76,1,565114],[77,1,565115],[78,1,564884],[79,1,564885],[80,1,564886],[81,1,564887],[82,4,565006],[86,1,562801],[87,1,562802],[88,1,562803],[89,1,562804],[90,1,562805],[91,1,562806],[92,1,562807],[93,1,565097],[94,1,565098],[95,7,557225],[102,1,564124],[103,1,564125],[104,1,564886],[105,1,564887],[106,2,565007],[108,1,565099],[109,1,565100],[110,1,565101],[111,1,565102],[112,1,565103],[113,1,565104],[114,1,562955],[115,1,562956],[116,1,565105],[117,1,565106],[118,1,565107],[119,1,557234],[120,1,557235],[121,1,557236],[122,1,557237],[123,1,557239],[124,1,557240],[125,1,557241],[126,1,565058],[127,1,565059],[128,1,565060],[129,1,565061],[130,1,565062],[131,1,565063],[132,1,565064],[133,1,565065],[134,1,565075],[135,1,565076],[136,1,565077],[137,1,565078],[138,1,565079],[139,1,565080],[140,1,563221],[141,1,563222],[142,1,557244],[143,1,557245],[144,1,557246],[145,1,557247],[146,1,557229],[147,1,557230],[148,1,557231],[149,1,557232],[150,1,557363],[151,1,557364],[152,1,557365],[153,1,557366],[154,4,565009],[158,1,565085],[159,1,565086],[160,1,565088],[161,1,565089],[162,1,565090],[163,1,565091],[164,1,565092],[165,1,557233],[166,1,557234],[167,1,557235]]'
+      THUFRI_EXPECTED_EVENTS: 'ebd75211d9952035985ebe0650f58d6357ded9c40aa698608f1e2b74c31f2af2'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/bind_thu_fri_20270107.py B --apply
+      - name: Read back exact independent final weekly and dated state
+        run: |
+          python3 - <<'PY'
+          import datetime as dt,json,os
+          import scripts.bind_thu_fri_20270107 as b
+          import scripts.prepare_thu_fri_20270107 as p
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          w=r.api("/schedule");es=r.events();canon=b.canonical(w);slots=b.expand(canon)
+          expected=[tuple(x) for x in json.loads(os.environ["THUFRI_EXPECTED_AFTER"])]
+          assert canon==expected and w["base_playlist_id"]==117360,"Independent weekly readback mismatch"
+          assert p.dg(sorted((a,pid,at.isoformat(),d) for a,pid,at,d in b.eventset(es)))==os.environ["THUFRI_EXPECTED_EVENTS"],"Independent dated event digest mismatch"
+          assert [slots[s] for s in (114,115,116,117,118)]==[562955,562956,565105,565106,565107]
+          for k in b.B:
+              t=r.api("/playlists/"+str(b.IDS[k]));assert t["title"]==p.P[k]["title"] and t["shuffled"] is False and r.order(t)==p.P[k]["sequence"],"Exact target content mismatch"
+          b.source_orders()
+          active=p.get_active()
+          assert not active&{562957,562958,562959,565105,565106,565107},"Unexpected active/next Friday Night after bind"
+          assert r.api("/schedule")==w and b.eventset(r.events())==b.eventset(es),"Concurrent postbind change"
+          print("STAGEB_INDEPENDENT_FINAL_READBACK",json.dumps({"time":dt.datetime.now(r.BERLIN).isoformat(),"current_next":sorted(active),"slots":{"116":565105,"117":565106,"118":565107},"chart_18_20":[562955,562956],"base":w["base_playlist_id"],"events_sha":os.environ["THUFRI_EXPECTED_EVENTS"],"all_other_slots_unchanged":True,"source_orders_unchanged":True,"exact_target_order":True},ensure_ascii=False),flush=True)
+          
+          PY
