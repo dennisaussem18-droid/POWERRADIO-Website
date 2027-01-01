@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "classify-and-clone",
   "first_air_date": "2027-01-02",
   "source_bindings": [
     {
