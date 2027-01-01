@@ -1,0 +1,19 @@
+name: Bind authorized Stage A Thursday Europa Hits and Friday Der Tag only
+on:
+  push:
+    paths:
+      - '.github/workflows/bind-thu-fri-stage-a-20270107.yml'
+permissions:
+  contents: read
+jobs:
+  apply-authorized-stage-a:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      THUFRI_DETACHED_IDS: '{"Thu21":565097,"Thu22":565098,"Fri12":565099,"Fri13":565100,"Fri14":565101,"Fri15":565102,"Fri16":565103,"Fri17":565104,"Fri20":565105,"Fri21":565106,"Fri22":565107}'
+      THUFRI_EXPECTED_SNAPSHOT: 'b780816a97c8213569cc60c6595058725c416a5f4b855040c8325ec2852d4342'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/prepare_thu_fri_20270107.py scripts/bind_thu_fri_20270107.py
+      - run: python3 scripts/bind_thu_fri_20270107.py A --apply
