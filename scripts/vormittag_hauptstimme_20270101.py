@@ -5,7 +5,7 @@ import lokalnachrichten_slot as r
 BERLIN=ZoneInfo('Europe/Berlin')
 SPOT=20838651
 M=json.load(open('radio/vormittag-hauptstimme-20270101.json',encoding='utf-8'))
-assert M['schema']==1 and M['mode'] in ('dry-run','classify-and-clone','bind')
+assert M['schema']==1 and M['mode'] in ('dry-run','classify-and-clone','verify-clones','bind')
 assert M['date']=='2027-01-01'
 assert len(M['mapping'])==14 and len(M['sources'])==7
 assert [x['index'] for x in M['mapping']]==list(range(1,15))
@@ -69,7 +69,7 @@ def check_voice(row,old_voice):
         assert t['title']==f"Neue Stimme Vormittag 2027-01-01 {row['index']:02d}"
         assert r.when(row['created_start'])<=r.when(t['created_at'])<=r.when(row['created_end'])
         assert (t['type']=='jingle' and not t.get('album')) or (t['type']=='moderation' and t.get('album')==M['new_album'])
-        if M['mode']=='bind':assert t['type']=='moderation'
+        if M['mode'] in ('verify-clones','bind'):assert t['type']=='moderation'
     return t
 
 for row in M['mapping']:
@@ -152,7 +152,7 @@ if M['mode']=='classify-and-clone':
     print('VOICE_CLONE_STAGE_PASS; no schedule write',flush=True)
     raise SystemExit(0)
 
-assert M['mode']=='bind'
+assert M['mode'] in ('verify-clones','bind')
 # Bind stage accepts only separately verified exact detached IDs.
 assert set(M['clones'])=={str(p) for p in plans}
 clones={int(k):v for k,v in M['clones'].items()}
@@ -164,7 +164,7 @@ def recheck_clones():
         assert clone not in {e[2] for e in before} and clone!=weekly['base_playlist_id'] and all(e['playlist_id']!=clone for e in events)
 # Verify actual production App-Teaser code against all detached clones without importing it.
 import ast
-app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8'))
+app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8').read())
 ns={'r':r,'TID':SPOT}
 allow=next(n for n in app.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='NEW_VORMITTAG_TITLES' for t in n.targets))
 fixed=next(n for n in app.body if isinstance(n,ast.FunctionDef) and n.name=='valid_fixed_teasers')
@@ -181,6 +181,9 @@ for src,clone in clones.items():
     assert ns['valid_fixed_teasers'](seq,meta,p['s']['hours']+1) is None
 print('VOICE_APP_TEASER_TEST_PASS seven exact title allowlist, current offsets unchanged, wrong count and unknown title rejected',flush=True)
 recheck_sources();recheck_clones();safe_window(sourceids|set(clones.values()))
+if M['mode']=='verify-clones':
+    print('VOICE_PREBIND_VERIFY_PASS; no schedule writes',flush=True)
+    raise SystemExit(0)
 after=[(s,d,clones[p]) if (s,d,p) in target_bindings else (s,d,p) for s,d,p in before]
 assert sum(a!=b for a,b in zip(before,after))==7
 assert all(a==b for a,b in zip(before,after) if a not in target_bindings)
