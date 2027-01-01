@@ -1,0 +1,19 @@
+name: Independently verify all eleven detached Thu-Fri hourbases and stage A prebind
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-detached-thu-fri-20270107.yml'
+permissions:
+  contents: read
+jobs:
+  verify-readonly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      THUFRI_DETACHED_IDS: '{"Thu21":565097,"Thu22":565098,"Fri12":565099,"Fri13":565100,"Fri14":565101,"Fri15":565102,"Fri16":565103,"Fri17":565104,"Fri20":565105,"Fri21":565106,"Fri22":565107}'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/prepare_thu_fri_20270107.py scripts/bind_thu_fri_20270107.py
+      - run: python3 scripts/prepare_thu_fri_20270107.py verify-detached
+      - run: python3 scripts/bind_thu_fri_20270107.py A
