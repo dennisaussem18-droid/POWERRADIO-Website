@@ -1,4 +1,4 @@
-name: POWER RADIO flexible small-block rotation preview
+name: POWER RADIO flexible small-block rotation activation
 on:
   push:
     paths: ['.github/workflows/morning-vormittag-blocks-20270101.yml']
@@ -15,7 +15,7 @@ jobs:
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
-          python - <<'PY'
+          python - --apply <<'PY'
           import sys,json,datetime as dt,random,urllib.request,re,itertools
           from zoneinfo import ZoneInfo
           sys.path.insert(0,'scripts')
