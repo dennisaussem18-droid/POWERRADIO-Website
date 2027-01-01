@@ -1,0 +1,18 @@
+name: Read back Sunday seven private cues 2027-01-03
+on:
+  push:
+    paths:
+      - '.github/workflows/readback-sonntag-cues-20270103.yml'
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      SUNDAY_MANIFEST: '{"schema":1,"mode":"readback","local_date":"2027-01-03","upload_start":"2027-01-01T18:54:45Z","upload_end":"2027-01-01T18:56:15Z","cues":[{"hour":14,"title":"Sonntag entspannt 14 Uhr","local_mp3_duration":11.496,"observed_id":null},{"hour":15,"title":"Sonntag entspannt 15 Uhr","local_mp3_duration":13.584,"observed_id":null},{"hour":16,"title":"Sonntag entspannt 16 Uhr","local_mp3_duration":11.808,"observed_id":null},{"hour":17,"title":"Sonntag entspannt 17 Uhr","local_mp3_duration":12.576,"observed_id":null},{"hour":18,"title":"Sonntag entspannt 18 Uhr","local_mp3_duration":12.264,"observed_id":null},{"hour":19,"title":"Sonntag entspannt 19 Uhr","local_mp3_duration":12.864,"observed_id":null},{"hour":20,"title":"Sonntag entspannt 20 Uhr","local_mp3_duration":11.64,"observed_id":null}]}'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/prepare_sonntag_entspannt_20270103.py
+      - run: python3 scripts/prepare_sonntag_entspannt_20270103.py
