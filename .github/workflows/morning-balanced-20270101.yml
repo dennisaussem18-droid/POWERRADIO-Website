@@ -1,4 +1,4 @@
-name: POWER RADIO balanced morning verify
+name: POWER RADIO balanced morning activate
 on:
   push:
     paths: ['.github/workflows/morning-balanced-20270101.yml']
@@ -15,7 +15,7 @@ jobs:
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
         run: |
-          python - <<'PY'
+          python - --apply <<'PY'
           import sys,json,datetime as dt,urllib.request
           sys.path.insert(0,'scripts')
           import lokalnachrichten_slot as r
