@@ -1,0 +1,80 @@
+name: Night rotation 2027-01-01 exact five
+on:
+  push:
+    paths:
+      - '.github/workflows/night-rotation-20270101-apply.yml'
+permissions:
+  contents: read
+concurrency:
+  group: morgen-rotation
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply exact verified five music substitutions
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request
+          from scripts import lokalnachrichten_slot as r
+          from scripts.gradual_chart_rotation import key,BAD,POLICY
+          from scripts.christmas_music_filter import is_christmas_track
+          plan=json.loads("{\"pairs\":[{\"pid\":557239,\"pos\":13,\"old_id\":16663254,\"old_artist\":\"Elton John\",\"old_title\":\"Cold Heart\",\"new_id\":1864707,\"new_artist\":\"Emilia\",\"new_title\":\"Big Big World\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-1999\",\"year\":1999,\"rank\":4,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 10 – 20261128-1147 – Werbung 556572\",\"shuffled\":false,\"duration\":3692,\"seq\":[1,19896219,14220333,5283912,85024,467224,19893862,117333,20838651,679152,88920,201319,103678,16663254,96832,19084957,19849290,789309,103549,247484,3623198]},\"hash\":\"5570eaef68b45f622f976e3621aeed9a3987abd3d23038b8d2cb9236aabd689d\"},{\"pid\":557241,\"pos\":10,\"old_id\":3635754,\"old_artist\":\"P!nk\",\"old_title\":\"So What\",\"new_id\":19276923,\"new_artist\":\"Ravyn Lenae\",\"new_title\":\"Love Me Not\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2026\",\"year\":2026,\"rank\":21,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 12 – 20261128-1147 – Werbung 556574\",\"shuffled\":false,\"duration\":3705,\"seq\":[1,19896219,82744,156714,1299806,141396,20838651,19893862,1952823,83987,3635754,17628164,632621,12901098,23263,92143,19849290,102521,5429144,114924]},\"hash\":\"86562b4e1f0d6fa81358d52f984474c26e04a851985bfb60ccbcac434716b300\"},{\"pid\":557229,\"pos\":4,\"old_id\":86972,\"old_artist\":\"The Police\",\"old_title\":\"Roxanne\",\"new_id\":11824447,\"new_artist\":\"Razorlight\",\"new_title\":\"Wire to Wire\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2009\",\"year\":2009,\"rank\":6,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 01 – 20261128-1147 – Werbung 556559\",\"shuffled\":false,\"duration\":3719,\"seq\":[1,19896219,106166,110995,86972,2544804,19893862,10643648,20838651,2787030,91569,85830,1090026,120804,20500081,4459487,19849290,93997,198091,19960237]},\"hash\":\"0f958040b9b356d4d822e0b5ce5daf5aa19e5664c81b155bd29035550b309e95\"},{\"pid\":557231,\"pos\":13,\"old_id\":2935,\"old_artist\":\"Wir Sind Helden\",\"old_title\":\"Denkmal\",\"new_id\":2316314,\"new_artist\":\"Rag'n'Bone Man\",\"new_title\":\"Human\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2016\",\"year\":2016,\"rank\":9,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 03 – 20261128-1147 – Werbung 556563\",\"shuffled\":false,\"duration\":3979,\"seq\":[1,19896219,117337,19078988,3671686,127552,20838651,19893862,88017,930657,8257120,10962232,96889,2935,103240,631932,19849290,90221,100831,1066546]},\"hash\":\"ddfb80ac81679e9cd6e5aeddd02d09423b05288ddfc42daf7b4e5d126d6f8e18\"},{\"pid\":557243,\"pos\":13,\"old_id\":19960237,\"old_artist\":\"Alex Warren\",\"old_title\":\"Fever Dream\",\"new_id\":20760892,\"new_artist\":\"Finn Askew\",\"new_title\":\"Music All Over Her Body\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single\",\"year\":2026,\"rank\":83,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 14 – 20261128-1147 – Werbung 556576\",\"shuffled\":false,\"duration\":3829,\"seq\":[1,19896219,2787030,91569,85830,1090026,20838651,19893862,120804,20500081,4459487,93997,198091,19960237,19471256,121504,19849290,887035,2577120,1453199]},\"hash\":\"b9f3963f684861a5d1f855d016cb6973e903bf940079f800d473c0412a92781b\"}],\"weekly_hash\":\"1cbbac4a1f31c6685bd8315b64d518190162e67a359d3b3ef328d8f336c1d3aa\",\"events_hash\":\"1c75b6e1c963025b93ec6325d3180462ecb05a9cf4d80c6d4925ab2a8002aada\"}")
+          r.DRY=False
+          def digest(x):return hashlib.sha256(json.dumps(x,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
+          def snap(p):return dict(title=p['title'],shuffled=p['shuffled'],duration=p['duration'],seq=r.order(p))
+          def public():
+              req=urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER-RADIO hour planning'})
+              with urllib.request.urlopen(req,timeout=20) as f:return json.load(f)
+          def events_hash(es):return digest(sorted([list(r.event_key(e)) for e in es]))
+          def guard(pids):
+              now=dt.datetime.now(r.BERLIN)
+              assert now.date()==dt.date(2027,1,1) and 8<=now.hour<=16
+              pub=public();assert {pub['current_playlist']['id'],pub['next_playlist']['id']}.isdisjoint(pids)
+              w=r.api('/schedule'); es=r.events()
+              assert digest(w)==plan['weekly_hash'] and events_hash(es)==plan['events_hash'],'schedule changed; no further writes'
+              h=now.weekday()*24+now.hour
+              assert not any(e.get('playlist_id') in pids and e['slot']<=h+2 and e['slot']+e['duration']>h for e in w['entries'])
+              assert not any(e.get('playlist_id') in pids and r.event_when(e['start_at'])<now.astimezone(r.UTC)+dt.timedelta(hours=2) and r.event_when(e['start_at'])+dt.timedelta(hours=e['duration'])>now.astimezone(r.UTC) for e in es)
+              return w,es
+          pairs=plan['pairs']; targets={q['pid'] for q in pairs}
+          assert len(pairs)==len(targets)==len({q['new_id'] for q in pairs})==len({q['old_id'] for q in pairs})==5
+          w,es=guard(targets);names={x['id']:x['title'] for x in r.records(r.api('/playlists')) if type(x.get('id')) is int and isinstance(x.get('title'),str)}
+          night={e['playlist_id'] for e in w['entries'] if names.get(e.get('playlist_id'),'').startswith('Gemischt in die Nacht – Radiohits Stunde ') and int(e['duration'])==1}
+          assert targets<=night
+          before={pid:snap(r.api('/playlists/'+str(pid))) for pid in night}
+          allids=sorted({tid for s in before.values() for tid in s['seq']})
+          alltracks=r.tracks(allids); existing={key(t) for t in alltracks.values()}
+          blocked=set(POLICY['blockedIds'])|{3546162,611662,20685110,17376917,10476130,19986501,4565146}
+          desired={}
+          for q in pairs:
+              pid=q['pid']; s=before[pid]; o=r.track(q['old_id']); n=r.track(q['new_id'])
+              assert s==q['snapshot'] and digest(s)==q['hash'] and s['shuffled'] is False
+              assert s['seq'][q['pos']]==o['id'] and s['seq'].count(o['id'])==1
+              assert o['artist']==q['old_artist'] and o['title']==q['old_title'] and n['artist']==q['new_artist'] and n['title']==q['new_title']
+              assert all(t['type']=='song' and t['private'] is False and t['own'] is not True for t in (o,n))
+              assert n['id'] not in blocked and key(n) not in existing and n['id'] not in allids
+              assert not BAD.search(' '.join(str(n.get(k,'')) for k in ('artist','title','album','genre'))) and not is_christmas_track(n)
+              assert n['duration']-o['duration']==q['delta']==0
+              seq=list(s['seq']);seq[q['pos']]=n['id'];assert len(seq)==len(s['seq']) and len(set(seq))==len(seq)
+              desired[pid]={**s,'seq':seq}
+          assert len({(q['new_artist'].lower(),q['new_title'].lower()) for q in pairs})==5
+          # Before any writes confirm the exact immutable five-pair preview and safety window.
+          guard(targets)
+          for pid in targets:assert snap(r.api('/playlists/'+str(pid)))==before[pid]
+          changed=set()
+          for q in pairs:
+              pid=q['pid'];guard(targets)
+              assert snap(r.api('/playlists/'+str(pid)))==before[pid]
+              r.api('/playlists/'+str(pid),'PATCH',{'entries':desired[pid]['seq']})
+              assert snap(r.api('/playlists/'+str(pid)))==desired[pid],'Readback mismatch'
+              changed.add(pid);print('VERIFIED_SWAP',pid,q['old_artist'],q['old_title'],'=>',q['new_artist'],q['new_title'],flush=True)
+          assert changed==targets
+          guard(targets)
+          for pid in night:assert snap(r.api('/playlists/'+str(pid)))==(desired[pid] if pid in targets else before[pid])
+          print('CONFIRMED FIVE EXACT NIGHT SWAPS, ORIGINAL DURATION AND EVERY OTHER ENTRY AND SCHEDULE UNCHANGED',flush=True)
+          PY
