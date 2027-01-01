@@ -1,0 +1,244 @@
+{
+  "audit_run": 53175763944,
+  "audit_job": 164667885337,
+  "verified_at": "2027-01-01T18:49:03+01:00",
+  "manifest": {
+    "schema": 1,
+    "mode": "dry-run",
+    "local_date": "2027-01-04",
+    "source_id": 555466,
+    "source_title": "Dein Afterwork (Live)",
+    "target_title": "POWER RADIO – Feierabend – Montag",
+    "cue_rows": [
+      {
+        "index": 1,
+        "id": 20840776,
+        "title": "Feierabend – Begrüßung",
+        "duration": 13,
+        "created_start": "2027-01-01T17:47:31+00:00",
+        "created_end": "2027-01-01T17:47:31+00:00"
+      },
+      {
+        "index": 2,
+        "id": 20840781,
+        "title": "Feierabend – Schlüssel gesucht",
+        "duration": 11,
+        "created_start": "2027-01-01T17:47:45+00:00",
+        "created_end": "2027-01-01T17:47:45+00:00"
+      },
+      {
+        "index": 3,
+        "id": 20840777,
+        "title": "Feierabend – Musikmomente",
+        "duration": 12,
+        "created_start": "2027-01-01T17:47:34+00:00",
+        "created_end": "2027-01-01T17:47:34+00:00"
+      },
+      {
+        "index": 4,
+        "id": 20840778,
+        "title": "Feierabend – Ausklang",
+        "duration": 10,
+        "created_start": "2027-01-01T17:47:34+00:00",
+        "created_end": "2027-01-01T17:47:34+00:00"
+      }
+    ],
+    "song_ids": [
+      19429974,
+      219574,
+      99897,
+      2186219,
+      224532,
+      186730,
+      224192,
+      133534,
+      1892030,
+      237147,
+      1719169,
+      88920,
+      20089658,
+      238505,
+      156702
+    ],
+    "sequence": [
+      1,
+      20840776,
+      19429974,
+      219574,
+      99897,
+      20840781,
+      2186219,
+      20838651,
+      224532,
+      186730,
+      224192,
+      133534,
+      1892030,
+      20840777,
+      237147,
+      1719169,
+      88920,
+      20089658,
+      20840778,
+      238505,
+      156702
+    ],
+    "base_duration": 3509,
+    "spot_offset": 1129,
+    "regional_offset": 1805,
+    "playlist_id": null
+  },
+  "song_evidence": [
+    {
+      "id": 19429974,
+      "artist": "Olivia Dean",
+      "title": "Man I Need *",
+      "duration": 184,
+      "year": 2026,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 219574,
+      "artist": "Blondie",
+      "title": "Maria",
+      "duration": 250,
+      "year": 1999,
+      "rank": 11,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 99897,
+      "artist": "Elton John & Kiki Dee",
+      "title": "Don't Go Breaking My Heart",
+      "duration": 270,
+      "year": 1976,
+      "rank": 40,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976",
+      "type": "song"
+    },
+    {
+      "id": 2186219,
+      "artist": "Justin Timberlake",
+      "title": "Can't Stop The Feeling!",
+      "duration": 236,
+      "year": 2016,
+      "rank": 10,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 224532,
+      "artist": "Madonna",
+      "title": "La Isla Bonita",
+      "duration": 228,
+      "year": 1987,
+      "rank": 2,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 186730,
+      "artist": "Razorlight",
+      "title": "Wire To Wire",
+      "duration": 185,
+      "year": 2009,
+      "rank": 6,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 224192,
+      "artist": "Cher",
+      "title": "Believe",
+      "duration": 239,
+      "year": 1999,
+      "rank": 16,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 133534,
+      "artist": "TLC",
+      "title": "No Scrubs",
+      "duration": 217,
+      "year": 1999,
+      "rank": 27,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 1892030,
+      "artist": "Justin Bieber",
+      "title": "Love Yourself",
+      "duration": 230,
+      "year": 2016,
+      "rank": 12,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016",
+      "type": "song"
+    },
+    {
+      "id": 237147,
+      "artist": "Backstreet Boys",
+      "title": "Larger Than Life",
+      "duration": 232,
+      "year": 1999,
+      "rank": 75,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999",
+      "type": "song"
+    },
+    {
+      "id": 1719169,
+      "artist": "Bangles",
+      "title": "Walk Like An Egyptian",
+      "duration": 200,
+      "year": 1987,
+      "rank": 28,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987",
+      "type": "song"
+    },
+    {
+      "id": 88920,
+      "artist": "Sportfreunde Stiller",
+      "title": "Ein Kompliment",
+      "duration": 200,
+      "year": 2009,
+      "rank": 26,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 20089658,
+      "artist": "Teddy Swims",
+      "title": "Mr. Know It All",
+      "duration": 198,
+      "year": 2026,
+      "rank": 67,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026",
+      "type": "song"
+    },
+    {
+      "id": 238505,
+      "artist": "Cassandra Steen feat. Adel Tawil",
+      "title": "Stadt",
+      "duration": 185,
+      "year": 2009,
+      "rank": 4,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    },
+    {
+      "id": 156702,
+      "artist": "Katy Perry",
+      "title": "Hot 'N Cold",
+      "duration": 220,
+      "year": 2009,
+      "rank": 13,
+      "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009",
+      "type": "song"
+    }
+  ],
+  "notes": "Private own cues uploaded once; initial jingle classification. This is read-only exact plan. Do not bind unless current weekly source is still exact and root coordinates."
+}
