@@ -1,0 +1,43 @@
+name: POWER RADIO – Midweek exact elapsed duration audit
+on:
+  push:
+    paths:
+      - '.github/workflows/midweek-20270106-duration-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read current ID1 bulletin and actual detached hour totals; no writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,time,socket,urllib.error
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original=r.api
+          def safe(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try:return original(path,method,obj)
+                  except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+                      if isinstance(exc,urllib.error.HTTPError):raise
+                      reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+                      if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)) or attempt==2:raise
+                      time.sleep(2 if attempt==0 else 5)
+          r.api=safe
+          m=json.load(open('radio/midweek-20270106.json',encoding='utf-8'));w=r.api('/schedule');es=r.events(); ids=list(dict.fromkeys(x for h in m['hours'] for x in h['sequence']));meta=r.tracks(ids)
+          print('CURRENT_ID1',meta[1]['duration'],flush=True)
+          for h in m['hours']:
+              pid=m['clones'][str(h['slot'])];p=r.api('/playlists/'+str(pid));seq=r.order(p);assert seq==h['sequence']
+              assert all(x['playlist_id']!=pid for x in w['entries']) and all(x['playlist_id']!=pid for x in es)
+              total=sum(r.seconds(meta[x]) for x in seq)
+              bounds=[sum(r.seconds(meta[x]) for x in seq[:i]) for i in range(2,len(seq)) if meta[seq[i-1]]['type']=='song']
+              off=min(bounds,key=lambda n:abs(n-1800))
+              print('MIDWEEK_ACTUAL',h['slot'],pid,total,3600-total,off,flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('DURATION_READONLY_PASS')
+          PY
