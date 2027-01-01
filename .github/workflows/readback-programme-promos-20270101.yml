@@ -1,0 +1,68 @@
+name: Private eight promo readback and Saturday future metadata audit
+on:
+  push:
+    paths:
+      - '.github/workflows/readback-programme-promos-20270101.yml'
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json,urllib.parse,datetime as dt
+          from scripts import lokalnachrichten_slot as r
+          from scripts import prepare_thu_fri_20270107 as p
+          r.DRY=True
+          start=r.when('2027-01-01T20:04:00Z');end=r.when('2027-01-01T20:09:00Z')
+          w=r.api('/schedule');es=r.events();active=p.get_active()
+          rows=json.loads("[{\"cue\":\"Thu21\",\"title\":\"Europa Hits – Programmhinweis\",\"local_mp3_duration\":8.616,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Fri20\",\"title\":\"Friday Night – Programmhinweis\",\"local_mp3_duration\":8.76,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Mon19\",\"title\":\"Feierabend – Programmhinweis\",\"local_mp3_duration\":7.8,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Fri18\",\"title\":\"Deutsche Top 20 – Programmhinweis\",\"local_mp3_duration\":7.8,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Tue23\",\"title\":\"Krimi-Nacht – Programmhinweis\",\"local_mp3_duration\":9.72,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Sun14\",\"title\":\"Sonntag entspannt – Programmhinweis\",\"local_mp3_duration\":7.944,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Sat14\",\"title\":\"Samstag Zeitreise – Programmhinweis\",\"local_mp3_duration\":10.056,\"album\":\"POWER RADIO – Programmhinweise\"},{\"cue\":\"Wed22\",\"title\":\"Midweek Mix – Programmhinweis\",\"local_mp3_duration\":8.76,\"album\":\"POWER RADIO – Programmhinweise\"}]")
+          out=[]
+          for row in rows:
+              matches={}
+              for typ in ('jingle','moderation'):
+                  q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=row['title'],type=typ))
+                  for x in r.records(r.api('/tracks?'+q)):
+                      if x.get('title')==row['title'] and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('private') is True and type(x.get('id')) is int and x.get('created_at') and start<=r.when(x['created_at'])<=end:matches[x['id']]=x
+              r.ensure(len(matches)==1,'Exact own private promo missing or ambiguous '+row['cue'])
+              x=r.track(next(iter(matches)))
+              r.ensure(x['title']==row['title'] and x['artist']=='POWER RADIO' and x['own'] is True and x['private'] is True and x.get('album')==row['album'] and x['type']=='jingle' and abs(float(x['duration'])-row['local_mp3_duration'])<=1.5 and start<=r.when(x['created_at'])<=end,'Exact uploaded promo metadata/type mismatch '+row['cue'])
+              out.append(dict(cue=row['cue'],id=x['id'],title=x['title'],duration=x['duration'],local_mp3_duration=row['local_mp3_duration'],created_at=x['created_at'],type=x['type'],album=x['album'],own=x['own'],private=x['private']))
+          r.ensure(len({x['id'] for x in out})==8,'duplicate promo ID')
+          print('PROMO_READBACK_CLASSIFIED_JINGLE',json.dumps(out,ensure_ascii=False),flush=True)
+          ids=[565058,565059,565060,565061,565062,565063,565064,565065,565075,565076,565077,565078,565079,565080]
+          slots={s:e['playlist_id'] for e in w['entries'] for s in range(e['slot'],e['slot']+int(e['duration']))}
+          actual=[slots.get(120+h) for h in range(6,20)]
+          r.ensure(set(actual)==set(ids) and len(set(actual))==14,'Saturday source binding mismatch')
+          r.ensure(not(set(ids)&active),'Saturday source active/next')
+          a=dt.datetime(2027,1,2,6,tzinfo=r.BERLIN);b=dt.datetime(2027,1,2,20,tzinfo=r.BERLIN)
+          over=[dict(id=e['id'],start_at=e['start_at'],duration=e['duration'],playlist_id=e['playlist_id']) for e in es if r.event_when(e['start_at'])<b and a<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          print('SAT_DATED_OVERLAPS',json.dumps(over),flush=True)
+          r.ensure(not over,'Tomorrow Saturday dated event overlap; no weekly source mutation')
+          pp=[]
+          for h,pid in zip(range(6,20),actual):
+              x=r.api('/playlists/'+str(pid));pp.append(dict(hour=h,id=pid,title=x['title'],duration=x['duration'],shuffled=x['shuffled'],order=r.order(x)))
+          for row in pp:print('SAT_HOUR',json.dumps(row,ensure_ascii=False),flush=True)
+          tids=sorted({t for z in pp for t in z['order']}|{t['id'] for t in out})
+          m=r.tracks(tids)
+          for i in range(0,len(tids),25):
+              print('SAT_TRACK_METADATA',json.dumps([{k:m[t].get(k) for k in ('id','title','artist','duration','type','own','private','album')} for t in tids[i:i+25]],ensure_ascii=False),flush=True)
+          # Also verify promo eligibility against actual weekly and dated future programmes.
+          seen={}
+          for slot in (19,47,48,70,71,93,94,114,115,116,117,118,134,135,136,137,138,139,158,159,160,161,162,163,164):
+              pid=slots.get(slot)
+              if pid not in seen:
+                  x=r.api('/playlists/'+str(pid));seen[pid]=dict(id=pid,title=x['title'],count=len(x['entries']))
+              print('PROMOTED_WEEKLY_SLOT',json.dumps(dict(slot=slot,**seen[pid]),ensure_ascii=False),flush=True)
+          wa=dt.datetime(2027,1,5,23,tzinfo=r.BERLIN);wb=dt.datetime(2027,1,6,1,tzinfo=r.BERLIN)
+          for e in es:
+              if r.event_when(e['start_at'])<wb and wa<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration'])):
+                  x=r.api('/playlists/'+str(e['playlist_id']));print('KRIMI_DATED',json.dumps(dict(id=e['id'],start=e['start_at'],duration=e['duration'],playlist_id=e['playlist_id'],title=x['title'],count=len(x['entries'])),ensure_ascii=False),flush=True)
+          r.ensure(r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es)),'Concurrent weekly/event change')
+          print('PROMO_SAT_READONLY_PASS no station writes',flush=True)
+          PY
