@@ -77,7 +77,8 @@ def exact_plan(m,rows,start,end):
     song_ids=[x["id"] for p in plans for x in p["songs"]]
     ensure(len(song_ids)==105 and len(set(song_ids))==105 and not (set(song_ids)&(set(cue_ids.values())|{NEWS,SPOT}|BAD_IDS)),"Song count/ID exclusions")
     meta=r.tracks(song_ids+[NEWS,SPOT]+list(cue_ids.values()))
-    ensure(meta[NEWS]["type"]=="news" and float(meta[NEWS]["duration"])==165,"Full-hour news identity changed")
+    ensure(meta[NEWS]["id"]==NEWS and meta[NEWS]["type"]=="news" and meta[NEWS].get("title")=="Nachrichten & Wetter","Full-hour news identity/type changed")
+    ensure(isinstance(m.get("news_duration"),(int,float)) and 30<=m["news_duration"]<=300 and abs(float(meta[NEWS]["duration"])-float(m["news_duration"]))<=.01,"Standard news duration changed; authenticated current value "+str(meta[NEWS]["duration"])+", recompute before any writes")
     ensure(meta[SPOT]["type"]=="jingle" and meta[SPOT]["own"] is True and meta[SPOT]["private"] is True and float(meta[SPOT]["duration"])==24,"App spot metadata changed")
     actual={}
     for p in plans:
