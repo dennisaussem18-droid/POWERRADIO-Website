@@ -102,7 +102,7 @@ for pid,n in sorted(hours.items()):
     # separate Alex-only Vormittag rebuild add the teaser to those new lists.
     if not title or any(x in title.lower() for x in ("archiv","silvester","weihnachten","jahresrückblick")):
         skipped.append((pid,"seasonal/or unknown"));continue
-    if "vormittag" in title.lower():
+    if "vormittag" in title.lower() and "alex" not in title.lower():
         skipped.append((pid,"Vormittag separate verified rebuild"));continue
     if pid in protected:
         skipped.append((pid,"protected current"));continue
