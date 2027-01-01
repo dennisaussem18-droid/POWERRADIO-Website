@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "classify-and-clone",
   "date": "2027-01-01",
   "new_album": "POWER RADIO – Der Vormittag – Hauptstimme 2027",
   "mapping": [
