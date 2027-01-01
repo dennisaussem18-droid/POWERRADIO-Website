@@ -26,7 +26,7 @@ jobs:
           old_special=ast.literal_eval("(\"krimi\",\"hörspiel\",\"special\",\"sonder\",\"jahresrückblick\",\"weihnacht\",\"quiz\",\"countdown\",\"mix-abend\",\"live\",\"mitschnitte\",\"saturday night mix\",\"lokalnachrichten\",\"heimat\")")
           assert r.REGULAR==old_regular+('POWER RADIO – Midweek Mix',)
           assert r.SPECIAL==old_special
-          app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8'))
+          app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8').read())
           ns={'r':r,'TID':20838651}
           names={'NEW_VORMITTAG_TITLES','DAILY_HOUR_TITLES'}
           nodes=[n for n in app.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in names for t in n.targets)]
