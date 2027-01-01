@@ -1,0 +1,16 @@
+name: Thu-Fri exact protections and existing-program read-only regression
+on:
+  push:
+    paths:
+      - '.github/workflows/regression-thu-fri-existing-20270101.yml'
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m py_compile scripts/app_teaser_hourly.py scripts/lokalnachrichten_slot.py scripts/regression_thu_fri_existing_20270101.py
+      - run: python3 scripts/regression_thu_fri_existing_20270101.py
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
