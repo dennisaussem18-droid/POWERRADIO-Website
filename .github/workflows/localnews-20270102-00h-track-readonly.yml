@@ -1,0 +1,32 @@
+name: POWER RADIO local bulletin Jan 2 midnight exact track read-only
+on:
+  push:
+    paths: ['.github/workflows/localnews-20270102-00h-track-readonly.yml']
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read only the exact authorized regional bulletin
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime,urllib.parse
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original='Lokalnachrichten 2027-01-02 00:30'
+          title='Lokalnachrichten aus der Region'
+          album='Lokalnachrichten · 02.01.2027'
+          q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=original))
+          rows=r.records(r.api('/tracks?'+q))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==original and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-76.776)<=1}
+          assert len(ids)==1,'Expected one exact new local news track'
+          tid=ids.pop()
+          t=r.track(tid)
+          print('LOCAL_NEWS_READONLY',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+          PY
