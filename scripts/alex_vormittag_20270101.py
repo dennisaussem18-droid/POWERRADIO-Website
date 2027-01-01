@@ -106,6 +106,98 @@ for day,pid in SOURCE.items():
     for t in originals:
         if 100<=t['duration']<=480 and t['id'] not in {14243294,15341324,3546162,611662} and not any(g in str(t.get('genre','')).casefold() for g in ('schlager','volksmusik','ballermann','karneval','fasching','fastnacht')) and identity(t)!=('ninachuba','wildberrylillet') and not re.search(r'\b(?:live|unplugged|weihnacht|christmas|karaoke|cover version)\b',str(t.get('title',''))+' '+str(t.get('album','')),re.I):
             all_pool.setdefault(identity(t),t)
+import random, concurrent.futures, urllib.parse
+from collections import Counter
+chart=json.load(open('radio/gradual-chart-policy.json',encoding='utf-8'))
+extra=[
+ ('The Weeknd','Blinding Lights',2020),('Tones And I','Dance Monkey',2020),('Topic feat. A7S','Breaking Me',2020),('Jawsh 685 & Jason Derulo','Savage Love (Laxed - Siren Beat)',2020),
+ ('Miley Cyrus','Flowers',2023),('Udo Lindenberg & Apache 207','Komet',2023),('David Guetta & Bebe Rexha',"I'm Good (Blue)",2023),('Peter Fox feat. Inéz','Zukunft Pink',2023),
+ ('Benson Boone','Beautiful Things',2024),('Artemas','I Like The Way You Kiss Me',2024),('Cyril',"Stumblin’ In",2024),('Tate McRae','Greedy',2024),('Ofenbach feat. Norma Jean Martine','Overdrive',2024),
+ ('ROSÉ & Bruno Mars','APT.',2025),('Zartmann','Tau mich auf',2025),('Alex Warren','Ordinary',2025),('Gracie Abrams',"That's So True",2025),('Lola Young','Messy',2025),('Linkin Park','The Emptiness Machine',2025),
+ ('Jamie Miller','Babydoll',2026),('Tate McRae','Housewife',2026),('Temper City','Self Aware',2026)]
+def norm(s):return re.sub(r'[^\w]+','',str(s).casefold())
+def key(t):return norm(t['artist']),norm(t['title'])
+def artist(t):return norm(re.split(r'\s+(?:feat\.?|ft\.?)\s+',t['artist'],flags=re.I)[0])
+BLOCK=set(chart['blockedIds'])|{14243294,15341324,3546162,611662,20685110,17376917,10476130}
+def valid(t):
+    if not (t.get('type')=='song' and type(t.get('id')) is int and t['id'] not in BLOCK and 100<=t.get('duration',0)<=480 and t.get('artist') and t.get('title')):return False
+    if key(t)==('ninachuba','wildberrylillet'):return False
+    v=' '.join(str(t.get(k,'') or '') for k in ('title','album','genre','version'))
+    return not re.search(r'\b(?:live|unplugged|in concert|karaoke|tribute|cover version|sped up|slowed|christmas|xmas|weihnacht\w*|schlager|volksmusik|ballermann|karneval|fasching|fastnacht)\b',v,re.I)
+evidence={key(t):t for t in chart['knownHits']}
+for a,b,y in extra:
+    evidence.setdefault((norm(a),norm(b)),dict(artist=a,title=b,year=y,source='https://www.offiziellecharts.de/charts/single' if y==2026 else f'https://www.offiziellecharts.de/charts/single-jahr/for-date-{y}'))
+existing={}
+for tt in songs.values():
+    for t in tt:
+        if valid(t):existing.setdefault(key(t),t)
+def lookup(it):
+    k,hit=it
+    if k in existing:
+        t=existing[k]
+    else:
+        q=urllib.parse.urlencode(dict(artist=hit['artist'],title=hit['title'],type='song'))
+        try:
+            rows=[t for t in r.records(r.api('/tracks?'+q)) if valid(t) and key(t)==k]
+        except Exception:return None
+        if not rows:return None
+        t=sorted(rows,key=lambda t:(abs(t['duration']-235),t['id']))[0]
+    if not valid(t):return None
+    t={**t,'chart_year':hit['year']}
+    return t
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+    pool=[t for t in ex.map(lookup,evidence.items()) if t is not None]
+groups={d:[t for t in pool if t['chart_year']//10*10==d] for d in (1970,1980,1990,2000,2010,2020)}
+print('ALEX_VERIFIED_CHART_POOL',json.dumps({d:len(v) for d,v in groups.items()}),flush=True)
+assert all(len(g)>=5 for g in groups.values()),'Insufficient verified catalog for each era'
+def balanced_music(day,orig,cap):
+    rng=random.Random('2027-01-01-vormittag-balance-'+str(day))
+    original_ids={x['id'] for x in orig}
+    best=None
+    # Deliberately new full initial arrangement, six eras and near-equal pre-/post-2000.
+    fractions=[.14,.17,.19,.16,.17,.17]
+    avg=sum(t['duration'] for t in pool)/len(pool)
+    lo=max(21,int(cap/avg)-8)
+    hi=min(70,int(cap/avg)+9)
+    for n in range(lo,hi+1):
+        half=n//2
+        old=[max(2,round(half*.28)),max(2,round(half*.34))]
+        counts=old+[half-sum(old)]
+        new=n-half
+        modern=[max(2,round(new*.32)),max(2,round(new*.34))]
+        counts+=modern+[new-sum(modern)]
+        if any(c>len(groups[d]) or c<2 for d,c in zip(groups,counts)):continue
+        for trial in range(1200):
+            chosen=[]
+            for d,c in zip(groups,counts):
+                chosen+=rng.sample(groups[d],c)
+            dur=sum(t['duration'] for t in chosen)
+            gap=cap-dur
+            if gap<0 or gap>120:continue
+            # Strong freshness, six balanced decades, near-perfect clock fit.
+            retain=sum(t['id'] in original_ids for t in chosen)
+            score=(gap>30, -retain, gap)
+            if best is None or score<best[0]:best=(score,chosen,gap)
+    assert best is not None,'No balanced duration-safe six-era selection'
+    _,selected,gap=best
+    old=[t for t in selected if t['chart_year']<2000]
+    new=[t for t in selected if t['chart_year']>=2000]
+    rng.shuffle(old);rng.shuffle(new)
+    result=[]
+    prev=None
+    for i in range(len(selected)):
+        bucket=new if i%2==0 else old
+        if not bucket:bucket=old or new
+        choices=[t for t in bucket if artist(t)!=prev]
+        t=rng.choice(choices or bucket);bucket.remove(t);result.append(t);prev=artist(t)
+    assert len({key(t) for t in result})==len(result)
+    assert all(artist(a)!=artist(b) for a,b in zip(result,result[1:]))
+    assert sum(a['chart_year']<2000 and b['chart_year']>=2000 or a['chart_year']>=2000 and b['chart_year']<2000 for a,b in zip(result,result[1:]))>=len(result)-2
+    new_ids={x['id'] for x in result}
+    counts=Counter(t['chart_year']//10*10 for t in result)
+    print('ALEX_BALANCE',json.dumps({'day':day,'eras':dict(counts),'old':sum(v for k,v in counts.items() if k<2000),'new':sum(v for k,v in counts.items() if k>=2000),'tracks':[{'id':t['id'],'artist':t['artist'],'title':t['title'],'year':t['chart_year']} for t in result]},ensure_ascii=False),flush=True)
+    return gap,len(original_ids-new_ids),len(new_ids-original_ids),result
+
 plans={}
 for day,orig in songs.items():
     hours=2 if day==4 else 4
@@ -113,7 +205,7 @@ for day,orig in songs.items():
     turn=day%(len(mods)-1)
     variant=[mods[0],*mods[1+turn:],*mods[1:1+turn]]
     cap=hours*3600-1-hours*24-sum(t['duration'] for t in variant)
-    gap,removed,added,selected=choose_music(orig,list(all_pool.values()),cap)
+    gap,removed,added,selected=balanced_music(day,orig,cap)
     seq=place(selected,variant,hours)
     expected=[t['id'] for t in seq]
     duration=sum(t['duration'] for t in seq)
