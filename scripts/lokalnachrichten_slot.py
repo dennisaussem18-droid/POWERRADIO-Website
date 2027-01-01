@@ -17,7 +17,7 @@ MANIFEST="radio/lokalnachrichten-next.json"
 MAX_DEVIATION=100
 OWN_TITLE=re.compile(r"^Lokalnachrichten (\d{2}\.\d{2}\.\d{4}) [–-] Alex \d{2}:\d{2}$")
 PRETTY_NEWS_TITLE="Lokalnachrichten aus der Region"
-REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen")
+REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "POWER RADIO – Feierabend", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen")
 SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","mix-abend","live","mitschnitte","saturday night mix","lokalnachrichten","heimat")
 
 def ensure(condition,message):
