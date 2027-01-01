@@ -1,0 +1,84 @@
+name: Saturday afternoon 20270102 exact relay and hit-pool read-only audit
+on:
+  push:
+    paths: ['.github/workflows/saturday-afternoon-20270102-readonly-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only Saturday schedule, conflicts, and original catalog
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,urllib.request,datetime as dt,concurrent.futures,collections,hashlib
+          sys.path.insert(0,'.')
+          import scripts.lokalnachrichten_slot as r
+          from scripts.gradual_chart_rotation import POLICY,HITS,key,BAD,is_christmas_track,PARTY
+          r.DRY=True
+          DATE=dt.date(2027,1,2)
+          BLOCK=set(POLICY["blockedIds"])|{17376917,10476130,19986501,4565146}
+          EXCLUDE={("oliviadean","manineed"),("markforster","wirsindgross"),("ninachuba","wildberrylillet")}
+          NEWS=1;SPOT=20838651
+          w=r.api('/schedule'); es=r.events()
+          specs=[(134,2,555683,"Re!Mix"),(136,4,555467,"Die TwentyTen Radio Show (Live)")]
+          start=dt.datetime.combine(DATE,dt.time(14),r.BERLIN).astimezone(r.UTC)
+          end=start+dt.timedelta(hours=6)
+          assert dt.datetime.now(r.UTC)<start-dt.timedelta(minutes=5)
+          for slot,h,pid,title in specs:
+              vals=[e for e in w['entries'] if e['slot']<=slot<e['slot']+int(e['duration'])]
+              assert len(vals)==1 and (vals[0]['slot'],int(vals[0]['duration']),vals[0]['playlist_id'])==(slot,h,pid)
+              p=r.api('/playlists/'+str(pid));assert p['title']==title and len(p['entries'])==0 and p['duration']==0
+          overlaps=[{'id':e['id'],'playlist_id':e['playlist_id'],'start_at':e['start_at'],'duration':int(e['duration'])} for e in es if r.event_when(e['start_at'])<end and start<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          assert not overlaps, "Conflicting dated event"
+          req=urllib.request.Request("https://api.laut.fm/station/powerradio",headers={"User-Agent":"POWER RADIO schedule audit"})
+          with urllib.request.urlopen(req,timeout=15) as f: public=json.load(f)
+          active=public.get('current_playlist') or {}; nxt=public.get('next_playlist') or {}
+          assert type(active.get('id')) is int and active['id'] not in {555683,555467}
+          catalog={p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and p.get('title')}
+          wanted=[f"POWER RADIO – Die Zeitreise – Samstag – Stunde {i}" for i in [1,2]]+[f"POWER RADIO – Samstag – Stunde {i}" for i in range(1,5)]
+          hits={pid:t for pid,t in catalog.items() if t in wanted}
+          assert len(hits)<=6 and len(set(hits.values()))==len(hits), "Duplicate exact target title"
+          for pid,t in hits.items():
+              assert all(x['playlist_id']!=pid for x in w['entries']) and all(x['playlist_id']!=pid for x in es) and pid!=w.get('base_playlist_id') and pid!=active['id']
+              assert r.order(r.api('/playlists/'+str(pid)))==[], "Target title exists populated; review"
+          day=[{'slot':e['slot'],'duration':int(e['duration']),'playlist_id':e['playlist_id'],'title':catalog.get(e['playlist_id'])} for e in w['entries'] if e['slot']<144 and e['slot']+int(e['duration'])>120]
+          print('SAT_AFTER_GUARD',json.dumps({'date':str(DATE),'checked_at':dt.datetime.now(r.BERLIN).isoformat(),'exact_sources':specs,'no_overlaps':True,'current_id':active['id'],'next_id':nxt.get('id'),'weekly_sat':day,'targets':hits},ensure_ascii=False),flush=True)
+          m=r.tracks([NEWS,SPOT])
+          assert m[NEWS]['type']=='news' and m[SPOT]['type']=='jingle' and m[SPOT]['own'] is True and m[SPOT]['private'] is True
+          print('SAT_AFTER_FIXED',json.dumps({'news_duration':r.seconds(m[NEWS]),'spot_duration':r.seconds(m[SPOT])}),flush=True)
+          def clean(x):
+              desc=" ".join(str(x.get(k) or "") for k in ("artist","title","album","genre","version"))
+              return (type(x.get('id')) is int and x['id'] not in BLOCK and x.get('type')=='song' and x.get('own') is not True and x.get('private') is False and key(x) in HITS and key(x) not in EXCLUDE and 130<=float(x.get('duration',0))<=360 and not BAD.search(desc) and not PARTY.search(desc) and not is_christmas_track(x))
+          def query(item):
+              k,h=item
+              q=urllib.parse.urlencode(dict(artist=h['artist'],title=h['title'],type='song'))
+              try:
+                  return [x for x in r.records(r.api('/tracks?'+q)) if key(x)==k and clean(x)]
+              except Exception as e:
+                  print('SAT_QUERY_FAILED',h['artist'],h['title'],type(e).__name__,flush=True)
+                  return []
+          candidates=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              for rows in pool.map(query,HITS.items()):candidates.extend(rows)
+          ids=sorted({x['id'] for x in candidates});assert ids
+          selected={}
+          for x in r.tracks(ids).values():
+              if not clean(x):continue
+              k=key(x);old=selected.get(k)
+              if old is None or (not bool(x.get('album')),not bool(x.get('genre')),x['id'])<(not bool(old.get('album')),not bool(old.get('genre')),old['id']):selected[k]=x
+          pool=[]
+          for x in selected.values():
+              h=HITS[key(x)]
+              pool.append(dict(id=x['id'],artist=x['artist'],title=x['title'],album=x.get('album'),version=x.get('version'),duration=x['duration'],genre=x.get('genre'),type='song',private=False,own=x.get('own'),year=h['year'],rank=h['rank'],source=h['source']))
+          assert len(pool)>=75 and len({key(x) for x in pool})==len(pool)
+          print('SAT_AFTER_POOL',json.dumps(pool,ensure_ascii=False),flush=True)
+          print('SAT_AFTER_POOL_DECADES',json.dumps(dict(collections.Counter(x['year']//10*10 for x in pool))),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('SAT_AFTER_AUDIT_PASS; read-only; no station writes',flush=True)
+          PY
