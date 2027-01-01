@@ -1,0 +1,39 @@
+name: POWER RADIO – 23h exact regional slot read-only audit
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-20270101-23h-readonly.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check existing future exact Friday source and event, no station writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          date=dt.date(2027,1,1); hour=23; slot=dt.datetime.combine(date,dt.time(hour),r.BERLIN).astimezone(r.UTC)
+          w=r.api('/schedule');es=r.events()
+          bindings=[e for e in w['entries'] if e['slot']<=119<e['slot']+e['duration']]
+          print('NEWS23_BINDINGS',json.dumps(bindings),flush=True)
+          assert len(bindings)==1 and bindings[0]['duration']==1
+          pid=bindings[0]['playlist_id'];p=r.api('/playlists/'+str(pid));seq=r.order(p);meta=r.tracks(seq)
+          print('NEWS23_SOURCE',json.dumps({'id':pid,'title':p['title'],'shuffled':p['shuffled'],'seq':seq,'hash':hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),'metadata':[[x,meta[x]['type'],meta[x]['duration']] for x in seq]},ensure_ascii=False),flush=True)
+          t=r.track(20840703);r.own_news(t,date)
+          print('NEWS23_TRACK',json.dumps({k:t.get(k) for k in ('id','title','album','artist','type','own','private','duration')}),flush=True)
+          affected=[e for e in es if r.event_when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          print('NEWS23_EVENTS',json.dumps([[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in affected]),flush=True)
+          with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER RADIO regional news audit'}),timeout=10) as f:j=json.load(f)
+          print('NEWS23_CURRENT_NEXT',j.get('current_playlist',{}).get('id'),j.get('next_playlist',{}).get('id'),flush=True)
+          try:
+              desired,off,total,i=r.insert(seq,meta,20840703,t['duration']);print('NEWS23_BOUNDARY',off,total,i,flush=True)
+          except RuntimeError as err:print('NEWS23_BOUNDARY_FAIL',str(err),flush=True)
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('NEWS23_AUDIT_PASS')
+          PY
