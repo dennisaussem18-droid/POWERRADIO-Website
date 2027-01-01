@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "adjust-detached",
+  "mode": "adjust-dry",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
@@ -1413,15 +1413,16 @@
         17634997
       ],
       "cue_estimate": 12,
-      "duration_estimate": 3502,
-      "boundary_estimate": 1809,
-      "spot_offset": 1270
+      "duration_estimate": 3498,
+      "boundary_estimate": 1805,
+      "spot_offset": 1266
     },
     {
       "slot": 71,
       "title": "POWER RADIO – Midweek Mix – Mittwoch – 23 Uhr",
       "sequence": [
         1,
+        19893862,
         20841194,
         7941331,
         761457,
@@ -1440,9 +1441,9 @@
         2911403
       ],
       "cue_estimate": 13,
-      "duration_estimate": 3487,
-      "boundary_estimate": 1789,
-      "spot_offset": 1508
+      "duration_estimate": 3486,
+      "boundary_estimate": 1788,
+      "spot_offset": 1507
     },
     {
       "slot": 72,
@@ -1467,9 +1468,9 @@
         1598028
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3491,
-      "boundary_estimate": 1798,
-      "spot_offset": 1293
+      "duration_estimate": 3487,
+      "boundary_estimate": 1794,
+      "spot_offset": 1289
     },
     {
       "slot": 73,
@@ -1493,9 +1494,9 @@
         17474483
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3494,
-      "boundary_estimate": 1798,
-      "spot_offset": 1349
+      "duration_estimate": 3490,
+      "boundary_estimate": 1794,
+      "spot_offset": 1345
     },
     {
       "slot": 74,
@@ -1520,16 +1521,16 @@
         142980
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3498,
-      "boundary_estimate": 1795,
-      "spot_offset": 1319
+      "duration_estimate": 3494,
+      "boundary_estimate": 1791,
+      "spot_offset": 1315
     },
     {
       "slot": 75,
       "title": "Gemischt in die Nacht – Donnerstag – 03 Uhr",
       "sequence": [
         1,
-        19893862,
+        19849290,
         83194,
         123913,
         86972,
@@ -1547,9 +1548,9 @@
         6135523
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3488,
-      "boundary_estimate": 1802,
-      "spot_offset": 1231
+      "duration_estimate": 3501,
+      "boundary_estimate": 1815,
+      "spot_offset": 1244
     },
     {
       "slot": 76,
@@ -1573,9 +1574,9 @@
         91171
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3492,
-      "boundary_estimate": 1799,
-      "spot_offset": 1278
+      "duration_estimate": 3488,
+      "boundary_estimate": 1795,
+      "spot_offset": 1274
     },
     {
       "slot": 77,
@@ -1600,9 +1601,9 @@
         93881
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3493,
-      "boundary_estimate": 1791,
-      "spot_offset": 1298
+      "duration_estimate": 3489,
+      "boundary_estimate": 1787,
+      "spot_offset": 1294
     }
   ],
   "cues": [
@@ -1667,6 +1668,25 @@
       121504,
       7295427,
       17634997
+    ],
+    "71": [
+      1,
+      20841194,
+      7941331,
+      761457,
+      103234,
+      103240,
+      156702,
+      20838651,
+      2505944,
+      1453199,
+      16319411,
+      91103,
+      91569,
+      17180723,
+      198064,
+      19085013,
+      2911403
     ],
     "75": [
       1,
