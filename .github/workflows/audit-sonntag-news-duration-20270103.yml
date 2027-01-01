@@ -1,0 +1,24 @@
+name: Audit current news and private teaser duration read only
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-sonntag-news-duration-20270103.yml'
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import json, datetime as dt
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          for i in [1,20838651]:
+              t=r.track(i)
+              print("SUNDAY_CURRENT_FIXED",json.dumps({k:t.get(k) for k in ("id","artist","title","duration","type","private","own")},ensure_ascii=False),flush=True)
+          print("READ_ONLY_PASS",dt.datetime.now(dt.timezone.utc).isoformat())
+          PY
