@@ -1,0 +1,41 @@
+name: POWER RADIO local bulletin Jan 1 classification
+on:
+  push:
+    paths: ['.github/workflows/lokalnachrichten-20270101-classify.yml']
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the single authorized regional bulletin and mark private
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime,urllib.parse
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original='Lokalnachrichten 2027-01-01 0915 Neue Stimme'
+          title='Lokalnachrichten aus der Region'
+          album='Lokalnachrichten · 01.01.2027'
+          q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=original))
+          rows=r.records(r.api('/tracks?'+q))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==original and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-109)<=1}
+          assert len(ids)==1,'Expected one exact new local news track'
+          tid=ids.pop()
+          t=r.track(tid)
+          start=datetime.datetime.fromisoformat('2027-01-01T09:18:00+01:00')
+          end=datetime.datetime.fromisoformat('2027-01-01T09:35:00+01:00')
+          assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==original and abs(t['duration']-109)<=1
+          assert t.get('album') in (None,'','POWER RADIO Lokalnachrichten 2027-01-01') 
+          assert (t['private'] is False and t['type']=='song') or (t['private'] is True and t['type']=='moderation')
+          r.DRY=False
+          r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
+          z=r.track(tid)
+          assert z['id']==tid and z['own'] is True and z['private'] is True and z['type']=='moderation' and z['title']==title and z['album']==album and z['artist']=='POWER RADIO' and z['duration']==t['duration']
+          print('LOCAL_NEWS_READY',json.dumps({k:z.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+          PY
