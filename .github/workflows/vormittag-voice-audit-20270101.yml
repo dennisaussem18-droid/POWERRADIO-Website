@@ -1,0 +1,65 @@
+name: POWER RADIO – read-only Vormittag voice audit 20270101
+on:
+  push:
+    paths: ['.github/workflows/vormittag-voice-audit-20270101.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only positions and schedule audit
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import ast,datetime as dt,hashlib,json,sys
+          from zoneinfo import ZoneInfo
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          pids=list(range(564877,564884))
+          old=[20838663,20838661,20838662,20838664,20838666,20838667,20838668,20838669,20838682,20838683,20838684,20838685,20838686,20838687]
+          weekly=r.api('/schedule')
+          events=r.events()
+          now=dt.datetime.now(dt.timezone.utc)
+          current=now.astimezone(ZoneInfo('Europe/Berlin'))
+          bound=[e for e in weekly['entries'] if e['playlist_id'] in pids]
+          future=[dict(id=e['id'],playlist_id=e['playlist_id'],start_at=e['start_at'],duration=e['duration']) for e in events if now-dt.timedelta(hours=24)<=r.event_when(e['start_at'])<=now+dt.timedelta(days=7)]
+          print('BINDINGS',json.dumps(bound),flush=True)
+          print('DATED_EVENTS',json.dumps(future),flush=True)
+          print('NOW_LOCAL',current.isoformat(),flush=True)
+          assert len(bound)==7 and set(e['playlist_id'] for e in bound)==set(pids)
+          assert all(e['slot']==(e['playlist_id']-564877)*24+10 and int(e['duration'])==(2 if e['playlist_id']==564881 else 4) for e in bound)
+          src=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8').read())
+          ns={'r':r,'TID':20838651}
+          func=next(n for n in src.body if isinstance(n,ast.FunctionDef) and n.name=='plan')
+          exec(compile(ast.Module(body=[func],type_ignores=[]),'app_teaser_hourly.plan','exec'),ns)
+          allmeta=r.tracks(old+[20838651])
+          assert all(allmeta[x]['artist']=='POWER RADIO' and allmeta[x]['title']==f'Alex Vormittag 2027-01-01 {i:02d}' and allmeta[x]['type']=='moderation' and allmeta[x]['private'] is True and allmeta[x]['own'] is True for i,x in enumerate(old,1))
+          assert allmeta[20838651]['own'] is True and allmeta[20838651]['private'] is True and allmeta[20838651]['type']=='jingle' and allmeta[20838651]['duration']==24
+          print('ORIGINALS',json.dumps([{'index':i+1,'id':x,'duration':allmeta[x]['duration']} for i,x in enumerate(old)]),flush=True)
+          total=0
+          sources={}
+          for pid in pids:
+              p=r.api('/playlists/'+str(pid)); seq=r.order(p);sources[pid]=seq
+              assert p['shuffled'] is False
+              meta=r.tracks(list(dict.fromkeys(seq)))
+              mods=[x for x in seq if x in old]
+              assert len(mods)==14 and set(mods)==set(old)
+              other_mods=[x for x in seq if meta[x]['type']=='moderation' and x not in old]
+              hours=2 if pid==564881 else 4
+              assert seq.count(20838651)==hours
+              teaser_positions=[i for i,x in enumerate(seq) if x==20838651]
+              result=ns['plan'](seq,meta,24,hours)
+              # State actual IDs/positions/duration and safe clock offsets, no names/lyrics/audio.
+              summary=dict(id=pid,title=p['title'],duration=p['duration'],entries=len(seq),sequence_hash=hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),alex=[{'pos0':i,'id':x,'duration':meta[x]['duration']} for i,x in enumerate(seq) if x in old],other_moderations=other_mods,protected=[{'pos0':i,'id':x,'type':meta[x]['type'],'duration':meta[x]['duration']} for i,x in enumerate(seq) if x not in old and meta[x]['type']!='song'],teaser_pos0=teaser_positions,teaser_offsets=[sum(meta[x]['duration'] for x in seq[:i]) for i in teaser_positions],id1_count=seq.count(1),proposed_app_teaser_change=None if result is None else result[0]!=seq,proposed_app_teaser_offsets=None if result is None else result[1])
+              print('VORMITTAG_AUDIT',json.dumps(summary,ensure_ascii=False),flush=True)
+              total+=len(mods)
+          assert total==98
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+          assert all(r.order(r.api('/playlists/'+str(pid)))==seq for pid,seq in sources.items())
+          print('AUDIT PASS 98 Alex occurrences; no writes to station',flush=True)
+          PY
