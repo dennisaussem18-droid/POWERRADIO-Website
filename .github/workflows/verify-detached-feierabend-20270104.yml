@@ -1,0 +1,17 @@
+name: Verify detached Monday Feierabend exact playlist (no writes)
+on:
+  push:
+    paths:
+      - .github/workflows/verify-detached-feierabend-20270104.yml
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      FEIERABEND_MANIFEST: '{"schema":1,"mode":"verify-detached","local_date":"2027-01-04","source_id":555466,"source_title":"Dein Afterwork (Live)","target_title":"POWER RADIO – Feierabend – Montag","cue_rows":[{"index":1,"id":20840776,"title":"Feierabend – Begrüßung","duration":13,"created_start":"2027-01-01T17:47:31+00:00","created_end":"2027-01-01T17:47:31+00:00"},{"index":2,"id":20840781,"title":"Feierabend – Schlüssel gesucht","duration":11,"created_start":"2027-01-01T17:47:45+00:00","created_end":"2027-01-01T17:47:45+00:00"},{"index":3,"id":20840777,"title":"Feierabend – Musikmomente","duration":12,"created_start":"2027-01-01T17:47:34+00:00","created_end":"2027-01-01T17:47:34+00:00"},{"index":4,"id":20840778,"title":"Feierabend – Ausklang","duration":10,"created_start":"2027-01-01T17:47:34+00:00","created_end":"2027-01-01T17:47:34+00:00"}],"song_ids":[84409,100063,1905724,99897,100494,20089658,2226061,268076,20046745,1719169,186730,115814,2745513,156702,88920],"sequence":[1,20840776,84409,100063,1905724,20840781,99897,20838651,100494,20089658,2226061,268076,20046745,20840777,1719169,186730,115814,2745513,20840778,156702,88920],"base_duration":3504,"spot_offset":1204,"regional_offset":1811,"playlist_id":565066}'
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/prepare_feierabend_monday_20270104.py
