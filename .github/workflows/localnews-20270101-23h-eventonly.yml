@@ -1,0 +1,19 @@
+name: POWER RADIO – 23h verified event-only continuation
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-20270101-23h-eventonly.yml'
+      - 'radio/localnews-20270101-23h-eventonly.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact future event-only guard; never create or patch playlists
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/localnews_20270101_23h_eventonly.py
+          python scripts/localnews_20270101_23h_eventonly.py
