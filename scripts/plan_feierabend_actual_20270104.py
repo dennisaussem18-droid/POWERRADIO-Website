@@ -19,7 +19,7 @@ def main():
     original={x["id"]:x for x in q["catalog_pool"]}
     pool=[]
     for x in rows.values():
-        if not a.clean(x):continue
+        if not a.clean(x) or x['id']==19429974 or a.key(x)==('oliviadean','manineed'):continue
         hp=a.slim(x); old=original[x["id"]]
         assert hp["artist"]==old["artist"] and hp["title"]==old["title"] and hp["year"]==old["year"] and hp["source"]==old["source"],"Catalog identity changed; review"
         pool.append(x)
