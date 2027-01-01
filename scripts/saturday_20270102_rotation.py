@@ -210,6 +210,7 @@ for slot,clone in clones.items():
     assert ns['valid_fixed_teasers'](seq,mt,2) is None
 print('SAT_APP_TEASER_TEST_PASS 8 exact names and existing spot positions',flush=True)
 safe_window(sourceids|set(clones.values()));recheck_sources();recheck_clones()
+print('SAT_PROTECTED_SNAPSHOT',json.dumps({'weekly_hash':digest(before),'bindings':len(before),'base':weekly['base_playlist_id'],'current_next':sorted(active_ids()),'thu_fri_and_sat_afternoon':[[s,d,p] for s,d,p in before if 72<=s<120 or 134<=s<144],'dated_events':[[x['id'],x['playlist_id'],x['start_at'],x['duration']] for x in events if r.event_when(x['start_at'])>=dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=3)]},ensure_ascii=False),flush=True)
 if M['mode']=='verify-clones':
     print('SAT_PREBIND_VERIFY_PASS; no schedule write',flush=True);raise SystemExit(0)
 assert M['mode']=='bind'
