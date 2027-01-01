@@ -77,7 +77,9 @@ def check_cue(c):
 for c in cues.values():check_cue(c)
 all_ids=list(dict.fromkeys(x for h in M['hours'] for x in h['sequence']))
 meta=r.tracks(all_ids)
-assert meta[1]['type']=='news'
+assert meta[1]['type']=='news' and meta[1]['title']=='Nachrichten & Wetter' and meta[1]['artist']=='laut.fm'
+assert 161<=r.seconds(meta[1])<=167,'ID1 outside the observed tested national bulletin range; defer'
+print('MIDWEEK_ID1',meta[1]['duration'],flush=True)
 spot=meta[SPOT]
 assert spot['title']=='POWER RADIO App – Dein Lieblingsradio immer dabei' and spot['duration']==24 and spot['private'] is True and spot['own'] is True and spot['type']=='jingle'
 music={a[0]:a for a in M['music']};assert set(music)<=pool
