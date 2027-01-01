@@ -1,0 +1,45 @@
+name: POWER RADIO Alex private track verification
+on:
+  push:
+    paths: ['.github/workflows/alex-vormittag-20270101-classify2.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and classify six private original voice tracks
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime,urllib.parse
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          start=datetime.datetime.fromisoformat('2027-01-01T06:50:00+01:00')
+          end=datetime.datetime.fromisoformat('2027-01-01T07:05:00+01:00')
+          found=[]
+          for i,d in enumerate([21,19,20,19,21,19],9):
+              title=f'Alex Vormittag 2027-01-01 {i:02d}'
+              q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))
+              rows=r.records(r.api('/tracks?'+q))
+              ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('own') is True and abs(x.get('duration',0)-d)<=1}
+              assert len(ids)==1, f'No unique matching track {title}'
+              t=r.track(ids.pop())
+              assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and abs(t['duration']-d)<=1
+              found.append(t)
+          assert len({t['id'] for t in found})==6
+          for t in found:
+              if t['private'] is not True or t['type']!='moderation':
+                  r.DRY=False
+                  r.api('/tracks/'+str(t['id']),'PATCH',{'id':t['id'],'type':'moderation','private':True})
+                  r.DRY=True
+              v=r.track(t['id'])
+              assert v['own'] is True and v['private'] is True and v['type']=='moderation' and v['title']==t['title'] and v['artist']=='POWER RADIO' and v['duration']==t['duration']
+              print('ALEX_READY',json.dumps({k:v.get(k) for k in ('id','title','artist','duration','type','private','own','created_at')}),flush=True)
+          print('ALEX_BATCH_2_OK count=6')
+          PY
