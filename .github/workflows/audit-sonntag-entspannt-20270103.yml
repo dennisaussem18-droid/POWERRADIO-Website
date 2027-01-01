@@ -1,0 +1,19 @@
+name: Audit Sunday 14-21 Sonntag entspannt 2027-01-03
+on:
+  push:
+    paths:
+      - scripts/audit_sonntag_entspannt_20270103.py
+      - .github/workflows/audit-sonntag-entspannt-20270103.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/audit_sonntag_entspannt_20270103.py
+      - run: python3 scripts/audit_sonntag_entspannt_20270103.py
