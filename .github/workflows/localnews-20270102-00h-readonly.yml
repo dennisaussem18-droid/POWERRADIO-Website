@@ -47,3 +47,5 @@ jobs:
           assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
           print('MIDNIGHT_AUDIT_PASS')
           PY
+
+# Read-only recheck 2027-01-01 23:32 CET after Stage B schedule completion.
