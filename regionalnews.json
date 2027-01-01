@@ -1,7 +1,16 @@
 {
-  "updated_at": "2027-01-01T17:41:33+01:00",
+  "updated_at": "2027-01-01T20:59:10+01:00",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "DWD warnt vor Glätte in höheren Lagen",
+        "summary": "Im Kreis Düren besteht oberhalb von 400 Metern bis Mitternacht Glättegefahr. Der DWD empfiehlt angepasste Fahrweise.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2027-01-01T18:56:00+01:00",
+        "expires_at": "2027-01-02T00:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt vor Windböen am Neujahrstag",
         "summary": "Für den Kreis Düren wurde die amtliche Windwarnung bis Samstag, 2. Januar, 6 Uhr verlängert. Böen um 55 km/h, in exponierten Lagen bis 75 km/h. Lose Gegenstände sichern.",
@@ -29,6 +38,15 @@
       }
     ],
     "Düren": [
+      {
+        "title": "DWD warnt vor Glätte in höheren Lagen",
+        "summary": "Im Kreis Düren besteht oberhalb von 400 Metern bis Mitternacht Glättegefahr. Der DWD empfiehlt angepasste Fahrweise.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2027-01-01T18:56:00+01:00",
+        "expires_at": "2027-01-02T00:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Feuerwehr Düren zieht Silvesterbilanz",
         "summary": "Die Feuerwehr meldet 17 feuerwerksbedingte Einsätze und 51 Rettungsdiensteinsätze. Ein Balkonbrand in Mariaweiler und ein Gartenhausbrand wurden unter Kontrolle gebracht.",
@@ -104,6 +122,15 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "DWD warnt vor Glätte in höheren Lagen",
+        "summary": "Im Kreis Düren besteht oberhalb von 400 Metern bis Mitternacht Glättegefahr. Der DWD empfiehlt angepasste Fahrweise.",
+        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
+        "source": "Deutscher Wetterdienst / Wetterdienst.de",
+        "published_at": "2027-01-01T18:56:00+01:00",
+        "expires_at": "2027-01-02T00:00:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Mutmaßlicher Unfallhelfer stirbt auf der A44 bei Titz",
         "summary": "Ein 58-Jähriger wurde am Silvesterabend nach einem Unfall auf der A44 von einem weiteren Auto erfasst und starb. Drei Menschen wurden leicht verletzt. Für die Unfallaufnahme wurde die Fahrbahn Richtung Mönchengladbach zwischen Jülich-Ost und Titz gesperrt; eine weiterhin bestehende Sperrung ist nicht bestätigt.",
