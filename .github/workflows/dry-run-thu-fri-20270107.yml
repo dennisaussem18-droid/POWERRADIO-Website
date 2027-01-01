@@ -1,0 +1,17 @@
+name: Thu-Fri actual private cue plan exact dry-run 2027-01-07-08
+on:
+  push:
+    paths:
+      - '.github/workflows/dry-run-thu-fri-20270107.yml'
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/prepare_thu_fri_20270107.py
+      - run: python3 scripts/prepare_thu_fri_20270107.py dry-run
