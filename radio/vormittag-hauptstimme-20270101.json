@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "classify-and-clone",
+  "mode": "bind",
   "date": "2027-01-01",
   "new_album": "POWER RADIO – Der Vormittag – Hauptstimme 2027",
   "mapping": [
@@ -648,5 +648,14 @@
       ],
       "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027"
     }
-  ]
+  ],
+  "clones": {
+    "564877": 565003,
+    "564878": 565004,
+    "564879": 565005,
+    "564880": 565006,
+    "564881": 565007,
+    "564882": 565008,
+    "564883": 565009
+  }
 }
