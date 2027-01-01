@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "verify-clones",
+  "mode": "bind",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
@@ -1646,7 +1646,7 @@
     "76": 565114,
     "77": 565115
   },
-  "expected_weekly_hash": null,
+  "expected_weekly_hash": "0edee3ebc0839d7ac837e5c9b8141ee64bbbcf979d13e4c1e8b72b895dc766b6",
   "cue_album": "POWER RADIO Midweek Mix – Songs die jeder mitsingen kann",
   "adjustments": {
     "70": [
@@ -1706,5 +1706,8 @@
       114805,
       6135523
     ]
-  }
+  },
+  "expected_event_hash": "6a3e11962f4b91b1c52065b72307d520f1bba192acfcd0e7fcdae1bbbbcef9d9",
+  "expected_binding_count": 139,
+  "expected_event_count": 79
 }
