@@ -1,0 +1,67 @@
+name: Vormittag Alex only - read-only preflight
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/vormittag-alex-20270101-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Read current Vormittag slots and private moderation metadata
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,time,re
+          base='/stations/1687'
+          def api(path):
+              req=urllib.request.Request('https://api.radioadmin.laut.fm'+base+path,headers={'Authorization':'Bearer '+os.environ['LAUTFM_TOKEN'],'Origin':'LautfmMCP','Accept':'application/json'})
+              for i in range(3):
+                  try:
+                      with urllib.request.urlopen(req,timeout=25) as r: return json.load(r)
+                  except Exception:
+                      if i==2: raise
+                      time.sleep(2**i)
+          def records(o):
+              if isinstance(o,dict):
+                  yield o
+                  for v in o.values(): yield from records(v)
+              elif isinstance(o,list):
+                  for v in o: yield from records(v)
+          def expand(s):
+              a=[None]*168
+              for e in s['entries']:
+                  for n in range(e['slot'],e['slot']+e['duration']):
+                      assert a[n] is None
+                      a[n]=e['playlist_id']
+              return a
+          schedule=expand(api('/schedule'))
+          expected={0:558214,1:558428,2:558682,4:558995,5:557736,6:557981}
+          checked={}
+          cache={}
+          for day in range(7):
+              h=day*24+10
+              count=2 if day==4 else 4
+              pids=set(schedule[h:h+count])
+              print('SLOT',day,schedule[h:h+count],flush=True)
+              if len(pids)!=1 or None in pids: continue
+              pid=pids.pop()
+              p=api('/playlists/'+str(pid))
+              title=p.get('title','')
+              if 'Der Vormittag' not in title: continue
+              rows=[]
+              for e in p['entries']:
+                  tid=e['track_id']
+                  if tid not in cache:
+                      result=list(records(api('/tracks/'+str(tid))))
+                      hits=[x for x in result if x.get('id')==tid and 'duration' in x]
+                      assert len(hits)==1
+                      x=hits[0]
+                      cache[tid]={k:x.get(k) for k in ('id','title','artist','duration','type','private','own','created_at')}
+                  rows.append(cache[tid])
+              print('VORMITTAG_AUDIT',json.dumps({'day':day,'id':pid,'title':title,'duration':p.get('duration'),'shuffled':p.get('shuffled'),'rows':rows},ensure_ascii=False),flush=True)
+          print('PREFLIGHT COMPLETE: no writes; only Vormittag metadata queried',flush=True)
+          PY
