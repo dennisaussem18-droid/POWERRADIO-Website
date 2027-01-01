@@ -1,0 +1,841 @@
+{
+  "schema": 1,
+  "mode": "dry-run-only",
+  "date": "2027-01-01",
+  "read_only_verified_workflow_run": 53097262273,
+  "read_only_verified_job": 164421961798,
+  "notes": "Weekday complete rebase; 08–10 safe at audit time only. Verify current source list arrays, time, event overlap and target contents before any later booking. Preserve 06–08 on 2027-01-01. Weekend no safe full rebase found.",
+  "plans": [
+    {
+      "group": "weekday",
+      "hour": 8,
+      "source_id": 564126,
+      "source_title": "Der Morgen bei PowerRadio – Rotation 9 – Stunde 3 – 52493080884",
+      "old_entries": [
+        1,
+        19896219,
+        82304,
+        1354950,
+        19101535,
+        19893862,
+        3363526,
+        20838651,
+        2252146,
+        19961521,
+        17629859,
+        2632630,
+        196470,
+        19849290,
+        12477521,
+        32141,
+        17472304,
+        98784,
+        16831217,
+        19849346
+      ],
+      "new_entries": [
+        1,
+        19896219,
+        20224069,
+        145423,
+        2186219,
+        19893862,
+        181824,
+        20838651,
+        19429974,
+        141718,
+        2231150,
+        1187776,
+        19982062,
+        19849290,
+        730760,
+        2226061,
+        243238,
+        84409,
+        100593,
+        186730
+      ],
+      "duration": 3620,
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 2,
+        "1980": 2,
+        "1990": 3,
+        "2000": 2,
+        "2010": 3,
+        "2020": 3
+      },
+      "retained": 0,
+      "removed": 15,
+      "added": 15,
+      "spot_offset_seconds": 1144,
+      "song_evidence": [
+        {
+          "id": 20224069,
+          "artist": "Ariana Grande",
+          "title": "hate that i made you love me",
+          "duration": 197,
+          "chart_year": 2026,
+          "rank": 71,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 145423,
+          "artist": "Silver Convention",
+          "title": "Fly Robin Fly",
+          "duration": 301,
+          "chart_year": 1976,
+          "rank": 19,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 2186219,
+          "artist": "Justin Timberlake",
+          "title": "Can't Stop The Feeling!",
+          "duration": 236,
+          "chart_year": 2016,
+          "rank": 10,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 181824,
+          "artist": "Emilia",
+          "title": "Big Big World",
+          "duration": 203,
+          "chart_year": 1999,
+          "rank": 4,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 19429974,
+          "artist": "Olivia Dean",
+          "title": "Man I Need *",
+          "duration": 184,
+          "chart_year": 2026,
+          "rank": 10,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 141718,
+          "artist": "Depeche Mode",
+          "title": "Strangelove",
+          "duration": 294,
+          "chart_year": 1987,
+          "rank": 43,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 2231150,
+          "artist": "Twenty One Pilots",
+          "title": "Heathens",
+          "duration": 195,
+          "chart_year": 2016,
+          "rank": 34,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 1187776,
+          "artist": "Pet Shop Boys",
+          "title": "It's A Sin",
+          "duration": 301,
+          "chart_year": 1987,
+          "rank": 3,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 19982062,
+          "artist": "Harry Styles",
+          "title": "American Girls",
+          "duration": 213,
+          "chart_year": 2026,
+          "rank": 52,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 730760,
+          "artist": "Sailor",
+          "title": "Girls, Girls, Girls",
+          "duration": 181,
+          "chart_year": 1976,
+          "rank": 7,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 2226061,
+          "artist": "Shawn Mendes",
+          "title": "Treat You Better",
+          "duration": 188,
+          "chart_year": 2016,
+          "rank": 24,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 243238,
+          "artist": "Echt",
+          "title": "Du Tragst Keine Liebe In Dir",
+          "duration": 264,
+          "chart_year": 1999,
+          "rank": 41,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 84409,
+          "artist": "Amy Macdonald",
+          "title": "This Is The Life",
+          "duration": 186,
+          "chart_year": 2009,
+          "rank": 29,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 100593,
+          "artist": "Texas",
+          "title": "Summer Son",
+          "duration": 241,
+          "chart_year": 1999,
+          "rank": 36,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 186730,
+          "artist": "Razorlight",
+          "title": "Wire To Wire",
+          "duration": 185,
+          "chart_year": 2009,
+          "rank": 6,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        }
+      ],
+      "fixed_ids": [
+        1,
+        19896219,
+        19893862,
+        19849290
+      ],
+      "date": "2027-01-01",
+      "future_today": true,
+      "overlapping_dated_events": []
+    },
+    {
+      "group": "weekday",
+      "hour": 9,
+      "source_id": 564127,
+      "source_title": "Der Morgen bei PowerRadio – Rotation 9 – Stunde 4 – 52493080884",
+      "old_entries": [
+        1,
+        19896219,
+        111733,
+        725897,
+        167761,
+        19893862,
+        2736577,
+        20838651,
+        85706,
+        1013335,
+        660239,
+        984746,
+        3691127,
+        19849290,
+        6681082,
+        4397497,
+        1078541,
+        499021,
+        270528,
+        978693
+      ],
+      "new_entries": [
+        1,
+        19896219,
+        19898810,
+        237147,
+        19527134,
+        19893862,
+        1719169,
+        20838651,
+        245952,
+        2745513,
+        1905724,
+        136771,
+        156702,
+        19849290,
+        172877,
+        2015953,
+        103244,
+        20548908,
+        150272,
+        1895614
+      ],
+      "duration": 3620,
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 2,
+        "1980": 2,
+        "1990": 3,
+        "2000": 2,
+        "2010": 3,
+        "2020": 3
+      },
+      "retained": 0,
+      "removed": 15,
+      "added": 15,
+      "spot_offset_seconds": 1083,
+      "song_evidence": [
+        {
+          "id": 19898810,
+          "artist": "sombr",
+          "title": "Homewrecker",
+          "duration": 209,
+          "chart_year": 2026,
+          "rank": 73,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 237147,
+          "artist": "Backstreet Boys",
+          "title": "Larger Than Life",
+          "duration": 232,
+          "chart_year": 1999,
+          "rank": 75,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 19527134,
+          "artist": "Taylor Swift",
+          "title": "Opalite",
+          "duration": 235,
+          "chart_year": 2026,
+          "rank": 31,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 1719169,
+          "artist": "Bangles",
+          "title": "Walk Like An Egyptian",
+          "duration": 200,
+          "chart_year": 1987,
+          "rank": 28,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 245952,
+          "artist": "Linkin Park",
+          "title": "New Divide",
+          "duration": 269,
+          "chart_year": 2009,
+          "rank": 33,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 2745513,
+          "artist": "Jennifer Lopez",
+          "title": "If You Had My Love",
+          "duration": 227,
+          "chart_year": 1999,
+          "rank": 32,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 1905724,
+          "artist": "Coldplay",
+          "title": "Hymn For The Weekend",
+          "duration": 259,
+          "chart_year": 2016,
+          "rank": 28,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 136771,
+          "artist": "ABBA",
+          "title": "Dancing Queen",
+          "duration": 232,
+          "chart_year": 1976,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 156702,
+          "artist": "Katy Perry",
+          "title": "Hot 'N Cold",
+          "duration": 220,
+          "chart_year": 2009,
+          "rank": 13,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 172877,
+          "artist": "Whitney Houston",
+          "title": "My Love Is Your Love",
+          "duration": 258,
+          "chart_year": 1999,
+          "rank": 5,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 2015953,
+          "artist": "The Strumbellas",
+          "title": "Spirits",
+          "duration": 204,
+          "chart_year": 2016,
+          "rank": 68,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 103244,
+          "artist": "Michael Jackson",
+          "title": "Bad",
+          "duration": 247,
+          "chart_year": 1987,
+          "rank": 75,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 20548908,
+          "artist": "Tate McRae",
+          "title": "Housewife",
+          "duration": 208,
+          "chart_year": 2026,
+          "rank": 46,
+          "source": "https://www.offiziellecharts.de/charts/single"
+        },
+        {
+          "id": 150272,
+          "artist": "Brotherhood of Man",
+          "title": "Save your kisses for me",
+          "duration": 183,
+          "chart_year": 1976,
+          "rank": 18,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 1895614,
+          "artist": "EFF",
+          "title": "Stimme",
+          "duration": 186,
+          "chart_year": 2016,
+          "rank": 39,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        }
+      ],
+      "fixed_ids": [
+        1,
+        19896219,
+        19893862,
+        19849290
+      ],
+      "date": "2027-01-01",
+      "future_today": true,
+      "overlapping_dated_events": []
+    },
+    {
+      "group": "weekday",
+      "hour": 6,
+      "source_id": 564124,
+      "source_title": "Der Morgen bei PowerRadio – Rotation 9 – Stunde 1 – 52493080884",
+      "old_entries": [
+        1,
+        19896219,
+        321980,
+        241085,
+        269988,
+        19893862,
+        501491,
+        259639,
+        7319495,
+        18399031,
+        19078942,
+        3126032,
+        19849290,
+        3758894,
+        527990,
+        2423448,
+        122571,
+        2275160,
+        242799
+      ],
+      "new_entries": [
+        1,
+        19896219,
+        20466063,
+        284885,
+        20093106,
+        19893862,
+        99732,
+        1928985,
+        20838651,
+        901585,
+        292461,
+        209821,
+        281133,
+        19849290,
+        100288,
+        1751325,
+        88700,
+        1167191,
+        198064,
+        19306639
+      ],
+      "duration": 3620,
+      "old_count": 7,
+      "new_count": 8,
+      "decades": {
+        "1970": 2,
+        "1980": 2,
+        "1990": 3,
+        "2000": 2,
+        "2010": 3,
+        "2020": 3
+      },
+      "retained": 0,
+      "removed": 15,
+      "added": 15,
+      "spot_offset_seconds": 1284,
+      "song_evidence": [
+        {
+          "id": 20466063,
+          "artist": "Jamie Miller",
+          "title": "Babydoll",
+          "duration": 178,
+          "chart_year": 2026,
+          "rank": 38,
+          "source": "https://www.offiziellecharts.de/charts/single"
+        },
+        {
+          "id": 284885,
+          "artist": "Madonna",
+          "title": "Who's that Girl",
+          "duration": 240,
+          "chart_year": 1987,
+          "rank": 22,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 20093106,
+          "artist": "Olivia Rodrigo",
+          "title": "drop dead",
+          "duration": 225,
+          "chart_year": 2026,
+          "rank": 60,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 99732,
+          "artist": "Christina Aguilera",
+          "title": "Genie In A Bottle",
+          "duration": 216,
+          "chart_year": 1999,
+          "rank": 7,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 1928985,
+          "artist": "DNCE",
+          "title": "Cake By The Ocean",
+          "duration": 218,
+          "chart_year": 2016,
+          "rank": 36,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 901585,
+          "artist": "ABBA",
+          "title": "Mamma Mia",
+          "duration": 213,
+          "chart_year": 1976,
+          "rank": 14,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 292461,
+          "artist": "OneRepublic",
+          "title": "Secrets",
+          "duration": 223,
+          "chart_year": 2009,
+          "rank": 60,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 209821,
+          "artist": "Desireless",
+          "title": "Voyage, Voyage",
+          "duration": 258,
+          "chart_year": 1987,
+          "rank": 1,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 281133,
+          "artist": "Agnes",
+          "title": "Release Me",
+          "duration": 256,
+          "chart_year": 2009,
+          "rank": 37,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 100288,
+          "artist": "Queen",
+          "title": "Bohemian Rhapsody",
+          "duration": 353,
+          "chart_year": 1976,
+          "rank": 47,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 1751325,
+          "artist": "Shawn Mendes",
+          "title": "Stitches",
+          "duration": 204,
+          "chart_year": 2016,
+          "rank": 35,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 88700,
+          "artist": "Eiffel 65",
+          "title": "Blue Da Ba Dee",
+          "duration": 210,
+          "chart_year": 1999,
+          "rank": 2,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 1167191,
+          "artist": "Zara Larsson",
+          "title": "Lush Life",
+          "duration": 200,
+          "chart_year": 2016,
+          "rank": 54,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 198064,
+          "artist": "Britney Spears",
+          "title": "...Baby One More Time",
+          "duration": 211,
+          "chart_year": 1999,
+          "rank": 3,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 19306639,
+          "artist": "Disco Lines & Tinashe",
+          "title": "No Broke Boys",
+          "duration": 164,
+          "chart_year": 2026,
+          "rank": 17,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        }
+      ],
+      "fixed_ids": [
+        1,
+        19896219,
+        19893862,
+        19849290
+      ],
+      "date": "2027-01-01",
+      "future_today": false,
+      "overlapping_dated_events": []
+    },
+    {
+      "group": "weekday",
+      "hour": 7,
+      "source_id": 564125,
+      "source_title": "Der Morgen bei PowerRadio – Rotation 9 – Stunde 2 – 52493080884",
+      "old_entries": [
+        1,
+        19896219,
+        566261,
+        92692,
+        6535755,
+        20838651,
+        19893862,
+        5052633,
+        4702506,
+        3911924,
+        13331977,
+        4869644,
+        3161760,
+        19849290,
+        2929369,
+        3146388,
+        5784396,
+        566088
+      ],
+      "new_entries": [
+        1,
+        19896219,
+        20046745,
+        87550,
+        19068301,
+        19893862,
+        100312,
+        20838651,
+        142584,
+        86709,
+        1176013,
+        2541786,
+        2061516,
+        100687,
+        19849290,
+        20531881,
+        94052,
+        2058615,
+        268076
+      ],
+      "duration": 3620,
+      "old_count": 7,
+      "new_count": 7,
+      "decades": {
+        "1970": 2,
+        "1980": 2,
+        "1990": 3,
+        "2000": 2,
+        "2010": 2,
+        "2020": 3
+      },
+      "retained": 0,
+      "removed": 13,
+      "added": 14,
+      "spot_offset_seconds": 1161,
+      "song_evidence": [
+        {
+          "id": 20046745,
+          "artist": "Temper City",
+          "title": "Self Aware",
+          "duration": 180,
+          "chart_year": 2026,
+          "rank": 12,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 87550,
+          "artist": "Backstreet Boys",
+          "title": "I Want It That Way",
+          "duration": 215,
+          "chart_year": 1999,
+          "rank": 14,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 19068301,
+          "artist": "Ravyn Lenae",
+          "title": "Love Me Not",
+          "duration": 213,
+          "chart_year": 2026,
+          "rank": 21,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2026"
+        },
+        {
+          "id": 100312,
+          "artist": "Rick Astley",
+          "title": "Never gonna give you up",
+          "duration": 346,
+          "chart_year": 1987,
+          "rank": 14,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 142584,
+          "artist": "Peter Fox",
+          "title": "Haus am See",
+          "duration": 216,
+          "chart_year": 2009,
+          "rank": 17,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 86709,
+          "artist": "John Miles",
+          "title": "Music",
+          "duration": 354,
+          "chart_year": 1976,
+          "rank": 36,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 1176013,
+          "artist": "Gossip",
+          "title": "Heavy Cross",
+          "duration": 251,
+          "chart_year": 2009,
+          "rank": 8,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2009"
+        },
+        {
+          "id": 2541786,
+          "artist": "Die Fantastischen Vier",
+          "title": "MfG (Mit Freundlichen Grüßen)",
+          "duration": 211,
+          "chart_year": 1999,
+          "rank": 12,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        },
+        {
+          "id": 2061516,
+          "artist": "Max Giesinger",
+          "title": "80 Millionen",
+          "duration": 215,
+          "chart_year": 2016,
+          "rank": 31,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 100687,
+          "artist": "U2",
+          "title": "With or Without You",
+          "duration": 296,
+          "chart_year": 1987,
+          "rank": 32,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1987"
+        },
+        {
+          "id": 20531881,
+          "artist": "Ashe",
+          "title": "Stop The Wedding!",
+          "duration": 198,
+          "chart_year": 2026,
+          "rank": 65,
+          "source": "https://www.offiziellecharts.de/charts/single"
+        },
+        {
+          "id": 94052,
+          "artist": "Hot Chocolate",
+          "title": "You Sexy Thing",
+          "duration": 247,
+          "chart_year": 1976,
+          "rank": 25,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1976"
+        },
+        {
+          "id": 2058615,
+          "artist": "The Chainsmokers feat. Daya",
+          "title": "Don't Let Me Down",
+          "duration": 208,
+          "chart_year": 2016,
+          "rank": 7,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-2016"
+        },
+        {
+          "id": 268076,
+          "artist": "Shania Twain",
+          "title": "That Don't Impress me Much",
+          "duration": 219,
+          "chart_year": 1999,
+          "rank": 34,
+          "source": "https://www.offiziellecharts.de/charts/single-jahr/for-date-1999"
+        }
+      ],
+      "fixed_ids": [
+        1,
+        19896219,
+        19893862,
+        19849290
+      ],
+      "date": "2027-01-01",
+      "future_today": false,
+      "overlapping_dated_events": []
+    }
+  ]
+}
