@@ -1,0 +1,652 @@
+{
+  "schema": 1,
+  "mode": "dry-run",
+  "date": "2027-01-01",
+  "new_album": "POWER RADIO – Der Vormittag – Hauptstimme 2027",
+  "mapping": [
+    {
+      "index": 1,
+      "old_id": 20838663,
+      "old_duration": 24,
+      "new_id": 20839794,
+      "new_duration": 21,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 2,
+      "old_id": 20838661,
+      "old_duration": 19,
+      "new_id": 20839793,
+      "new_duration": 19,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 3,
+      "old_id": 20838662,
+      "old_duration": 22,
+      "new_id": 20839792,
+      "new_duration": 22,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 4,
+      "old_id": 20838664,
+      "old_duration": 19,
+      "new_id": 20839791,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 5,
+      "old_id": 20838666,
+      "old_duration": 19,
+      "new_id": 20839790,
+      "new_duration": 19,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 6,
+      "old_id": 20838667,
+      "old_duration": 20,
+      "new_id": 20839789,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 7,
+      "old_id": 20838668,
+      "old_duration": 20,
+      "new_id": 20839788,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 8,
+      "old_id": 20838669,
+      "old_duration": 21,
+      "new_id": 20839787,
+      "new_duration": 19,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 9,
+      "old_id": 20838682,
+      "old_duration": 21,
+      "new_id": 20839826,
+      "new_duration": 19,
+      "created_start": "2027-01-01T14:57:16+01:00",
+      "created_end": "2027-01-01T14:57:19+01:00"
+    },
+    {
+      "index": 10,
+      "old_id": 20838683,
+      "old_duration": 19,
+      "new_id": 20839782,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 11,
+      "old_id": 20838684,
+      "old_duration": 20,
+      "new_id": 20839786,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 12,
+      "old_id": 20838685,
+      "old_duration": 19,
+      "new_id": 20839783,
+      "new_duration": 17,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 13,
+      "old_id": 20838686,
+      "old_duration": 21,
+      "new_id": 20839781,
+      "new_duration": 20,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    },
+    {
+      "index": 14,
+      "old_id": 20838687,
+      "old_duration": 19,
+      "new_id": 20839780,
+      "new_duration": 19,
+      "created_start": "2027-01-01T14:51:09+01:00",
+      "created_end": "2027-01-01T14:51:20+01:00"
+    }
+  ],
+  "sources": [
+    {
+      "id": 564877,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Montag – 2027",
+      "slot": 10,
+      "hours": 4,
+      "duration": 14380,
+      "hash": "9fe5ba46ca8558bbeeb51c28e267a42583d655abf6c0d541848b607af10bdb43",
+      "entries": 78,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838661
+        ],
+        [
+          11,
+          20838662
+        ],
+        [
+          16,
+          20838664
+        ],
+        [
+          22,
+          20838666
+        ],
+        [
+          28,
+          20838667
+        ],
+        [
+          33,
+          20838668
+        ],
+        [
+          39,
+          20838669
+        ],
+        [
+          44,
+          20838682
+        ],
+        [
+          50,
+          20838683
+        ],
+        [
+          55,
+          20838684
+        ],
+        [
+          61,
+          20838685
+        ],
+        [
+          67,
+          20838686
+        ],
+        [
+          72,
+          20838687
+        ]
+      ],
+      "spot_positions": [
+        7,
+        26,
+        46,
+        66
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027"
+    },
+    {
+      "id": 564878,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Dienstag – 2027",
+      "slot": 34,
+      "hours": 4,
+      "duration": 14376,
+      "hash": "014e4fa75bf59b74ef884e84c191d8bd45785f142c1cf2c24dc02deca465fc7d",
+      "entries": 81,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838662
+        ],
+        [
+          12,
+          20838664
+        ],
+        [
+          17,
+          20838666
+        ],
+        [
+          23,
+          20838667
+        ],
+        [
+          29,
+          20838668
+        ],
+        [
+          35,
+          20838669
+        ],
+        [
+          40,
+          20838682
+        ],
+        [
+          46,
+          20838683
+        ],
+        [
+          52,
+          20838684
+        ],
+        [
+          58,
+          20838685
+        ],
+        [
+          63,
+          20838686
+        ],
+        [
+          70,
+          20838687
+        ],
+        [
+          75,
+          20838661
+        ]
+      ],
+      "spot_positions": [
+        7,
+        27,
+        48,
+        68
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027"
+    },
+    {
+      "id": 564879,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Mittwoch – 2027",
+      "slot": 58,
+      "hours": 4,
+      "duration": 14389,
+      "hash": "282aa270c553aeb960bee2fb7d7136e37fd5135f2a6c1ae16dee85426cf1f5de",
+      "entries": 80,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838664
+        ],
+        [
+          11,
+          20838666
+        ],
+        [
+          17,
+          20838667
+        ],
+        [
+          22,
+          20838668
+        ],
+        [
+          29,
+          20838669
+        ],
+        [
+          34,
+          20838682
+        ],
+        [
+          40,
+          20838683
+        ],
+        [
+          45,
+          20838684
+        ],
+        [
+          51,
+          20838685
+        ],
+        [
+          57,
+          20838686
+        ],
+        [
+          62,
+          20838687
+        ],
+        [
+          69,
+          20838661
+        ],
+        [
+          74,
+          20838662
+        ]
+      ],
+      "spot_positions": [
+        7,
+        26,
+        48,
+        67
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027"
+    },
+    {
+      "id": 564880,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Donnerstag – 2027",
+      "slot": 82,
+      "hours": 4,
+      "duration": 14399,
+      "hash": "ecc7087bf311a7b88e44da2019a62bec2589369245f6133c641e2676b5b4d62d",
+      "entries": 78,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838666
+        ],
+        [
+          11,
+          20838667
+        ],
+        [
+          16,
+          20838668
+        ],
+        [
+          22,
+          20838669
+        ],
+        [
+          28,
+          20838682
+        ],
+        [
+          33,
+          20838683
+        ],
+        [
+          39,
+          20838684
+        ],
+        [
+          44,
+          20838685
+        ],
+        [
+          50,
+          20838686
+        ],
+        [
+          55,
+          20838687
+        ],
+        [
+          61,
+          20838661
+        ],
+        [
+          67,
+          20838662
+        ],
+        [
+          72,
+          20838664
+        ]
+      ],
+      "spot_positions": [
+        7,
+        26,
+        46,
+        65
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027"
+    },
+    {
+      "id": 564881,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Freitag – 2027",
+      "slot": 106,
+      "hours": 2,
+      "duration": 7190,
+      "hash": "9d563f83784367e40f102158d0ba8cb53dbec2003bfcdc44173a699f02e5c971",
+      "entries": 46,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          3,
+          20838667
+        ],
+        [
+          6,
+          20838668
+        ],
+        [
+          10,
+          20838669
+        ],
+        [
+          13,
+          20838682
+        ],
+        [
+          16,
+          20838683
+        ],
+        [
+          19,
+          20838684
+        ],
+        [
+          23,
+          20838685
+        ],
+        [
+          26,
+          20838686
+        ],
+        [
+          29,
+          20838687
+        ],
+        [
+          33,
+          20838661
+        ],
+        [
+          36,
+          20838662
+        ],
+        [
+          39,
+          20838664
+        ],
+        [
+          42,
+          20838666
+        ]
+      ],
+      "spot_positions": [
+        8,
+        31
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027"
+    },
+    {
+      "id": 564882,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Samstag – 2027",
+      "slot": 130,
+      "hours": 4,
+      "duration": 14391,
+      "hash": "cf675372443cb2ff0aca29f8ee712aa7d96908b59ffe375cf20bcbeeb8c112f8",
+      "entries": 80,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838668
+        ],
+        [
+          11,
+          20838669
+        ],
+        [
+          17,
+          20838682
+        ],
+        [
+          22,
+          20838683
+        ],
+        [
+          29,
+          20838684
+        ],
+        [
+          34,
+          20838685
+        ],
+        [
+          40,
+          20838686
+        ],
+        [
+          45,
+          20838687
+        ],
+        [
+          51,
+          20838661
+        ],
+        [
+          57,
+          20838662
+        ],
+        [
+          62,
+          20838664
+        ],
+        [
+          69,
+          20838666
+        ],
+        [
+          74,
+          20838667
+        ]
+      ],
+      "spot_positions": [
+        8,
+        28,
+        48,
+        67
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Samstag – 2027"
+    },
+    {
+      "id": 564883,
+      "title": "POWER RADIO – Der Vormittag mit Alex – Sonntag – 2027",
+      "slot": 154,
+      "hours": 4,
+      "duration": 14397,
+      "hash": "b48968e1492918a33c41a5439b903fbd1048c490f5ddf1bf44d9640c8068cb36",
+      "entries": 80,
+      "mod_positions": [
+        [
+          0,
+          20838663
+        ],
+        [
+          5,
+          20838669
+        ],
+        [
+          11,
+          20838682
+        ],
+        [
+          17,
+          20838683
+        ],
+        [
+          22,
+          20838684
+        ],
+        [
+          29,
+          20838685
+        ],
+        [
+          34,
+          20838686
+        ],
+        [
+          40,
+          20838687
+        ],
+        [
+          45,
+          20838661
+        ],
+        [
+          51,
+          20838662
+        ],
+        [
+          57,
+          20838664
+        ],
+        [
+          62,
+          20838666
+        ],
+        [
+          69,
+          20838667
+        ],
+        [
+          74,
+          20838668
+        ]
+      ],
+      "spot_positions": [
+        7,
+        27,
+        47,
+        67
+      ],
+      "new_title": "POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027"
+    }
+  ]
+}
