@@ -14,6 +14,21 @@ assert {h['slot'] for h in M['hours']}==set(range(70,78)) and len(M['hours'])==8
 assert len(M['sources'])==18 and len(M['cues'])==2
 assert [h['title'] for h in M['hours']]==[f'POWER RADIO – Midweek Mix – Mittwoch – {i} Uhr' for i in (22,23)]+[f'Gemischt in die Nacht – Donnerstag – {i:02d} Uhr' for i in range(6)]
 r.DRY=True
+# Bounded transport recovery only for idempotent GET on transient reset/timeout.
+# Never reissue a POST/PATCH; existing ambiguous-write guard independently reads back.
+import time, socket, urllib.error
+_original_api=r.api
+def resilient_api(path,method='GET',obj=None):
+    if method!='GET':return _original_api(path,method,obj)
+    for attempt in range(3):
+        try:return _original_api(path,method,obj)
+        except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+            if isinstance(exc,urllib.error.HTTPError):raise
+            reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+            if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)):raise
+            if attempt==2:raise
+            time.sleep(2 if attempt==0 else 5)
+r.api=resilient_api
 def digest(seq):return hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest()
 def canonical(s):return [(e['slot'],int(e['duration']),e['playlist_id']) for e in s['entries']]
 def eventset(es):return set(map(r.event_key,es))
