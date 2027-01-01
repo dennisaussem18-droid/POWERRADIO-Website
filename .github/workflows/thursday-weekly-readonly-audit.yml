@@ -29,4 +29,27 @@ jobs:
           print('THURSDAY_WEEKLY',json.dumps(active,ensure_ascii=False),flush=True)
           assert r.api('/schedule')==w
           print('THURSDAY_AUDIT_PASS; read only',flush=True)
+          import concurrent.futures
+          slots=[None]*168
+          for e in w['entries']:
+              for i in range(e['slot'],e['slot']+int(e['duration'])):
+                  assert slots[i] is None
+                  slots[i]=e['playlist_id']
+          ids=set(x for x in slots if x is not None)
+          def fetch(pid):
+              p=r.api('/playlists/'+str(pid))
+              return pid,{'id':pid,'title':p.get('title'),'entry_count':len(p.get('entries',[])),'duration_seconds':p.get('duration')}
+          with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+              data=dict(pool.map(fetch,ids))
+          relays=[]
+          for e in w['entries']:
+              p=data[e['playlist_id']]
+              if not p['entry_count'] or not p['duration_seconds']:
+                  relays.append({**p,'slot':e['slot'],'hours':int(e['duration'])})
+          base=w.get('base_playlist_id')
+          unbound=[i for i,x in enumerate(slots) if x is None]
+          print('WEEKLY_ZERO_TRACK_RELAYS',json.dumps(relays,ensure_ascii=False),flush=True)
+          print('WEEKLY_BASE_FALLBACK',json.dumps({'base':fetch(base)[1] if base else None,'unbound_slots':unbound},ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w
+          print('WEEKLY_EXTERNAL_AUDIT_PASS; read only',flush=True)
           PY
