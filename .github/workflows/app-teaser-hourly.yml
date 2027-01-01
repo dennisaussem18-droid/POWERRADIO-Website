@@ -1,8 +1,10 @@
-name: POWER RADIO hourly App-Teaser placement dry run
+name: POWER RADIO hourly App-Teaser placement
 on:
   push:
     paths: ['.github/workflows/app-teaser-hourly.yml']
   workflow_dispatch:
+  schedule:
+    - cron: '20 * * * *'
 permissions:
   contents: read
 concurrency:
@@ -14,7 +16,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Plan exact complete-track boundaries without writing
+      - name: Verify and place the private spot between complete tracks
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-        run: python scripts/app_teaser_hourly.py
+        run: python scripts/app_teaser_hourly.py --apply
