@@ -31,6 +31,7 @@ def main():
     apply="--apply" in sys.argv
     w,es,src,targets=p.guard()
     old=canonical(w);base=w["base_playlist_id"];e0=eventset(es);source_order=r.order(src)
+    ensure({33363,33364,33365}<={x[0] for x in e0},"Existing dated live news events not all verified")
     ensure(base not in NEW_IDS and len(old)==len(set(old)),"Schedule entries or base unsafe")
     ensure(all(targets[p.PLAYLISTS[h]]==[pid] for h,pid in TARGET_IDS.items()),"Detached identity mismatch")
     ensure(set(x for x in old if x[0]<165 and x[0]+x[1]>158)=={(158,7,SRC)},"Exact Sunday target changed")
