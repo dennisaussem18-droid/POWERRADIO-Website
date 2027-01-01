@@ -1,10 +1,7 @@
 name: POWER RADIO Vormittag Produktion
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '0 5 * * *'
-  push:
-    paths: ['.github/workflows/vormittag-full.yml', 'radio/vormittag-edition.json']
+# Legacy manual fallback only. Daily next-day editorial production now starts at 18:00 Europe/Berlin.
 permissions:
   contents: read
 concurrency:
