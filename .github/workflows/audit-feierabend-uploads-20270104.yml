@@ -1,0 +1,19 @@
+name: Audit uploaded Feierabend cues and actual plan 2027-01-04
+on:
+  push:
+    paths:
+      - scripts/audit_feierabend_uploads_20270104.py
+      - .github/workflows/audit-feierabend-uploads-20270104.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/audit_feierabend_uploads_20270104.py scripts/prepare_feierabend_monday_20270104.py
+      - run: python3 scripts/audit_feierabend_uploads_20270104.py
