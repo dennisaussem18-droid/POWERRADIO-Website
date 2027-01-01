@@ -1,0 +1,20 @@
+name: POWER RADIO – guarded Midweek Mix and Thursday night
+on:
+  push:
+    paths:
+      - '.github/workflows/midweek-20270106.yml'
+      - 'radio/midweek-20270106.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate exact staged Wednesday 22 to Thursday 06 programming only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/midweek_20270106.py
+          python scripts/midweek_20270106.py
