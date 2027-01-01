@@ -1,0 +1,32 @@
+name: POWER RADIO – read-only Thursday weekly audit
+on:
+  push:
+    paths: ['.github/workflows/thursday-weekly-readonly-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only Thursday weekly bindings and programme titles
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          w=r.api('/schedule')
+          active=[]
+          for e in w['entries']:
+              a=max(72,e['slot']);b=min(96,e['slot']+int(e['duration']))
+              if a>=b:continue
+              p=r.api('/playlists/'+str(e['playlist_id']))
+              active.append({'from':a-72,'until':b-72,'id':e['playlist_id'],'title':p.get('title'),'entry_count':len(p.get('entries',[])),'duration_seconds':p.get('duration'),'shuffled':p.get('shuffled')})
+          print('THURSDAY_WEEKLY',json.dumps(active,ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w
+          print('THURSDAY_AUDIT_PASS; read only',flush=True)
+          PY
