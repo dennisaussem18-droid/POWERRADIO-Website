@@ -1,0 +1,17 @@
+name: POWER RADIO read-only balanced morning audit
+on:
+  push:
+    paths: ['.github/workflows/audit-balanced-morning-20270101.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read station metadata and prepare no-write plan
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: python scripts/audit_balanced_morning_20270101.py
