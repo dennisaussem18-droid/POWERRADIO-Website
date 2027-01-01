@@ -1,0 +1,40 @@
+name: Read back eleven private Thursday Friday cues 2027-01-07-08
+on:
+  push:
+    paths:
+      - '.github/workflows/readback-thu-fri-cues-20270107.yml'
+permissions:
+  contents: read
+jobs:
+  read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.parse, datetime as dt
+          from scripts import lokalnachrichten_slot as r
+          r.DRY=True
+          start=r.when('2027-01-01T19:20:00Z');end=r.when('2027-01-01T19:30:00Z');w=r.api('/schedule');es=r.events()
+          cues=json.loads("[{\"cue\":\"Fri15\",\"title\":\"Der Tag 15 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":8.328},{\"cue\":\"Thu21\",\"title\":\"Europa Hits 21 Uhr\",\"album\":\"POWER RADIO Europa Hits – Moderationen\",\"local_mp3_duration\":13.392},{\"cue\":\"Fri21\",\"title\":\"Friday Night 21 Uhr\",\"album\":\"POWER RADIO Friday Night – Moderationen\",\"local_mp3_duration\":9.72},{\"cue\":\"Fri20\",\"title\":\"Friday Night 20 Uhr\",\"album\":\"POWER RADIO Friday Night – Moderationen\",\"local_mp3_duration\":11.16},{\"cue\":\"Fri17\",\"title\":\"Der Tag 17 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":9.864},{\"cue\":\"Fri16\",\"title\":\"Der Tag 16 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":9.888},{\"cue\":\"Fri22\",\"title\":\"Friday Night 22 Uhr\",\"album\":\"POWER RADIO Friday Night – Moderationen\",\"local_mp3_duration\":10.824},{\"cue\":\"Fri13\",\"title\":\"Der Tag 13 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":11.64},{\"cue\":\"Thu22\",\"title\":\"Europa Hits 22 Uhr\",\"album\":\"POWER RADIO Europa Hits – Moderationen\",\"local_mp3_duration\":11.16},{\"cue\":\"Fri14\",\"title\":\"Der Tag 14 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":9.072},{\"cue\":\"Fri12\",\"title\":\"Der Tag 12 Uhr\",\"album\":\"POWER RADIO Der Tag – Moderationen\",\"local_mp3_duration\":10.824}]")
+          out=[]
+          for row in cues:
+              matches={}
+              for typ in ('jingle','moderation'):
+                  q=urllib.parse.urlencode(dict(artist='POWER RADIO',title=row['title'],type=typ))
+                  for x in r.records(r.api('/tracks?'+q)):
+                      if x.get('title')==row['title'] and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('private') is True and type(x.get('id')) is int and x.get('created_at') and start<=r.when(x['created_at'])<=end:
+                          matches[x['id']]=x
+              r.ensure(len(matches)==1,'Exact own private cue missing or ambiguous: '+row['cue'])
+              x=r.track(next(iter(matches)))
+              r.ensure(x['title']==row['title'] and x['artist']=='POWER RADIO' and x['own'] is True and x['private'] is True and start<=r.when(x['created_at'])<=end and x['type'] in ('jingle','moderation') and x.get('album') in (row['album'],None,'') and abs(float(x['duration'])-row['local_mp3_duration'])<=1.5,'Cue metadata mismatch '+row['cue'])
+              out.append(dict(cue=row['cue'],id=x['id'],title=x['title'],duration=x['duration'],local_mp3_duration=row['local_mp3_duration'],created_at=x['created_at'],type=x['type'],album=x.get('album'),own=x['own'],private=x['private']))
+          r.ensure(len({x['id'] for x in out})==11,'duplicate cue id')
+          print('THUFRI_READBACK',json.dumps(out,ensure_ascii=False),flush=True)
+          m=r.tracks([1,20838651])
+          print('FIXED',json.dumps({i:{k:v.get(k) for k in ('id','title','type','duration','own','private')} for i,v in m.items()},ensure_ascii=False),flush=True)
+          print('READ_ONLY_PASS',r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es)),flush=True)
+          PY
