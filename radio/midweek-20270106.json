@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "dry-run",
+  "mode": "classify-and-clone",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
