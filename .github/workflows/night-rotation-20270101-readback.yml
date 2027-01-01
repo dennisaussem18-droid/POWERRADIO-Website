@@ -1,0 +1,31 @@
+name: Night rotation after apply readback
+on:
+  push:
+    paths:
+      - '.github/workflows/night-rotation-20270101-readback.yml'
+permissions:
+  contents: read
+concurrency:
+  group: morgen-rotation
+  cancel-in-progress: false
+jobs:
+  readback:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read exact five playlist states, no writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from scripts import lokalnachrichten_slot as r
+          r.DRY=True
+          plan=json.loads("{\"pairs\":[{\"pid\":557239,\"pos\":13,\"old_id\":16663254,\"old_artist\":\"Elton John\",\"old_title\":\"Cold Heart\",\"new_id\":1864707,\"new_artist\":\"Emilia\",\"new_title\":\"Big Big World\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-1999\",\"year\":1999,\"rank\":4,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 10 – 20261128-1147 – Werbung 556572\",\"shuffled\":false,\"duration\":3692,\"seq\":[1,19896219,14220333,5283912,85024,467224,19893862,117333,20838651,679152,88920,201319,103678,16663254,96832,19084957,19849290,789309,103549,247484,3623198]},\"hash\":\"5570eaef68b45f622f976e3621aeed9a3987abd3d23038b8d2cb9236aabd689d\"},{\"pid\":557241,\"pos\":10,\"old_id\":3635754,\"old_artist\":\"P!nk\",\"old_title\":\"So What\",\"new_id\":19276923,\"new_artist\":\"Ravyn Lenae\",\"new_title\":\"Love Me Not\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2026\",\"year\":2026,\"rank\":21,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 12 – 20261128-1147 – Werbung 556574\",\"shuffled\":false,\"duration\":3705,\"seq\":[1,19896219,82744,156714,1299806,141396,20838651,19893862,1952823,83987,3635754,17628164,632621,12901098,23263,92143,19849290,102521,5429144,114924]},\"hash\":\"86562b4e1f0d6fa81358d52f984474c26e04a851985bfb60ccbcac434716b300\"},{\"pid\":557229,\"pos\":4,\"old_id\":86972,\"old_artist\":\"The Police\",\"old_title\":\"Roxanne\",\"new_id\":11824447,\"new_artist\":\"Razorlight\",\"new_title\":\"Wire to Wire\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2009\",\"year\":2009,\"rank\":6,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 01 – 20261128-1147 – Werbung 556559\",\"shuffled\":false,\"duration\":3719,\"seq\":[1,19896219,106166,110995,86972,2544804,19893862,10643648,20838651,2787030,91569,85830,1090026,120804,20500081,4459487,19849290,93997,198091,19960237]},\"hash\":\"0f958040b9b356d4d822e0b5ce5daf5aa19e5664c81b155bd29035550b309e95\"},{\"pid\":557231,\"pos\":13,\"old_id\":2935,\"old_artist\":\"Wir Sind Helden\",\"old_title\":\"Denkmal\",\"new_id\":2316314,\"new_artist\":\"Rag'n'Bone Man\",\"new_title\":\"Human\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single-jahr/for-date-2016\",\"year\":2016,\"rank\":9,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 03 – 20261128-1147 – Werbung 556563\",\"shuffled\":false,\"duration\":3979,\"seq\":[1,19896219,117337,19078988,3671686,127552,20838651,19893862,88017,930657,8257120,10962232,96889,2935,103240,631932,19849290,90221,100831,1066546]},\"hash\":\"ddfb80ac81679e9cd6e5aeddd02d09423b05288ddfc42daf7b4e5d126d6f8e18\"},{\"pid\":557243,\"pos\":13,\"old_id\":19960237,\"old_artist\":\"Alex Warren\",\"old_title\":\"Fever Dream\",\"new_id\":20760892,\"new_artist\":\"Finn Askew\",\"new_title\":\"Music All Over Her Body\",\"delta\":0,\"source\":\"https://www.offiziellecharts.de/charts/single\",\"year\":2026,\"rank\":83,\"snapshot\":{\"title\":\"Gemischt in die Nacht – Radiohits Stunde 14 – 20261128-1147 – Werbung 556576\",\"shuffled\":false,\"duration\":3829,\"seq\":[1,19896219,2787030,91569,85830,1090026,20838651,19893862,120804,20500081,4459487,93997,198091,19960237,19471256,121504,19849290,887035,2577120,1453199]},\"hash\":\"b9f3963f684861a5d1f855d016cb6973e903bf940079f800d473c0412a92781b\"}],\"weekly_hash\":\"1cbbac4a1f31c6685bd8315b64d518190162e67a359d3b3ef328d8f336c1d3aa\",\"events_hash\":\"1c75b6e1c963025b93ec6325d3180462ecb05a9cf4d80c6d4925ab2a8002aada\"}")
+          for q in plan['pairs']:
+              p=r.api('/playlists/'+str(q['pid']))
+              s=dict(title=p['title'],shuffled=p['shuffled'],duration=p['duration'],seq=r.order(p))
+              desired=list(q['snapshot']['seq']);desired[q['pos']]=q['new_id']
+              print('READBACK',json.dumps({'pid':q['pid'],'before':s==q['snapshot'],'desired_order':s['seq']==desired,'actual':s,'old_snapshot':q['snapshot'],'new_track':{k:r.track(q['new_id']).get(k) for k in ('id','title','artist','duration','album','genre','type','own','private')}},ensure_ascii=False),flush=True)
+          print('DONE READ ONLY')
+          PY
