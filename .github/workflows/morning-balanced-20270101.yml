@@ -1,0 +1,108 @@
+name: POWER RADIO balanced morning verify
+on:
+  push:
+    paths: ['.github/workflows/morning-balanced-20270101.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify the audited four-hour sequence and current-slot safety
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.request
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          from zoneinfo import ZoneInfo
+          B=ZoneInfo('Europe/Berlin');r.DRY=True
+          m=json.load(open('radio/audit-balanced-morning-plan-20270101.json',encoding='utf-8'))
+          assert m['mode']=='dry-run-only' and m['date']=='2027-01-01' and m['read_only_verified_workflow_run']==53097262273
+          plans={p['hour']:p for p in m['plans']}
+          assert set(plans)=={6,7,8,9}
+          assert dt.datetime.now(B).date()==dt.date(2027,1,1) and dt.datetime.now(B).hour<8
+          weekly=r.api('/schedule'); events=r.events()
+          def expand(s):
+              out=[None]*168
+              for e in s['entries']:
+                  for i in range(e['slot'],e['slot']+e['duration']):
+                      assert out[i] is None;out[i]=e['playlist_id']
+              return out
+          old=expand(weekly)
+          def current():
+              with urllib.request.urlopen('https://api.laut.fm/station/powerradio',timeout=10) as f:return json.load(f)['current_playlist']['id']
+          assert all(old[d*24+h]==p['source_id'] for d in range(5) for h,p in plans.items())
+          all_songs=set()
+          for h,p in sorted(plans.items()):
+              x=r.api('/playlists/'+str(p['source_id']))
+              assert r.order(x)==p['old_entries'] and x['title']==p['source_title'] and x['shuffled'] is False
+              meta=r.tracks(list(dict.fromkeys(p['new_entries'])))
+              assert len(set(p['new_entries']))==len(p['new_entries'])
+              assert {t['id'] for t in p['song_evidence']}=={tid for tid in p['new_entries'] if tid not in p['fixed_ids']+[20838651]}
+              assert all(meta[t['id']]['artist']==t['artist'] and meta[t['id']]['title']==t['title'] and meta[t['id']]['type']=='song' and meta[t['id']]['duration']==t['duration'] for t in p['song_evidence'])
+              assert meta[1]['type']=='news' and p['new_entries'][0]==1
+              assert meta[20838651]['own'] is True and meta[20838651]['private'] is True and meta[20838651]['type']=='jingle' and p['new_entries'].count(20838651)==1
+              assert [t for t in p['new_entries'] if t in p['fixed_ids']]==p['fixed_ids']
+              assert 3590<=sum(t['duration'] for t in meta.values())<=3640
+              assert abs(p['old_count']-p['new_count'])<=1 and len(p['decades'])==6
+              song_ids={t['id'] for t in p['song_evidence']}
+              assert not all_songs&song_ids
+              all_songs|=song_ids
+              print('MORNING_READY_PLAN',json.dumps({'hour':h,'duration':p['duration'],'old':p['old_count'],'new':p['new_count'],'offset':p['spot_offset_seconds']}),flush=True)
+          def guard():
+              assert dt.datetime.now(B).date()==dt.date(2027,1,1) and dt.datetime.now(B).hour<8
+              assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+              assert all(r.order(r.api('/playlists/'+str(p['source_id'])))==p['old_entries'] for p in plans.values())
+          guard()
+          APPLY='--apply' in sys.argv
+          if not APPLY:
+              print('MORNING_DRY_RUN_PASS',flush=True);raise SystemExit(0)
+          r.DRY=False
+          new_ids={}
+          for h,p in sorted(plans.items()):
+              title=f'Der Morgen bei PowerRadio – Ausgewogen 2027 – Stunde {h-5}'
+              hits={q['id'] for q in r.records(r.api('/playlists')) if q.get('title')==title and type(q.get('id')) is int}
+              assert len(hits)<=1
+              if not hits:
+                  r.api('/playlists','POST',{'title':title,'description':'Bekannte Hits aus sechs Jahrzehnten im Alt-Neu-Wechsel, Nachrichten, Jingles und App-Teaser.','shuffled':False,'color':'#E53935'})
+                  hits={q['id'] for q in r.records(r.api('/playlists')) if q.get('title')==title and type(q.get('id')) is int}
+              assert len(hits)==1
+              pid=hits.pop();x=r.api('/playlists/'+str(pid))
+              assert pid not in old and pid!=weekly['base_playlist_id'] and x['shuffled'] is False and all(e['playlist_id']!=pid for e in events)
+              if not r.order(x):r.api('/playlists/'+str(pid),'PATCH',{'entries':p['new_entries']})
+              else:assert r.order(x)==p['new_entries']
+              x=r.api('/playlists/'+str(pid))
+              assert r.order(x)==p['new_entries'] and abs(x['duration']-p['duration'])<=2
+              new_ids[h]=pid
+              print('MORNING_PLAYLIST_VERIFIED',json.dumps({'hour':h,'id':pid,'duration':x['duration'],'songs':len(p['song_evidence'])}),flush=True)
+          guard()
+          now=dt.datetime.now(B)
+          b=old.copy()
+          for d in range(4):
+              for h,v in new_ids.items():b[d*24+h]=v
+          # Friday 6–8 already active/imminent. Protect any remaining slot less than 10 minutes away.
+          for h in (8,9):
+              start=dt.datetime.combine(now.date(),dt.time(h),B)
+              if start-now>dt.timedelta(minutes=10) and all(not (r.event_when(e['start_at'])<start.astimezone(dt.timezone.utc)+dt.timedelta(hours=1) and start.astimezone(dt.timezone.utc)<r.event_when(e['start_at'])+dt.timedelta(hours=e['duration'])) for e in events):
+                  b[4*24+h]=new_ids[h]
+          assert b[now.weekday()*24+now.hour]==old[now.weekday()*24+now.hour]
+          assert current() not in new_ids.values()
+          assert b[4*24+6:4*24+8]==old[4*24+6:4*24+8]
+          entries=[]
+          for i,pid in enumerate(b):
+              if pid is None:continue
+              if entries and i%24 and entries[-1]['playlist_id']==pid and entries[-1]['slot']+entries[-1]['duration']==i:entries[-1]['duration']+=1
+              else:entries.append(dict(playlist_id=pid,slot=i,duration=1))
+          guard()
+          try:r.api('/schedule','PATCH',{'base_playlist_id':weekly['base_playlist_id'],'entries':entries})
+          except Exception:assert expand(r.api('/schedule'))==b,'Do not blindly retry schedule change'
+          a=r.api('/schedule');assert expand(a)==b and a['base_playlist_id']==weekly['base_playlist_id']
+          assert all(b[i]==old[i] for i in range(168) if not ((i//24<4 and i%24 in (6,7,8,9)) or (i//24==4 and i%24 in (8,9))))
+          print('MORNING_SCHEDULE_VERIFIED',json.dumps({'changed_slots':sum(b[i]!=old[i] for i in range(168)),'fri_08_09':b[4*24+8:4*24+10],'new_ids':new_ids}),flush=True)
+          
+          PY
