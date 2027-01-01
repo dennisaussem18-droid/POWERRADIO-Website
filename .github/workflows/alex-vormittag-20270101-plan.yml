@@ -1,4 +1,4 @@
-name: POWER RADIO Alex balanced Vormittag preview
+name: POWER RADIO Alex balanced Vormittag activation
 on:
   push:
     paths: ['.github/workflows/alex-vormittag-20270101-plan.yml']
@@ -17,4 +17,4 @@ jobs:
       - name: Validate six-era blend and fourteen private original voice tracks
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-        run: python scripts/alex_vormittag_20270101.py
+        run: python scripts/alex_vormittag_20270101.py --apply
