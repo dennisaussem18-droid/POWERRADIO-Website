@@ -1,0 +1,20 @@
+name: POWER RADIO – guarded Vormittag main voice migration
+on:
+  push:
+    paths:
+      - '.github/workflows/vormittag-hauptstimme-20270101.yml'
+      - 'radio/vormittag-hauptstimme-20270101.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate authorized staged voice migration only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/vormittag_hauptstimme_20270101.py
+          python scripts/vormittag_hauptstimme_20270101.py
