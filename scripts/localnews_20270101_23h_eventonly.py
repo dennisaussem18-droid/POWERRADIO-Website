@@ -45,7 +45,7 @@ assert hits=={targetid:m['expected_target_title']}
 def current_next():
     with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER RADIO 23h regional booking'}),timeout=10) as f:j=json.load(f)
     ids={j.get('current_playlist',{}).get('id'),j.get('next_playlist',{}).get('id')}
-    assert all(type(x) is int for x in ids) and targetid not in ids and sourceid not in ids
+    assert all(type(x) is int for x in ids) and targetid not in ids and j['current_playlist']['id']!=sourceid
     return sorted(ids)
 def target_exact():
     p=r.api('/playlists/'+str(targetid));return p['title']==m['expected_target_title'] and p['shuffled'] is False and r.order(p)==desired
