@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "classify-and-clone",
+  "mode": "verify-clones",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
@@ -1634,7 +1634,16 @@
       "created_end": "2027-01-01T20:27:29+01:00"
     }
   ],
-  "clones": {},
+  "clones": {
+    "70": 565108,
+    "71": 565109,
+    "72": 565110,
+    "73": 565111,
+    "74": 565112,
+    "75": 565113,
+    "76": 565114,
+    "77": 565115
+  },
   "expected_weekly_hash": null,
   "cue_album": "POWER RADIO Midweek Mix – Songs die jeder mitsingen kann"
 }
