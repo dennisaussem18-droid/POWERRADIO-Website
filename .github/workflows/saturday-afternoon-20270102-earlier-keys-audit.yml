@@ -1,0 +1,28 @@
+name: Saturday afternoon duplicate-song key check – read only
+on:
+  push:
+    paths: ['.github/workflows/saturday-afternoon-20270102-earlier-keys-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json,sys
+          sys.path.insert(0,'.')
+          import scripts.lokalnachrichten_slot as r
+          from scripts.gradual_chart_rotation import key
+          r.DRY=True
+          ids=[3169701,9377299,90402,1227267,7868621,276799,2240349,170670,6348102,19177952,6598665,958749,20361868,3813616,16527281,1039345,16541903,18731113,1016489,7195553,18397924,727433,141662,3957971,4135281,20481270,609714,103235,298192,13205671,226492,129426,91185,5182752,6103144,275225,19989264,367143,1399109,2139045,935977,176885,20531881,1180083,95801,1043284,18920841,139683,197261,8662021,3450523,9513867,17208353,1009073,8741337,19917985,20740919,20089658,2578616,7310721,20067179,10821954,3941031,20236427,11824447,3777638,777929,9040775,20359835,2589416,1324827,19506336,8212506,8661266,16501351,2412930,195219,2682773,18159590,7905170,6343495,19516652,18292567,19390787,6818288,1667125,4808269,7440429,6001753,682082,3171964,2860282,20442959,10994695,570897,3119603,17322800,2683189,9642186,3142051,3320653,681961,9917272,114718,19498343,7028577,10067285,6138378,682085,446949,1480221,2072757,4854942,3593491,2879352,12826399,2004710,20760892,17564564,18361199]
+          w=r.api('/schedule');es=r.events();m=r.tracks(ids)
+          assert len(m)==len(set(ids)) and all(x['type']=='song' and x.get('own') is not True and x.get('private') is False for x in m.values())
+          print('SAT_EARLIER_KEYS',json.dumps([{'id':i,'key':key(m[i])} for i in ids],ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('SAT_EARLIER_KEYS_PASS no station writes')
+          PY
