@@ -79,6 +79,17 @@ def plan(seq, meta, spot, max_hours, long_recordings=False):
     assert len(offsets)==n and all(abs(t-(1200+k*3600))<=900 for k,t in enumerate(offsets))
     return desired,offsets
 
+# Keep exact Hauptstimme clones eligible and hold their verified positions.
+NEW_VORMITTAG_TITLES={f"POWER RADIO – Der Vormittag – Hauptstimme – {day} – 2027" for day in ("Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag")}
+
+def valid_fixed_teasers(seq,meta,hours):
+    offsets=[]
+    t=0
+    for tid in seq:
+        if tid==TID: offsets.append(round(t))
+        t+=r.seconds(meta[tid])
+    return offsets if len(offsets)==hours and all(abs(x-(1200+k*3600))<=900 for k,x in enumerate(offsets)) else None
+
 spot=r.track(TID)
 assert spot.get("own") is True and spot.get("private") is True and spot.get("type")=="jingle" and spot.get("title")==TITLE and spot.get("duration")==24
 weekly=r.api("/schedule"); events=r.events(); calendar=expand(weekly)
@@ -102,7 +113,7 @@ for pid,n in sorted(hours.items()):
     # separate Alex-only Vormittag rebuild add the teaser to those new lists.
     if not title or any(x in title.lower() for x in ("archiv","silvester","weihnachten","jahresrückblick")):
         skipped.append((pid,"seasonal/or unknown"));continue
-    if "vormittag" in title.lower() and "alex" not in title.lower():
+    if "vormittag" in title.lower() and "alex" not in title.lower() and title not in NEW_VORMITTAG_TITLES:
         skipped.append((pid,"Vormittag separate verified rebuild"));continue
     if pid in protected:
         skipped.append((pid,"protected current"));continue
@@ -116,7 +127,8 @@ for pid,n in sorted(hours.items()):
     base=[t for t in seq if t!=TID]
     if not base:
         skipped.append((pid,"no programme"));continue
-    result=plan(seq,meta,24,n,long_recordings="live mitschnitte" in title.lower())
+    fixed=valid_fixed_teasers(seq,meta,n) if title in NEW_VORMITTAG_TITLES else None
+    result=(seq,fixed) if fixed is not None else plan(seq,meta,24,n,long_recordings="live mitschnitte" in title.lower())
     if not result:
         skipped.append((pid,"no safe complete-track boundary"));continue
     desired,offset=result
