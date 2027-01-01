@@ -1,0 +1,45 @@
+name: POWER RADIO – Midweek exact appspot and news compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/midweek-20270106-regression.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test previous 33 names and all eight new names; read-only and no station mutation
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import ast,json
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          r.self_test()
+          prior=set(json.loads("[\"POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 1\",\"POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 2\",\"POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 3\",\"POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 4\",\"POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 1 – 2027-01-02\",\"POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 2 – 2027-01-02\",\"POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 3 – 2027-01-02\",\"POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 4 – 2027-01-02\",\"POWER RADIO – Die Zeitreise – Samstag – Stunde 1\",\"POWER RADIO – Die Zeitreise – Samstag – Stunde 2\",\"POWER RADIO – Samstag – Stunde 1\",\"POWER RADIO – Samstag – Stunde 2\",\"POWER RADIO – Samstag – Stunde 3\",\"POWER RADIO – Samstag – Stunde 4\",\"POWER RADIO – Sonntag entspannt – 14 Uhr\",\"POWER RADIO – Sonntag entspannt – 15 Uhr\",\"POWER RADIO – Sonntag entspannt – 16 Uhr\",\"POWER RADIO – Sonntag entspannt – 17 Uhr\",\"POWER RADIO – Sonntag entspannt – 18 Uhr\",\"POWER RADIO – Sonntag entspannt – 19 Uhr\",\"POWER RADIO – Sonntag entspannt – 20 Uhr\",\"POWER RADIO – Feierabend – Montag\",\"POWER RADIO – Europa Hits – Donnerstag – 21 Uhr\",\"POWER RADIO – Europa Hits – Donnerstag – 22 Uhr\",\"POWER RADIO – Der Tag – Freitag – 12 Uhr\",\"POWER RADIO – Der Tag – Freitag – 13 Uhr\",\"POWER RADIO – Der Tag – Freitag – 14 Uhr\",\"POWER RADIO – Der Tag – Freitag – 15 Uhr\",\"POWER RADIO – Der Tag – Freitag – 16 Uhr\",\"POWER RADIO – Der Tag – Freitag – 17 Uhr\",\"POWER RADIO – Friday Night – Freitag – 20 Uhr\",\"POWER RADIO – Friday Night – Freitag – 21 Uhr\",\"POWER RADIO – Friday Night – Freitag – 22 Uhr\"]"))
+          m=json.load(open('radio/midweek-20270106.json',encoding='utf-8')); new={h['title'] for h in m['hours']}
+          assert len(prior)==33 and len(new)==8 and not prior&new
+          old_regular=ast.literal_eval("(\"POWER RADIO – Friday Dance Classics\", \"POWER RADIO – Weekend Kickstart\", \"POWER RADIO – Sunday Feeling\", \"Gemischt in die Nacht\", \"POWER RADIO – Der Morgen\", \"POWER RADIO – Der Vormittag\", \"POWER RADIO – Der Tag\", \"POWER RADIO – Feierabend\", \"Der Tag\", \"Der Morgen\", \"Der Vormittag\", \"Wochenendmorgen\", \"POWER RADIO – Wochenendmorgen\",\"POWER RADIO – Die Zeitreise\",\"POWER RADIO – Samstag\",\"POWER RADIO – Sonntag entspannt\",\"POWER RADIO – Europa Hits\",\"POWER RADIO – Friday Night\")")
+          old_special=ast.literal_eval("(\"krimi\",\"hörspiel\",\"special\",\"sonder\",\"jahresrückblick\",\"weihnacht\",\"quiz\",\"countdown\",\"mix-abend\",\"live\",\"mitschnitte\",\"saturday night mix\",\"lokalnachrichten\",\"heimat\")")
+          assert r.REGULAR==old_regular+('POWER RADIO – Midweek Mix',)
+          assert r.SPECIAL==old_special
+          app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8'))
+          ns={'r':r,'TID':20838651}
+          names={'NEW_VORMITTAG_TITLES','DAILY_HOUR_TITLES'}
+          nodes=[n for n in app.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in names for t in n.targets)]
+          fixed=next(n for n in app.body if isinstance(n,ast.FunctionDef) and n.name=='valid_fixed_teasers')
+          exec(compile(ast.Module(body=nodes+[fixed],type_ignores=[]),'tested_app_functions','exec'),ns)
+          assert ns['DAILY_HOUR_TITLES']==prior|new and len(ns['DAILY_HOUR_TITLES'])==41
+          for h in m['hours']:
+              assert h['title'].startswith(r.REGULAR) and not any(w in h['title'].lower() for w in r.SPECIAL)
+              mt=r.tracks(list(dict.fromkeys(h['sequence'])))
+              assert ns['valid_fixed_teasers'](h['sequence'],mt,1) is not None
+              assert ns['valid_fixed_teasers'](h['sequence'],mt,2) is None
+              print('NEW_APP_AND_NEWS',h['title'],flush=True)
+          for title in prior:
+              assert title.startswith(r.REGULAR)
+          print('MIDWEEK_REGRESSION_PASS old_33_exact new_8_exact prior_regular_preserved special_unchanged')
+          PY
