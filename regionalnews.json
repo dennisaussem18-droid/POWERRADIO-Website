@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:41:31+01:00",
+  "updated_at": "2027-01-01T02:41:32+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -96,6 +96,14 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Mutmaßlicher Unfallhelfer stirbt auf der A44 bei Titz",
+        "summary": "Ein 58-Jähriger wurde am Silvesterabend nach einem Unfall auf der A44 von einem weiteren Auto erfasst und starb. Drei Menschen wurden leicht verletzt. Für die Unfallaufnahme wurde die Fahrbahn Richtung Mönchengladbach zwischen Jülich-Ost und Titz gesperrt; eine weiterhin bestehende Sperrung ist nicht bestätigt.",
+        "url": "https://embed.presseportal.de/de/12415/article/6418736",
+        "source": "Polizei Köln",
+        "published_at": "2026-12-31T22:53:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt vor Windböen am Neujahrstag",
         "summary": "Für den Kreis Düren gelten am 1. Januar von 10 bis 21 Uhr amtliche Windwarnungen. Ab 15 Uhr sind in exponierten Lagen und bei Schauern Böen bis 75 km/h möglich. Lose Gegenstände sichern.",
