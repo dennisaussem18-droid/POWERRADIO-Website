@@ -1,0 +1,39 @@
+name: POWER RADIO – read-only Saturday voice upload audit 20270102
+on:
+  push:
+    paths: ['.github/workflows/saturday-20270102-voice-upload-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only exact private voice uploads and current national bulletin duration
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          start=dt.datetime.fromisoformat('2027-01-01T18:35:00+01:00')
+          end=dt.datetime.now(dt.timezone.utc)
+          total=0
+          for h in range(6,14):
+              title=f'Neue Stimme Samstag 2027-01-02 {h:02d}'
+              rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))))
+              ids={t['id'] for t in rows if type(t.get('id')) is int and t.get('title')==title and t.get('artist')=='POWER RADIO' and t.get('own') is True}
+              matches=[]
+              for tid in ids:
+                  t=r.track(tid)
+                  if start<=r.when(t['created_at'])<=end:
+                      matches.append({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')})
+              print('SAT_UPLOAD_AUDIT',json.dumps({'hour':h,'matches':matches},ensure_ascii=False),flush=True)
+              total+=len(matches)==1
+          t=r.track(1)
+          print('SAT_NATIONAL_NEWS_META',json.dumps({k:t.get(k) for k in ('id','type','duration','album')}),flush=True)
+          print('SAT_UPLOAD_AUDIT_TOTAL',total,'/8; no station writes',flush=True)
+          PY
