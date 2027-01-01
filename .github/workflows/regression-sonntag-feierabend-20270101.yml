@@ -1,0 +1,21 @@
+name: Verify Sunday and Feierabend integrations read only
+on:
+  push:
+    paths:
+      - scripts/regression_sonntag_feierabend_20270101.py
+      - .github/workflows/regression-sonntag-feierabend-20270101.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 -m py_compile scripts/app_teaser_hourly.py scripts/lokalnachrichten_slot.py scripts/regression_sonntag_feierabend_20270101.py
+      - run: python3 scripts/regression_sonntag_feierabend_20270101.py
