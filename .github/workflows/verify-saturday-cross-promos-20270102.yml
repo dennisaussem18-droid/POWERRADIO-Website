@@ -1,0 +1,17 @@
+name: Independently verify all fourteen Saturday future programme promos
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-saturday-cross-promos-20270102.yml'
+permissions:
+  contents: read
+jobs:
+  verify-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m py_compile scripts/saturday_cross_promos_20270102.py
+      - run: python3 scripts/saturday_cross_promos_20270102.py verify
