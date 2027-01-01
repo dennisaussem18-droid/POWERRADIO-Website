@@ -132,17 +132,18 @@ if M['mode'] in ('adjust-dry','adjust-detached'):
     clones={int(k):v for k,v in M['clones'].items()}
     assert clones=={i:565108+i-70 for i in range(70,78)}
     prior_seq={int(k):v for k,v in M['adjustments'].items()}
-    assert set(prior_seq)=={70,75}
+    assert set(prior_seq)=={70,71,75}
     assert plans[70]['sequence']==[19849290 if x==19893862 else x for x in prior_seq[70]] and prior_seq[70].count(19893862)==1 and 19849290 not in prior_seq[70]
-    assert plans[75]['sequence']==prior_seq[75][:1]+[19893862]+prior_seq[75][1:] and 19893862 not in prior_seq[75]
+    assert plans[71]['sequence']==prior_seq[71][:1]+[19893862]+prior_seq[71][1:] and 19893862 not in prior_seq[71]
+    assert plans[75]['sequence']==prior_seq[75][:1]+[19849290]+prior_seq[75][1:] and 19849290 not in prior_seq[75]
     assert meta[19893862]['duration']==3 and meta[19849290]['duration']==20
     for slot,h in plans.items():
         current=check_detached(clones[slot],h,False)
         assert current==prior_seq.get(slot,h['sequence']),'Detached original or unaffected clone changed'
     safe({555406}|set(clones.values()));read_sources()
     if M['mode']=='adjust-dry':
-        print('MIDWEEK_ADJUST_DRY_PASS only two exact detached jingle corrections',flush=True);sys.exit(0)
-    for slot in (70,75):
+        print('MIDWEEK_ADJUST_DRY_PASS only three exact detached jingle corrections',flush=True);sys.exit(0)
+    for slot in (70,71,75):
         h=plans[slot];pid=clones[slot]
         safe({555406}|set(clones.values()))
         assert check_detached(pid,h,False)==prior_seq[slot]
@@ -151,7 +152,7 @@ if M['mode'] in ('adjust-dry','adjust-detached'):
         print('MIDWEEK_ADJUSTED',slot,pid,digest(h['sequence']),flush=True)
     for slot,h in plans.items():check_detached(clones[slot],h)
     safe({555406}|set(clones.values()));read_sources()
-    print('MIDWEEK_ADJUST_PASS; exact two detached corrections only; no schedule write',flush=True);sys.exit(0)
+    print('MIDWEEK_ADJUST_PASS; exact three detached corrections only; no schedule write',flush=True);sys.exit(0)
 if M['mode']=='classify-and-clone':
     for c in cues.values():
         safe({555406});t=check_cue(c);tid=t['id']
