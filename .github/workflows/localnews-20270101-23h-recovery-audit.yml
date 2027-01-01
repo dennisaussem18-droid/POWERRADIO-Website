@@ -1,0 +1,50 @@
+name: POWER RADIO – 23h detached target recovery audit
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-20270101-23h-recovery-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact dated target state after interrupted metadata readback; no writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request,time,socket,urllib.error
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original=r.api
+          def safe(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try:return original(path,method,obj)
+                  except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+                      if isinstance(exc,urllib.error.HTTPError):raise
+                      reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+                      if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)) or attempt==2:raise
+                      time.sleep(2 if attempt==0 else 5)
+          r.api=safe
+          date=dt.date(2027,1,1); hour=23; slot=dt.datetime.combine(date,dt.time(hour),r.BERLIN).astimezone(r.UTC)
+          w=r.api('/schedule');es=r.events();bindings=[e for e in w['entries'] if e['slot']<=119<e['slot']+e['duration']]
+          assert len(bindings)==1 and bindings[0]['playlist_id']==557234 and bindings[0]['duration']==1
+          src=r.api('/playlists/557234');seq=r.order(src)
+          assert hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest()=='efb4f2ebc1ad71b66465f8701dd07406193d6f07d23cbeb5e00e185bd0c86269'
+          meta=r.tracks(seq);t=r.track(20840703);r.own_news(t,date);desired,off,total,i=r.insert(seq,meta,20840703,t['duration'])
+          names=r.dated_title_options('Gemischt in die Nacht',date,hour)
+          hits={p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and p.get('title') in names}
+          print('RECOVERY_HITS',json.dumps(hits,ensure_ascii=False),flush=True);assert len(hits)<=1
+          affected=[e for e in es if r.event_when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          print('RECOVERY_EVENTS',json.dumps([[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in affected]),flush=True)
+          if hits:
+              pid=next(iter(hits));p=r.api('/playlists/'+str(pid));actual=r.order(p)
+              print('RECOVERY_CLONE',json.dumps({'id':pid,'title':p['title'],'exact_order':actual==desired,'empty':not actual,'listed_in_weekly':any(e['playlist_id']==pid for e in w['entries']),'referenced_events':[[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in es if e['playlist_id']==pid],'sequence':actual},ensure_ascii=False),flush=True)
+              assert p['shuffled'] is False and pid!=557234 and not any(e['playlist_id']==pid for e in w['entries'])
+              assert actual==desired or not actual
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('RECOVERY_READONLY_PASS')
+          PY
