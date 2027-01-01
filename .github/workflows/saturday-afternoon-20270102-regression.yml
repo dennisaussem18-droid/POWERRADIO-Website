@@ -1,0 +1,57 @@
+name: Saturday afternoon app and local-news exact-prefix regression
+on:
+  push:
+    paths: ['.github/workflows/saturday-afternoon-20270102-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only actual station and exact title tests
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import ast,sys,datetime as dt,json,urllib.request
+          sys.path.insert(0,'.')
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          r.self_test()
+          app=ast.parse(open('scripts/app_teaser_hourly.py',encoding='utf-8').read())
+          ns={'r':r,'TID':20838651}
+          names={'NEW_VORMITTAG_TITLES','DAILY_HOUR_TITLES'}
+          nodes=[n for n in app.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in names for t in n.targets)]
+          fixed=next(n for n in app.body if isinstance(n,ast.FunctionDef) and n.name=='valid_fixed_teasers')
+          exec(compile(ast.Module(body=nodes+[fixed],type_ignores=[]),'tested_app_functions','exec'),ns)
+          old=[f'POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde {i}' for i in range(1,5)]+[f'POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde {i} – 2027-01-02' for i in range(1,5)]
+          new=[f'POWER RADIO – Die Zeitreise – Samstag – Stunde {i}' for i in (1,2)]+[f'POWER RADIO – Samstag – Stunde {i}' for i in range(1,5)]
+          assert set(old+new)<=ns['DAILY_HOUR_TITLES']
+          assert all(t.startswith(r.REGULAR) and not any(w in t.lower() for w in r.SPECIAL) for t in old+new)
+          assert not any(t in ns['DAILY_HOUR_TITLES'] for t in ('POWER RADIO – Samstag Unbekannt','POWER RADIO – Der Vormittag Unbekannt','POWER RADIO – Die Zeitreise – Live'))
+          assert 'live' in r.SPECIAL and 'krimi' in r.SPECIAL
+          # Actual scheduled morning hours and existing verified spot positions.
+          weekly=r.api('/schedule');events=r.events();d=dt.date(2027,1,2)
+          for slot,t in zip(range(126,134),old):
+              entry=[e for e in weekly['entries'] if e['slot']<=slot<e['slot']+int(e['duration'])]
+              assert len(entry)==1 and entry[0]['slot']==slot and int(entry[0]['duration'])==1
+              p=r.api('/playlists/'+str(entry[0]['playlist_id']));assert p['title']==t and p.get('shuffled') is False
+              seq=r.order(p);mt=r.tracks(seq);offsets=ns['valid_fixed_teasers'](seq,mt,1)
+              assert offsets is not None and len(offsets)==1 and ns['valid_fixed_teasers'](seq,mt,2) is None
+              print('SAT_AM_REGRESSION',slot,entry[0]['playlist_id'],offsets,flush=True)
+          target={(e['slot'],int(e['duration']),e['playlist_id']) for e in weekly['entries'] if e['slot']<140 and e['slot']+int(e['duration'])>134}
+          assert target=={(134,2,555683),(136,4,555467)}
+          a=dt.datetime.combine(d,dt.time(14),r.BERLIN).astimezone(r.UTC);b=a+dt.timedelta(hours=6)
+          assert not [e for e in events if r.event_when(e['start_at'])<b and a<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER RADIO read-only regression'}),timeout=10) as f:j=json.load(f)
+          ids={j.get('current_playlist',{}).get('id'),j.get('next_playlist',{}).get('id')}
+          assert all(type(x) is int for x in ids) and not ids&{555683,555467}
+          fixture={1:{'duration':166,'type':'news'},20838651:{'duration':24,'type':'jingle'},**{x:{'duration':220,'type':'song'} for x in range(2,17)}}
+          seq=[1,*range(2,7),20838651,*range(7,17)]
+          assert ns['valid_fixed_teasers'](seq,fixture,1)==[1266] and ns['valid_fixed_teasers'](seq,fixture,2) is None
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events)),'Concurrent change; retry read-only'
+          print('SAT_AFTER_REGRESSION_PASS 8 actual morning hours, 6 exact new title protections, unchanged SPECIAL, current and dated schedule protected; no writes')
+          PY
