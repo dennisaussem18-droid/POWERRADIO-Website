@@ -1,0 +1,43 @@
+name: POWER RADIO – Saturday 20270102 read-only music and schedule audit
+on:
+  push:
+    paths: ['.github/workflows/saturday-20270102-rotation-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read-only source metadata and exact schedule audit
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,hashlib,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          pids=[557353,557354,557355,557356,565008]
+          weekly=r.api('/schedule');events=r.events()
+          print('SATURDAY_BINDINGS',json.dumps([{'slot':x['slot'],'duration':x['duration'],'playlist_id':x['playlist_id']} for x in weekly['entries'] if 125<=x['slot']<=134]),flush=True)
+          target=[(e['slot'],int(e['duration']),e['playlist_id']) for e in weekly['entries'] if e['playlist_id'] in pids]
+          print('SOURCE_BINDINGS',json.dumps(target),flush=True)
+          now=dt.datetime.now(dt.timezone.utc)
+          print('DATED_EVENTS',json.dumps([{'id':e['id'],'playlist_id':e['playlist_id'],'start_at':e['start_at'],'duration':e['duration']} for e in events if now<=r.event_when(e['start_at'])<=now+dt.timedelta(days=2)]),flush=True)
+          sources={}
+          for pid in pids:
+              p=r.api('/playlists/'+str(pid)); seq=r.order(p);sources[pid]=seq
+              meta=r.tracks(list(dict.fromkeys(seq)))
+              rows=[]
+              for i,x in enumerate(seq):
+                  t=meta[x]
+                  row={k:t.get(k) for k in ('id','artist','title','album','duration','type','genre','year','release_year','release_date','version','own','private')}
+                  row['pos']=i
+                  rows.append(row)
+              print('SAT_SOURCE',json.dumps({'id':pid,'title':p['title'],'duration':p['duration'],'shuffled':p['shuffled'],'hash':hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),'entries':rows},ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+          assert all(r.order(r.api('/playlists/'+str(pid)))==seq for pid,seq in sources.items())
+          print('SATURDAY_AUDIT_PASS; read only',flush=True)
+          PY
