@@ -1,0 +1,88 @@
+name: Night rotation 2027-01-01 read-only preview
+on:
+  push:
+    paths:
+      - '.github/workflows/night-rotation-20270101-preview.yml'
+permissions:
+  contents: read
+concurrency:
+  group: morgen-rotation
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify five safe night replacements
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request,urllib.parse,concurrent.futures,re
+          from scripts import lokalnachrichten_slot as r
+          from scripts.gradual_chart_rotation import POLICY,HITS,key,BAD,WEAK_VERSION,eligible_old
+          from scripts.christmas_music_filter import is_christmas_track
+          r.DRY=True
+          now=dt.datetime.now(r.BERLIN)
+          assert now.date()==dt.date(2027,1,1) and 8<=now.hour<=16
+          def public():
+              req=urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER-RADIO hour planning'})
+              with urllib.request.urlopen(req,timeout=20) as f:return json.load(f)
+          station=public()
+          print('PUBLIC',[(k,station.get(k,{}).get('id'),station.get(k,{}).get('name')) for k in ('current_playlist','next_playlist')])
+          weekly=r.api('/schedule'); events=r.events()
+          names={x['id']:x['title'] for x in r.records(r.api('/playlists')) if type(x.get('id')) is int and isinstance(x.get('title'),str)}
+          current=station['current_playlist']['id']; nxt=station['next_playlist']['id']
+          pids=sorted({e['playlist_id'] for e in weekly['entries'] if names.get(e.get('playlist_id'),'').startswith('Gemischt in die Nacht – Radiohits Stunde ') and int(e['duration'])==1})
+          assert len(pids)>=5 and  current not in pids and nxt not in pids
+          safe=[p for p in pids if not any(e.get('playlist_id')==p and e['slot']<=now.weekday()*24+now.hour+2 and e['slot']+e['duration']>now.weekday()*24+now.hour for e in weekly['entries']) and not any(e.get('playlist_id')==p and r.event_when(e['start_at'])<now.astimezone(r.UTC)+dt.timedelta(hours=2) and r.event_when(e['start_at'])+dt.timedelta(hours=e['duration'])>now.astimezone(r.UTC) for e in events)]
+          ps={p:r.api('/playlists/'+str(p)) for p in pids}
+          ids=sorted({x for p in ps.values() for x in r.order(p)})
+          meta=r.tracks(ids)
+          existing={key(x) for x in meta.values()}
+          blocked=set(POLICY['blockedIds'])|{3546162,611662,20685110,17376917,10476130,19986501,4565146}
+          chosen=['Jamie Miller','Tate McRae','Ashe','Finn Askew','Temper City','Ravyn Lenae','Sombr','Taylor Swift','Harry Styles','Teddy Swims','Ariana Grande','Rag\'n\'Bone Man','Christina Aguilera','Backstreet Boys','Emilia','Whitney Houston','Sixpence None The Richer','Beyoncé','Amy Macdonald','OneRepublic','Razorlight','Lukas Graham','Justin Bieber','Shawn Mendes','Texas','Agnes']
+          evidence={key(h):h for h in POLICY['knownHits']+POLICY['currentWeekly'] if h['artist'] in chosen and h['year']>=1990}
+          def query(kh):
+              k,h=kh
+              q=urllib.parse.urlencode(dict(artist=h['artist'],title=h['title'],type='song'))
+              matches=[x for x in r.records(r.api('/tracks?'+q)) if type(x.get('id')) is int and key(x)==k and 'duration' in x]
+              return [x['id'] for x in matches]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
+              candidate_ids=sorted(set(POLICY['priorityVerifiedIds'])|{i for rr in ex.map(query,evidence.items()) for i in rr})
+          cand=r.tracks(candidate_ids)
+          def clean(t):
+              return t.get('type')=='song' and t.get('private') is False and t.get('own') is not True and 120<=t.get('duration',0)<=420 and t['id'] not in blocked and not BAD.search(' '.join(str(t.get(k,'')) for k in ('artist','title','album','genre'))) and not is_christmas_track(t)
+          pool=[t for t in cand.values() if clean(t) and key(t) in evidence and key(t) not in existing and t['id'] not in meta]
+          print('NIGHT_CATALOG',len(pids),'SAFE',len(safe),'FRESH',[(x['id'],x['artist'],x['title'],x['duration'],evidence[key(x)]['year']) for x in pool])
+          def snap(p):return dict(title=p['title'],shuffled=p['shuffled'],duration=p['duration'],seq=r.order(p))
+          def digest(obj):return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,default=str).encode()).hexdigest()
+          pairs=[];used_new=set();used_old=set();used_p=set();decades=set()
+          options=[]
+          for pid in safe:
+              p=ps[pid];seq=r.order(p)
+              if p['shuffled'] is not False or len(seq)!=len(set(seq)):continue
+              for i,tid in enumerate(seq):
+                  old=meta[tid]
+                  if old.get('type')!='song' or old.get('own') is True or old.get('private') is not False or not 120<=old.get('duration',0)<=420:continue
+                  for new in pool:
+                      delta=new['duration']-old['duration']
+                      if abs(delta)>20 or (p['duration']>=3600 and p['duration']+delta<3600) or (p['duration']<3600 and delta<0):continue
+                      # Keep standard hour and exact positions; prefer expendable lower-confidence entries.
+                      options.append((pid,i,old,new,delta))
+          while len(pairs)<5:
+              eligible=[x for x in options if x[0] not in used_p and key(x[2]) not in used_old and key(x[3]) not in used_new]
+              if not eligible:break
+              def score(x):
+                  pid,i,o,n,d=x;h=evidence[key(n)];dec=h['year']//10
+                  return (dec in decades,not eligible_old(o),not any(key(z)==key(n) for z in POLICY['currentWeekly']),abs(d),h['rank'],pid,i,n['id'])
+              pid,i,o,n,d=min(eligible,key=score);h=evidence[key(n)]
+              pairs.append(dict(pid=pid,pos=i,old_id=o['id'],old_artist=o['artist'],old_title=o['title'],new_id=n['id'],new_artist=n['artist'],new_title=n['title'],delta=d,source=h['source'],year=h['year'],rank=h['rank'],snapshot=snap(ps[pid]),hash=digest(snap(ps[pid]))))
+              used_new.add(key(n));used_old.add(key(o));used_p.add(pid);decades.add(h['year']//10)
+          assert len(pairs)==5,'no complete safe five-pair set'
+          assert r.api('/schedule')==weekly and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+          assert all(snap(r.api('/playlists/'+str(x['pid'])))==x['snapshot'] for x in pairs)
+          print('NIGHT_PLAN',json.dumps({'pairs':pairs,'weekly_hash':digest(weekly),'events_hash':digest(sorted([list(r.event_key(e)) for e in events]))},ensure_ascii=False,default=str),flush=True)
+          print('EXACT FIVE VERIFIED DRY RUN; NO WRITES')
+          PY
