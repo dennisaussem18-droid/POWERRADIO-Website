@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T08:51:19+01:00",
+  "updated_at": "2027-01-01T09:47:20+01:00",
   "regions": {
     "Langerwehe": [
       {
@@ -29,6 +29,14 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Feuerwehr Düren zieht Silvesterbilanz",
+        "summary": "Die Feuerwehr meldet 17 feuerwerksbedingte Einsätze und 51 Rettungsdiensteinsätze. Ein Balkonbrand in Mariaweiler und ein Gartenhausbrand wurden unter Kontrolle gebracht.",
+        "url": "https://www.presseportal.de/blaulicht/pm/134173/6418829",
+        "source": "Feuerwehr Düren",
+        "published_at": "2027-01-01T08:30:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "DWD warnt vor Schneefall und Glätte in höheren Lagen",
         "summary": "Im Kreis Düren gilt am Neujahrstag von 11 bis 17 Uhr oberhalb von 400 Metern eine amtliche Warnung vor leichtem Schneefall. Bis zu fünf Zentimeter, in Staulagen bis zu zehn Zentimeter Schnee sind möglich. Es besteht Glättegefahr.",
