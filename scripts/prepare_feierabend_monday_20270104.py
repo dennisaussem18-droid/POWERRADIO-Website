@@ -64,6 +64,7 @@ def main(m,apply=False):
     ensure(apply or m["mode"] in ("dry-run","verify-detached"),"Write mode requires explicit --apply")
     now,start=now_guard()
     weekly=r.api("/schedule");events=r.events();before=canonical(weekly)
+    if m['mode']=='bind':ensure({33363,33364}<={e['id'] for e in events},'Confirmed Friday regional events missing from fresh snapshot')
     actual=[e for e in before if e[0]<=SLOT<e[0]+e[1]]
     ensure(actual==[(SLOT,1,SRC)] and weekly["base_playlist_id"]!=SRC,"Authorized external Monday source no longer bound exactly; stop")
     source=r.api("/playlists/"+str(SRC))
@@ -167,6 +168,6 @@ def main(m,apply=False):
     ensure(r.api("/playlists/"+str(SRC))==source,"External source changed")
     target=r.api("/playlists/"+str(pid));ensure(target["title"]==TARGET and target["shuffled"] is False and r.order(target)==seq and abs(float(target["duration"])-total)<=2,"Final target readback mismatch")
     ensure(not active_ids()&{SRC,pid},"Unexpected current/next target after binding")
-    print("FEIERABEND_BIND_CONFIRMED",json.dumps({"slot":SLOT,"duration_hours":1,"source":SRC,"playlist":pid,"first_date":str(DATE),"base_duration":total,"spot_offset":spot_offset,"regional_offset":m["regional_offset"],"after":list(after),"unmodified_other_slots":True},ensure_ascii=False),flush=True)
+    print("FEIERABEND_BIND_CONFIRMED",json.dumps({"slot":SLOT,"duration_hours":1,"source":SRC,"playlist":pid,"first_date":str(DATE),"base_duration":total,"spot_offset":spot_offset,"regional_offset":m["regional_offset"],"preserved_event_ids":[33363,33364],"unmodified_other_slots":True},ensure_ascii=False),flush=True)
 if __name__=="__main__":
     main(json.loads(os.environ["FEIERABEND_MANIFEST"]),"--apply" in sys.argv)
