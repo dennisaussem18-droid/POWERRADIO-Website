@@ -193,6 +193,7 @@ safe({555406}|set(clones.values()));read_sources()
 print('MIDWEEK_SNAPSHOT',json.dumps({'weekly_hash':digest(before),'bindings':len(before),'base':weekly['base_playlist_id'],'current_next':sorted(active_ids()),'exact_target':target,'event_count':len(events),'event_hash':digest(sorted([e['id'],e['playlist_id'],r.event_when(e['start_at']).isoformat(),int(e['duration'])] for e in events))},ensure_ascii=False),flush=True)
 if M['mode']=='verify-clones':print('MIDWEEK_PREBIND_PASS');sys.exit(0)
 assert M['mode']=='bind' and M['expected_weekly_hash']==digest(before)
+assert M['expected_event_hash']==digest(sorted([e['id'],e['playlist_id'],r.event_when(e['start_at']).isoformat(),int(e['duration'])] for e in events)),'Dated event baseline changed after prebind; stop'
 after=[]
 for e in before:
     if e==target:after.extend((i,1,clones[i]) for i in range(70,78))
