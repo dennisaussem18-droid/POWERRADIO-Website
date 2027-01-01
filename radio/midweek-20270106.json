@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "mode": "verify-clones",
+  "mode": "adjust-dry",
   "date": "2027-01-06",
   "old": {
     "slot": 70,
@@ -1395,7 +1395,7 @@
       "sequence": [
         1,
         20841193,
-        19893862,
+        19849290,
         6485,
         227701,
         3671686,
@@ -1413,9 +1413,9 @@
         17634997
       ],
       "cue_estimate": 12,
-      "duration_estimate": 3487,
-      "boundary_estimate": 1794,
-      "spot_offset": 1255
+      "duration_estimate": 3502,
+      "boundary_estimate": 1809,
+      "spot_offset": 1270
     },
     {
       "slot": 71,
@@ -1440,9 +1440,9 @@
         2911403
       ],
       "cue_estimate": 13,
-      "duration_estimate": 3489,
-      "boundary_estimate": 1791,
-      "spot_offset": 1510
+      "duration_estimate": 3487,
+      "boundary_estimate": 1789,
+      "spot_offset": 1508
     },
     {
       "slot": 72,
@@ -1467,9 +1467,9 @@
         1598028
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3493,
-      "boundary_estimate": 1800,
-      "spot_offset": 1295
+      "duration_estimate": 3491,
+      "boundary_estimate": 1798,
+      "spot_offset": 1293
     },
     {
       "slot": 73,
@@ -1493,9 +1493,9 @@
         17474483
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3496,
-      "boundary_estimate": 1800,
-      "spot_offset": 1351
+      "duration_estimate": 3494,
+      "boundary_estimate": 1798,
+      "spot_offset": 1349
     },
     {
       "slot": 74,
@@ -1520,15 +1520,16 @@
         142980
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3500,
-      "boundary_estimate": 1797,
-      "spot_offset": 1321
+      "duration_estimate": 3498,
+      "boundary_estimate": 1795,
+      "spot_offset": 1319
     },
     {
       "slot": 75,
       "title": "Gemischt in die Nacht – Donnerstag – 03 Uhr",
       "sequence": [
         1,
+        19893862,
         83194,
         123913,
         86972,
@@ -1546,9 +1547,9 @@
         6135523
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3487,
-      "boundary_estimate": 1801,
-      "spot_offset": 1230
+      "duration_estimate": 3488,
+      "boundary_estimate": 1802,
+      "spot_offset": 1231
     },
     {
       "slot": 76,
@@ -1572,9 +1573,9 @@
         91171
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3494,
-      "boundary_estimate": 1801,
-      "spot_offset": 1280
+      "duration_estimate": 3492,
+      "boundary_estimate": 1799,
+      "spot_offset": 1278
     },
     {
       "slot": 77,
@@ -1599,9 +1600,9 @@
         93881
       ],
       "cue_estimate": 0,
-      "duration_estimate": 3495,
-      "boundary_estimate": 1793,
-      "spot_offset": 1300
+      "duration_estimate": 3493,
+      "boundary_estimate": 1791,
+      "spot_offset": 1298
     }
   ],
   "cues": [
@@ -1645,5 +1646,45 @@
     "77": 565115
   },
   "expected_weekly_hash": null,
-  "cue_album": "POWER RADIO Midweek Mix – Songs die jeder mitsingen kann"
+  "cue_album": "POWER RADIO Midweek Mix – Songs die jeder mitsingen kann",
+  "adjustments": {
+    "70": [
+      1,
+      20841193,
+      19893862,
+      6485,
+      227701,
+      3671686,
+      767096,
+      17501559,
+      20838651,
+      121220,
+      81750,
+      6490691,
+      93997,
+      2426240,
+      1087685,
+      121504,
+      7295427,
+      17634997
+    ],
+    "75": [
+      1,
+      83194,
+      123913,
+      86972,
+      8257120,
+      631932,
+      20838651,
+      789309,
+      134782,
+      82744,
+      85024,
+      92689,
+      90221,
+      117333,
+      114805,
+      6135523
+    ]
+  }
 }
