@@ -1,0 +1,20 @@
+name: POWER RADIO – guarded Saturday 20270102 next-day rotation
+on:
+  push:
+    paths:
+      - '.github/workflows/saturday-20270102-rotation.yml'
+      - 'radio/saturday-20270102-rotation.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate authorized staged Saturday 06–14 rotation only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python -m py_compile scripts/saturday_20270102_rotation.py
+          python scripts/saturday_20270102_rotation.py
