@@ -1,0 +1,47 @@
+name: Stage B Friday Night fresh post-23-10 prebind
+on:
+  push:
+    paths:
+      - .github/workflows/prebind-friday-night-stage-b-20270101.yml
+permissions:
+  contents: read
+jobs:
+  dry-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      THUFRI_DETACHED_IDS: '{"Thu21":565097,"Thu22":565098,"Fri12":565099,"Fri13":565100,"Fri14":565101,"Fri15":565102,"Fri16":565103,"Fri17":565104,"Fri20":565105,"Fri21":565106,"Fri22":565107}'
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import datetime as dt,json,sys
+          import scripts.bind_thu_fri_20270107 as b
+          import scripts.prepare_thu_fri_20270107 as p
+          import scripts.lokalnachrichten_slot as r
+          r.DRY=True
+          now=dt.datetime.now(r.BERLIN)
+          assert now>=dt.datetime(2027,1,1,23,10,tzinfo=r.BERLIN),"No Stage B action before 23:10"
+          w=r.api("/schedule");es=r.events();slots=b.expand(b.canonical(w));active=p.get_active()
+          old={116:562957,117:562958,118:562959};new={116:565105,117:565106,118:565107}
+          actual={s:slots.get(s) for s in old}
+          assert not active&(set(old.values())|set(new.values())),"Old or new Friday Night still current/next"
+          assert slots.get(114)==562955 and slots.get(115)==562956,"Friday 18–20 chart guard"
+          assert all(slots.get(p.target_slot(k))==b.IDS[k] for k in b.A),"Stage A binding drift"
+          events=b.eventset(es)
+          event_sha=p.dg(sorted((a,pid,at.isoformat(),d) for a,pid,at,d in events))
+          print("STAGEB_FRESH_PROTECTION",json.dumps({"time":now.isoformat(),"current_next":sorted(active),"actual":actual,"event_sha":event_sha,"base":w["base_playlist_id"],"chart":[slots[114],slots[115]]}),flush=True)
+          if actual==new:
+              plan,_=p.actual_plan(True);b.verify_app(plan)
+              for k in b.B:
+                  t=r.api("/playlists/"+str(b.IDS[k]));assert t["title"]==plan[k]["title"] and t["shuffled"] is False and r.order(t)==plan[k]["sequence"] and abs(float(t["duration"])-plan[k]["total"])<=2
+              assert r.api("/schedule")==w and b.eventset(r.events())==events
+              print("STAGEB_ALREADY_BOUND_VERIFIED skip mutation",flush=True)
+          else:
+              assert actual==old,"Exact old Friday Night slots changed or partially bound; stop"
+              sys.argv=["bind_thu_fri_20270107.py","B"];b.main()
+              assert r.api("/schedule")==w and b.eventset(r.events())==events,"Concurrent schedule/events changed"
+              print("STAGEB_FRESH_PREBIND_COMPLETE event_sha",event_sha,flush=True)
+          
+          PY
