@@ -1,0 +1,16 @@
+name: Saturday afternoon 20270102 exact guarded production
+on:
+  push:
+    paths: ['radio/saturday-afternoon-20270102.json']
+permissions:
+  contents: read
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute the explicitly selected guarded phase
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: python scripts/saturday_afternoon_20270102_guard.py
