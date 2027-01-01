@@ -1,0 +1,49 @@
+name: POWER RADIO – upcoming midnight regional slot read-only
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-20270102-00h-readonly.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify future Saturday 00h source, title, exact sequence and event status
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          PYTHONPATH=scripts python - <<'PY'
+          import json,hashlib,datetime as dt,urllib.request,time,socket,urllib.error
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          original=r.api
+          def safe(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try:return original(path,method,obj)
+                  except (urllib.error.URLError,ConnectionResetError,TimeoutError,socket.timeout) as exc:
+                      if isinstance(exc,urllib.error.HTTPError):raise
+                      reason=exc.reason if isinstance(exc,urllib.error.URLError) else exc
+                      if not isinstance(reason,(ConnectionResetError,TimeoutError,socket.timeout)) or attempt==2:raise
+                      time.sleep(2 if attempt==0 else 5)
+          r.api=safe
+          date=dt.date(2027,1,2);slot=dt.datetime.combine(date,dt.time(0),r.BERLIN).astimezone(r.UTC)
+          w=r.api('/schedule');es=r.events();bindings=[e for e in w['entries'] if e['slot']<=120<e['slot']+e['duration']]
+          print('MIDNIGHT_BINDINGS',json.dumps(bindings),flush=True);assert len(bindings)==1 and bindings[0]['duration']==1
+          pid=bindings[0]['playlist_id'];p=r.api('/playlists/'+str(pid));seq=r.order(p);meta=r.tracks(seq)
+          print('MIDNIGHT_SOURCE',json.dumps({'id':pid,'title':p['title'],'shuffled':p['shuffled'],'seq':seq,'hash':hashlib.sha256(json.dumps(seq,separators=(',',':')).encode()).hexdigest(),'metadata':[[x,meta[x]['type'],meta[x]['duration']] for x in seq]},ensure_ascii=False),flush=True)
+          overlaps=[e for e in es if r.event_when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          print('MIDNIGHT_EVENTS',json.dumps([[e['id'],e['playlist_id'],e['start_at'],e['duration']] for e in overlaps]),flush=True)
+          names=r.dated_title_options('Gemischt in die Nacht',date,0)
+          hits={p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and p.get('title') in names}
+          print('MIDNIGHT_DATED_TARGETS',json.dumps(hits,ensure_ascii=False),flush=True)
+          with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio',headers={'User-Agent':'POWER RADIO midnight regional audit'}),timeout=10) as f:j=json.load(f)
+          print('MIDNIGHT_CURRENT_NEXT',j.get('current_playlist',{}).get('id'),j.get('next_playlist',{}).get('id'),flush=True)
+          try:
+              desired,off,total,i=r.insert(seq,meta,-999999999,120);print('MIDNIGHT_BOUNDARY_HYPOTHETICAL',off,total,i,flush=True)
+          except RuntimeError as err:print('MIDNIGHT_BOUNDARY_FAIL',str(err),flush=True)
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('MIDNIGHT_AUDIT_PASS')
+          PY
