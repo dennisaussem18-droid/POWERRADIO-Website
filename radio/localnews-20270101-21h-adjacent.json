@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "mode": "dry-run",
+  "local_date": "2027-01-01",
+  "local_hour": 21,
+  "track_id": 20840703,
+  "expected_source_id": 562958,
+  "expected_source_title": "POWER RADIO – Friday Dance Classics 2026-12-25 Stunde 8 – 51779068366",
+  "checked_at": "2027-01-01T20:02:00+01:00",
+  "expires_at": "2027-01-01T22:02:00+01:00",
+  "source_urls": [
+    "https://www.presseportal.de/blaulicht/pm/134173/6418829",
+    "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
+    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+    "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
+    "https://www.langerwehe.de/aktuelles/startseite/jil-traegerschaft.php",
+    "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
+    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+    "https://dn-news.de/dueren/2027/01/01/silvesterbilanz-2026-2027-17-feuerwehreinsaetze-und-51-rettungsdiensteinsaetze/"
+  ],
+  "source_hash": "e7561c4b28bf9ff1a60d4503b33f4de3191bbe753f8b18e1da5e91fea8b5b764",
+  "swap_pos": 11,
+  "swap_ids": [
+    3633151,
+    155365
+  ]
+}
