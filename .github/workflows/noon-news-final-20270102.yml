@@ -14,9 +14,9 @@ jobs:
     timeout-minutes: 5
     env:
       LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-      MODE: 'classify_and_plan'
-      EXPECTED: ''
-      TRACK_ID: ''
+      MODE: 'apply'
+      EXPECTED: '8bc8d8dc93f6a574e5482b4f2f8255a7e3eeeca125fda5f7a8e4cf5be18062d9'
+      TRACK_ID: '20844511'
     steps:
       - uses: actions/checkout@v4
       - run: |
