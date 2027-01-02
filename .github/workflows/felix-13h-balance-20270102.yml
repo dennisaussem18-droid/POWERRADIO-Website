@@ -1,0 +1,62 @@
+name: Balance the existing 13h Felix moderation
+on:
+  push:
+    paths:
+      - '.github/workflows/felix-13h-balance-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      MODE: 'dry'
+      EXPECTED: ''
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,hashlib,os,time,urllib.error
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=os.environ['MODE']=='dry'
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          slot=r.when('2027-01-02T13:00:00+01:00')
+          assert dt.datetime.now(dt.timezone.utc)<slot-dt.timedelta(minutes=40)
+          w=r.api('/schedule'); es=r.events()
+          assert any(e['slot']==133 and e['playlist_id']==565065 and int(e['duration'])==1 for e in w['entries'])
+          assert all(e['slot']==133 for e in w['entries'] if e['playlist_id']==565065)
+          assert not any(e['playlist_id']==565065 or (r.event_when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))) for e in es)
+          p=r.api('/playlists/565065');seq=r.order(p);m=r.tracks(seq)
+          assert p['title']=='POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 4 – 2027-01-02' and p['shuffled'] is False
+          assert seq[0]==1 and seq.count(1)==1 and seq.count(20839826)==1 and seq.count(20840767)==1
+          assert m[20839826]['type']=='moderation' and m[20839826]['own'] is True and m[20839826]['private'] is True
+          base=[x for x in seq if x!=20839826]
+          choices=[(sum(r.seconds(m[x]) for x in base[:i]),i) for i in range(2,len(base)) if m[base[i-1]]['type']=='song' and m[base[i]]['type']=='song']
+          off,idx=min((c for c in choices if 2400<=c[0]<=3100),key=lambda c:abs(c[0]-2650))
+          desired=base[:idx]+[20839826]+base[idx:]
+          assert len(desired)==len(seq) and [x for x in desired if x!=20839826]==base
+          _,news_at,_,_=r.insert(desired,m,-1,105)
+          assert abs(news_at-1800)<=100
+          digest=hashlib.sha256(json.dumps([seq,desired],separators=(',',':')).encode()).hexdigest()
+          print('STAGGER_PLAN',json.dumps({'moderation_offset':off,'news_offset':news_at,'hash':digest,'sequence':desired}),flush=True)
+          if r.DRY: print('STAGGER_DRY_PASS',flush=True)
+          else:
+              assert os.environ['EXPECTED']==digest and dt.datetime.now(dt.timezone.utc)<slot-dt.timedelta(minutes=40)
+              assert r.order(r.api('/playlists/565065'))==seq and r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+              r.api('/playlists/565065','PATCH',{'entries':desired})
+              assert r.order(r.api('/playlists/565065'))==desired and r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+              print('STAGGER_APPLY_PASS',flush=True)
+          PY
