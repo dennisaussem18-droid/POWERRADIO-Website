@@ -1,0 +1,22 @@
+name: POWER RADIO – regional trailer safe playlist rollout
+on:
+  push:
+    paths:
+      - '.github/workflows/regional-trailer-rollout-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  rollout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan or apply exact approved trailer
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+          PROMO_MODE: dry
+          APPROVED_PLAN_HASH: ''
+        run: python scripts/regional_trailer_rollout_20270102.py
