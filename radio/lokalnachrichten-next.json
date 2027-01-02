@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "mode": "book",
+  "mode": "dry-run",
   "local_date": "2027-01-02",
   "local_hour": 12,
-  "track_id": 20844204,
+  "track_id": 20844350,
   "expected_source_id": 565064,
   "expected_source_title": "POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 3 – 2027-01-02",
   "checked_at": "2027-01-02T11:09:10+01:00",
@@ -21,5 +21,5 @@
     "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
     "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a59-starttermin-der-fahrbahnsanierung-zwischen-monheim-und-dem-dreieck-duesseldorf-sued-in-richtung-duesseldorf-steht-fest"
   ],
-  "replace_track_id": null
+  "replace_track_id": 20844204
 }
