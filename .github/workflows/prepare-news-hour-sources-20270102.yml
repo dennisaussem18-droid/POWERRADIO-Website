@@ -19,10 +19,20 @@ jobs:
       - name: Validate previously audited sources and prepare detached playlists
         run: |
           python - <<'PY'
-          import sys,json,datetime as dt
+          import sys,json,datetime as dt,time,urllib.error
           sys.path.insert(0,'scripts')
           import lokalnachrichten_slot as r
           r.DRY=True
+          original_api=r.api
+          def safe_get(path,method='GET',obj=None):
+            # Retry reads only after a transient socket reset; never retry a station write.
+            if method!='GET': return original_api(path,method,obj)
+            for attempt in range(3):
+              try:return original_api(path,method,obj)
+              except urllib.error.URLError as ex:
+                if not isinstance(ex.reason,(ConnectionResetError,TimeoutError)) or attempt==2:raise
+                time.sleep(1+attempt)
+          r.api=safe_get
           P=json.loads("[{\"slot\":10,\"pid\":565003,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027\",\"parts\":[{\"slot\":10,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027 – Stunde 1\",\"seq\":[1,20839794,15321858,3601683,129677,2001624,20839793,446949,20838651,7905170,6810470,682085,20839792,10821954,3774867,20843513,2683189,4808269,20839791,2316327,3320392]},{\"slot\":11,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027 – Stunde 2\",\"seq\":[1,3941031,14810196,1324827,20839790,2578616,4706993,6352745,20838651,20027160,20839789,3844204,4257792,19851546,13686974,20839788,15841405,20843513,4001711,19506336,6343495]},{\"slot\":12,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027 – Stunde 3\",\"seq\":[1,9147877,20839787,3613325,2673897,682082,19986501,20839826,3858230,20838651,20595358,17394518,777929,20839782,9642186,5346641,11520220,20843513,3171964,20839786,8661266,18948931,4618979,7310721]},{\"slot\":13,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Montag – 2027 – Stunde 4\",\"seq\":[1,3425446,20839783,2610127,9211958,12499789,2284524,20838651,20839781,15206500,8347641,4080922,1052723,20839780,4902143,20843513,15902308,11170833,2275065,3423193]}]},{\"slot\":34,\"pid\":565004,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027\",\"parts\":[{\"slot\":34,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027 – Stunde 1\",\"seq\":[1,20839794,2004710,19915246,11520220,3601683,20839792,2412930,20838651,3844204,6352745,3423193,3171964,20839791,2486496,3774867,20843513,2673897,9040775,20839790,4257792,3425446,4706993]},{\"slot\":35,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027 – Stunde 2\",\"seq\":[1,19527134,2072757,20839789,3941031,2860282,6138378,20838651,18948931,20839788,570897,19465777,2610127,195219,20843513,446949,20839787,1480221,15902308,2195435,2683189,20839826,20442959]},{\"slot\":36,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027 – Stunde 3\",\"seq\":[1,7310721,8661266,2564425,3857666,20839782,11824447,20838651,5162246,777929,18926205,20839786,3423170,3934067,18159590,20843513,8675974,18726085,20839783,11170833,2879352,7440429]},{\"slot\":37,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Dienstag – 2027 – Stunde 4\",\"seq\":[1,10067285,20839781,7905170,20359835,19506336,3613325,20838651,143696,20839780,13686974,2525482,2322232,2275065,20839793,2316327,20843513,20387928,12817417,4618979,9917272]}]},{\"slot\":58,\"pid\":565005,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027\",\"parts\":[{\"slot\":58,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027 – Stunde 1\",\"seq\":[1,20839794,2195435,2564425,3072429,2275065,20839791,10707705,20838651,3119603,2525482,18630915,20839790,8347641,9917272,11170833,20843513,1263300,12817417,20839789,14344236,6343495]},{\"slot\":59,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027 – Stunde 2\",\"seq\":[1,10821954,3613325,20839788,1814569,6001753,3941031,20838651,143696,20387928,20839787,2322232,3171964,446949,2412930,20839826,4706993,20843513,7028577,3601683,18926205,3844204,20839782]},{\"slot\":60,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027 – Stunde 3\",\"seq\":[1,2610127,2879352,1324827,4565146,20839786,18948931,7310721,20838651,17594769,20258871,20839783,9917053,13686974,3858230,681961,20843513,1583191,20839781,14810196,15902308]},{\"slot\":61,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Mittwoch – 2027 – Stunde 4\",\"seq\":[1,3777638,10960113,20839780,10061115,8675974,2284524,1052723,20838651,682085,20839793,9642186,19851546,15841405,682082,20839792,10067285,20843513,6810470,20067179,1463728,4080922]}]},{\"slot\":82,\"pid\":565006,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027\",\"parts\":[{\"slot\":82,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027 – Stunde 1\",\"seq\":[1,20839794,2195435,11515956,3858230,2284524,20839790,18726085,20838651,777929,14810196,4902143,20839789,8347641,20067179,20843513,3423170,682085,20839788,9642186,17134141]},{\"slot\":83,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027 – Stunde 2\",\"seq\":[1,1667125,3777638,12817417,20839787,2610127,19516652,3425446,20838651,1707615,20839826,9211958,446949,3423193,1463728,20839782,15902308,20843513,570897,3934067,4565146]},{\"slot\":84,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027 – Stunde 3\",\"seq\":[1,10821954,20839786,19851546,20595358,3320653,2673897,20839783,8675974,20838651,8661266,20442959,3142051,20839781,2001624,2486496,20843513,12499789,3613325,20839780,2683189,18159590]},{\"slot\":85,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Donnerstag – 2027 – Stunde 4\",\"seq\":[1,6001753,14923529,14344236,20839793,10960113,2879352,3844204,20838651,2554788,20839792,195219,1583191,6818288,18544469,20839791,17594769,20843513,2578616,1263300,2412930,2589416]}]},{\"slot\":106,\"pid\":565007,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027\",\"parts\":[{\"slot\":106,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027 – Stunde 1\",\"seq\":[1,20839794,5973880,10707705,20839789,19506336,1707615,20839788,19465777,20838651,19986501,20839787,3423193,3774867,20839826,4565146,3425446,20839782,10067285,20843513,12499789,20839786,2275065,4808269,2578616,20839783]},{\"slot\":107,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027 – Stunde 2\",\"seq\":[1,2525482,11520220,20839781,17594769,6001753,20839780,20359835,20838651,15841405,20839793,9642186,6352745,20839792,5346641,3858230,20839791,20236427,20843513,1324827,20839790,5162246,777929,195219]}]},{\"slot\":154,\"pid\":565009,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027\",\"parts\":[{\"slot\":154,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027 – Stunde 1\",\"seq\":[1,20839794,7440429,3941031,2412930,6001753,20839787,3934067,20838651,18292567,20387928,10067285,20839826,682082,1263300,13686974,20843513,4706993,2275065,20839782,18726085,4565146,11520220]},{\"slot\":155,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027 – Stunde 2\",\"seq\":[1,14923529,20839786,9642186,114718,16501351,20236427,20838651,9040775,20839783,5973880,19986501,4902143,6138378,20839781,19506336,20843513,9692226,2682773,20027160,3423170,20839780,3320392]},{\"slot\":156,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027 – Stunde 3\",\"seq\":[1,19851546,6343495,1667125,20839793,2486496,20838651,10707705,3119603,143696,20839792,2673897,2525482,2860282,20843513,3774867,6352745,20839791,777929,11515956,3857666]},{\"slot\":157,\"title\":\"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027 – Stunde 4\",\"seq\":[1,446949,20839790,9147877,2683189,15841405,4808269,20838651,2072757,20839789,5162246,19498343,2195435,2284524,20839788,8347641,20843513,3423193,3320653,7905170,4080922]}]}]")
           now=dt.datetime.now(r.BERLIN)
           assert dt.datetime(2027,1,2,10,47,tzinfo=r.BERLIN)<=now<dt.datetime(2027,1,2,11,45,tzinfo=r.BERLIN)
@@ -48,10 +58,10 @@ jobs:
               desired,offset,total,index=r.insert(y['seq'],meta,-1,107.352)
               assert 1700<=offset<=1900 and total>=3600 and total<=4208
           print('PREFLIGHT VERIFIED 22 exact hour playlists; original track orders preserved',flush=True)
-          def safe():
+          def safe(group=None):
             assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es)), 'Schedule/event changed'
             for pid,seq in orig.items():
-              assert r.order(r.api('/playlists/'+str(pid)))==seq,'Source edited concurrently'
+              if group is None or group==pid: assert r.order(r.api('/playlists/'+str(pid)))==seq,'Source edited concurrently'
           safe()
           def catalog():
             return {p['id']:p['title'] for p in r.records(r.api('/playlists')) if type(p.get('id')) is int and isinstance(p.get('title'),str)}
@@ -70,11 +80,12 @@ jobs:
           for x in P:
             for y in x['parts']:
               assert dt.datetime.now(r.BERLIN)<dt.datetime(2027,1,2,11,45,tzinfo=r.BERLIN)
-              safe()
-              matches=[i for i,t in catalog().items() if t==y['title']]
+              safe(x['pid'])
+              matches=[i for i,t in cats.items() if t==y['title']]
               if not matches:
                 r.api('/playlists','POST',{'title':y['title'],'color':'#28505e','description':'Stündliche Grundlage mit lokalem Nachrichtenplatz, keine datierte Nachrichtendatei','shuffled':False})
-                matches=[i for i,t in catalog().items() if t==y['title']]
+                cats=catalog()
+                matches=[i for i,t in cats.items() if t==y['title']]
               assert len(matches)==1 and matches[0] not in existing
               pid=matches[0]
               p=r.api('/playlists/'+str(pid))
