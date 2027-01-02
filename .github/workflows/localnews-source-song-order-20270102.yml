@@ -1,0 +1,78 @@
+name: Repair 11 future hourly sources at full song boundaries
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-source-song-order-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      MODE: 'dry'
+      EXPECTED: ''
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,hashlib,time,os,urllib.error,collections
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          P=json.loads("[{\"id\":557233,\"title\":\"Gemischt in die Nacht – Radiohits Stunde 05 – 20261128-1147 – Werbung 556566\",\"old\":[1,19896219,17395464,19498300,1034011,94878,20838651,19893862,145649,11261374,100863,87999,20046745,20843513,86717,6490691,465275,19849290,6485,20568706],\"seq\":[1,19896219,17395464,19498300,1034011,94878,20838651,19893862,145649,6490691,100863,87999,20046745,20843513,86717,11261374,465275,19849290,6485,20568706],\"offset\":1801,\"swap\":[9,15]},{\"id\":557239,\"title\":\"Gemischt in die Nacht – Radiohits Stunde 10 – 20261128-1147 – Werbung 556572\",\"old\":[1,19896219,85024,467224,14220333,5283912,19893862,117333,20838651,201319,88920,103678,1864707,19084957,679152,20843513,96832,19849290,247484,789309,3623198,103549],\"seq\":[1,19896219,85024,467224,14220333,5283912,19893862,117333,20838651,201319,88920,679152,1864707,19084957,103678,20843513,96832,19849290,247484,789309,3623198,103549],\"offset\":1852,\"swap\":[11,14]},{\"id\":557363,\"title\":\"POWER RADIO – Sunday Feeling 2026-12-06 – Stunde 1 – 46951788540\",\"old\":[1,19896219,486885,1927523,757426,19893862,482766,20838651,14261039,260659,1850769,2220865,1298878,19849290,19362300,20843513,19356966,91231,14983474,102514,2862380],\"seq\":[1,19896219,486885,1927523,757426,19893862,19362300,20838651,14261039,260659,1850769,2220865,1298878,19849290,482766,20843513,19356966,91231,14983474,102514,2862380],\"offset\":1807,\"swap\":[6,14]},{\"id\":562788,\"title\":\"Der Tag – Stunde 09 – R0008-51765799436-1\",\"old\":[1,19896219,963201,3017988,277576,19893862,8306698,20838651,1612314,13519871,1504134,3220498,18434345,20843513,11758921,19849290,6584821,14348522,16378883,1849651,1087685],\"seq\":[1,19896219,963201,3017988,277576,19893862,8306698,20838651,3220498,13519871,1504134,1612314,18434345,20843513,11758921,19849290,6584821,14348522,16378883,1849651,1087685],\"offset\":1837,\"swap\":[8,11]},{\"id\":562793,\"title\":\"Der Tag – Stunde 14 – R0008-51765799436-1\",\"old\":[1,19896219,3577607,487745,17359565,19893862,7195572,20838651,632621,107397,726803,117847,2104969,20843513,89672,19849290,308421,91016,9259279,16487078],\"seq\":[1,19896219,3577607,487745,17359565,19893862,7195572,20838651,632621,107397,117847,726803,2104969,20843513,89672,19849290,308421,91016,9259279,16487078],\"offset\":1810,\"swap\":[10,11]},{\"id\":562794,\"title\":\"Der Tag – Stunde 15 – R0008-51765799436-1\",\"old\":[1,19896219,1136335,85706,19084945,19893862,16664851,325658,20838651,904304,8432182,913506,256060,20843513,114076,19849290,150193,94547,10500782,886973,15489751],\"seq\":[1,19896219,1136335,85706,19084945,19893862,16664851,325658,20838651,256060,8432182,913506,904304,20843513,114076,19849290,150193,94547,10500782,886973,15489751],\"offset\":1779,\"swap\":[9,12]},{\"id\":562795,\"title\":\"Der Tag – Stunde 16 – R0008-51765799436-1\",\"old\":[1,19896219,150193,3251289,3161507,19893862,682862,20838651,34419,119596,6526424,685886,4271052,20843513,19079010,19849290,2828130,315792,521795,1491671],\"seq\":[1,19896219,150193,3251289,3161507,19893862,6526424,20838651,34419,119596,682862,685886,4271052,20843513,19079010,19849290,2828130,315792,521795,1491671],\"offset\":1799,\"swap\":[6,10]},{\"id\":562799,\"title\":\"Der Tag – Stunde 20 – R0008-51765799436-1\",\"old\":[1,19896219,83403,1718146,356489,19893862,4132834,20838651,930657,625216,164577,303260,20843513,9043366,1295103,19849290,1353075,5944339,1454431,309407],\"seq\":[1,19896219,83403,1718146,356489,19893862,4132834,20838651,930657,9043366,164577,303260,20843513,625216,1295103,19849290,1353075,5944339,1454431,309407],\"offset\":1842,\"swap\":[9,13]},{\"id\":562801,\"title\":\"Der Tag – Stunde 22 – R0008-51765799436-1\",\"old\":[1,19896219,11166125,5612485,3528033,19893862,84934,20838651,3636829,19960742,34399,3130027,14053580,20843513,6338040,19849290,202707,6465746,3778229,7964756,19084970],\"seq\":[1,19896219,11166125,5612485,3528033,19893862,84934,20838651,3636829,34399,19960742,3130027,14053580,20843513,6338040,19849290,202707,6465746,3778229,7964756,19084970],\"offset\":1788,\"swap\":[9,10]},{\"id\":562807,\"title\":\"Der Tag – Stunde 28 – R0008-51765799436-1\",\"old\":[1,19896219,2557754,17068917,2240349,19893862,2873107,817682,20838651,407594,277506,1211425,4089355,34367,19849290,6628981,20843513,2671821,118220,877008,9303492],\"seq\":[1,19896219,2557754,17068917,2240349,19893862,2873107,817682,20838651,4089355,277506,1211425,407594,34367,19849290,6628981,20843513,2671821,118220,877008,9303492],\"offset\":1740,\"swap\":[9,12]},{\"id\":564125,\"title\":\"Der Morgen bei PowerRadio – Rotation 9 – Stunde 2 – 52493080884\",\"old\":[1,19896219,566261,92692,6535755,20838651,19893862,5052633,4702506,3911924,13331977,4869644,20843513,3161760,19849290,2929369,3146388,5784396,566088],\"seq\":[1,19896219,566261,92692,6535755,20838651,19893862,5052633,4702506,4869644,13331977,3911924,20843513,3161760,19849290,2929369,3146388,5784396,566088],\"offset\":1807,\"swap\":[9,11]}]")
+          raw=r.api
+          def get(path,method='GET',obj=None):
+            if method!='GET':return raw(path,method,obj)
+            for i in range(3):
+              try:return raw(path,method,obj)
+              except urllib.error.URLError as ex:
+                if not isinstance(ex.reason,(ConnectionResetError,TimeoutError)) or i==2:raise
+                time.sleep(1+i)
+          r.api=get
+          assert len(P)==11
+          w=r.api('/schedule'); es=r.events(); ids={x['id'] for x in P}
+          assert w['station_id']==1687 and ids<={e['playlist_id'] for e in w['entries'] if e['duration']==1} and w['base_playlist_id'] not in ids
+          events=set(map(r.event_key,es))
+          def safe():
+            n=dt.datetime.now(r.BERLIN)
+            assert dt.datetime(2027,1,2,11,28,tzinfo=r.BERLIN)<=n<dt.datetime(2027,1,2,12,10,tzinfo=r.BERLIN)
+            slots={(n.weekday()*24+n.hour+i)%168 for i in (-1,0,1)}
+            active={e['playlist_id'] for e in w['entries'] for t in slots if e['slot']<=t<e['slot']+e['duration']}
+            hour=n.replace(minute=0,second=0,microsecond=0).astimezone(r.UTC)
+            for e in es:
+              at=r.event_when(e['start_at'])
+              if at<hour+dt.timedelta(hours=2) and hour-dt.timedelta(hours=1)<at+dt.timedelta(hours=int(e['duration'])):active.add(e['playlist_id'])
+            assert not ids&active,'Protected on-air/near-program'
+            assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==events
+          for p in P:
+            v=r.api('/playlists/'+str(p['id']))
+            assert v['title']==p['title'] and not v['shuffled'] and r.order(v)==p['old']
+            old=p['old']; new=p['seq']; assert collections.Counter(old)==collections.Counter(new)
+            meta=r.tracks(old)
+            assert all(old[i]==new[i] or (meta[old[i]]['type']==meta[new[i]]['type']=='song') for i in range(len(old)))
+            assert sum(a!=b for a,b in zip(old,new))==2
+            _,offset,total,index=r.insert(new,meta,-1,101)
+            assert abs(offset-1800)<=100
+            print('REPAIR_PLAN',json.dumps({'id':p['id'],'offset':round(offset),'duration':round(total),'changed_music_positions':p['swap']},ensure_ascii=False),flush=True)
+          safe()
+          fp=hashlib.sha256(json.dumps({'p':P,'weekly':w,'events':sorted((a,b,c.isoformat(),d) for a,b,c,d in events)},sort_keys=True,separators=(',',':'),ensure_ascii=False).encode()).hexdigest()
+          print('REPAIR_HASH',fp,flush=True)
+          if os.environ['MODE']=='dry':print('REPAIR_DRY_PASS',flush=True);sys.exit()
+          assert os.environ['MODE']=='apply' and os.environ['EXPECTED']==fp
+          r.DRY=False
+          for p in P:
+            safe();v=r.api('/playlists/'+str(p['id']))
+            assert v['title']==p['title'] and not v['shuffled'] and r.order(v)==p['old']
+            try:r.api('/playlists/'+str(p['id']),'PATCH',{'entries':p['seq']})
+            except (urllib.error.URLError,TimeoutError):print('Write uncertain; verify once, no retry',flush=True)
+            assert r.order(r.api('/playlists/'+str(p['id'])))==p['seq']
+            print('REPAIR_CONFIRMED',p['id'],flush=True)
+          safe()
+          assert all(r.order(r.api('/playlists/'+str(p['id'])))==p['seq'] for p in P)
+          print('REPAIR_ALL_PASS',len(P),'sources, only music positions',flush=True)
+          PY
