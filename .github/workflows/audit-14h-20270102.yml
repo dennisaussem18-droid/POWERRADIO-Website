@@ -1,0 +1,57 @@
+name: Audit 14h and expired Self Aware playlists
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-14h-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          w=r.api('/schedule'); es=r.events()
+          for slot in (131,132,133,134,135,136):
+              match=[e for e in w['entries'] if e['slot']<=slot<e['slot']+int(e['duration'])]
+              assert len(match)==1
+              e=match[0]; p=r.api('/playlists/'+str(e['playlist_id'])); print('WEEK',slot,e['playlist_id'],e['duration'],p['title'],r.order(p),flush=True)
+          seqs={}
+          for pid in (565064,565253,565296):
+              p=r.api('/playlists/'+str(pid)); seqs[pid]=r.order(p)
+              print('LIST',pid,p['title'],seqs[pid],flush=True)
+          assert dt.datetime.now(dt.timezone.utc)>r.when('2027-01-02T13:05:00+01:00')
+          ban=20236427
+          near=set()
+          for slot in range(129,137):
+              for e in w['entries']:
+                  if e['slot']<=slot<e['slot']+int(e['duration']):
+                      near.update(r.order(r.api('/playlists/'+str(e['playlist_id']))))
+          near.update(seqs[565253]); near.update(seqs[565296])
+          nm=r.tracks(list(near))
+          def key(t):return (str(t.get('artist','')).casefold().strip(),str(t.get('title','')).casefold().strip())
+          avoid={key(t) for t in nm.values()}
+          orig=r.track(ban)
+          print('BAD',r.seconds(orig),orig.get('artist'),orig.get('title'))
+          for d in (1,2,3,4,5,6):
+              s=(132+d*24)%168
+              e=next(e for e in w['entries'] if e['slot']<=s<e['slot']+int(e['duration']))
+              p=r.api('/playlists/'+str(e['playlist_id']))
+              if not p['title'].startswith(r.REGULAR) or any(x in p['title'].lower() for x in r.SPECIAL):continue
+              ids=list(dict.fromkeys(r.order(p))); m=r.tracks(ids)
+              candidates=[(abs(r.seconds(t)-r.seconds(orig)),i,r.seconds(t),t.get('artist'),t.get('title'),e['playlist_id']) for i,t in m.items() if t.get('type')=='song' and key(t) not in avoid and i not in (ban,17376917,10476130,20685110,611662,3546162) and abs(r.seconds(t)-r.seconds(orig))<=8]
+              if candidates: print('CANDIDATES',json.dumps(sorted(candidates)[:5],ensure_ascii=False),flush=True);break
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('AUDIT14_SAFE_PASS',flush=True)
+          PY
