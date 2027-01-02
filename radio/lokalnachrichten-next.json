@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "mode": "book",
+  "mode": "dry-run",
   "local_date": "2027-01-02",
-  "local_hour": 7,
-  "track_id": 20843435,
-  "expected_source_id": 565059,
-  "expected_source_title": "POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 2",
-  "checked_at": "2027-01-02T06:11:04+01:00",
-  "expires_at": "2027-01-02T07:11:04.000Z",
+  "local_hour": 11,
+  "track_id": 20844204,
+  "expected_source_id": 565063,
+  "expected_source_title": "POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 2 – 2027-01-02",
+  "checked_at": "2027-01-02T10:14:00+01:00",
+  "expires_at": "2027-01-02T12:14:00+01:00",
   "source_urls": [
     "https://www.presseportal.de/blaulicht/pm/134173/6418829",
     "https://www.presseportal.de/blaulicht/pm/11559/6419034",
@@ -15,11 +15,11 @@
     "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
     "https://www.langerwehe.de/aktuelles/startseite/jil-traegerschaft.php",
     "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1",
-    "https://www.autobahn.de/planen-bauen/projekt/ersatzneubau-der-bruecke-aachen-lichtenbusch",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a44-abbruch-des-teilbauwerks-aachen-lichtenbusch-in-fahrtrichtung-belgien",
     "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
     "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a59-starttermin-der-fahrbahnsanierung-zwischen-monheim-und-dem-dreieck-duesseldorf-sued-in-richtung-duesseldorf-steht-fest",
-    "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html"
+    "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+    "https://www1.wdr.de/nachrichten/wetter_nrw_ea100.html"
   ],
   "replace_track_id": null
 }
