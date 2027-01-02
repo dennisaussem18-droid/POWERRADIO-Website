@@ -1,0 +1,36 @@
+name: Diagnose duplicate full-hour bulletin
+on:
+  push:
+    paths:
+      - '.github/workflows/local-news-double-hour-20270102-1105.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read actual on-air metadata and relevant source playlists only
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.request,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          with urllib.request.urlopen(urllib.request.Request('https://api.laut.fm/station/powerradio/last_songs',headers={'User-Agent':'POWER RADIO program verification'}),timeout=15) as f:d=json.load(f)
+          for x in d[:16]:
+            print('AIR',json.dumps({k:x.get(k) for k in ('id','title','type','started_at','ends_at')},ensure_ascii=False),flush=True)
+          w=r.api('/schedule'); es=r.events()
+          for pid in (565062,565063,565233,565064):
+            p=r.api('/playlists/'+str(pid)); seq=r.order(p); m=r.tracks(list(dict.fromkeys(seq)))
+            dur=sum(r.seconds(m[x]) for x in seq)
+            print('PLAYLIST',json.dumps({'id':pid,'title':p['title'],'count':len(seq),'ID1_count':seq.count(1),'ID1_positions':[i for i,t in enumerate(seq) if t==1],'seconds':round(dur,1),'last_song':seq[-1],'last_duration':r.seconds(m[seq[-1]])},ensure_ascii=False),flush=True)
+          for e in w['entries']:
+            if e['slot']<=132 and e['slot']+e['duration']>130:print('WEEKLY',json.dumps(e),flush=True)
+          for e in es:
+            if e['playlist_id']==565233:print('DATE_EVENT',json.dumps(e),flush=True)
+          print('VERIFIED no writes',flush=True)
+          PY
