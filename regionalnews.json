@@ -1,7 +1,17 @@
 {
-  "updated_at": "2027-01-02T09:50:13.901Z",
+  "updated_at": "2027-01-02T11:07:00Z",
   "regions": {
     "Langerwehe": [
+      {
+        "title": "Hinterer Bereich P+R Langerwehe weiterhin eingeschränkt",
+        "summary": "Wegen Nutzung als Baustellen- und Lagerfläche gilt im hinteren Bereich ein Haltverbot; Teile des Gehwegs sind gesperrt. Die Gemeinde nennt als Zeitraum bis zum 31. März 2027.",
+        "url": "https://www.langerwehe.de/aktuelles/startseite/Verkehrsmeldungen.php",
+        "source": "Gemeinde Langerwehe",
+        "published_at": "2026-10-29T10:49:00+01:00",
+        "expires_at": "2027-04-01T00:00:00+01:00",
+        "priority": "normal",
+        "checked_at": "2027-01-02T12:07:00+01:00"
+      },
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
         "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
@@ -13,6 +23,16 @@
       }
     ],
     "Düren": [
+      {
+        "title": "Neue Parkregeln seit dem 1. Januar",
+        "summary": "In Tarifzone 1 entlang der Straßen sind bis zu 15 Minuten kostenlos. Samstags endet die Gebührenpflicht dort und auf weiteren innenstadtnahen Flächen bereits um 13 Uhr. E-Kennzeichen zahlen grundsätzlich wieder regulär; Beschilderung beachten.",
+        "url": "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neue-regelungen-fuer-das-parken-in-dueren-ab-dem-1-januar-2027",
+        "source": "Stadt Düren",
+        "published_at": "2026-12-21T16:09:00+01:00",
+        "expires_at": "2027-01-03T00:00:00+01:00",
+        "priority": "normal",
+        "checked_at": "2027-01-02T12:06:00+01:00"
+      },
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
         "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
@@ -80,6 +100,26 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Bücherei-Sternchen am Samstag, 9. Januar",
+        "summary": "Kinder zwischen drei und sechs Jahren können Geschichten entdecken und basteln. Die Veranstaltung in der Stadtbücherei ist kostenlos; Karten werden vorab ausgegeben, fünf Euro Pfand werden bei Teilnahme zurückgezahlt.",
+        "url": "https://www.juelich.de/aktuelles?news=B_ue_cherei_Sternchen_in_der_Stadtb_ue_cherei_J_ue_lich5",
+        "source": "Stadt Jülich",
+        "published_at": "2026-12-23T00:00:00+01:00",
+        "expires_at": "2027-01-09T12:00:00+01:00",
+        "priority": "normal",
+        "checked_at": "2027-01-02T12:07:00+01:00"
+      },
+      {
+        "title": "LEADER-Projektideen noch bis 27. Januar einreichen",
+        "summary": "Vereine, Initiativen und weitere Interessierte aus der Region an Inde und Rur können Vorhaben mit öffentlichem Mehrwert einreichen. Bis zu 70 Prozent förderfähiger Kosten sind möglich; das Regionalmanagement berät.",
+        "url": "https://www.juelich.de/aktuelles?news=Jetzt_LEADER_F_oe_rderung_nutzen",
+        "source": "Stadt Jülich",
+        "published_at": "2026-12-17T00:00:00+01:00",
+        "expires_at": "2027-01-28T00:00:00+01:00",
+        "priority": "normal",
+        "checked_at": "2027-01-02T12:06:00+01:00"
+      },
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
         "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
