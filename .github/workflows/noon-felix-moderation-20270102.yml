@@ -1,0 +1,72 @@
+name: Distribute Felix in specific noon programme
+on:
+  push:
+    paths:
+      - '.github/workflows/noon-felix-moderation-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+      MODE: 'dry'
+      EXPECTED: ''
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,hashlib,os,time,urllib.error
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=os.environ['MODE']=='dry'
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          now=dt.datetime.now(dt.timezone.utc)
+          slot=r.when('2027-01-02T12:00:00+01:00')
+          assert now<slot-dt.timedelta(minutes=4)
+          w=r.api('/schedule'); events=r.events()
+          assert any(e['slot']==132 and e['playlist_id']==565064 and int(e['duration'])==1 for e in w['entries'])
+          ev=[e for e in events if r.event_when(e['start_at'])<slot+dt.timedelta(hours=1) and slot<r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))]
+          assert len(ev)==1 and ev[0]['id']==33376 and ev[0]['playlist_id']==565253 and r.event_when(ev[0]['start_at'])==slot and int(ev[0]['duration'])==1
+          p=r.api('/playlists/565253'); seq=r.order(p)
+          old=[1,20840766,9040775,20442959,10994695,7440429,20838651,682082,4808269,20236427,20844350,6818288,1480221,20359835,20843513,3941031,20841415,11824447,2578616,6343495,9642186,11515956]
+          assert seq==old and p['shuffled'] is False
+          base=r.order(r.api('/playlists/565064')); assert base==[x for x in old if x not in (20844350,11515956)]
+          m=r.tracks(seq+[20844375,20844376])
+          for i,tit in ((20844375,'Felix Samstag 02.01.2027 - Mittagsbegleitung'),(20844376,'Felix Samstag 02.01.2027 - Zeitreise am Nachmittag')):
+              t=m[i];assert t['title']==tit and t['artist']=='POWER RADIO' and t['own'] is True and t['private'] is True and t['type']=='moderation' and 8<=r.seconds(t)<=11
+          def boundary(seq,lo,hi,want):
+              pos=[(sum(r.seconds(m[x]) for x in seq[:i]),i) for i in range(1,len(seq)) if m[seq[i-1]]['type']=='song' and m[seq[i]]['type']=='song']
+              return min((x for x in pos if lo<=x[0]<=hi),key=lambda x:abs(x[0]-want))
+          b1=boundary(seq,850,1450,1180)
+          seq=seq[:b1[1]]+[20844375]+seq[b1[1]:]
+          b2=boundary(seq,2200,3200,2750)
+          seq=seq[:b2[1]]+[20844376]+seq[b2[1]:]
+          news_offset=sum(r.seconds(m[x]) for x in seq[:seq.index(20844350)])
+          total=sum(r.seconds(m[x]) for x in seq)
+          assert abs(news_offset-1800)<=100 and total>=3750 and len(seq)==len(set(seq)) and [x for x in seq if x not in (20844375,20844376)]==old
+          digest=hashlib.sha256(json.dumps([old,seq],separators=(',',':')).encode()).hexdigest()
+          print('FELIX_NOON_PLAN',json.dumps({'offsets':[b1[0],b2[0]],'news_offset':news_offset,'duration':total,'hash':digest,'sequence':seq}),flush=True)
+          for pid in (565075,565076):
+              x=r.api('/playlists/'+str(pid)); ids=r.order(x); meta=r.tracks(ids)
+              print('ZEITREISE_TITEL',json.dumps({'id':pid,'title':x['title'],'songs':[{'artist':meta[i].get('artist'),'title':meta[i].get('title'),'year':meta[i].get('year')} for i in ids if meta[i]['type']=='song']},ensure_ascii=False),flush=True)
+          if r.DRY: print('FELIX_NOON_DRY_PASS',flush=True)
+          else:
+              assert os.environ['EXPECTED']==digest and dt.datetime.now(dt.timezone.utc)<slot-dt.timedelta(minutes=3)
+              assert r.order(r.api('/playlists/565253'))==old and r.order(r.api('/playlists/565064'))==base and r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+              r.api('/playlists/565253','PATCH',{'entries':seq})
+              assert r.order(r.api('/playlists/565253'))==seq and r.order(r.api('/playlists/565064'))==base and r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,events))
+              print('FELIX_NOON_APPLY_PASS',flush=True)
+          PY
