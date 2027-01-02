@@ -1,25 +1,25 @@
 {
   "schema": 1,
-  "mode": "book",
+  "mode": "dry-run",
   "local_date": "2027-01-02",
-  "local_hour": 11,
+  "local_hour": 12,
   "track_id": 20844204,
-  "expected_source_id": 565063,
-  "expected_source_title": "POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 2 – 2027-01-02",
-  "checked_at": "2027-01-02T10:14:00+01:00",
-  "expires_at": "2027-01-02T12:14:00+01:00",
+  "expected_source_id": 565064,
+  "expected_source_title": "POWER RADIO – Der Vormittag – Hauptstimme – Samstag – Stunde 3 – 2027-01-02",
+  "checked_at": "2027-01-02T11:09:10+01:00",
+  "expires_at": "2027-01-02T13:09:10+01:00",
   "source_urls": [
     "https://www.presseportal.de/blaulicht/pm/134173/6418829",
     "https://www.presseportal.de/blaulicht/pm/11559/6419034",
-    "https://www.dueren.de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
+    "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
     "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
     "https://www.langerwehe.de/aktuelles/startseite/jil-traegerschaft.php",
-    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1",
-    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a44-abbruch-des-teilbauwerks-aachen-lichtenbusch-in-fahrtrichtung-belgien",
-    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
-    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a59-starttermin-der-fahrbahnsanierung-zwischen-monheim-und-dem-dreieck-duesseldorf-sued-in-richtung-duesseldorf-steht-fest",
     "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
-    "https://www1.wdr.de/nachrichten/wetter_nrw_ea100.html"
+    "https://www1.wdr.de/nachrichten/wetter_nrw_ea100.html",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1",
+    "https://www.autobahn.de/planen-bauen/projekt/ersatzneubau-der-bruecke-aachen-lichtenbusch",
+    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a59-starttermin-der-fahrbahnsanierung-zwischen-monheim-und-dem-dreieck-duesseldorf-sued-in-richtung-duesseldorf-steht-fest"
   ],
   "replace_track_id": null
 }
