@@ -22,6 +22,16 @@ jobs:
           sys.path.insert(0,'scripts')
           import lokalnachrichten_slot as r
           r.DRY=True
+          import urllib.error,time
+          raw=r.api
+          def retry_get(path,method='GET',obj=None):
+              assert method=='GET'
+              for attempt in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if attempt==2: raise
+                      time.sleep(2+attempt)
+          r.api=retry_get
           w=r.api('/schedule'); es=r.events()
           for slot in (131,132,133,134,135,136):
               match=[e for e in w['entries'] if e['slot']<=slot<e['slot']+int(e['duration'])]
