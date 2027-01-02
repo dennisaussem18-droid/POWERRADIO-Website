@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T11:07:00Z",
+  "updated_at": "2027-01-02T13:11:00Z",
   "regions": {
     "Langerwehe": [
       {
@@ -100,6 +100,16 @@
       }
     ],
     "Jülich": [
+      {
+        "title": "Jülich: Parkstreifen am Propst-Bechte-Platz ab Montag gesperrt",
+        "summary": "Vom 4. bis 6. Januar bleiben beide Parkstreifen wegen Baumfällarbeiten frei; am 5. und 6. Januar kann die Straße kurzzeitig gesperrt werden. Die Stadt weist darauf hin, dass geparkte Fahrzeuge kostenpflichtig abgeschleppt werden.",
+        "url": "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+        "source": "Stadt Jülich",
+        "published_at": "2026-12-21T00:00:00+01:00",
+        "expires_at": "2027-01-07T00:00:00+01:00",
+        "priority": "normal",
+        "checked_at": "2027-01-02T14:11:00+01:00"
+      },
       {
         "title": "Bücherei-Sternchen am Samstag, 9. Januar",
         "summary": "Kinder zwischen drei und sechs Jahren können Geschichten entdecken und basteln. Die Veranstaltung in der Stadtbücherei ist kostenlos; Karten werden vorab ausgegeben, fünf Euro Pfand werden bei Teilnahme zurückgezahlt.",
