@@ -1,0 +1,29 @@
+name: Read only check radio moderation
+on:
+  push:
+    paths:
+      - '.github/workflows/radio-moderation-audit-20270102-1137.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          for pid in (565062,565063,565233,565064,565253,565065,565075,565076):
+              p=r.api('/playlists/'+str(pid)); seq=r.order(p); m=r.tracks(seq); off=0; others=[]
+              for tid in seq:
+                  t=m[tid]
+                  if t.get('type')!='song':
+                      others.append({'id':tid,'title':t.get('title'),'type':t.get('type'),'seconds':round(r.seconds(t)),'offset':round(off)})
+                  off+=r.seconds(t)
+              print('MOD_AUDIT',json.dumps({'id':pid,'title':p.get('title'),'duration':round(off),'other':others},ensure_ascii=False))
+          PY
