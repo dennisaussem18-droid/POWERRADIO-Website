@@ -1,0 +1,55 @@
+name: POWER RADIO – classify 02 Jan freshly voiced noon bulletin
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-classify-20270102-1123-fresh.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact own noon upload and set private moderation
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          title='Lokalnachrichten aus der Region'
+          album='Lokalnachrichten · 02.01.2027'
+          start=r.when('2027-01-02T11:22:00+01:00')
+          end=r.when('2027-01-02T11:28:00+01:00')
+          assert start <= dt.datetime.now(dt.timezone.utc) < r.when('2027-01-02T11:45:00+01:00')
+          rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('album')==album and 100<=float(x.get('duration',0))<=103 and x.get('created_at') and start<=r.when(x['created_at'])<=end}
+          assert len(ids)==1, 'Expected exactly one newly uploaded 101.328s own track in verified time window'
+          tid=ids.pop()
+          assert tid not in (20844204,20843435,20841929,20843513)
+          t=r.track(tid)
+          keys=('id','title','artist','album','duration','type','private','own','created_at')
+          print('LOCAL_NEWS_MATCH',json.dumps({k:t.get(k) for k in keys},ensure_ascii=False),flush=True)
+          assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t.get('album')==album and 100<=float(t['duration'])<=103
+          if (t['type'],t['private']) != ('moderation',True):
+              assert t['type'] in ('song','jingle','moderation')
+              r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
+          z=r.track(tid)
+          assert z['id']==tid and z['own'] is True and z['private'] is True and z['type']=='moderation' and z['title']==title and z['album']==album and z['artist']=='POWER RADIO' and z['duration']==t['duration']
+          print('LOCAL_NEWS_READY',json.dumps({k:z.get(k) for k in keys},ensure_ascii=False),flush=True)
+          w=r.api('/schedule')
+          slot=5*24+12
+          hits=[e for e in w['entries'] if e['slot']<=slot<e['slot']+e['duration']]
+          assert len(hits)==1
+          e=hits[0]; p=r.api('/playlists/'+str(e['playlist_id']))
+          print('NEXT_SOURCE',json.dumps({'slot':slot,'duration':e['duration'],'id':p['id'],'title':p['title'],'shuffled':p.get('shuffled')},ensure_ascii=False),flush=True)
+          target=r.when('2027-01-02T12:00:00+01:00')
+          es=[x for x in r.events() if r.event_when(x['start_at'])<target+dt.timedelta(hours=1) and target<r.event_when(x['start_at'])+dt.timedelta(hours=int(x['duration']))]
+          print('NEXT_EXISTING_EVENTS',json.dumps(es,ensure_ascii=False),flush=True)
+          PY
