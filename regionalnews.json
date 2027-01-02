@@ -1,57 +1,33 @@
 {
-  "updated_at": "2027-01-02T04:45:00.000Z",
+  "updated_at": "2027-01-02T09:08:07.000Z",
   "regions": {
     "Langerwehe": [
       {
-        "title": "DWD warnt vor Windböen am Neujahrstag",
-        "summary": "Für den Kreis Düren wurde die amtliche Windwarnung bis Samstag, 2. Januar, 6 Uhr verlängert. Böen um 55 km/h, in exponierten Lagen bis 75 km/h. Lose Gegenstände sichern.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-31T19:14:00+01:00",
-        "expires_at": "2027-01-02T06:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei gibt Sicherheitstipps für Silvester",
-        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-30T09:15:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Standesamt bietet Notdienst am 28. und 31. Dezember",
-        "summary": "Für die Beurkundung von Sterbefällen ist das Standesamt an beiden Tagen von 10:30 bis 12 Uhr telefonisch unter 02423 409-135 erreichbar. Der reguläre Verwaltungsbetrieb beginnt am 4. Januar.",
-        "url": "https://rheinticker.de/2026/12/26/langerwehe-standesamt-notdienst-28-31-dezember/",
-        "source": "Rheinticker / Gemeinde Langerwehe",
-        "published_at": "2026-12-26T23:37:00+01:00",
+        "title": "Schnee- und Glätterisiko in höheren Lagen",
+        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+        "source": "DWD – Warnlagebericht NRW",
+        "published_at": "2027-01-02T07:01:00+01:00",
+        "expires_at": "2027-01-02T10:30:00+01:00",
         "priority": "normal"
       }
     ],
     "Düren": [
+      {
+        "title": "Schnee- und Glätterisiko in höheren Lagen",
+        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+        "source": "DWD – Warnlagebericht NRW",
+        "published_at": "2027-01-02T07:01:00+01:00",
+        "expires_at": "2027-01-02T10:30:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Feuerwehr Düren zieht Silvesterbilanz",
         "summary": "Die Feuerwehr meldet 17 feuerwerksbedingte Einsätze und 51 Rettungsdiensteinsätze. Ein Balkonbrand in Mariaweiler und ein Gartenhausbrand wurden unter Kontrolle gebracht.",
         "url": "https://www.presseportal.de/blaulicht/pm/134173/6418829",
         "source": "Feuerwehr Düren",
         "published_at": "2027-01-01T08:30:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "DWD warnt vor Windböen am Neujahrstag",
-        "summary": "Für den Kreis Düren wurde die amtliche Windwarnung bis Samstag, 2. Januar, 6 Uhr verlängert. Böen um 55 km/h, in exponierten Lagen bis 75 km/h. Lose Gegenstände sichern.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-31T19:14:00+01:00",
-        "expires_at": "2027-01-02T06:00:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei gibt Sicherheitstipps für Silvester",
-        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-30T09:15:00+01:00",
         "priority": "normal"
       },
       {
@@ -105,6 +81,15 @@
     ],
     "Jülich": [
       {
+        "title": "Schnee- und Glätterisiko in höheren Lagen",
+        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+        "source": "DWD – Warnlagebericht NRW",
+        "published_at": "2027-01-02T07:01:00+01:00",
+        "expires_at": "2027-01-02T10:30:00+01:00",
+        "priority": "normal"
+      },
+      {
         "title": "Mutmaßlicher Unfallhelfer stirbt auf der A44 bei Titz",
         "summary": "Ein 58-Jähriger wurde am Silvesterabend nach einem Unfall auf der A44 von einem weiteren Auto erfasst und starb. Drei Menschen wurden leicht verletzt. Für die Unfallaufnahme wurde die Fahrbahn Richtung Mönchengladbach zwischen Jülich-Ost und Titz gesperrt; eine weiterhin bestehende Sperrung ist nicht bestätigt.",
         "url": "https://embed.presseportal.de/de/12415/article/6418736",
@@ -113,28 +98,11 @@
         "priority": "normal"
       },
       {
-        "title": "DWD warnt vor Windböen am Neujahrstag",
-        "summary": "Für den Kreis Düren wurde die amtliche Windwarnung bis Samstag, 2. Januar, 6 Uhr verlängert. Böen um 55 km/h, in exponierten Lagen bis 75 km/h. Lose Gegenstände sichern.",
-        "url": "https://www.wetterdienst.de/Deutschlandwetter/Warnungen/Warnlage/Nordrhein-Westfalen/DNX/",
-        "source": "Deutscher Wetterdienst / Wetterdienst.de",
-        "published_at": "2026-12-31T19:14:00+01:00",
-        "expires_at": "2027-01-02T06:00:00+01:00",
-        "priority": "normal"
-      },
-      {
         "title": "Jülich gedenkt mutmaßlich verstorbenem 18-Jährigen",
         "summary": "Beim Altjahresgottesdienst in der Christuskirche gedachten Angehörige, Freunde und weitere Besucher des jungen Mannes. Die DNA-Bestätigung seiner Identität steht noch aus. Eine Spendenaktion für die Familie erbrachte laut WDR mehr als 86.000 Euro.",
         "url": "https://www1.wdr.de/nrw/aachen-eifel/kreis-dueren/juelich-explosion-gottesdienst-gedenken-100.html",
         "source": "WDR",
         "published_at": "2026-12-31T18:11:00+01:00",
-        "priority": "normal"
-      },
-      {
-        "title": "Polizei gibt Sicherheitstipps für Silvester",
-        "summary": "Die Polizei im Kreis Düren mahnt zur Vorsicht mit Feuerwerk, empfiehlt ausschließlich zugelassene Produkte und erinnert an die gesetzlichen Verbote in der Nähe besonders geschützter Einrichtungen.",
-        "url": "https://www.presseportal.de/blaulicht/pm/8/6418155",
-        "source": "Polizei Düren",
-        "published_at": "2026-12-30T09:15:00+01:00",
         "priority": "normal"
       },
       {
@@ -163,6 +131,15 @@
       }
     ],
     "Aachen": [
+      {
+        "title": "Schnee- und Glätterisiko in höheren Lagen",
+        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
+        "source": "DWD – Warnlagebericht NRW",
+        "published_at": "2027-01-02T07:01:00+01:00",
+        "expires_at": "2027-01-02T10:30:00+01:00",
+        "priority": "normal"
+      },
       {
         "title": "Polizei Aachen zieht Bilanz der Silvesternacht",
         "summary": "In der StädteRegion Aachen verzeichnete die Polizei rund 250 Einsätze, darunter mehr als 45 wegen Pyrotechnik und elf wegen Bränden. Alle eingesetzten Polizeikräfte blieben unverletzt.",
