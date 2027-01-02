@@ -1,0 +1,66 @@
+name: Remove Self Aware from two expired hour sources
+on:
+  push:
+    paths:
+      - '.github/workflows/self-aware-final-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.error,time
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try:return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2:raise
+                      time.sleep(2+i)
+          r.api=query
+          now=dt.datetime.now(dt.timezone.utc)
+          assert r.when('2027-01-02T13:05:00+01:00')<now<r.when('2027-01-02T13:40:00+01:00')
+          w=r.api('/schedule');es=r.events();keys=set(map(r.event_key,es))
+          e=next(x for x in es if x['id']==33376)
+          assert e['playlist_id']==565253 and r.event_when(e['start_at'])==r.when('2027-01-02T12:00:00+01:00') and int(e['duration'])==1
+          assert all(x['playlist_id'] not in (565064,565253) for x in es if r.event_when(x['start_at'])+dt.timedelta(hours=int(x['duration']))>now)
+          assert all(x['slot']==132 and int(x['duration'])==1 for x in w['entries'] if x['playlist_id']==565064) and len([x for x in w['entries'] if x['playlist_id']==565064])==1
+          assert all(x['playlist_id']!=565253 for x in w['entries']) and w['base_playlist_id'] not in (565064,565253)
+          orig={565064:[1,20840766,9040775,20442959,10994695,7440429,20838651,682082,4808269,20236427,6818288,1480221,20359835,20843513,3941031,20841415,11824447,2578616,6343495,9642186],565253:[1,20840766,9040775,20442959,10994695,7440429,20838651,682082,20844375,4808269,20236427,20844511,6818288,1480221,20359835,20843513,3941031,20841415,11824447,20844376,2578616,6343495,9642186,11515956]}
+          ban=20236427; new=2525482
+          t=r.track(new); b=r.track(ban)
+          assert t.get('type')=='song' and t.get('artist')=='Mark Forster' and t.get('title')=='Chöre' and abs(r.seconds(t)-r.seconds(b))<=4
+          assert new in r.order(r.api('/playlists/565267'))
+          for pid,seq in orig.items():
+              p=r.api('/playlists/'+str(pid));assert r.order(p)==seq and seq.count(ban)==1 and new not in seq and p.get('shuffled') in (False,0)
+          near=set()
+          for slot in range(129,137):
+              for x in w['entries']:
+                  if x['slot']<=slot<x['slot']+int(x['duration']):near.update(r.order(r.api('/playlists/'+str(x['playlist_id']))))
+          near.update(r.order(r.api('/playlists/565296')))
+          meta=r.tracks(list(near))
+          def key(t):return (str(t.get('artist','')).casefold().strip(),str(t.get('title','')).casefold().strip())
+          assert key(t) not in {key(x) for x in meta.values()}
+          desired={565064:[new if n==ban else n for n in orig[565064]],565253:[n for n in orig[565253] if n!=ban]}
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==keys
+          for pid,seq in desired.items():
+              assert r.order(r.api('/playlists/'+str(pid)))==orig[pid] and r.api('/schedule')==w and set(map(r.event_key,r.events()))==keys
+              r.api('/playlists/'+str(pid),'PATCH',{'entries':seq})
+              assert r.order(r.api('/playlists/'+str(pid)))==seq
+              print('SELF_AWARE_EXPIRED_CLEAN_PASS',pid,flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==keys
+          print('SELF_AWARE_FINAL_PASS',flush=True)
+          PY
