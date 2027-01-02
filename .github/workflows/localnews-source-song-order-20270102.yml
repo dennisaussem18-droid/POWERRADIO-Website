@@ -14,8 +14,8 @@ jobs:
     timeout-minutes: 8
     env:
       LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-      MODE: 'dry'
-      EXPECTED: ''
+      MODE: 'apply'
+      EXPECTED: '7c913d25afaa4d07cbccd14625ecbbf5ee39d44d45e4fd7009a1ceab6dc5db9c'
     steps:
       - uses: actions/checkout@v4
       - run: |
