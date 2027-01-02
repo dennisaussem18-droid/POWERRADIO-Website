@@ -18,5 +18,5 @@ jobs:
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
           PROMO_MODE: apply
-          APPROVED_PLAN_HASH: e583a934542add40c7079ce7b08915b2ed9015abf4fefc24263514dd707a0005
+          APPROVED_PLAN_HASH: 0e99827a848df0caf5dc3e199f4227778697546bf303cdda43859a6c240ee12d
         run: python scripts/regional_trailer_rollout_20270102.py
