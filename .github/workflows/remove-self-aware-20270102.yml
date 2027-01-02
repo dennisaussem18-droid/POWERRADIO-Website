@@ -1,0 +1,71 @@
+name: Exclude exact Self Aware from safe nonlive lists
+on:
+  push:
+    paths:
+      - '.github/workflows/remove-self-aware-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.error,time
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          tid=20236427
+          cases=json.loads(r'''[{"id":564881,"title":"POWER RADIO – Der Vormittag mit Alex – Freitag – 2027","shuffled":false,"sequence":[20838663,5973880,10707705,20838667,19506336,1707615,20838668,19465777,20838651,19986501,20838669,3423193,3774867,20838682,4565146,3425446,20838683,10067285,12499789,20838684,2275065,4808269,2578616,20838685,2525482,11520220,20838686,17594769,6001753,20838687,20359835,20838651,15841405,20838661,9642186,6352745,20838662,5346641,3858230,20838664,20236427,1324827,20838666,5162246,777929,195219],"weekly":[],"events":[],"replacement":null},{"id":564882,"title":"POWER RADIO – Der Vormittag mit Alex – Samstag – 2027","shuffled":false,"sequence":[20838663,2578616,7310721,20067179,10821954,20838668,3941031,20236427,20838651,11824447,3777638,20838669,777929,9040775,17594769,20359835,2589416,20838682,1324827,19506336,3320392,8212506,20838683,3934067,8661266,16501351,2412930,195219,20838651,20838684,4902143,2682773,18159590,7905170,20838685,6343495,19516652,18292567,19390787,6818288,20838686,1583191,5162246,1667125,4808269,20838687,7440429,6001753,20838651,682082,3171964,20838661,2860282,20442959,10994695,4565146,570897,20838662,3119603,17322800,2683189,3072429,20838664,9642186,3142051,3320653,681961,20838651,9917272,20838666,114718,19498343,7028577,10067285,20838667,4618979,14810196,6138378,682085,446949],"weekly":[],"events":[],"replacement":null},{"id":564883,"title":"POWER RADIO – Der Vormittag mit Alex – Sonntag – 2027","shuffled":false,"sequence":[20838663,7440429,3941031,2412930,6001753,20838669,3934067,20838651,18292567,20387928,10067285,20838682,682082,1263300,13686974,4706993,2275065,20838683,18726085,4565146,11520220,14923529,20838684,9642186,114718,16501351,20236427,20838651,9040775,20838685,5973880,19986501,4902143,6138378,20838686,19506336,9692226,2682773,20027160,3423170,20838687,3320392,19851546,6343495,1667125,20838661,2486496,20838651,10707705,3119603,143696,20838662,2673897,2525482,2860282,3774867,6352745,20838664,777929,11515956,3857666,446949,20838666,9147877,2683189,15841405,4808269,20838651,2072757,20838667,5162246,19498343,2195435,2284524,20838668,8347641,3423193,3320653,7905170,4080922],"weekly":[],"events":[],"replacement":null},{"id":565007,"title":"POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027","shuffled":false,"sequence":[20839794,5973880,10707705,20839789,19506336,1707615,20839788,19465777,20838651,19986501,20839787,3423193,3774867,20839826,4565146,3425446,20839782,10067285,20843513,12499789,20839786,2275065,4808269,2578616,20839783,2525482,11520220,20839781,17594769,6001753,20839780,20359835,20838651,15841405,20839793,9642186,6352745,20839792,5346641,3858230,20839791,20236427,20843513,1324827,20839790,5162246,777929,195219],"weekly":[],"events":[],"replacement":null},{"id":565008,"title":"POWER RADIO – Der Vormittag – Hauptstimme – Samstag – 2027","shuffled":false,"sequence":[20839794,2578616,7310721,20067179,10821954,20839788,3941031,20236427,20838651,11824447,3777638,20839787,777929,9040775,17594769,20359835,2589416,20839826,1324827,19506336,3320392,8212506,20839782,3934067,8661266,16501351,2412930,195219,20838651,20839786,4902143,2682773,18159590,7905170,20839783,6343495,19516652,18292567,19390787,6818288,20839781,1583191,5162246,1667125,4808269,20839780,7440429,6001753,20838651,682082,3171964,20839793,2860282,20442959,10994695,4565146,570897,20839792,3119603,17322800,2683189,3072429,20839791,9642186,3142051,3320653,681961,20838651,9917272,20839790,114718,19498343,7028577,10067285,20839789,4618979,14810196,6138378,682085,446949],"weekly":[],"events":[],"replacement":null},{"id":565009,"title":"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027","shuffled":false,"sequence":[20839794,7440429,3941031,2412930,6001753,20839787,3934067,20838651,18292567,20387928,10067285,20839826,682082,1263300,13686974,20843513,4706993,2275065,20839782,18726085,4565146,11520220,14923529,20839786,9642186,114718,16501351,20236427,20838651,9040775,20839783,5973880,19986501,4902143,6138378,20839781,19506336,20843513,9692226,2682773,20027160,3423170,20839780,3320392,19851546,6343495,1667125,20839793,2486496,20838651,10707705,3119603,143696,20839792,2673897,2525482,2860282,20843513,3774867,6352745,20839791,777929,11515956,3857666,446949,20839790,9147877,2683189,15841405,4808269,20838651,2072757,20839789,5162246,19498343,2195435,2284524,20839788,8347641,20843513,3423193,3320653,7905170,4080922],"weekly":[],"events":[],"replacement":null},{"id":565264,"title":"POWER RADIO – Der Vormittag – Hauptstimme – Freitag – 2027 – Stunde 2","shuffled":false,"sequence":[1,2525482,11520220,20839781,17594769,6001753,20839780,20359835,20838651,15841405,20839793,9642186,6352745,20839792,5346641,3858230,20839791,20236427,20843513,1324827,20839790,5162246,777929,195219],"weekly":[{"added_at":"2027-01-02T10:26:50Z","added_by":1681,"duration":1,"playlist_id":565264,"slot":107}],"events":[],"replacement":3171964},{"id":565266,"title":"POWER RADIO – Der Vormittag – Hauptstimme – Sonntag – 2027 – Stunde 2","shuffled":false,"sequence":[1,14923529,20839786,9642186,114718,16501351,20236427,20838651,9040775,20839783,5973880,19986501,4902143,6138378,20839781,19506336,20843513,9692226,2682773,20027160,3423170,20839780,3320392],"weekly":[{"added_at":"2027-01-02T10:26:50Z","added_by":1681,"duration":1,"playlist_id":565266,"slot":155}],"events":[],"replacement":3593491}]''')
+          t=r.track(tid)
+          assert t['title']=='Self Aware' and t['artist']=='Temper City' and t['type']=='song'
+          w=r.api('/schedule'); es=r.events()
+          now=dt.datetime.now(r.BERLIN)
+          assert now.date()==dt.date(2027,1,2)
+          weekslot=now.weekday()*24+now.hour
+          plans=[]
+          for c in cases:
+              pid=c['id']; p=r.api('/playlists/'+str(pid)); seq=r.order(p)
+              assert p['title']==c['title'] and seq==c['sequence'] and seq.count(tid)==1 and p['shuffled'] is False
+              assert all(e['playlist_id']!=pid for e in es)
+              ws=[e for e in w['entries'] if e['playlist_id']==pid]
+              assert ws==c['weekly']
+              assert all(not any(e['slot']<=s<e['slot']+int(e['duration']) for s in {(weekslot+i)%168 for i in (-1,0,1)}) for e in ws)
+              repl=c['replacement']
+              if ws:
+                  assert len(ws)==1 and int(ws[0]['duration'])==1 and repl not in seq and seq.count(1)==1 and seq[0]==1
+                  candidate=r.track(repl)
+                  assert candidate['type']=='song' and abs(r.seconds(candidate)-r.seconds(t))<=7
+                  assert any(i in candidate.get('playlist_ids',[]) for i in (565065,565296))
+                  new=[repl if x==tid else x for x in seq]
+              else:
+                  assert repl is None
+                  new=[x for x in seq if x!=tid]
+              plans.append((pid,seq,new))
+              print('SAFE_PLAN',pid,repl,flush=True)
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          for pid,seq,new in plans:
+              assert r.order(r.api('/playlists/'+str(pid)))==seq
+              r.api('/playlists/'+str(pid),'PATCH',{'entries':new})
+              assert r.order(r.api('/playlists/'+str(pid)))==new
+              print('REMOVE_PASS',pid,flush=True)
+          remaining=r.track(tid).get('playlist_ids'); assert not set(remaining)&{x[0] for x in plans}
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('SAFE_REMOVE_PASS',json.dumps({'removed':len(plans),'remaining':remaining}),flush=True)
+          PY
