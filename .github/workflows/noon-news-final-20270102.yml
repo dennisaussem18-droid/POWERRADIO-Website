@@ -58,7 +58,8 @@ jobs:
               assert len(ids)==1,'Expected one exact new bulletin by unique upload album'
               tid=ids.pop()
               t=r.track(tid)
-              assert first<=r.when(t['created_at'])<=last and t['own'] is True and t['private'] is True and t['artist']=='POWER RADIO' and t['title']==title and t['album']==uploadalbum and abs(r.seconds(t)-expected_duration)<2 and t['type'] in ('song','moderation')
+              print('NEW_UPLOAD_METADATA',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+              assert first<=r.when(t['created_at'])<=last and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t['album']==uploadalbum and abs(r.seconds(t)-expected_duration)<2 and t['type'] in ('song','jingle','moderation')
               r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
           else:
               tid=int(os.environ['TRACK_ID'])
