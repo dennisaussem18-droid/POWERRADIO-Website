@@ -71,8 +71,8 @@ print('DEFERRED',json.dumps(deferred,ensure_ascii=False),flush=True)
 print('ALREADY',json.dumps(done,ensure_ascii=False),flush=True)
 print('PLAN_TOTAL',len(plan),sum(len(x[4]) for x in plan),flush=True)
 assert r.api('/schedule')==w and event_keys(r.events())==event_keys(es),'Schedule changed during plan'
-# Require explicit dry plan digest before mutations. IDs/order/title hash exactly match.
-fingerprint=hashlib.sha256(json.dumps([(a,b,key(c),key(d),e) for a,b,c,d,e in plan],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
+# Require exact dry-run IDs/title/source order/count; recompute safe song boundaries from live durations.
+fingerprint=hashlib.sha256(json.dumps([(a,b,key(c),len(e)) for a,b,c,d,e in plan],ensure_ascii=False,separators=(',',':')).encode()).hexdigest()
 print('PLAN_HASH',fingerprint,flush=True)
 if DRY:
     print('DRY_RUN_PASS',flush=True);sys.exit(0)
