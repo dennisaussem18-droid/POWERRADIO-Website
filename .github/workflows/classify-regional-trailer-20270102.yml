@@ -1,0 +1,48 @@
+name: POWER RADIO – classify approved transparency trailer
+on:
+  push:
+    paths:
+      - '.github/workflows/classify-regional-trailer-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm exact own upload and classify
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,urllib.parse,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          title='Neu: Regionalnachrichten, Wetter und Verkehr'
+          album='POWER RADIO – Programmhinweise'
+          start=r.when('2027-01-02T06:35:00+01:00')
+          end=r.when('2027-01-02T06:40:00+01:00')
+          assert start <= dt.datetime.now(dt.timezone.utc) < r.when('2027-01-02T07:15:00+01:00')
+          rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('album')==album and x.get('duration') in (20,21,22)}
+          assert len(ids)==1, 'Expected exactly one newly uploaded 21s own track'
+          tid=ids.pop()
+          t=r.track(tid)
+          keys=('id','title','artist','album','duration','type','private','own','created_at')
+          print('TRAILER_MATCH',json.dumps({k:t.get(k) for k in keys},ensure_ascii=False),flush=True)
+          assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t.get('album')==album and t['duration'] in (20,21,22)
+          if (t['type'],t['private']) != ('moderation',True):
+              assert t['type']=='song'
+              r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
+          z=r.track(tid)
+          assert z['id']==tid and z['own'] is True and z['private'] is True and z['type']=='moderation' and z['title']==title and z['album']==album and z['artist']=='POWER RADIO' and z['duration']==t['duration']
+          print('TRAILER_READY',json.dumps({k:z.get(k) for k in keys},ensure_ascii=False),flush=True)
+          w=r.api('/schedule')
+          print('WEEKLY',json.dumps(w,ensure_ascii=False),flush=True)
+          print('EVENTS',json.dumps(r.events(),ensure_ascii=False),flush=True)
+          PY
