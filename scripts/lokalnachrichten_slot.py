@@ -17,8 +17,8 @@ MANIFEST="radio/lokalnachrichten-next.json"
 MAX_DEVIATION=100
 OWN_TITLE=re.compile(r"^Lokalnachrichten (\d{2}\.\d{2}\.\d{4}) [–-] Alex \d{2}:\d{2}$")
 PRETTY_NEWS_TITLE="Lokalnachrichten aus der Region"
-REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "POWER RADIO – Feierabend", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen","POWER RADIO – Die Zeitreise","POWER RADIO – Samstag","POWER RADIO – Sonntag entspannt","POWER RADIO – Europa Hits","POWER RADIO – Friday Night","POWER RADIO – Midweek Mix")
-SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","mix-abend","live","mitschnitte","saturday night mix","lokalnachrichten","heimat")
+REGULAR=("POWER RADIO – Friday Dance Classics", "POWER RADIO – Weekend Kickstart", "POWER RADIO – Sunday Feeling", "Gemischt in die Nacht", "POWER RADIO – Der Morgen", "POWER RADIO – Der Vormittag", "POWER RADIO – Der Tag", "POWER RADIO – Feierabend", "Der Tag", "Der Morgen", "Der Vormittag", "Wochenendmorgen", "POWER RADIO – Wochenendmorgen","POWER RADIO – Die Zeitreise","POWER RADIO – Samstag","POWER RADIO – Sonntag entspannt","POWER RADIO – Europa Hits","POWER RADIO – Friday Night","POWER RADIO – Midweek Mix","Saturday Night Mix –","POWER RADIO – Best of Music")
+SPECIAL=("krimi","hörspiel","special","sonder","jahresrückblick","weihnacht","quiz","countdown","mix-abend","live","mitschnitte","lokalnachrichten","heimat")
 
 def ensure(condition,message):
     if not condition: raise RuntimeError(message)
@@ -94,8 +94,8 @@ def own_news(t,date):
     return True
 
 
-def insert(seq,meta,news_id,news_seconds):
-    ensure(len(seq)>=12 and len(seq)==len(set(seq)) and seq[0]==NEWS and seq.count(NEWS)==1,"Source must be a sequential single-news hour")
+def insert(seq,meta,news_id,news_seconds,min_tracks=12):
+    ensure(len(seq)>=min_tracks and len(seq)==len(set(seq)) and seq[0]==NEWS and seq.count(NEWS)==1,"Source must be a sequential single-news hour")
     ensure(news_id not in seq and meta[NEWS].get("type")=="news","News source mismatch")
     boundaries=[(sum(seconds(meta[tid]) for tid in seq[:i]),i) for i in range(2,len(seq))
                 if meta[seq[i-1]].get("type")=="song"]
@@ -104,7 +104,7 @@ def insert(seq,meta,news_id,news_seconds):
     ensure(abs(elapsed-1800)<=MAX_DEVIATION,"No near-half-hour song boundary")
     desired=seq[:index]+[news_id]+seq[index:]
     total=sum(seconds(meta[x]) for x in seq)+news_seconds
-    ensure(total>=3600 and desired.count(news_id)==1,"Playlist too short or duplicate")
+    ensure(total>=3450 and desired.count(news_id)==1,"Source grossly too short or duplicate; final hourly music buffer required")
     return desired,elapsed,total,index
 
 
@@ -196,7 +196,7 @@ def main(m):
     t=track(newsid); own_news(t,date)
     meta=tracks(seq)
     ensure(all(not looks_local_news(meta[x]) for x in seq),"Weekly source already contains dated regional news")
-    desired,elapsed,total,index=insert(seq,meta,newsid,seconds(t))
+    desired,elapsed,total,index=insert(seq,meta,newsid,seconds(t),min_tracks=6 if title.startswith("Saturday Night Mix –") else 12)
     tail_id,tail_source,tail_seconds=buffer_track(weekly,weeklyslot,sourceid,seq,total)
     if tail_id is not None:
         ensure(tail_id not in desired,"Duplicate tail song")
@@ -284,7 +284,7 @@ def structure_audit(manifest):
             ensure(title==case["source_title"] and title.startswith(REGULAR) and not any(word in title.lower() for word in SPECIAL) and source.get("shuffled") in (False,0),"Unexpected/special/shuffled source")
             seq=order(source);meta=tracks(seq)
             ensure(all(not looks_local_news(meta[x]) for x in seq),"Weekly source already contains dated regional news")
-            desired,elapsed,total,index=insert(seq,meta,-1,d)
+            desired,elapsed,total,index=insert(seq,meta,-1,d,min_tracks=6 if title.startswith("Saturday Night Mix –") else 12)
             result="pass"; detail={"offset_seconds":elapsed,"duration_with_hypothetical_news":total,"previous_song":seq[index-1],"next_song":seq[index]}
             ensure(order(api("/playlists/"+str(sourceid)))==seq,"Source changed during structure audit")
         except RuntimeError as err:
