@@ -1,0 +1,39 @@
+name: Regional editorial – audit remaining slot blockers
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-blockers-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect exact current source metadata without station writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          now=dt.datetime.now(r.BERLIN)
+          assert now<dt.datetime(2027,1,2,11,45,tzinfo=r.BERLIN)
+          w=r.api('/schedule')
+          ids={557233,557239,562788,562793,562794,562795,562799,562801,562807,564125,565058,563221,563222,557363,557225}
+          assert ids<={e['playlist_id'] for e in w['entries']}
+          for pid in sorted(ids):
+            p=r.api('/playlists/'+str(pid)); seq=r.order(p); m=r.tracks(list(dict.fromkeys([1]+seq))); elapsed=0; row=[]
+            for i,t in enumerate(seq):
+              elapsed+=r.seconds(m[t])
+              if i+1<len(seq) and (abs(elapsed-1800)<300 or pid in (563221,563222,557225)):
+                row.append({'i':i+1,'after':t,'type':m[t]['type'],'next':seq[i+1],'next_type':m[seq[i+1]]['type'],'offset':round(elapsed),'seconds':round(r.seconds(m[t]))})
+            print('BLOCKER',json.dumps({'id':pid,'title':p['title'],'n':len(seq),'unique':len(set(seq)),'national_count':seq.count(1),'first':seq[0],'duration':round(elapsed),'near':row,'seq':seq,'meta':{str(x):[round(r.seconds(m[x]),3),m[x]['type']] for x in set(seq)|{1}}},ensure_ascii=False),flush=True)
+          print('BLOCKER_AUDIT_PASS no writes',flush=True)
+          PY
