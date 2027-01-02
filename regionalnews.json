@@ -1,25 +1,25 @@
 {
-  "updated_at": "2027-01-02T09:08:07.000Z",
+  "updated_at": "2027-01-02T09:50:13.901Z",
   "regions": {
     "Langerwehe": [
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
-        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
         "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
         "source": "DWD – Warnlagebericht NRW",
-        "published_at": "2027-01-02T07:01:00+01:00",
-        "expires_at": "2027-01-02T10:30:00+01:00",
+        "published_at": "2027-01-02T10:30:00+01:00",
+        "expires_at": "2027-01-02T20:30:00+01:00",
         "priority": "normal"
       }
     ],
     "Düren": [
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
-        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
         "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
         "source": "DWD – Warnlagebericht NRW",
-        "published_at": "2027-01-02T07:01:00+01:00",
-        "expires_at": "2027-01-02T10:30:00+01:00",
+        "published_at": "2027-01-02T10:30:00+01:00",
+        "expires_at": "2027-01-02T20:30:00+01:00",
         "priority": "normal"
       },
       {
@@ -82,11 +82,11 @@
     "Jülich": [
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
-        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
         "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
         "source": "DWD – Warnlagebericht NRW",
-        "published_at": "2027-01-02T07:01:00+01:00",
-        "expires_at": "2027-01-02T10:30:00+01:00",
+        "published_at": "2027-01-02T10:30:00+01:00",
+        "expires_at": "2027-01-02T20:30:00+01:00",
         "priority": "normal"
       },
       {
@@ -133,11 +133,11 @@
     "Aachen": [
       {
         "title": "Schnee- und Glätterisiko in höheren Lagen",
-        "summary": "Der DWD erwartet heute weitere Regen-, Schnee- und Schneeregenschauer. Oberhalb von etwa 200 bis 400 Metern können die Straßen stellenweise glatt werden; in höheren Eifellagen sind 2 bis 5 Zentimeter Schnee möglich.",
+        "summary": "Der DWD erwartet heute wieder Schnee- und Schneeregenschauer; oberhalb von 200 bis 400 Metern sind glatte Straßen möglich. In höheren Eifellagen können 1 bis 5 Zentimeter Neuschnee fallen. In der Nacht zum Sonntag drohen gebietsweise Frost und Glätte.",
         "url": "https://wettergefahren.eu/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
         "source": "DWD – Warnlagebericht NRW",
-        "published_at": "2027-01-02T07:01:00+01:00",
-        "expires_at": "2027-01-02T10:30:00+01:00",
+        "published_at": "2027-01-02T10:30:00+01:00",
+        "expires_at": "2027-01-02T20:30:00+01:00",
         "priority": "normal"
       },
       {
