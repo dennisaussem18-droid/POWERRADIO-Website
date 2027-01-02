@@ -1,0 +1,64 @@
+name: Insert extra fresh Felix leadup in dated 13h slot
+on:
+  push:
+    paths:
+      - '.github/workflows/felix-extra-13-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.error,urllib.parse,time
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          now=dt.datetime.now(dt.timezone.utc); slot=r.when('2027-01-02T13:00:00+01:00')
+          assert now<slot-dt.timedelta(minutes=4)
+          w=r.api('/schedule'); es=r.events()
+          assert any(e['slot']==133 and e['playlist_id']==565065 and int(e['duration'])==1 for e in w['entries'])
+          ev=[e for e in es if e['id']==33377]
+          assert len(ev)==1 and ev[0]['playlist_id']==565296 and r.event_when(ev[0]['start_at'])==slot and int(ev[0]['duration'])==1
+          old=[1,20840767,570897,2589416,19498343,2683189,20838651,7028577,114718,3171964,20844885,2412930,19390787,3320653,20843513,17322800,20841414,2004710,20839826,3593491,3119603,682085,9147877]
+          p=r.api('/playlists/565296'); assert r.order(p)==old and p['shuffled'] is False
+          base=r.order(r.api('/playlists/565065')); assert base==[x for x in old if x not in (20844885,9147877)]
+          title='Felix Samstag 02.01.2027 - Lieder und Erinnerungen'; album='POWER RADIO – Felix Samstag 13 Uhr extra 02.01.2027'
+          rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('album')==album and abs(float(x.get('duration',0))-16.392)<2}
+          assert len(ids)==1
+          tid=ids.pop(); t=r.track(tid)
+          print('FELIX_META',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+          assert r.when('2027-01-02T12:31:00+01:00')<=r.when(t['created_at'])<=r.when('2027-01-02T12:35:00+01:00') and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t['album']==album and abs(r.seconds(t)-16.392)<2 and tid not in old
+          r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
+          t=r.track(tid); assert t['type']=='moderation' and t['private'] is True and t['own'] is True
+          idx=old.index(7028577)+1; new=old[:idx]+[tid]+old[idx:]
+          meta=r.tracks(new)
+          off=sum(r.seconds(meta[x]) for x in new[:new.index(20844885)])
+          modoff=sum(r.seconds(meta[x]) for x in new[:idx])
+          total=sum(r.seconds(meta[x]) for x in new)
+          assert 1250<=modoff<=1450 and abs(off-1800)<=100 and total>=3750 and len(new)==len(set(new)) and new.count(1)==1 and meta[new[idx-1]]['type']=='song'
+          r.own_news(meta[20844885],dt.date(2027,1,2))
+          print('FELIX_EXTRA_PLAN',json.dumps({'track':tid,'moderation_offset':modoff,'news_offset':off,'duration':total}),flush=True)
+          assert r.order(r.api('/playlists/565296'))==old and r.order(r.api('/playlists/565065'))==base and w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events())) and dt.datetime.now(dt.timezone.utc)<slot-dt.timedelta(minutes=3)
+          r.api('/playlists/565296','PATCH',{'entries':new})
+          assert r.order(r.api('/playlists/565296'))==new and r.order(r.api('/playlists/565065'))==base and w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('FELIX_EXTRA_APPLY_PASS',tid,flush=True)
+          PY
