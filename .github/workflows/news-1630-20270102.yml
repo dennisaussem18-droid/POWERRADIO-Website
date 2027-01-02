@@ -1,0 +1,53 @@
+name: Classify exact 16:30 bulletin and preview dated placement
+on:
+  push:
+    paths:
+      - '.github/workflows/news-1630-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.error,urllib.parse,time
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=False
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              if method!='GET': return raw(path,method,obj)
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          now=dt.datetime.now(dt.timezone.utc)
+          slot=r.when('2027-01-02T16:00:00+01:00')
+          assert now<slot-dt.timedelta(minutes=4)
+          title='Lokalnachrichten aus der Region'; upload='Regionalnachrichten 02.01.2027 Aktualisiert 16:30'; album='Lokalnachrichten · 02.01.2027'
+          rows=r.records(r.api('/tracks?'+urllib.parse.urlencode(dict(artist='POWER RADIO',title=title))))
+          ids={x['id'] for x in rows if type(x.get('id')) is int and x.get('title')==title and x.get('artist')=='POWER RADIO' and x.get('own') is True and x.get('album')==upload and abs(float(x.get('duration',0))-107.952)<2}
+          assert len(ids)==1,'Expected exact unique fresh upload'
+          tid=ids.pop(); t=r.track(tid)
+          print('NEW_UPLOAD_METADATA',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','type','private','own','created_at')},ensure_ascii=False),flush=True)
+          assert r.when('2027-01-02T15:22:30+01:00')<=r.when(t['created_at'])<=r.when('2027-01-02T15:26:30+01:00') and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t['album']==upload and abs(r.seconds(t)-107.952)<2 and t['type'] in ('song','jingle','moderation')
+          r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
+          t=r.track(tid);r.own_news(t,dt.date(2027,1,2))
+          print('CLASSIFY_PASS',tid,flush=True)
+          r.DRY=True
+          seq=r.order(r.api('/playlists/565077')); info=r.tracks(seq); acc=0
+          for n in seq:
+              a=info[n]; print('SOURCE16',n,round(acc,1),round(r.seconds(a),1),a.get('type'),a.get('artist'),a.get('title'),flush=True);acc+=r.seconds(a)
+          m={'schema':1,'mode':'dry-run','local_date':'2027-01-02','local_hour':16,'track_id':tid,'expected_source_id':565077,'expected_source_title':'POWER RADIO – Samstag – Stunde 1','checked_at':'2027-01-02T15:14:30+01:00','expires_at':'2027-01-02T17:14:30+01:00','source_urls':["https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/vorfreude-auf-die-annakirmes-2027","https://www.dueren.de/kultur-tourismus/veranstaltungen/annakirmes/","https://www.langerwehe.de/aktuelles/startseite/hochzeitstermine-2027.php","https://www.kreis-dueren.de/presse/doppelhaushalt-verabschiedet_2026-12-21","https://buecherei.juelich.de/Veranstaltungen.aspx","https://www.dueren.de/kultur-tourismus/veranstaltungen/veranstaltungskalender/veranstaltung/neujahrskonzert","https://www1.wdr.de/nrw/wetter/wettervorhersage/index.html","https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html","https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1","https://www.adac.de/verkehr/verkehrsinformationen/de/nordrhein-westfalen/"],'replace_track_id':None}
+          r.main(m)
+          PY
