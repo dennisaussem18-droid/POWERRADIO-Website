@@ -1,0 +1,50 @@
+name: Audit exact contaminated Self Aware recording
+on:
+  push:
+    paths:
+      - '.github/workflows/audit-self-aware-20270102.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,urllib.error,time
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          raw=r.api
+          def query(path,method='GET',obj=None):
+              assert method=='GET'
+              for i in range(3):
+                  try: return raw(path)
+                  except (urllib.error.URLError,ConnectionError,TimeoutError):
+                      if i==2: raise
+                      time.sleep(2+i)
+          r.api=query
+          tid=20236427
+          t=r.track(tid)
+          assert t['title']=='Self Aware' and t['artist']=='Temper City' and t['type']=='song'
+          print('EXACT_TRACK',json.dumps({k:t.get(k) for k in ('id','title','artist','album','duration','playlist_ids')}),flush=True)
+          w=r.api('/schedule'); es=r.events()
+          ids=t.get('playlist_ids')
+          assert isinstance(ids,list) and all(type(x) is int for x in ids)
+          # Known familiar songs already aired or present in original station plans; all candidates reverified in own weekly playlists.
+          chosen=[570897,2589416,19498343,2683189,7028577,114718,3171964,2412930,19390787,3320653,17322800,2004710,3593491,3119603,682085,9147877,9040775,20442959,10994695,7440429,682082,4808269,6818288,1480221,20359835,3941031,11824447,2578616,6343495,9642186,11515956]
+          cand=r.tracks(chosen)
+          print('CANDIDATES',json.dumps([{k:v.get(k) for k in ('id','artist','title','type','duration','playlist_ids')} for v in cand.values() if abs(r.seconds(v)-r.seconds(t))<=20],ensure_ascii=False),flush=True)
+          for pid in ids:
+              p=r.api('/playlists/'+str(pid)); seq=r.order(p); assert tid in seq
+              print('MEMBERSHIP',json.dumps({'id':pid,'title':p['title'],'shuffled':p.get('shuffled'),'sequence':seq,'weekly':[e for e in w['entries'] if e['playlist_id']==pid],'events':[{'id':e['id'],'start_at':e['start_at'],'duration':e['duration']} for e in es if e['playlist_id']==pid]},ensure_ascii=False),flush=True)
+          assert w==r.api('/schedule') and set(map(r.event_key,es))==set(map(r.event_key,r.events()))
+          print('AUDIT_PASS',flush=True)
+          PY
