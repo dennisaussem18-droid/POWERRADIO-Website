@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T18:54:47.574600+00:00",
+  "updated_at": "2027-01-02T00:45:54.564316+00:00",
   "regions": {
     "Langerwehe": [
       {
@@ -25,21 +25,9 @@
         "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQUsxUU9JcVhqX1B0VlNlR050aG1HZndiOVlFR2lpWVF1ZDg5cU41LU03ZWJ2WGdXQVpiQk1DTUJ6VTBDUldjM09IZzV6dnI4bU9pc0VlbzVDVFJ2UVB0aG45Y1dOZFk1TGhtLTlUblNBTmI5WDhWSzlZYmlPTjE1cGdlLVgzOTl2VDhKaUN2Tnh2OVFOR2JyTlVpamdUWFlZb1o3S2hrTnFMWW8yR1hoTklTZU11NXZPalJvRHp2eDRhNlNrS294Yw?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-30T16:00:00+00:00"
-      },
-      {
-        "title": "Düren: Zwei Verletzte bei Unfall an Kreuzung - Newsflash24",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPWngwclFDTm8yVUs0R01wSXZYay1JR2FyUDJFRkxNTWszWWdKZ1BWbWUtd2tJdlFhYWxUNExSSmp3Vk9MWkhXV3RPUzlaYlpENlpfSERSZUx3ZnhFZDEwSmpZZy1xd3ZoRHJkX2RIUkpqVmxqUUNlcmxFazFfNlFiYVNvYzlhbXFkUU5uVHZpNnlEdXIwdW9jV3lvQmJvOFU?oc=5",
-        "source": "Newsflash24",
-        "published_at": "2026-12-28T13:07:00+00:00"
       }
     ],
     "Düren": [
-      {
-        "title": "Silvester im Kreis Düren: Polizei mahnt zur Vorsicht - Radio Rur",
-        "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNV3ZLN3VZZEZOZl9sR0kxNXRnQUpvc1lobHYza3J4T0ZGMWlySHlVeTFHcklTZ1NlTXNocXQ4UldtMmFLUHdid05held2UmJUWVc3S0RKdGhReERESTlfekxaMlNlSHhIeWZYbVdGN3FpNll0T3R6eVpEbFVFc2dHNUx1M1AzcFVhMGctRFVPOHFEcGVJT1BB?oc=5",
-        "source": "Radio Rur",
-        "published_at": "2026-12-30T08:43:00+00:00"
-      },
       {
         "title": "Landkreis Düren News am 29.12.2026: Immer gut informiert mit den aktuellen Lokal-Nachrichten für Ihre Region - News.de",
         "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOU3NSM2dGUzlmcVMxaTYxaVF3S0dNVE0wMEVsR0tmWWpWSEVfYUJfUy1uempqNGtLX0RNclR2T01xRTcxRDRuYTJld3dyUHFkOHo0em1ua1ljM1Q5RnlOMDdDM2tTNFVUeWJ4VlNxRndaSERlYmpXVnREa3JmNTlpcmd3dGloaVJOdklmRU5WY3JXcGZJaTRVTXUwcmZGNWpLVWVad0RBbzZlZ0JOcVJhdDU1SUwzRU9oYkZPYllpSi1uenpMSEphUXBMRkhHY0hjdEJXOVRMUzZJZw?oc=5",
@@ -63,6 +51,12 @@
         "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPcTI1UDJTekFuRDZSc0RsbUN2ajlvM202TjBYSU13dHBpWElFbUpGcGQyc1Y4d0RPalgzcElOV2JKbHN0dTdUbVViNnpBWWpPV3ppLWpiX1dYRmxmRUc3VUtucVpLY2x0TXR0SEF3cmZCbHJXMUZBb09wTjBnSmlUVzJB?oc=5",
         "source": "AOL.com",
         "published_at": "2026-12-30T09:06:20+00:00"
+      },
+      {
+        "title": "Wetter in Düren: Vorhersage und Regenradar - Hit Radio FFH",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5kVml4M01zVXZvTGhhRG1rR3VEdWctcDRjSkVkNEppWFJqYm9LTUFaZFR4bk9FSnVuY1hubTg2dHM5LUdLcVpEQXg5TEtlMXVEbmdyRHFXc25DRmNuVFE?oc=5",
+        "source": "Hit Radio FFH",
+        "published_at": "2027-01-01T19:40:01+00:00"
       },
       {
         "title": "Amira Aly über Streit mit Düren: «Ich will dann nur verletzen» - upday News",
@@ -129,22 +123,22 @@
         "published_at": "2027-01-01T11:12:07+00:00"
       },
       {
-        "title": "Polizei-News Aachen, 28.12.26: Kriminalpolizei ermittelt nach Bränden in Aachen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd2lxSjEyVjFHcU1XTGs4UlAzZnVyZWE5VFVtM2hkbGJIQWJTSnJsVl9zZGxfZGdfYlkyZFd2ckRCa1gzQVYyOWw3TXlKRW5JOVZfMThyRm1tZ0JJb280cTFNTkhrZzBBSTAzejFpSVBCc3FfNDZGVGNuLXFBeEhJRzEybVhhS04tR2h0TE5mVHhDbTVWRDU2d2RzNUVJazVEd3hRLTVENUpJcWdtZkF3?oc=5",
+        "title": "Polizeifahndung Kreis Heinsberg/ Geilenkirchen/ Aachen, 31.12.26: Pressemitteilung zu versuchtem Tötungsdelikt in Geilenkirchen - News.de",
+        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSXBzYV9NYkU1MGxmRkRJdDJ5eVpkc0FpZ3NDQllBdXN0LWJCczFjMDFCMmhIZzdrT3Fyc2lwcG02cjdpamtDTTVlQ08ycnJkZE9YdWthWG44YTdKb0VLck5tVXZtVnR0akdrcGFLS2ppX2VVb2xaRFpZVTZsWmt4dlhJMkY4NlJmazdlUTJaaThzVDBhMDNpTlFUVUExeEhuZVRRdTZETUYxcmtqaXVEVFpNLXpjZVl5NzNWLUR5TkY1cFBQa3R6WjY1UDhhQnA2ei1KbWFxeUY?oc=5",
         "source": "News.de",
-        "published_at": "2026-12-28T14:41:01+00:00"
+        "published_at": "2026-12-31T14:52:02+00:00"
+      },
+      {
+        "title": "Weiterer heftiger Feuerwerks-Unfall in NRW: 14-Jähriger aus Aachen verletzt sich schwer - DerWesten",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNMmtIMC0tcFVsenhoQTRMVWtKbFFQRnJOT09ITE1vSDFCSVZwbm9XWHhvTTJkeHQtNEtzaUt5Y2hWUldFMFNzbXdWZVp5RmJsSHI0clk3VkZqVVd4ckMwZDVlcE8tTXQxLVg3emcxOWN6a202UVY3MVp6eFNGWk5Uc0pMa1BDQVFaRlExelZXQlgzV25TSFNiQ2VUbndzR243MWZHWjl3QWQ?oc=5",
+        "source": "DerWesten",
+        "published_at": "2026-12-30T15:14:43+00:00"
       },
       {
         "title": "Aachen hält Rekorde: Wasserklo, Kaffeerösterei und Dom - Aachener Zeitung",
         "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxQZDhrZHZsUnFqanZ2TzEydFJrbmR0S1V3UDR4VFlDX1JKWnQ5OXlMX2hnTFhRUllxZm1RTGY0cW1KdVFTUW1BbnJJZ3V0VkJZdktaQ0tqenduNU9SbjZlenpvN04xakRjUDFiSHFCeU1BSGRobXBqbzFFOVFsempoSmdvNkxjRkV3c2QzRTVuT0dFWGF5bVZTdXMydUtJVU4tQklVajJock5kcEZ4Z2tUVHR2STY0LUtUS2Q5bkMxS3VwdmFEMHdDY01EOHc0bnVQWFduZlNFbkU4WV80QmJnU2piT0IxVWdaMjkzNWoyN2N6OE5TM19BSEw3eVBrUXVzcENLeUgzN2hkYzA2RmhvcEc5QVMwdlRmSll2cl9B?oc=5",
         "source": "Aachener Zeitung",
         "published_at": "2026-12-30T09:00:00+00:00"
-      },
-      {
-        "title": "Polizeifahndung Kreis Heinsberg/ Geilenkirchen/ Aachen, 31.12.26: Pressemitteilung zu versuchtem Tötungsdelikt in Geilenkirchen - News.de",
-        "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSXBzYV9NYkU1MGxmRkRJdDJ5eVpkc0FpZ3NDQllBdXN0LWJCczFjMDFCMmhIZzdrT3Fyc2lwcG02cjdpamtDTTVlQ08ycnJkZE9YdWthWG44YTdKb0VLck5tVXZtVnR0akdrcGFLS2ppX2VVb2xaRFpZVTZsWmt4dlhJMkY4NlJmazdlUTJaaThzVDBhMDNpTlFUVUExeEhuZVRRdTZETUYxcmtqaXVEVFpNLXpjZVl5NzNWLUR5TkY1cFBQa3R6WjY1UDhhQnA2ei1KbWFxeUY?oc=5",
-        "source": "News.de",
-        "published_at": "2026-12-31T14:52:02+00:00"
       }
     ]
   }
