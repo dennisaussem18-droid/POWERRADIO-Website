@@ -17,6 +17,6 @@ jobs:
       - name: Plan or apply exact approved trailer
         env:
           LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-          PROMO_MODE: dry
-          APPROVED_PLAN_HASH: ''
+          PROMO_MODE: apply
+          APPROVED_PLAN_HASH: e583a934542add40c7079ce7b08915b2ed9015abf4fefc24263514dd707a0005
         run: python scripts/regional_trailer_rollout_20270102.py
