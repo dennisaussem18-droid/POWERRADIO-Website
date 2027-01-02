@@ -177,8 +177,8 @@ def main(m):
     now=dt.datetime.now(UTC)
     slot=dt.datetime.combine(date,dt.time(hour),BERLIN).astimezone(UTC)
     checked=when(m["checked_at"]);expiry=when(m["expires_at"])
-    ensure(date==now.astimezone(BERLIN).date() and now<slot-dt.timedelta(minutes=4) and slot<now+dt.timedelta(hours=3),
-           "Only near-future same-date hour permitted")
+    ensure(date in (now.astimezone(BERLIN).date(),now.astimezone(BERLIN).date()+dt.timedelta(days=1)) and now<slot-dt.timedelta(minutes=4) and slot<now+dt.timedelta(hours=3),
+           "Only near-future same/next-date hour permitted")
     ensure(checked<=now+dt.timedelta(minutes=1) and now-checked<=dt.timedelta(minutes=30) and 0<(expiry-checked).total_seconds()<=7200,
            "Fresh explicit editorial check and at most two hours validity required")
     ensure(isinstance(m["source_urls"],list) and 4<=len(set(m["source_urls"]))<=20 and all(isinstance(s,str) and s.startswith("https://") for s in m["source_urls"]),
