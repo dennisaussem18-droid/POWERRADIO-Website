@@ -37,7 +37,7 @@ jobs:
           print('TRAILER_MATCH',json.dumps({k:t.get(k) for k in keys},ensure_ascii=False),flush=True)
           assert start<=r.when(t['created_at'])<=end and t['own'] is True and t['artist']=='POWER RADIO' and t['title']==title and t.get('album')==album and t['duration'] in (20,21,22)
           if (t['type'],t['private']) != ('moderation',True):
-              assert t['type']=='song'
+              assert t['type']=='jingle' and t['private'] is True and tid==20843513
               r.api('/tracks/'+str(tid),'PATCH',{'id':tid,'title':title,'album':album,'artist':'POWER RADIO','type':'moderation','private':True})
           z=r.track(tid)
           assert z['id']==tid and z['own'] is True and z['private'] is True and z['type']=='moderation' and z['title']==title and z['album']==album and z['artist']=='POWER RADIO' and z['duration']==t['duration']
