@@ -1,22 +1,25 @@
 {
   "schema": 1,
-  "mode": "book",
-  "local_date": "2027-01-01",
-  "local_hour": 23,
-  "track_id": 20840703,
-  "expected_source_id": 557234,
-  "expected_source_title": "Gemischt in die Nacht – Radiohits Stunde 06 – 20261128-1147 – Werbung 556567",
-  "checked_at": "2027-01-01T22:07:12+01:00",
-  "expires_at": "2027-01-02T00:07:12+01:00",
+  "mode": "dry-run",
+  "local_date": "2027-01-02",
+  "local_hour": 7,
+  "track_id": 20843435,
+  "expected_source_id": 565059,
+  "expected_source_title": "POWER RADIO – Weekend Kickstart – 2027-01-02 – Stunde 2",
+  "checked_at": "2027-01-02T06:11:04+01:00",
+  "expires_at": "2027-01-02T07:11:04.000Z",
   "source_urls": [
     "https://www.presseportal.de/blaulicht/pm/134173/6418829",
-    "https://www.dueren.de/de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
-    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+    "https://www.presseportal.de/blaulicht/pm/11559/6419034",
+    "https://www.dueren.de/verwaltung-politik/stadtverwaltung/presse/pressemitteilung/neuer-qualifizierter-mietspiegel-fuer-dueren-tritt-zum-1-januar-2027-in-kraft",
     "https://www.juelich.de/aktuelles?news=Bitte_um_sparsamen_Umgang_mit_Trinkwasser_zu_Jahresbeginn",
     "https://www.langerwehe.de/aktuelles/startseite/jil-traegerschaft.php",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a4-fahrbahnsanierung-zwischen-langerwehe-und-dueren-1",
+    "https://www.autobahn.de/planen-bauen/projekt/ersatzneubau-der-bruecke-aachen-lichtenbusch",
+    "https://www.juelich.de/aktuelles?news=Baumf_ae_llungen_am_Propst_Bechte_Platz",
+    "https://www.autobahn.de/betrieb-verkehr/verkehrsmeldung/a59-starttermin-der-fahrbahnsanierung-zwischen-monheim-und-dem-dreieck-duesseldorf-sued-in-richtung-duesseldorf-steht-fest",
     "https://www.wettergefahren.de/DWD/warnungen/warnapp_gemeinden/warnings_gemeinde_nrw.html",
-    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html",
-    "https://dn-news.de/dueren/2027/01/01/silvesterbilanz-2026-2027-17-feuerwehreinsaetze-und-51-rettungsdiensteinsaetze/"
+    "https://www.wettergefahren.de/warnungen/warnsituation/warnlagebericht/nordrhein_westfalen.html"
   ],
   "replace_track_id": null
 }
