@@ -107,6 +107,40 @@ def insert(seq,meta,news_id,news_seconds):
     ensure(total>=3600 and desired.count(news_id)==1,"Playlist too short or duplicate")
     return desired,elapsed,total,index
 
+
+# The AutoDJ loops a short hourly list before the following scheduled hour.
+# Reserve music at the END; the first/half-hour timings and existing order stay unchanged.
+MIN_HOUR_WITH_BUFFER=3750
+def buffer_track(weekly, weeklyslot, sourceid, seq, total):
+    if total>=MIN_HOUR_WITH_BUFFER:
+        return None, None, 0
+    nearby={(weeklyslot+i)%168 for i in range(-3,4)}
+    close_ids={e["playlist_id"] for e in weekly["entries"] if any(e["slot"]<=s<e["slot"]+int(e["duration"]) for s in nearby)}
+    avoid=set(seq)
+    for pid in sorted(close_ids-{sourceid}):
+        avoid.update(order(api("/playlists/"+str(pid))))
+    far=[]
+    for d in (1,2,3,4,5,6):
+        s=(weeklyslot+d*24)%168
+        for e in weekly["entries"]:
+            pid=e["playlist_id"]
+            if e["slot"]<=s<e["slot"]+int(e["duration"]) and pid not in close_ids and pid not in far and pid!=weekly.get("base_playlist_id"):
+                far.append(pid)
+    for pid in far:
+        p=api("/playlists/"+str(pid))
+        title=p["title"]
+        if not title.startswith(REGULAR) or any(x in title.lower() for x in SPECIAL) or p.get("shuffled") not in (False,0):
+            continue
+        ids=[t for t in dict.fromkeys(order(p)) if t not in avoid and t!=NEWS]
+        if not ids: continue
+        meta=tracks(ids)
+        pool=[(seconds(meta[t]),t) for t in ids if meta[t].get("type")=="song" and 140<=seconds(meta[t])<=360 and total+seconds(meta[t])>=MIN_HOUR_WITH_BUFFER]
+        if pool:
+            duration,tid=min(pool,key=lambda z:(abs(total+z[0]-3800),z[1]))
+            ensure(tid in order(api("/playlists/"+str(pid))),"Buffer song no longer in approved weekly source")
+            return tid,pid,duration
+    raise RuntimeError("No compatible, independently verified music buffer; hold booking")
+
 def self_test():
     m={i:{"duration":285,"type":"song"} for i in range(2,15)}
     m[1]={"duration":158,"type":"news"}
@@ -163,6 +197,11 @@ def main(m):
     meta=tracks(seq)
     ensure(all(not looks_local_news(meta[x]) for x in seq),"Weekly source already contains dated regional news")
     desired,elapsed,total,index=insert(seq,meta,newsid,seconds(t))
+    tail_id,tail_source,tail_seconds=buffer_track(weekly,weeklyslot,sourceid,seq,total)
+    if tail_id is not None:
+        ensure(tail_id not in desired,"Duplicate tail song")
+        desired.append(tail_id);total+=tail_seconds
+    ensure(total>=MIN_HOUR_WITH_BUFFER and desired.count(NEWS)==1,"Insufficient end buffer")
     # Allow for variable station overhead and bulletin duration. Do not book if it can expire in flight.
     estimated=slot+dt.timedelta(seconds=elapsed)
     ensure(estimated+dt.timedelta(seconds=seconds(t)+120)<=expiry,"Bulletin would expire before expected end")
@@ -186,14 +225,14 @@ def main(m):
         if old!=desired:
             if old:
                 old_id=m["replace_track_id"]
-                ensure(old_id is not None and old.count(old_id)==1 and [x for x in old if x!=old_id]==seq,"Existing playlist not identical to source apart from explicit previous news")
+                ensure(old_id is not None and old.count(old_id)==1 and [x for x in old if x!=old_id] in (seq,seq+([tail_id] if tail_id is not None else [])),"Existing playlist not identical to source apart from explicit previous news")
                 own_news(track(old_id),date)
             else:
                 ensure(not overlaps,"Empty scheduled playlist; stop")
     else:
         old=[]
         ensure(m["replace_track_id"] is None,"Replacement requires existing verified playlist")
-    report={"mode":m["mode"],"date":str(date),"hour":hour,"start_utc":slot.isoformat(),"estimated_news_start":estimated.astimezone(BERLIN).isoformat(),"expiry":expiry.isoformat(),"source_id":sourceid,"track_id":newsid,"playlist_id":pid,"event_id":overlaps[0]["id"] if overlaps else None,"sequence":desired,"duration":total,"previous_song":seq[index-1],"next_song":seq[index],"deviation_seconds":elapsed-1800}
+    report={"mode":m["mode"],"date":str(date),"hour":hour,"start_utc":slot.isoformat(),"estimated_news_start":estimated.astimezone(BERLIN).isoformat(),"expiry":expiry.isoformat(),"source_id":sourceid,"track_id":newsid,"playlist_id":pid,"event_id":overlaps[0]["id"] if overlaps else None,"sequence":desired,"duration":total,"previous_song":seq[index-1],"next_song":seq[index],"deviation_seconds":elapsed-1800,"end_buffer_track":tail_id,"end_buffer_source":tail_source,"end_buffer_seconds":tail_seconds}
     print("PLAN",json.dumps(report,ensure_ascii=False),flush=True)
     if DRY:
         ensure(api("/schedule")==weekly and set(map(event_key,events()))==set(map(event_key,es)) and order(api("/playlists/"+str(sourceid)))==seq,"Unexpected concurrent change during dry-run")
