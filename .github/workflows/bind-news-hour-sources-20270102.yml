@@ -14,8 +14,8 @@ jobs:
     timeout-minutes: 10
     env:
       LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
-      MODE: 'prebind'
-      EXPECTED: ''
+      MODE: 'apply'
+      EXPECTED: '49a3db446efc69eb2d957b120ddd4c03e959fd092b9c7778f39602386a417a98'
     steps:
       - uses: actions/checkout@v4
       - run: |
