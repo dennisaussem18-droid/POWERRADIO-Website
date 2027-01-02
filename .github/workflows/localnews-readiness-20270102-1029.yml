@@ -1,0 +1,76 @@
+name: POWER RADIO – hourly regional news readiness
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-readiness-20270102-1029.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test every weekly hourly source and partition longer programs without station writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,concurrent.futures as cf,functools
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          now=dt.datetime.now(r.UTC)
+          assert r.when('2027-01-02T10:27:00+01:00') <= now < r.when('2027-01-02T11:10:00+01:00')
+          w=r.api('/schedule'); es=r.events()
+          ids={e['playlist_id'] for e in w['entries']}
+          assert len(ids)<=300
+          with cf.ThreadPoolExecutor(max_workers=4) as ex: ps=dict(zip(sorted(ids),ex.map(lambda pid:r.api('/playlists/'+str(pid)),sorted(ids))))
+          tids=sorted({1}|{tid for p in ps.values() for tid in r.order(p)})
+          meta={}
+          with cf.ThreadPoolExecutor(max_workers=4) as ex:
+            for got in ex.map(r.tracks,[tids[i:i+30] for i in range(0,len(tids),30)]):meta.update(got)
+          def check(seq):
+            try:
+              _,elapsed,total,index=r.insert(seq,meta,-1,107.352)
+              return (round(elapsed),round(total),index)
+            except RuntimeError as err: return str(err)
+          def partition(seq,n):
+            music=[x for x in seq if x!=1]
+            @functools.lru_cache(None)
+            def dp(start,left):
+              if left==0:return (0,[]) if start==len(music) else None
+              best=None
+              for cut in range(start+11,len(music)+1):
+                part=[1]+music[start:cut]
+                length=sum(r.seconds(meta[x]) for x in part)
+                if length>4100:break
+                if len(music)-cut<11*(left-1):break
+                result=check(part)
+                if isinstance(result,str):continue
+                tail=dp(cut,left-1)
+                if tail is None:continue
+                score=abs(result[0]-1800)+abs(result[1]-3650)*.25+tail[0]
+                if best is None or score<best[0]:best=(score,[{'seq':part,'offset':result[0],'duration':result[1]}]+tail[1])
+              return best
+            return dp(0,n)
+          ready=0
+          for e in sorted(w['entries'],key=lambda x:x['slot']):
+            pid=e['playlist_id']; n=int(e['duration']); p=ps[pid]; seq=r.order(p); title=p['title']
+            if 'krimi' in title.casefold():continue
+            if n==1:
+              result=check(seq)
+              eligible=title.startswith(r.REGULAR) and not any(word in title.lower() for word in r.SPECIAL)
+              good=not isinstance(result,str) and not p.get('shuffled') and eligible
+              ready+=int(good)
+              if not good: print('SINGLE_BLOCKER',json.dumps({'slot':e['slot'],'id':pid,'title':title,'result':result,'eligible':eligible,'shuffled':p.get('shuffled')},ensure_ascii=False),flush=True)
+            else:
+              result=partition(seq,n)
+              print('MULTI',json.dumps({'slot':e['slot'],'id':pid,'title':title,'n':n,'original_seconds':round(sum(r.seconds(meta[x]) for x in seq)),'original_count':len(seq),'plan':result},ensure_ascii=False),flush=True)
+          print('SINGLE_READY',ready,flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es))
+          print('READINESS_PASS no writes',flush=True)
+          PY
