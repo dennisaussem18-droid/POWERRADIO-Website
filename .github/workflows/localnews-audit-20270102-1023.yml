@@ -1,0 +1,76 @@
+name: POWER RADIO – read-only regional news plan audit
+on:
+  push:
+    paths:
+      - '.github/workflows/localnews-audit-20270102-1023.yml'
+permissions:
+  contents: read
+concurrency:
+  group: power-radio-localnews-slot
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read current weekly schedule and active dated events; no writes
+        env:
+          LAUTFM_TOKEN: ${{ secrets.LAUTFM_TOKEN }}
+        run: |
+          python - <<'PY'
+          import sys,json,datetime as dt,concurrent.futures as cf,re
+          sys.path.insert(0,'scripts')
+          import lokalnachrichten_slot as r
+          r.DRY=True
+          now=dt.datetime.now(r.UTC)
+          assert r.when('2027-01-02T10:22:00+01:00') <= now < r.when('2027-01-02T11:00:00+01:00')
+          w=r.api('/schedule'); es=r.events()
+          start=dt.datetime.combine(now.astimezone(r.BERLIN).date(),dt.time(),r.BERLIN).astimezone(r.UTC)
+          end=start+dt.timedelta(days=7)
+          active=[e for e in es if r.event_when(e['start_at'])+dt.timedelta(hours=int(e['duration']))>start and r.event_when(e['start_at'])<end]
+          ids={e['playlist_id'] for e in w['entries']}|{e['playlist_id'] for e in active}
+          if type(w.get('base_playlist_id')) is int and w['base_playlist_id']>0: ids.add(w['base_playlist_id'])
+          assert len(ids)<=300
+          def getp(pid): return pid,r.api('/playlists/'+str(pid))
+          with cf.ThreadPoolExecutor(max_workers=4) as ex: ps=dict(ex.map(getp,sorted(ids)))
+          tids=sorted({tid for p in ps.values() for tid in r.order(p)})
+          def getmeta(chunk): return r.tracks(chunk)
+          chunks=[tids[i:i+30] for i in range(0,len(tids),30)]
+          meta={}
+          with cf.ThreadPoolExecutor(max_workers=4) as ex:
+            for got in ex.map(getmeta,chunks):meta.update(got)
+          def local(t):
+            title=t.get('title','').lower()
+            return t.get('artist','').upper()=='POWER RADIO' and t.get('own') is True and t.get('type')=='moderation' and float(t['duration'])>=30 and (title.startswith('lokalnachrichten') or title.startswith('regionalnachrichten'))
+          def desc(pid):
+            p=ps[pid]; seq=r.order(p); offsets=[]; total=0
+            for tid in seq:
+              t=meta[tid]; seconds=r.seconds(t)
+              if local(t):
+                offsets.append({'id':tid,'title':t['title'],'album':t.get('album'),'seconds':round(seconds),'offset':round(total),'created_at':t.get('created_at')})
+              total+=seconds
+            return {'id':pid,'title':p['title'],'shuffled':p.get('shuffled'),'duration':round(total),'local':offsets,'national_count':seq.count(1),'ai_trailer_count':seq.count(20843513)}
+          d={pid:desc(pid) for pid in ps}
+          rows=[]
+          for slot in range(168):
+            hits=[e for e in w['entries'] if e['slot']<=slot<e['slot']+e['duration']]
+            assert len(hits)<=1
+            if hits:
+              e=hits[0]; pid=e['playlist_id']; offset=(slot-e['slot'])*3600; count=e['duration']
+            else:
+              pid=w.get('base_playlist_id');offset=None;count=None
+            if not pid: rows.append({'slot':slot,'day':slot//24,'hour':slot%24,'status':'NO_PLAYLIST'});continue
+            p=d[pid]
+            exempt='krimi' in p['title'].casefold()
+            near=[] if offset is None else [x for x in p['local'] if abs(x['offset']-offset-1800)<=180]
+            rows.append({'slot':slot,'day':slot//24,'hour':slot%24,'playlist_id':pid,'title':p['title'],'block_hours':count,'exempt_krimi':exempt,'local_count':len(p['local']),'near_halfhour':near,'national_count':p['national_count'],'ai_trailer_count':p['ai_trailer_count'],'shuffled':p['shuffled'],'status':'EXEMPT' if exempt else 'HAS_NEAR_HALF' if near and not p['shuffled'] else 'HAS_LOCAL_NOT_VERIFIED_AT_HALF' if p['local'] else 'MISSING'})
+          dated=[]
+          for e in sorted(active,key=lambda e:r.event_when(e['start_at'])):
+            p=d[e['playlist_id']]; dated.append({'event_id':e['id'],'start_local':r.event_when(e['start_at']).astimezone(r.BERLIN).isoformat(),'hours':e['duration'],**p})
+          print('AUDIT_COUNTS',json.dumps({'weekly_slots':len(rows),'unique_active_lists':len({e['playlist_id'] for e in w['entries']}),'unique_read':len(ids),'status_counts':{s:sum(x['status']==s for x in rows) for s in sorted({x['status'] for x in rows})},'weekly_with_local_count':sum(bool(d[p]['local']) for p in {e['playlist_id'] for e in w['entries']}),'dated_count':len(dated),'dated_with_local_count':sum(bool(x['local']) for x in dated)},ensure_ascii=False),flush=True)
+          for x in rows: print('WEEKLY',json.dumps(x,ensure_ascii=False),flush=True)
+          for x in dated: print('DATED',json.dumps(x,ensure_ascii=False),flush=True)
+          assert r.api('/schedule')==w and set(map(r.event_key,r.events()))==set(map(r.event_key,es)), 'Schedule changed during audit, do not claim stable'
+          print('AUDIT_PASS READ ONLY',flush=True)
+          PY
